@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build and release - HexEngine</title>
+<style>
+:root {
+    color-scheme: light dark;
+    --text: light-dark(#1f2933, #dfe5ec); --muted: light-dark(#5b6875, #97a3b0); --line: light-dark(#e2e7ec, #2c353f);
+    --back: light-dark(#fff, #14191f); --side: light-dark(#f6f8fa, #1a2027); --accent: light-dark(#0b66c3, #6cb2ff);
+    --code: light-dark(#f3f5f7, #1e252d); --comment: light-dark(#5d7a5d, #8bab8b); --string: light-dark(#a3431f, #e8a27c);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; color: var(--text); background: var(--back); font: 16px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav { position: fixed; inset: 0 auto 0 0; width: 260px; padding: 20px 12px; overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text); }
+nav a:hover { background: var(--line); text-decoration: none; }
+nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
+nav a.home { font-size: 17px; font-weight: 700; }
+nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+#search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
+#results a { padding: 7px 12px; }
+#results small { display: block; color: var(--muted); }
+main { margin: 0 240px 0 260px; padding: 28px 40px 80px; }
+article { max-width: 820px; margin: 0 auto; }
+aside { position: fixed; inset: 0 0 0 auto; width: 230px; padding: 32px 20px; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+aside a { display: block; padding: 3px 0; color: var(--muted); }
+aside a.level3 { padding-left: 14px; }
+h1 { font-size: 30px; line-height: 1.3; }
+h2, h3 { margin-top: 36px; line-height: 1.4; }
+code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.comment { color: var(--comment); }
+.string { color: var(--string); }
+.keyword { color: var(--accent); }
+.copy { position: absolute; top: 8px; right: 8px; padding: 3px 10px; font: 12px sans-serif; color: var(--muted); background: var(--back); border: 1px solid var(--line); border-radius: 5px; opacity: 0; cursor: pointer; }
+pre:hover .copy, .copy:focus { opacity: 1; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 15px; }
+th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { background: var(--side); }
+blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+#menu { display: none; }
+@media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
+@media (max-width: 800px) {
+    main { margin-left: 0; padding: 60px 18px 60px; }
+    nav { z-index: 1; width: min(300px, 86vw); padding-top: 60px; transform: translateX(-100%); }
+    nav.open { transform: none; }
+    #menu { display: block; position: fixed; z-index: 2; top: 10px; left: 10px; padding: 8px 14px; font: 14px sans-serif; color: var(--text); background: var(--side); border: 1px solid var(--line); border-radius: 6px; }
+    .copy { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<button id="menu">Menu</button>
+<nav>
+<input id="search" type="search" placeholder="Search" aria-label="Search">
+<div id="results"></div>
+<div id="pages">
+<a class="home" href="../Doc/README.en.html">HexEngine Docs</a>
+<h2>Guides</h2>
+<a href="../Doc/environment.en.html">Environment</a>
+<a href="../Doc/getting-started.en.html">Getting started</a>
+<a href="../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../Doc/new-project.en.html">Create a new project</a>
+<a href="../Doc/reference-game.en.html">Reference game</a>
+<a href="../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../Doc/release.en.html" class="active">Build and release</a>
+<a href="../Doc/store-checklist.en.html">Store checklist</a>
+<a href="../Doc/versioning.en.html">Versions and upgrades</a>
+<a href="../CI/README.en.html">Test and build commands</a>
+<a href="../Tools/README.en.html">Tools</a>
+<a href="../AGENTS.en.html">Repository guidelines</a>
+<h2>Overview</h2>
+<a href="../Doc/modules/overview.en.html">All modules</a>
+<h2>Program structure</h2>
+<a href="../Doc/modules/host.en.html">Host and services</a>
+<a href="../Doc/modules/procedure.en.html">Procedures and state machines</a>
+<a href="../Doc/modules/events.en.html">Events and timers</a>
+<a href="../Doc/modules/hotfix.en.html">Hot-update code</a>
+<a href="../Doc/modules/settings.en.html">App settings</a>
+<h2>Assets and updates</h2>
+<a href="../Doc/modules/assets.en.html">Assets</a>
+<a href="../Doc/modules/update.en.html">Updates</a>
+<a href="../Doc/modules/scene.en.html">Scenes</a>
+<a href="../Doc/modules/entity.en.html">Spawned objects</a>
+<h2>UI</h2>
+<a href="../Doc/modules/ui.en.html">UI</a>
+<a href="../Doc/modules/reddot.en.html">Red dots</a>
+<a href="../Doc/modules/guide.en.html">Tutorial</a>
+<a href="../Doc/modules/localization.en.html">Localization</a>
+<h2>Data</h2>
+<a href="../Doc/modules/config.en.html">Config tables</a>
+<a href="../Doc/modules/save.en.html">Saves and player data</a>
+<a href="../Doc/modules/storage.en.html">Files and settings</a>
+<h2>Network</h2>
+<a href="../Doc/modules/http.en.html">HTTP</a>
+<a href="../Doc/modules/network.en.html">Network connection</a>
+<a href="../Doc/modules/clock.en.html">Server time</a>
+<a href="../Doc/server.en.html">Game server protocol</a>
+<h2>Presentation</h2>
+<a href="../Doc/modules/audio.en.html">Audio</a>
+<a href="../Doc/modules/input.en.html">Input</a>
+<a href="../Doc/modules/rendering.en.html">Graphics quality and camera</a>
+<h2>Platform and diagnostics</h2>
+<a href="../Doc/modules/platform.en.html">Platform features</a>
+<a href="../Doc/modules/logging.en.html">Logging</a>
+<a href="../Doc/modules/debugger.en.html">Debug panel</a>
+<a href="../Doc/modules/performance.en.html">Performance</a>
+<h2>Editor</h2>
+<a href="../Doc/modules/build.en.html">Build tools</a>
+</div>
+</nav>
+<main><article>
+<h1 id="build-and-release">Build and release</h1>
+<p><a href="../Doc/release.html">中文</a> | English</p>
+<p>The player and the content are released separately: the player goes to the store, assets and hot-update code go to your own CDN. On a new computer or with a new person, just follow this page step by step.</p>
+<h2 id="building-a-player">Building a player</h2>
+<p>Every kind of player has a build profile in <code>Assets/Settings/Hex/Profiles</code>. It sets the platform, the environment, the channel, whether debugging features are kept, and the size limit.
+Create another one with <code>Assets/Create/Hex/Build Profile</code>. The file name is the name of the profile.</p>
+<p>In the Editor open the menu item <code>Hex/Player Builder</code>, choose a profile, enter the version and the build number, and click <code>构建</code> (Build). The command line and the build machine use the same process:</p>
+<pre><button class="copy">Copy</button><code>UNITY=/Applications/Unity/Hub/Editor/6000.3.31f1/Unity.app/Contents/MacOS/Unity
+"$UNITY" -batchmode -nographics -projectPath ./HexClient -buildTarget Android \
+  -executeMethod Hex.Build.Editor.PlayerBuildCommand.Run \
+  -profile Android -appVersion 1.2.0 -buildNumber 12 -logFile -</code></pre>
+<p>It prepares the hot-update code, builds the asset bundles, builds the player, checks the size, and finally restores the settings it changed. The result is in
+<code>HexClient/Builds/{profile}/{version}.{build number}</code>:</p>
+<div class="table"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td>The player</td><td>Upload it to the store or test it yourself</td></tr><tr><td><code>build.json</code></td><td>Version, content version, commit and size, to find out how this player was made</td></tr><tr><td><code>AotAssemblies</code></td><td>The APIs in this player. You need them to publish hot updates for it later, so keep them with the player</td></tr></tbody></table></div>
+<ul><li>Before the first build on a computer run the menu item <code>HybridCLR/Installer...</code>.</li><li>The version is for players. The build number has to be larger with every upload to a store.</li><li>A player built without <code>Is Debug Enabled</code> only has error logs and no debug panel. Build store players this way.</li><li>To add a step before or after the build, implement <code>IPlayerBuildStep</code>. The build finds it automatically.</li></ul>
+<p>Signing information is only read from environment variables and never written into the project. Without it you can still build, but not upload to a store:</p>
+<div class="table"><table><thead><tr><th>Environment variable</th><th>Contents</th></tr></thead><tbody><tr><td><code>HEX_ANDROID_KEYSTORE</code>, <code>HEX_ANDROID_KEYSTORE_PASSWORD</code></td><td>Path and password of the Android keystore</td></tr><tr><td><code>HEX_ANDROID_KEY_ALIAS</code>, <code>HEX_ANDROID_KEY_PASSWORD</code></td><td>Name and password of the key in the keystore</td></tr><tr><td><code>HEX_APPLE_TEAM_ID</code></td><td>Apple team id</td></tr><tr><td><code>HEX_APPLE_API_KEY</code>, <code>HEX_APPLE_API_KEY_ID</code>, <code>HEX_APPLE_API_ISSUER</code></td><td>Key file, key id and issuer id of App Store Connect</td></tr><tr><td><code>HEX_APPLE_DEVELOPER_ID</code></td><td>Name of the certificate for releasing the macOS player outside the store</td></tr></tbody></table></div>
+<p>On the build machine these values are in the secret store of the pipeline. <code>CI/check-secrets.sh</code> checks the repository for secrets committed by mistake.</p>
+<h3 id="android">Android</h3>
+<ul><li><code>Android</code> creates the AAB for Google Play, <code>AndroidTest</code> an APK that can be installed directly and has debugging features.</li><li><code>symbols.zip</code> next to the player holds the symbols. Upload it with the AAB, and the store uses it to restore crash call stacks.</li><li>When there are many assets and the base package exceeds the limit of the store, check <code>Is Asset Pack Enabled</code>. The packaged content then goes into a separate asset pack that is downloaded together.</li><li>The player only asks for permissions it uses. After adding an SDK, check the merged manifest for additional permissions.</li></ul>
+<h3 id="ios">iOS</h3>
+<p>The build creates an Xcode project. With the environment variables above set, this archives it and uploads it to TestFlight:</p>
+<pre><button class="copy">Copy</button><code>CI/upload-ios.sh HexClient/Builds/iOS/1.2.0.12/Xcode</code></pre>
+<ul><li><code>iOS</code> is for the store, <code>iOSTest</code> has debugging features.</li><li>Without a device you can run it in the simulator first: in <code>Player Settings/iOS</code> set <code>Target SDK</code> to <code>Simulator SDK</code> and
+<code>Simulator Architecture</code> to <code>ARM64</code>, build, and choose a simulator in Xcode. Change them back before uploading to the store.
+The simulator does not support 2x antialiasing. With the quality "High" there is one <code>RenderPass</code> error in one frame after launch, which you can ignore.</li><li>The privacy manifest already covers the APIs the framework uses. Add the data your app collects in <code>Assets/Plugins/iOS/PrivacyInfo.xcprivacy</code>; the build merges it.</li><li>When your app only uses encryption that needs no export declaration, such as HTTPS, check <code>Is Encryption Exempt</code> and you do not have to answer the question for every upload.</li></ul>
+<h3 id="macos">macOS</h3>
+<p>The player supports Apple silicon and Intel. Outside the store it has to be signed and notarized, or it does not open on other computers:</p>
+<pre><button class="copy">Copy</button><code>CI/sign-macos.sh HexClient/Builds/macOS/1.2.0.12/HexEngine.app</code></pre>
+<h3 id="windows">Windows</h3>
+<p>The player uses IL2CPP and can only be built on Windows. It needs Windows Build Support (IL2CPP) of Unity
+and "Desktop development with C++" in Visual Studio. The build command is the same with <code>-buildTarget StandaloneWindows64</code> and the profile <code>Windows</code>.
+Sign it with your own certificate:</p>
+<pre><button class="copy">Copy</button><code>signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /a HexEngine.exe</code></pre>
+<p>An IL2CPP program needs the Visual C++ runtime, so include <code>vc_redist.x64.exe</code> in the installer.</p>
+<h3 id="web">Web</h3>
+<p>Hot-update code is compiled in, and deploying again is the update. Upload the whole <code>HexEngine</code> folder to the website, keep the old files, and upload <code>index.html</code> last.
+To update only assets and tables, build the asset bundles again and upload <code>Assets/StreamingAssets/yoo</code> to <code>StreamingAssets/yoo</code> on the website,
+with <code>Main.version</code> last.</p>
+<p>The website has to meet the points below. For nginx see <code>Tools/Web/nginx.conf</code>:</p>
+<ul><li>Use HTTPS. Browsers only support Brotli over HTTPS and on the local machine.</li><li><code>.br</code> files return <code>Content-Encoding: br</code>, and <code>.wasm.br</code> has the <code>Content-Type</code> <code>application/wasm</code>.</li><li>File names in <code>Build</code> contain a hash and can be cached forever. <code>index.html</code> and <code>Main.version</code> must not be cached, or players do not see updates.</li><li>Do not change the domain or the folder after the release. Saves are stored in the browser by address, and with another address the old ones are lost.</li></ul>
+<p>More notes:</p>
+<ul><li>The loading page is <code>Assets/WebGLTemplates/Hex/index.html</code> and can be replaced with your own.</li><li>It runs in every browser with WebGL 2: Chrome and Edge 80, Firefox 79, Safari 15.2 or later. The loading page asks for an update when the browser is too old.</li><li>The size limit only counts the <code>Build</code> folder, which is what has to be downloaded before the game starts.</li></ul>
+<h2 id="restoring-crash-call-stacks">Restoring crash call stacks</h2>
+<p>Reports of C# and hot-update code contain method names. Native code only has addresses, which need the symbols of the same build, so keep the build folder of every released version:</p>
+<div class="table"><table><thead><tr><th>Platform</th><th>Symbols</th><th>How to restore</th></tr></thead><tbody><tr><td>Android</td><td><code>symbols.zip</code></td><td>Unzip it and run <code>$NDK/ndk-stack -sym &lt;folder&gt;/arm64-v8a -dump crash.txt</code>. After uploading it to Google Play the console does it automatically</td></tr><tr><td>iOS, macOS</td><td><code>dSYMs</code> in the Xcode archive</td><td><code>atos -arch arm64 -o &lt;file in the dSYM&gt; -l &lt;load address&gt; &lt;address&gt;</code>. After uploading to App Store Connect the Organizer in Xcode does it automatically</td></tr></tbody></table></div>
+<p><code>appVersion</code> in the report says which player it was, and <code>contentVersion</code> which hot-update version was in use.</p>
+<h2 id="publishing-assets-and-code">Publishing assets and code</h2>
+<p>The release folder is <code>{CDN root}/{platform}/{app version}</code>. It can be a local folder or a remote folder of <a href="https://rclone.org">rclone</a>,
+which supports the common object storages. Before the first release prepare the <a href="../Doc/modules/update.en.html#preparation">keys and addresses</a>.</p>
+<ol><li><a href="../CI/README.en.html#building-asset-bundles">Build the asset bundles</a> with a new version number. The same version cannot be published twice with different content.</li><li><p>Upload them. Players do not see them yet. One folder can hold several versions, and unchanged files are not uploaded again:</p>
+<pre><button class="copy">Copy</button><code>Tools/Release/release.sh upload HexClient/Bundles/Android/Main/1.2.1 cdn:game/Android/1.2.0</code></pre></li></ol>
+<ol><li>In the menu item <code>Hex/Release</code> choose the output folder and click <code>生成发布文件</code> (Generate release file).</li><li><p>Publish. Players update at the next launch:</p>
+<pre><button class="copy">Copy</button><code>Tools/Release/release.sh publish HexClient/Bundles/Android/Main/1.2.1/release.txt cdn:game/Android/1.2.0</code></pre></li></ol>
+<p><code>release.txt</code> decides which version players use. It is signed, and any change to it is rejected. The CDN must not cache it for long.
+Hot-update code is compiled for a store player by default. To update a test player with debugging features, add <code>-profile AndroidTest</code> or choose its build profile in <code>Hex/Bundle Builder</code>.
+Before publishing hot-update code, copy the <code>AotAssemblies</code> saved next to the player to
+<code>HexClient/Library/HybridCLR/AssembliesPostIl2CppStrip/{platform}</code>. Building the bundles then checks whether the player contains the APIs the hot-update code uses.</p>
+<h3 id="staged-rollout">Staged rollout</h3>
+<p>Let some of the players use the new version first, and release it to everyone when there are no problems:</p>
+<ol><li>Upload the new version.</li><li>In <code>Hex/Release</code> choose the current version as <code>资源包输出目录</code> (Bundle output folder), open <code>灰度</code> (Rollout), choose the folder of the new version and enter a percentage. Generate and publish.</li><li>Raise the percentage step by step, generating and publishing each time. Players who already have the new version do not go back.</li><li>When there are no problems, choose the new version as <code>资源包输出目录</code>, leave the rollout empty, generate and publish.</li></ol>
+<p>Devices listed in <code>灰度设备编号</code> (Rollout device ids) always use the new version, so testers can check the production environment. The id is shown after the version number on the login page.</p>
+<h3 id="returning-to-an-older-version">Returning to an older version</h3>
+<p>Every release is recorded. List the earlier ones and return to one of them:</p>
+<pre><button class="copy">Copy</button><code>Tools/Release/release.sh list cdn:game/Android/1.2.0
+Tools/Release/release.sh rollback 20270101120000 cdn:game/Android/1.2.0</code></pre>
+<p><code>rollback</code> signs it again with a new number, so run it on the computer with the private key and close the Editor first. While the Editor is open,
+sign it with <code>退回以前的发布</code> (Return to an earlier release) in <code>Hex/Release</code> and then run <code>publish</code>.</p>
+<h3 id="maintenance-and-retiring-old-apps">Maintenance and retiring old apps</h3>
+<p>In <code>Hex/Release</code> check <code>正在维护</code> (Under maintenance) or <code>需要到商店更新</code> (Update in the store required), enter a notice, generate and publish. Every app version has its own release folder,
+so to retire an old version, publish in the folder of that version.</p>
+<h2 id="command-line-arguments">Command line arguments</h2>
+<div class="table"><table><thead><tr><th>Entry point</th><th>Arguments</th></tr></thead><tbody><tr><td><code>Hex.Build.Editor.PlayerBuildCommand.Run</code></td><td><code>-profile</code>, <code>-appVersion</code>, <code>-buildNumber</code></td></tr><tr><td><code>Hex.Build.Editor.BundleBuildCommand.Run</code></td><td><code>-builder</code>, <code>-packageName</code>, <code>-buildVersion</code>, <code>-outputRoot</code>, <code>-profile</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Run</code></td><td><code>-contentDirectory</code>, <code>-appVersion</code>, <code>-notice</code>, <code>-maintenance</code>, <code>-appOutdated</code>, <code>-trialDirectory</code>, <code>-trialPercent</code>, <code>-trialDevices</code>, <code>-privateKey</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Renew</code></td><td><code>-release</code>, <code>-privateKey</code></td></tr></tbody></table></div>
+</article></main>
+<aside><a class="level2" href="#building-a-player">Building a player</a><a class="level3" href="#android">Android</a><a class="level3" href="#ios">iOS</a><a class="level3" href="#macos">macOS</a><a class="level3" href="#windows">Windows</a><a class="level3" href="#web">Web</a><a class="level2" href="#restoring-crash-call-stacks">Restoring crash call stacks</a><a class="level2" href="#publishing-assets-and-code">Publishing assets and code</a><a class="level3" href="#staged-rollout">Staged rollout</a><a class="level3" href="#returning-to-an-older-version">Returning to an older version</a><a class="level3" href="#maintenance-and-retiring-old-apps">Maintenance and retiring old apps</a><a class="level2" href="#command-line-arguments">Command line arguments</a></aside>
+<script src="../search.en.js"></script>
+<script>
+const root = "../";
+const search = document.getElementById("search");
+const results = document.getElementById("results");
+
+document.getElementById("menu").onclick = () => document.querySelector("nav").classList.toggle("open");
+
+document.querySelectorAll(".copy").forEach(button => button.onclick = async () => {
+    await navigator.clipboard.writeText(button.nextElementSibling.textContent);
+    button.textContent = "Copied";
+    setTimeout(() => button.textContent = "Copy", 1500);
+});
+
+// 全部词都出现才算找到，出现在标题里的排在前面。
+search.oninput = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    document.getElementById("pages").hidden = words.length > 0;
+    results.replaceChildren();
+    if (words.length === 0)
+        return;
+
+    const found = [];
+    for (const [url, page, anchor, title, text] of sections) {
+        const all = `${page} ${title} ${text}`.toLowerCase();
+        if (words.every(word => all.includes(word)))
+            found.push({ url, page, anchor, title, text, score: words.filter(word => title.toLowerCase().includes(word)).length });
+    }
+
+    found.sort((a, b) => b.score - a.score);
+    for (const item of found.slice(0, 30)) {
+        const link = document.createElement("a");
+        link.href = `${root}${item.url}#${item.anchor}`;
+        link.textContent = item.title;
+        const note = document.createElement("small");
+        const start = item.text.lastIndexOf(" ", Math.max(0, item.text.toLowerCase().indexOf(words[0]) - 12)) + 1;
+        const end = item.text.indexOf(" ", start + 48);
+        // 英文在空格处截断。中文很少有空格，最多多显示 12 个字。
+        note.textContent = `${item.page} · ${item.text.slice(start, end < 0 || end > start + 60 ? start + 48 : end)}`;
+        link.append(note);
+        results.append(link);
+    }
+
+    if (found.length === 0)
+        results.textContent = "Nothing found";
+};
+</script>
+</body>
+</html>

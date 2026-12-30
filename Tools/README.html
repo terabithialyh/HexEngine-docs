@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具 - HexEngine</title>
+<style>
+:root {
+    color-scheme: light dark;
+    --text: light-dark(#1f2933, #dfe5ec); --muted: light-dark(#5b6875, #97a3b0); --line: light-dark(#e2e7ec, #2c353f);
+    --back: light-dark(#fff, #14191f); --side: light-dark(#f6f8fa, #1a2027); --accent: light-dark(#0b66c3, #6cb2ff);
+    --code: light-dark(#f3f5f7, #1e252d); --comment: light-dark(#5d7a5d, #8bab8b); --string: light-dark(#a3431f, #e8a27c);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; color: var(--text); background: var(--back); font: 16px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav { position: fixed; inset: 0 auto 0 0; width: 260px; padding: 20px 12px; overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text); }
+nav a:hover { background: var(--line); text-decoration: none; }
+nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
+nav a.home { font-size: 17px; font-weight: 700; }
+nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+#search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
+#results a { padding: 7px 12px; }
+#results small { display: block; color: var(--muted); }
+main { margin: 0 240px 0 260px; padding: 28px 40px 80px; }
+article { max-width: 820px; margin: 0 auto; }
+aside { position: fixed; inset: 0 0 0 auto; width: 230px; padding: 32px 20px; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+aside a { display: block; padding: 3px 0; color: var(--muted); }
+aside a.level3 { padding-left: 14px; }
+h1 { font-size: 30px; line-height: 1.3; }
+h2, h3 { margin-top: 36px; line-height: 1.4; }
+code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.comment { color: var(--comment); }
+.string { color: var(--string); }
+.keyword { color: var(--accent); }
+.copy { position: absolute; top: 8px; right: 8px; padding: 3px 10px; font: 12px sans-serif; color: var(--muted); background: var(--back); border: 1px solid var(--line); border-radius: 5px; opacity: 0; cursor: pointer; }
+pre:hover .copy, .copy:focus { opacity: 1; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 15px; }
+th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { background: var(--side); }
+blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+#menu { display: none; }
+@media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
+@media (max-width: 800px) {
+    main { margin-left: 0; padding: 60px 18px 60px; }
+    nav { z-index: 1; width: min(300px, 86vw); padding-top: 60px; transform: translateX(-100%); }
+    nav.open { transform: none; }
+    #menu { display: block; position: fixed; z-index: 2; top: 10px; left: 10px; padding: 8px 14px; font: 14px sans-serif; color: var(--text); background: var(--side); border: 1px solid var(--line); border-radius: 6px; }
+    .copy { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<button id="menu">目录</button>
+<nav>
+<input id="search" type="search" placeholder="搜索" aria-label="搜索">
+<div id="results"></div>
+<div id="pages">
+<a class="home" href="../Doc/README.html">HexEngine 文档</a>
+<h2>指南</h2>
+<a href="../Doc/environment.html">运行环境</a>
+<a href="../Doc/getting-started.html">快速开始</a>
+<a href="../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../Doc/new-project.html">创建新项目</a>
+<a href="../Doc/reference-game.html">参考游戏</a>
+<a href="../Doc/sdk.html">SDK 与渠道</a>
+<a href="../Doc/release.html">构建与发布</a>
+<a href="../Doc/store-checklist.html">上架检查清单</a>
+<a href="../Doc/versioning.html">版本与升级</a>
+<a href="../CI/README.html">测试与构建命令</a>
+<a href="../Tools/README.html" class="active">工具</a>
+<a href="../AGENTS.html">协作规范</a>
+<h2>总览</h2>
+<a href="../Doc/modules/overview.html">模块一览</a>
+<h2>程序结构</h2>
+<a href="../Doc/modules/host.html">宿主与服务</a>
+<a href="../Doc/modules/procedure.html">流程与状态机</a>
+<a href="../Doc/modules/events.html">事件与定时器</a>
+<a href="../Doc/modules/hotfix.html">热更代码</a>
+<a href="../Doc/modules/settings.html">应用配置</a>
+<h2>资源和更新</h2>
+<a href="../Doc/modules/assets.html">资源</a>
+<a href="../Doc/modules/update.html">更新</a>
+<a href="../Doc/modules/scene.html">场景切换</a>
+<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<h2>界面</h2>
+<a href="../Doc/modules/ui.html">界面</a>
+<a href="../Doc/modules/reddot.html">红点</a>
+<a href="../Doc/modules/guide.html">新手引导</a>
+<a href="../Doc/modules/localization.html">多语言</a>
+<h2>数据</h2>
+<a href="../Doc/modules/config.html">配表</a>
+<a href="../Doc/modules/save.html">存档与玩家数据</a>
+<a href="../Doc/modules/storage.html">文件与设置</a>
+<h2>网络</h2>
+<a href="../Doc/modules/http.html">HTTP</a>
+<a href="../Doc/modules/network.html">长连接</a>
+<a href="../Doc/modules/clock.html">服务器时间</a>
+<a href="../Doc/server.html">游戏服务器协议</a>
+<h2>表现</h2>
+<a href="../Doc/modules/audio.html">音频</a>
+<a href="../Doc/modules/input.html">输入</a>
+<a href="../Doc/modules/rendering.html">画质与相机</a>
+<h2>平台和排查</h2>
+<a href="../Doc/modules/platform.html">平台能力</a>
+<a href="../Doc/modules/logging.html">日志</a>
+<a href="../Doc/modules/debugger.html">调试面板</a>
+<a href="../Doc/modules/performance.html">性能统计</a>
+<h2>编辑器</h2>
+<a href="../Doc/modules/build.html">构建工具</a>
+</div>
+</nav>
+<main><article>
+<h1 id="工具">工具</h1>
+<p>中文 | <a href="../Tools/README.en.html">English</a></p>
+<h2 id="导表">导表</h2>
+<p>把 <code>Config/</code> 里的策划表导出成 C# 代码和二进制数据。改完表后在仓库根目录执行：</p>
+<p>macOS：</p>
+<pre><button class="copy">复制</button><code>Tools/Luban/export.sh</code></pre>
+<p>Windows：</p>
+<pre><button class="copy">复制</button><code>powershell -ExecutionPolicy Bypass -File Tools/Luban/export.ps1</code></pre>
+<p>只校验、不导出时加上 <code>--check</code>，两个平台写法相同。有错误时返回值不是 0，可以用在 CI 里：</p>
+<pre><button class="copy">复制</button><code>Tools/Luban/export.sh --check</code></pre>
+<p>需要先安装 <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 运行时</a>。脚本依次在 <code>DOTNET_ROOT</code>、用户目录、<code>PATH</code> 和默认安装位置里查找，不受其他版本影响。第一次运行会自动下载 Luban。</p>
+<div class="table"><table><thead><tr><th>位置</th><th>内容</th></tr></thead><tbody><tr><td><code>Config/Schema</code></td><td>表结构，XML</td></tr><tr><td><code>Config/Data</code></td><td>表格，Excel</td></tr><tr><td><code>Config/luban.conf</code></td><td>导表配置，包括输出目录</td></tr><tr><td><code>HexClient/Assets/HexApp/Hotfix/Config</code></td><td>导出的代码</td></tr><tr><td><code>HexClient/Assets/ArtRes/Config</code></td><td>导出的数据</td></tr></tbody></table></div>
+<ul><li>导出的文件要入库，和策划表一起提交。没有改动时重复导出，文件内容不变。</li><li>两个输出目录由 Luban 管理，多余的文件会被删除，不要在里面手写代码。</li><li>表格有误时会列出文件和出错的位置，工程里的文件不会改动。校验规则的写法见<a href="../Doc/modules/config.html#校验">配表</a>。</li></ul>
+<h3 id="升级-luban">升级 Luban</h3>
+<p>只使用<a href="https://github.com/focus-creative-games/luban/releases">官方 Release</a>。把 <code>Tools/Luban/version.txt</code> 里的版本号和
+<code>Luban.7z</code> 的 SHA-256 一起改掉，下次导表时自动下载。下载的文件与哈希不一致时会报错并删除。</p>
+<h2 id="生成协议代码">生成协议代码</h2>
+<p>把 <code>Config/Proto</code> 里的协议生成 C# 代码。改完协议后在仓库根目录执行：</p>
+<pre><button class="copy">复制</button><code>Tools/Protobuf/generate.sh</code></pre>
+<p>Windows：</p>
+<pre><button class="copy">复制</button><code>powershell -ExecutionPolicy Bypass -File Tools/Protobuf/generate.ps1</code></pre>
+<p>需要先安装官方的 <code>protoc</code>。macOS 执行 <code>brew install protobuf</code>，Windows 从
+<a href="https://github.com/protocolbuffers/protobuf/releases">官方 Release</a> 下载。装在别的位置时，把环境变量 <code>PROTOC</code> 设置成它的路径。工程使用的 <code>Google.Protobuf.dll</code> 是 3.31.1，<code>protoc</code> 不要比 31.1 新，否则生成的代码可能不能编译。</p>
+<div class="table"><table><thead><tr><th>位置</th><th>内容</th></tr></thead><tbody><tr><td><code>Config/Proto/options.proto</code></td><td>消息编号的选项，不用改</td></tr><tr><td><code>Config/Proto/*.proto</code></td><td>游戏的协议</td></tr><tr><td><code>HexClient/Assets/HexApp/Hotfix/Proto</code></td><td>生成的代码，要入库，不要在里面手写代码</td></tr></tbody></table></div>
+<h2 id="创建新项目">创建新项目</h2>
+<p><code>Tools/Template/create.py</code> 从框架创建一个新项目，用法见<a href="../Doc/new-project.html">创建新项目</a>。</p>
+<h2 id="文档网页">文档网页</h2>
+<p>把 <code>Doc</code> 和各个说明文件生成可以搜索的网页，不需要安装别的工具：</p>
+<pre><button class="copy">复制</button><code>python3 Tools/Docs/build.py</code></pre>
+<p>网页在 <code>Site/</code>，不入库，用浏览器打开 <code>Site/index.html</code>，也可以整个目录上传到任何静态网站。</p>
+<p>加上 <code>--check</code> 只检查，不生成网页：链接和锚点是否有效、表格是否完整、<code>Doc/modules</code> 里的每一页是否都列在首页上、中英文是否一致。新增模块时在 <code>Doc/modules</code> 加一页，再加到<a href="../Doc/README.html">文档首页</a>的表里。</p>
+<h3 id="中文和英文">中文和英文</h3>
+<p>每一页有两份：<code>ui.md</code> 是中文，<code>ui.en.md</code> 是英文，开头的链接可以互相切换。改了一份，另一份也要一起改。检查时比较两份的标题级别、表格行数和代码。C# 代码除了注释和文字以外要完全一样，漏改一边会报错并指出从哪里开始不同。</p>
+<p><code>Doc/roadmap</code> 和 <code>Doc/architecture</code> 是内部的开发计划，只有中文。</p>
+<h3 id="公开发布">公开发布</h3>
+<p>把网页发布到 GitHub Pages，任何人都能打开。源码仓库不用公开，网页放在单独的公开仓库里：</p>
+<pre><button class="copy">复制</button><code>Tools/Docs/publish.sh</code></pre>
+<ul><li>默认推送到源码仓库同名加 <code>-docs</code> 的仓库，换别的仓库用环境变量 <code>HEX_DOCS_REPOSITORY</code>。第一次使用前先建好这个仓库，在它的 Settings → Pages 里选择从 <code>main</code> 分支发布。</li><li>公开版不含内部文档：开发计划、架构规划、安全检查和真机验收清单。名单是 <code>Tools/Docs/build.py</code> 里的 <code>INTERNAL</code>，指向它们的链接会自动去掉。</li><li>需要登录 GitHub CLI（<code>gh auth login</code>）。文档改完不会自动发布，要更新网站时运行一次。</li></ul>
+</article></main>
+<aside><a class="level2" href="#导表">导表</a><a class="level3" href="#升级-luban">升级 Luban</a><a class="level2" href="#生成协议代码">生成协议代码</a><a class="level2" href="#创建新项目">创建新项目</a><a class="level2" href="#文档网页">文档网页</a><a class="level3" href="#中文和英文">中文和英文</a><a class="level3" href="#公开发布">公开发布</a></aside>
+<script src="../search.js"></script>
+<script>
+const root = "../";
+const search = document.getElementById("search");
+const results = document.getElementById("results");
+
+document.getElementById("menu").onclick = () => document.querySelector("nav").classList.toggle("open");
+
+document.querySelectorAll(".copy").forEach(button => button.onclick = async () => {
+    await navigator.clipboard.writeText(button.nextElementSibling.textContent);
+    button.textContent = "已复制";
+    setTimeout(() => button.textContent = "复制", 1500);
+});
+
+// 全部词都出现才算找到，出现在标题里的排在前面。
+search.oninput = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    document.getElementById("pages").hidden = words.length > 0;
+    results.replaceChildren();
+    if (words.length === 0)
+        return;
+
+    const found = [];
+    for (const [url, page, anchor, title, text] of sections) {
+        const all = `${page} ${title} ${text}`.toLowerCase();
+        if (words.every(word => all.includes(word)))
+            found.push({ url, page, anchor, title, text, score: words.filter(word => title.toLowerCase().includes(word)).length });
+    }
+
+    found.sort((a, b) => b.score - a.score);
+    for (const item of found.slice(0, 30)) {
+        const link = document.createElement("a");
+        link.href = `${root}${item.url}#${item.anchor}`;
+        link.textContent = item.title;
+        const note = document.createElement("small");
+        const start = item.text.lastIndexOf(" ", Math.max(0, item.text.toLowerCase().indexOf(words[0]) - 12)) + 1;
+        const end = item.text.indexOf(" ", start + 48);
+        // 英文在空格处截断。中文很少有空格，最多多显示 12 个字。
+        note.textContent = `${item.page} · ${item.text.slice(start, end < 0 || end > start + 60 ? start + 48 : end)}`;
+        link.append(note);
+        results.append(link);
+    }
+
+    if (found.length === 0)
+        results.textContent = "没有找到";
+};
+</script>
+</body>
+</html>

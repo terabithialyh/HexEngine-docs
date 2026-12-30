@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI - HexEngine</title>
+<style>
+:root {
+    color-scheme: light dark;
+    --text: light-dark(#1f2933, #dfe5ec); --muted: light-dark(#5b6875, #97a3b0); --line: light-dark(#e2e7ec, #2c353f);
+    --back: light-dark(#fff, #14191f); --side: light-dark(#f6f8fa, #1a2027); --accent: light-dark(#0b66c3, #6cb2ff);
+    --code: light-dark(#f3f5f7, #1e252d); --comment: light-dark(#5d7a5d, #8bab8b); --string: light-dark(#a3431f, #e8a27c);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; color: var(--text); background: var(--back); font: 16px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav { position: fixed; inset: 0 auto 0 0; width: 260px; padding: 20px 12px; overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text); }
+nav a:hover { background: var(--line); text-decoration: none; }
+nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
+nav a.home { font-size: 17px; font-weight: 700; }
+nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+#search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
+#results a { padding: 7px 12px; }
+#results small { display: block; color: var(--muted); }
+main { margin: 0 240px 0 260px; padding: 28px 40px 80px; }
+article { max-width: 820px; margin: 0 auto; }
+aside { position: fixed; inset: 0 0 0 auto; width: 230px; padding: 32px 20px; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+aside a { display: block; padding: 3px 0; color: var(--muted); }
+aside a.level3 { padding-left: 14px; }
+h1 { font-size: 30px; line-height: 1.3; }
+h2, h3 { margin-top: 36px; line-height: 1.4; }
+code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.comment { color: var(--comment); }
+.string { color: var(--string); }
+.keyword { color: var(--accent); }
+.copy { position: absolute; top: 8px; right: 8px; padding: 3px 10px; font: 12px sans-serif; color: var(--muted); background: var(--back); border: 1px solid var(--line); border-radius: 5px; opacity: 0; cursor: pointer; }
+pre:hover .copy, .copy:focus { opacity: 1; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 15px; }
+th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { background: var(--side); }
+blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+#menu { display: none; }
+@media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
+@media (max-width: 800px) {
+    main { margin-left: 0; padding: 60px 18px 60px; }
+    nav { z-index: 1; width: min(300px, 86vw); padding-top: 60px; transform: translateX(-100%); }
+    nav.open { transform: none; }
+    #menu { display: block; position: fixed; z-index: 2; top: 10px; left: 10px; padding: 8px 14px; font: 14px sans-serif; color: var(--text); background: var(--side); border: 1px solid var(--line); border-radius: 6px; }
+    .copy { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<button id="menu">Menu</button>
+<nav>
+<input id="search" type="search" placeholder="Search" aria-label="Search">
+<div id="results"></div>
+<div id="pages">
+<a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
+<h2>Guides</h2>
+<a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/getting-started.en.html">Getting started</a>
+<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
+<a href="../../Doc/reference-game.en.html">Reference game</a>
+<a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/release.en.html">Build and release</a>
+<a href="../../Doc/store-checklist.en.html">Store checklist</a>
+<a href="../../Doc/versioning.en.html">Versions and upgrades</a>
+<a href="../../CI/README.en.html">Test and build commands</a>
+<a href="../../Tools/README.en.html">Tools</a>
+<a href="../../AGENTS.en.html">Repository guidelines</a>
+<h2>Overview</h2>
+<a href="../../Doc/modules/overview.en.html">All modules</a>
+<h2>Program structure</h2>
+<a href="../../Doc/modules/host.en.html">Host and services</a>
+<a href="../../Doc/modules/procedure.en.html">Procedures and state machines</a>
+<a href="../../Doc/modules/events.en.html">Events and timers</a>
+<a href="../../Doc/modules/hotfix.en.html">Hot-update code</a>
+<a href="../../Doc/modules/settings.en.html">App settings</a>
+<h2>Assets and updates</h2>
+<a href="../../Doc/modules/assets.en.html">Assets</a>
+<a href="../../Doc/modules/update.en.html">Updates</a>
+<a href="../../Doc/modules/scene.en.html">Scenes</a>
+<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<h2>UI</h2>
+<a href="../../Doc/modules/ui.en.html" class="active">UI</a>
+<a href="../../Doc/modules/reddot.en.html">Red dots</a>
+<a href="../../Doc/modules/guide.en.html">Tutorial</a>
+<a href="../../Doc/modules/localization.en.html">Localization</a>
+<h2>Data</h2>
+<a href="../../Doc/modules/config.en.html">Config tables</a>
+<a href="../../Doc/modules/save.en.html">Saves and player data</a>
+<a href="../../Doc/modules/storage.en.html">Files and settings</a>
+<h2>Network</h2>
+<a href="../../Doc/modules/http.en.html">HTTP</a>
+<a href="../../Doc/modules/network.en.html">Network connection</a>
+<a href="../../Doc/modules/clock.en.html">Server time</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
+<h2>Presentation</h2>
+<a href="../../Doc/modules/audio.en.html">Audio</a>
+<a href="../../Doc/modules/input.en.html">Input</a>
+<a href="../../Doc/modules/rendering.en.html">Graphics quality and camera</a>
+<h2>Platform and diagnostics</h2>
+<a href="../../Doc/modules/platform.en.html">Platform features</a>
+<a href="../../Doc/modules/logging.en.html">Logging</a>
+<a href="../../Doc/modules/debugger.en.html">Debug panel</a>
+<a href="../../Doc/modules/performance.en.html">Performance</a>
+<h2>Editor</h2>
+<a href="../../Doc/modules/build.en.html">Build tools</a>
+</div>
+</nav>
+<main><article>
+<h1 id="ui">UI</h1>
+<p><a href="../../Doc/modules/ui.html">中文</a> | English</p>
+<p>Open and close pages, bind controls, show long lists and adapt to screens. For your first page, follow <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>.</p>
+<h2 id="enable">Enable</h2>
+<p>Register it in <code>AppComposition</code>. The reference game already does. Your code asks for <code>IUIService</code> in the constructor:</p>
+<pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> UIInstaller())</code></pre>
+<h2 id="making-a-page">Making a page</h2>
+<p>A page has two parts: a prefab, and a class with <code>[Page]</code>.</p>
+<ol><li>Make a prefab with its own <code>Canvas</code> in <code>Assets/ArtRes/Prefabs</code>. Names of nodes that code controls start with <code>@</code>, such as <code>@BuyButton</code>.</li><li>Run the menu item <code>Hex/Generate UI Code</code>. It generates the component <code>ShopUI</code> from the name of the prefab, adds it to the prefab and fills in the references.</li><li>Write the page. Its arguments and its result are its properties:</li></ol>
+<pre><button class="copy">Copy</button><code>[Page(AssetKeys.Prefabs.ShopUI, Layer = PageLayer.Popup)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ShopPage : Page&lt;ShopUI&gt;
+{
+    <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
+
+    <span class="keyword">public</span> ShopPage(IPlayerDataService players)
+    {
+        _players = players;
+    }
+
+    <span class="comment">/// &lt;summary&gt;Which tab to open.&lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">int</span> TabId { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+
+    <span class="comment">/// &lt;summary&gt;Whether the player bought something.&lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">bool</span> IsBought { <span class="keyword">get</span>; <span class="keyword">private</span> <span class="keyword">set</span>; }
+
+    <span class="keyword">protected</span> <span class="keyword">override</span> UniTask OnOpenAsync()
+    {
+        UI.BuyButton.onClick.AddListener(Buy);
+        UI.CloseButton.onClick.AddListener(Close);
+
+        <span class="comment">// Refreshes when the data changes and stops when the page closes.</span>
+        ShowGold(_players.Get&lt;PlayerProfile&gt;());
+        DisposeOnClose(_players.Subscribe&lt;PlayerProfile&gt;(ShowGold));
+        <span class="keyword">return</span> UniTask.CompletedTask;
+    }
+
+    <span class="keyword">private</span> <span class="keyword">void</span> Buy()
+    {
+        IsBought = <span class="keyword">true</span>;
+        Close();
+    }
+
+    <span class="keyword">private</span> <span class="keyword">void</span> ShowGold(PlayerProfile profile)
+    {
+        UI.GoldText.SetText(<span class="string">"home.gold"</span>, profile.Gold);
+    }
+}</code></pre>
+<p>Register it once in <code>HotfixEntry.Start</code>, then open it anywhere:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">var</span> ui = services.Get&lt;IUIService&gt;();
+ui.Add(() =&gt; <span class="keyword">new</span> ShopPage(services.Get&lt;IPlayerDataService&gt;()));
+
+<span class="keyword">var</span> shop = <span class="keyword">await</span> ui.OpenAsync&lt;ShopPage&gt;(page =&gt; page.TabId = 2);
+
+<span class="comment">// Wait for it to close when you need the result.</span>
+<span class="keyword">await</span> shop.WaitForCloseAsync();
+<span class="keyword">if</span> (shop.IsBought) { }</code></pre>
+<ul><li>The page appears after <code>OnOpenAsync</code> has finished. You can load images in it with <code>await Assets.LoadAsync&lt;Sprite&gt;(key)</code>, and they are released when the page closes.
+While a page opens, no page can be clicked, which prevents double clicks.</li><li>Pass <code>CloseToken</code> to asynchronous work in a page so that it stops when the page closes. Other cleanup goes into <code>OnClose</code>.</li><li><code>Layer</code> is <code>Normal</code>, <code>Popup</code> or <code>Top</code>. Within a layer the page opened last is on top.</li><li>Add <code>IsCached = true</code> to a page that opens often. Its prefab stays after closing and is released when memory is low.</li><li>The back button or Esc closes the topmost page, except when only one is left. Override <code>OnBack</code> to change this.</li><li>Call <code>ui.CloseAll()</code> to close all pages when the procedure changes.</li><li>When opening fails an exception is thrown, and no half-open page remains.</li></ul>
+<p>After changing the prefab run <code>Hex/Generate UI Code</code> again. The generated file is overwritten completely; your own code is in the page class and is not affected.
+Which component is used when a node has several, and where the code goes, is set in <code>Assets/Settings/Hex/UICodeSettings.asset</code>.
+When a prefab with <code>@</code> nodes is nested in another prefab, give it a name that starts with <code>@</code> too, and the outer one can reach its component.</p>
+<h2 id="long-lists">Long lists</h2>
+<p>For a list with much data, add a <code>VirtualList</code> component to the <code>ScrollRect</code> and choose the template of an item. Then say how many items there are and how to fill one:</p>
+<pre><button class="copy">Copy</button><code>UI.RankList.Show&lt;RankItemUI&gt;(ranks.Count, (item, index) =&gt; item.NameText.text = ranks[index].Name);</code></pre>
+<ul><li>Only the visible items are created. Scrolling through ten thousand entries allocates no memory.</li><li>Call <code>Show</code> again when the count changes, <code>Refresh</code> when only the content changed, and <code>ScrollTo</code> to jump to an entry.</li><li>For a grid set <code>Items Per Line</code> on the component. When items have different heights, the third argument returns the height: <code>index =&gt; heights[index]</code>.</li></ul>
+<h2 id="adapting-to-screens">Adapting to screens</h2>
+<ul><li>Add a <code>SafeArea</code> component to the node that holds buttons and texts. It avoids the notch, the rounded corners and the bar at the bottom, and updates when the screen rotates. Keep the background outside so that it fills the screen.</li><li>You can check the result without a device: open <code>Window/General/Device Simulator</code>, choose a model and an orientation, and run.</li></ul>
+<h2 id="complete-example">Complete example</h2>
+<p>A popup that asks for a number. It takes an argument when it opens and has a result after it closes. The prefab <code>CountUI</code> contains <code>@CountSlider</code>, <code>@CountText</code>, <code>@OkButton</code> and <code>@CloseButton</code>:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
+<span class="keyword">using</span> Hex.Modules.UI;
+
+<span class="keyword">namespace</span> HexApp.Hotfix
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// Chooses a number.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    [Page(AssetKeys.Prefabs.CountUI, Layer = PageLayer.Popup)]
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> CountPage : Page&lt;CountUI&gt;
+    {
+        <span class="comment">/// &lt;summary&gt;The largest number that can be chosen.&lt;/summary&gt;</span>
+        <span class="keyword">public</span> <span class="keyword">int</span> Max { <span class="keyword">get</span>; <span class="keyword">set</span>; } = 1;
+
+        <span class="comment">/// &lt;summary&gt;The chosen number, or 0 when cancelled.&lt;/summary&gt;</span>
+        <span class="keyword">public</span> <span class="keyword">int</span> Result { <span class="keyword">get</span>; <span class="keyword">private</span> <span class="keyword">set</span>; }
+
+        <span class="keyword">protected</span> <span class="keyword">override</span> UniTask OnOpenAsync()
+        {
+            UI.CountSlider.wholeNumbers = <span class="keyword">true</span>;
+            UI.CountSlider.minValue = 1;
+            UI.CountSlider.maxValue = Max;
+            UI.CountSlider.onValueChanged.AddListener(ShowCount);
+            ShowCount(UI.CountSlider.value);
+
+            UI.OkButton.onClick.AddListener(Confirm);
+            UI.CloseButton.onClick.AddListener(Close);
+            <span class="keyword">return</span> UniTask.CompletedTask;
+        }
+
+        <span class="keyword">private</span> <span class="keyword">void</span> Confirm()
+        {
+            Result = (<span class="keyword">int</span>)UI.CountSlider.value;
+            Close();
+        }
+
+        <span class="keyword">private</span> <span class="keyword">void</span> ShowCount(<span class="keyword">float</span> count)
+        {
+            UI.CountText.text = <span class="string">$"{count}/{Max}"</span>;
+        }
+    }
+}</code></pre>
+<p>Register it, then write an extension method so that using it takes one line:</p>
+<pre><button class="copy">Copy</button><code>ui.Add(() =&gt; <span class="keyword">new</span> CountPage());</code></pre>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
+<span class="keyword">using</span> Hex.Modules.UI;
+
+<span class="keyword">namespace</span> HexApp.Hotfix
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// A shortcut that opens the popup.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">class</span> CountExtensions
+    {
+        <span class="comment">/// &lt;summary&gt;Lets the player choose a number. Returns 0 when cancelled.&lt;/summary&gt;</span>
+        <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">async</span> UniTask&lt;<span class="keyword">int</span>&gt; PickCountAsync(<span class="keyword">this</span> IUIService ui, <span class="keyword">int</span> max)
+        {
+            <span class="keyword">var</span> page = <span class="keyword">await</span> ui.OpenAsync&lt;CountPage&gt;(count =&gt; count.Max = max);
+            <span class="keyword">await</span> page.WaitForCloseAsync();
+            <span class="keyword">return</span> page.Result;
+        }
+    }
+}</code></pre>
+<pre><button class="copy">Copy</button><code><span class="keyword">var</span> count = <span class="keyword">await</span> ui.PickCountAsync(max: 10);
+<span class="keyword">if</span> (count &gt; 0)
+    Sell(itemId, count);</code></pre>
+<h2 id="common-errors">Common errors</h2>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Page 'X' is not added.</code></td><td>It is not registered in <code>AddPages</code> in <code>HotfixEntry</code></td></tr><tr><td><code>'X' has no [Page] attribute.</code></td><td>The page class has no <code>[Page(AssetKeys.Prefabs.XxxUI)]</code></td></tr><tr><td><code>The prefab of 'X' has no XxxUI on its root.</code></td><td><code>Hex/Generate UI Code</code> was not run after changing the prefab</td></tr><tr><td><code>Page prefab 'X' has no Canvas.</code></td><td>The prefab has no <code>Canvas</code></td></tr><tr><td><code>'X' was already opened.</code></td><td><code>Add</code> returns the same page object. Create a <code>new</code> one every time</td></tr><tr><td><code>是手写的代码，不能覆盖</code> (is written by hand and cannot be overwritten)</td><td>Your class has the same name as the component to generate. Page classes end with <code>Page</code>, prefabs with <code>UI</code></td></tr><tr><td><code>The item template of virtual list 'X' has no Y on its root.</code></td><td>The type in <code>Show&lt;Y&gt;</code> differs from the component on the item prefab</td></tr></tbody></table></div>
+</article></main>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#making-a-page">Making a page</a><a class="level2" href="#long-lists">Long lists</a><a class="level2" href="#adapting-to-screens">Adapting to screens</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<script src="../../search.en.js"></script>
+<script>
+const root = "../../";
+const search = document.getElementById("search");
+const results = document.getElementById("results");
+
+document.getElementById("menu").onclick = () => document.querySelector("nav").classList.toggle("open");
+
+document.querySelectorAll(".copy").forEach(button => button.onclick = async () => {
+    await navigator.clipboard.writeText(button.nextElementSibling.textContent);
+    button.textContent = "Copied";
+    setTimeout(() => button.textContent = "Copy", 1500);
+});
+
+// 全部词都出现才算找到，出现在标题里的排在前面。
+search.oninput = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    document.getElementById("pages").hidden = words.length > 0;
+    results.replaceChildren();
+    if (words.length === 0)
+        return;
+
+    const found = [];
+    for (const [url, page, anchor, title, text] of sections) {
+        const all = `${page} ${title} ${text}`.toLowerCase();
+        if (words.every(word => all.includes(word)))
+            found.push({ url, page, anchor, title, text, score: words.filter(word => title.toLowerCase().includes(word)).length });
+    }
+
+    found.sort((a, b) => b.score - a.score);
+    for (const item of found.slice(0, 30)) {
+        const link = document.createElement("a");
+        link.href = `${root}${item.url}#${item.anchor}`;
+        link.textContent = item.title;
+        const note = document.createElement("small");
+        const start = item.text.lastIndexOf(" ", Math.max(0, item.text.toLowerCase().indexOf(words[0]) - 12)) + 1;
+        const end = item.text.indexOf(" ", start + 48);
+        // 英文在空格处截断。中文很少有空格，最多多显示 12 个字。
+        note.textContent = `${item.page} · ${item.text.slice(start, end < 0 || end > start + 60 ? start + 48 : end)}`;
+        link.append(note);
+        results.append(link);
+    }
+
+    if (found.length === 0)
+        results.textContent = "Nothing found";
+};
+</script>
+</body>
+</html>

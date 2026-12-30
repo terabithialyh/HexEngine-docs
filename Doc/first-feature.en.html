@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a feature with UI - HexEngine</title>
+<style>
+:root {
+    color-scheme: light dark;
+    --text: light-dark(#1f2933, #dfe5ec); --muted: light-dark(#5b6875, #97a3b0); --line: light-dark(#e2e7ec, #2c353f);
+    --back: light-dark(#fff, #14191f); --side: light-dark(#f6f8fa, #1a2027); --accent: light-dark(#0b66c3, #6cb2ff);
+    --code: light-dark(#f3f5f7, #1e252d); --comment: light-dark(#5d7a5d, #8bab8b); --string: light-dark(#a3431f, #e8a27c);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; color: var(--text); background: var(--back); font: 16px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav { position: fixed; inset: 0 auto 0 0; width: 260px; padding: 20px 12px; overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text); }
+nav a:hover { background: var(--line); text-decoration: none; }
+nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
+nav a.home { font-size: 17px; font-weight: 700; }
+nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+#search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
+#results a { padding: 7px 12px; }
+#results small { display: block; color: var(--muted); }
+main { margin: 0 240px 0 260px; padding: 28px 40px 80px; }
+article { max-width: 820px; margin: 0 auto; }
+aside { position: fixed; inset: 0 0 0 auto; width: 230px; padding: 32px 20px; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+aside a { display: block; padding: 3px 0; color: var(--muted); }
+aside a.level3 { padding-left: 14px; }
+h1 { font-size: 30px; line-height: 1.3; }
+h2, h3 { margin-top: 36px; line-height: 1.4; }
+code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.comment { color: var(--comment); }
+.string { color: var(--string); }
+.keyword { color: var(--accent); }
+.copy { position: absolute; top: 8px; right: 8px; padding: 3px 10px; font: 12px sans-serif; color: var(--muted); background: var(--back); border: 1px solid var(--line); border-radius: 5px; opacity: 0; cursor: pointer; }
+pre:hover .copy, .copy:focus { opacity: 1; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 15px; }
+th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { background: var(--side); }
+blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+#menu { display: none; }
+@media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
+@media (max-width: 800px) {
+    main { margin-left: 0; padding: 60px 18px 60px; }
+    nav { z-index: 1; width: min(300px, 86vw); padding-top: 60px; transform: translateX(-100%); }
+    nav.open { transform: none; }
+    #menu { display: block; position: fixed; z-index: 2; top: 10px; left: 10px; padding: 8px 14px; font: 14px sans-serif; color: var(--text); background: var(--side); border: 1px solid var(--line); border-radius: 6px; }
+    .copy { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<button id="menu">Menu</button>
+<nav>
+<input id="search" type="search" placeholder="Search" aria-label="Search">
+<div id="results"></div>
+<div id="pages">
+<a class="home" href="../Doc/README.en.html">HexEngine Docs</a>
+<h2>Guides</h2>
+<a href="../Doc/environment.en.html">Environment</a>
+<a href="../Doc/getting-started.en.html">Getting started</a>
+<a href="../Doc/first-feature.en.html" class="active">Add a feature with UI</a>
+<a href="../Doc/new-project.en.html">Create a new project</a>
+<a href="../Doc/reference-game.en.html">Reference game</a>
+<a href="../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../Doc/release.en.html">Build and release</a>
+<a href="../Doc/store-checklist.en.html">Store checklist</a>
+<a href="../Doc/versioning.en.html">Versions and upgrades</a>
+<a href="../CI/README.en.html">Test and build commands</a>
+<a href="../Tools/README.en.html">Tools</a>
+<a href="../AGENTS.en.html">Repository guidelines</a>
+<h2>Overview</h2>
+<a href="../Doc/modules/overview.en.html">All modules</a>
+<h2>Program structure</h2>
+<a href="../Doc/modules/host.en.html">Host and services</a>
+<a href="../Doc/modules/procedure.en.html">Procedures and state machines</a>
+<a href="../Doc/modules/events.en.html">Events and timers</a>
+<a href="../Doc/modules/hotfix.en.html">Hot-update code</a>
+<a href="../Doc/modules/settings.en.html">App settings</a>
+<h2>Assets and updates</h2>
+<a href="../Doc/modules/assets.en.html">Assets</a>
+<a href="../Doc/modules/update.en.html">Updates</a>
+<a href="../Doc/modules/scene.en.html">Scenes</a>
+<a href="../Doc/modules/entity.en.html">Spawned objects</a>
+<h2>UI</h2>
+<a href="../Doc/modules/ui.en.html">UI</a>
+<a href="../Doc/modules/reddot.en.html">Red dots</a>
+<a href="../Doc/modules/guide.en.html">Tutorial</a>
+<a href="../Doc/modules/localization.en.html">Localization</a>
+<h2>Data</h2>
+<a href="../Doc/modules/config.en.html">Config tables</a>
+<a href="../Doc/modules/save.en.html">Saves and player data</a>
+<a href="../Doc/modules/storage.en.html">Files and settings</a>
+<h2>Network</h2>
+<a href="../Doc/modules/http.en.html">HTTP</a>
+<a href="../Doc/modules/network.en.html">Network connection</a>
+<a href="../Doc/modules/clock.en.html">Server time</a>
+<a href="../Doc/server.en.html">Game server protocol</a>
+<h2>Presentation</h2>
+<a href="../Doc/modules/audio.en.html">Audio</a>
+<a href="../Doc/modules/input.en.html">Input</a>
+<a href="../Doc/modules/rendering.en.html">Graphics quality and camera</a>
+<h2>Platform and diagnostics</h2>
+<a href="../Doc/modules/platform.en.html">Platform features</a>
+<a href="../Doc/modules/logging.en.html">Logging</a>
+<a href="../Doc/modules/debugger.en.html">Debug panel</a>
+<a href="../Doc/modules/performance.en.html">Performance</a>
+<h2>Editor</h2>
+<a href="../Doc/modules/build.en.html">Build tools</a>
+</div>
+</nav>
+<main><article>
+<h1 id="add-a-feature-with-ui">Add a feature with UI</h1>
+<p><a href="../Doc/first-feature.html">中文</a> | English</p>
+<p>This page adds "News" to the reference game: designers write the content in a table, the home page has an entry with a red dot, and opening the page marks everything as read.
+Along the way you use config tables, player data, UI, red dots and tests. Every other feature follows the same steps. The first time takes about two to three hours.</p>
+<p>First open and run the project once with <a href="../Doc/getting-started.en.html">Getting started</a> and check that you reach the home page. Changing tables needs the <a href="../Doc/environment.en.html#optional">.NET 10 runtime</a>.</p>
+<p>All game code is in <code>Assets/HexApp/Hotfix</code>. A feature has three parts, and dependencies go in one direction only:</p>
+<pre><button class="copy">Copy</button><code>NoticePage (page)       -&gt;  NoticeService (service)  -&gt;  config table, player data
+display and clicks          rules and calculations       data</code></pre>
+<h2 id="1-fill-in-the-table">1. Fill in the table</h2>
+<p>Create the structure <code>Config/Schema/Notice.xml</code>:</p>
+<pre><button class="copy">Copy</button><code>&lt;module name=""&gt;
+    &lt;bean name="NoticeRow" comment="News entry"&gt;
+        &lt;var name="id" type="int" comment="Id. A newer entry has a larger id"/&gt;
+        &lt;var name="text" type="string#ref=TextTable" comment="Key of the content"/&gt;
+    &lt;/bean&gt;
+
+    &lt;table name="NoticeTable" value="NoticeRow" input="Notice.xlsx" comment="News"/&gt;
+&lt;/module&gt;</code></pre>
+<p>Create the table <code>Config/Data/Notice.xlsx</code>:</p>
+<div class="table"><table><thead><tr><th><code>##var</code></th><th>id</th><th>text</th></tr></thead><tbody><tr><td><code>##</code></td><td>Id</td><td>Key of the content</td></tr><tr><td></td><td>1</td><td>notice.welcome</td></tr><tr><td></td><td>2</td><td>notice.update</td></tr></tbody></table></div>
+<p>Add the texts to <code>Config/Data/Text.xlsx</code>:</p>
+<div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>notice.title</td><td>公告</td><td>News</td></tr><tr><td>notice.welcome</td><td>欢迎来到游戏</td><td>Welcome to the game</td></tr><tr><td>notice.update</td><td>新增升级和签到</td><td>Upgrades and daily rewards</td></tr></tbody></table></div>
+<p>Open the menu item <code>Hex/Config Tables</code> and click <code>导表</code> (Export). A mistake is reported with its cell. On success <code>NoticeTable</code> and <code>NoticeRow</code> are generated.
+Then run the menu item <code>Hex/Update Fonts</code> to add the new characters to the font. Otherwise they appear as boxes.</p>
+<h2 id="2-write-the-rules">2. Write the rules</h2>
+<p>Which entry the player has seen is saved with the account. Create <code>Notice/NoticeProgress.cs</code>:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
+
+<span class="keyword">namespace</span> HexApp.Hotfix
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// Which news the player has seen.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    [Serializable]
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticeProgress
+    {
+        <span class="comment">/// &lt;summary&gt;The largest id that was seen.&lt;/summary&gt;</span>
+        <span class="keyword">public</span> <span class="keyword">int</span> LastReadId;
+    }
+}</code></pre>
+<p>The rules go into a service, not into the page. They can then be tested alone and used elsewhere. Create <code>Notice/NoticeService.cs</code>:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Collections.Generic;
+<span class="keyword">using</span> System.Linq;
+<span class="keyword">using</span> Hex.Core;
+<span class="keyword">using</span> Hex.Modules.Save;
+
+<span class="keyword">namespace</span> HexApp.Hotfix
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// News: which entries exist and how many are unread.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticeService
+    {
+        <span class="keyword">private</span> <span class="keyword">readonly</span> IConfigService _configs;
+        <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
+
+        <span class="keyword">public</span> NoticeService(IConfigService configs, IPlayerDataService players)
+        {
+            _configs = configs;
+            _players = players;
+        }
+
+        <span class="keyword">public</span> IReadOnlyList&lt;NoticeRow&gt; Rows =&gt; _configs.Get&lt;NoticeTable&gt;().DataList;
+
+        <span class="keyword">public</span> <span class="keyword">int</span> UnreadCount =&gt; Rows.Count(row =&gt; row.Id &gt; _players.Get&lt;NoticeProgress&gt;().LastReadId);
+
+        <span class="keyword">public</span> <span class="keyword">void</span> MarkAllRead()
+        {
+            _players.Change&lt;NoticeProgress&gt;(progress =&gt; progress.LastReadId = Rows.Max(row =&gt; row.Id));
+        }
+    }
+}</code></pre>
+<p>Always change player data with <code>Change</code>. It saves the data and notifies the pages that show it.</p>
+<h2 id="3-make-the-ui">3. Make the UI</h2>
+<p>The records page is also a list, so copying it is the fastest way:</p>
+<ol><li>In <code>Assets/ArtRes/Prefabs/Modules</code> copy the folder <code>RecordsUI</code> and name it <code>NoticeUI</code>.
+Rename the two prefabs in it to <code>NoticeUI</code> and <code>NoticeItemUI</code>.</li><li>Open <code>NoticeItemUI</code>. Delete the <code>Record Item UI</code> component on the root and <code>@ScoreText</code>, rename <code>@IndexText</code> to <code>@ContentText</code> and set its width to 760.</li><li>Open <code>NoticeUI</code>. Delete the <code>Records UI</code> component on the root and <code>@EmptyText</code>. Enter <code>notice.title</code> in the <code>Localized Text</code> of <code>Title</code>.
+Rename <code>@RecordList</code> to <code>@NoticeList</code> and set its <code>Item Template</code> to <code>NoticeItemUI</code>.</li><li>Open <code>HomeUI</code>, copy <code>@UpgradeButton</code> and name it <code>@NoticeButton</code>. The <code>Menu</code> at the bottom is full, so drag it under <code>SafeArea</code> and place it on the left of the screen. Enter <code>notice.title</code> in its text
+and set the <code>Path</code> of the <code>Red Dot</code> component on the button to <code>home/notice</code>.</li><li>Run the menu items <code>Hex/Generate Asset Keys</code> and <code>Hex/Generate UI Code</code>.</li></ol>
+<p>Nodes whose name starts with <code>@</code> become properties. <code>@NoticeList</code>, for example, is <code>UI.NoticeList</code>.</p>
+<h2 id="4-write-the-page">4. Write the page</h2>
+<p>Create <code>Pages/NoticePage.cs</code>:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
+<span class="keyword">using</span> Hex.Modules.UI;
+
+<span class="keyword">namespace</span> HexApp.Hotfix
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// The news list with the newest on top. Opening it marks everything as read.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    [Page(AssetKeys.Prefabs.NoticeUI, Layer = PageLayer.Popup)]
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticePage : Page&lt;NoticeUI&gt;
+    {
+        <span class="keyword">private</span> <span class="keyword">readonly</span> NoticeService _notices;
+
+        <span class="keyword">public</span> NoticePage(NoticeService notices)
+        {
+            _notices = notices;
+        }
+
+        <span class="keyword">protected</span> <span class="keyword">override</span> <span class="keyword">async</span> UniTask OnOpenAsync()
+        {
+            <span class="keyword">var</span> rows = _notices.Rows;
+            UI.NoticeList.Show&lt;NoticeItemUI&gt;(rows.Count, (item, index) =&gt;
+                item.ContentText.SetText(rows[rows.Count - 1 - index].Text));
+            UI.CloseButton.onClick.AddListener(Close);
+            _notices.MarkAllRead();
+            <span class="keyword">await</span> UI.Background.CaptureAsync();
+        }
+    }
+}</code></pre>
+<h2 id="5-connect-everything">5. Connect everything</h2>
+<p>Register the service and the page in <code>HotfixEntry.cs</code>. Add to <code>Install</code>:</p>
+<pre><button class="copy">Copy</button><code>registry.Add(services =&gt; <span class="keyword">new</span> NoticeService(
+    services.Get&lt;IConfigService&gt;(), services.Get&lt;IPlayerDataService&gt;()));</code></pre>
+<p>Add to <code>AddPages</code>:</p>
+<pre><button class="copy">Copy</button><code>ui.Add(() =&gt; <span class="keyword">new</span> NoticePage(services.Get&lt;NoticeService&gt;()));</code></pre>
+<p>Let the constructor of <code>HomePage</code> take a <code>NoticeService</code> as well and store it in <code>_notices</code>, and pass it where <code>AddPages</code> creates the page. Then add to <code>OnOpenAsync</code>:</p>
+<pre><button class="copy">Copy</button><code>UI.NoticeButton.onClick.AddListener(() =&gt; OpenPage(<span class="string">"notice"</span>));
+ShowNotices(_players.Get&lt;NoticeProgress&gt;());
+DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></pre>
+<p>Add a method that updates the red dot when the data changes:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">private</span> <span class="keyword">void</span> ShowNotices(NoticeProgress progress)
+{
+    _redDots.SetCount(<span class="string">"home/notice"</span>, _notices.UnreadCount);
+}</code></pre>
+<p>Finally add a case to <code>OpenPage</code>. Push messages and links open pages through it too, so <code>hexengine://notice</code> works right away:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">case</span> <span class="string">"notice"</span>:
+    _ui.OpenAsync&lt;NoticePage&gt;().Forget();
+    <span class="keyword">break</span>;</code></pre>
+<p>Run the game: the News button on the home page has a red dot. After opening and closing the page the red dot is gone, and it does not come back after a restart.</p>
+<h2 id="6-write-a-test">6. Write a test</h2>
+<p>Create <code>Assets/HexApp/Tests/PlayMode/NoticePageTests.cs</code>, which goes through everything from the login:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Collections;
+<span class="keyword">using</span> Cysharp.Threading.Tasks;
+<span class="keyword">using</span> Hex.Modules.RedDot;
+<span class="keyword">using</span> HexApp.Hotfix;
+<span class="keyword">using</span> NUnit.Framework;
+<span class="keyword">using</span> UnityEngine.TestTools;
+
+<span class="keyword">namespace</span> HexApp.PlayModeTests
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// The red dot disappears after opening the news.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">class</span> NoticePageTests : AppFlowTestBase
+    {
+        [UnityTest]
+        <span class="keyword">public</span> IEnumerator OpeningTheNoticesClearsTheRedDot()
+        {
+            <span class="keyword">return</span> UniTask.ToCoroutine(<span class="keyword">async</span> () =&gt;
+            {
+                <span class="keyword">var</span> home = <span class="keyword">await</span> StartGameAsync();
+                <span class="keyword">var</span> redDots = Entry.Host.Get&lt;IRedDotService&gt;();
+                Assert.That(redDots.GetCount(<span class="string">"home/notice"</span>), Is.EqualTo(2));
+
+                home.NoticeButton.onClick.Invoke();
+                <span class="keyword">var</span> page = <span class="keyword">await</span> WaitForAsync&lt;NoticeUI&gt;();
+                <span class="keyword">await</span> WaitUntilAsync(() =&gt; page.GetComponentsInChildren&lt;NoticeItemUI&gt;().Length == 2);
+                Assert.That(redDots.GetCount(<span class="string">"home/notice"</span>), Is.Zero);
+            });
+        }
+    }
+}</code></pre>
+<p>Run it in <code>Window/General/Test Runner</code>, then run all EditMode tests. For the command line see <a href="../CI/README.en.html">Test and build commands</a>.</p>
+<h2 id="7-release">7. Release</h2>
+<p>All changes are in the hot-update layer, so players do not install the app again. Build the asset bundles with a new version number and publish them, see <a href="../Doc/release.en.html">Build and release</a>.</p>
+<h2 id="next">Next</h2>
+<ul><li>To get the news from a server, only change <code>NoticeService</code> and request it with <a href="../Doc/modules/http.en.html">HTTP</a>. The page stays the same.</li><li>To remind the player at a certain time, use <a href="../Doc/modules/platform.en.html#local-notifications">local notifications</a>.</li><li>Find other features by purpose on the <a href="../Doc/README.en.html">documentation home</a>.</li></ul>
+</article></main>
+<aside><a class="level2" href="#1-fill-in-the-table">1. Fill in the table</a><a class="level2" href="#2-write-the-rules">2. Write the rules</a><a class="level2" href="#3-make-the-ui">3. Make the UI</a><a class="level2" href="#4-write-the-page">4. Write the page</a><a class="level2" href="#5-connect-everything">5. Connect everything</a><a class="level2" href="#6-write-a-test">6. Write a test</a><a class="level2" href="#7-release">7. Release</a><a class="level2" href="#next">Next</a></aside>
+<script src="../search.en.js"></script>
+<script>
+const root = "../";
+const search = document.getElementById("search");
+const results = document.getElementById("results");
+
+document.getElementById("menu").onclick = () => document.querySelector("nav").classList.toggle("open");
+
+document.querySelectorAll(".copy").forEach(button => button.onclick = async () => {
+    await navigator.clipboard.writeText(button.nextElementSibling.textContent);
+    button.textContent = "Copied";
+    setTimeout(() => button.textContent = "Copy", 1500);
+});
+
+// 全部词都出现才算找到，出现在标题里的排在前面。
+search.oninput = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    document.getElementById("pages").hidden = words.length > 0;
+    results.replaceChildren();
+    if (words.length === 0)
+        return;
+
+    const found = [];
+    for (const [url, page, anchor, title, text] of sections) {
+        const all = `${page} ${title} ${text}`.toLowerCase();
+        if (words.every(word => all.includes(word)))
+            found.push({ url, page, anchor, title, text, score: words.filter(word => title.toLowerCase().includes(word)).length });
+    }
+
+    found.sort((a, b) => b.score - a.score);
+    for (const item of found.slice(0, 30)) {
+        const link = document.createElement("a");
+        link.href = `${root}${item.url}#${item.anchor}`;
+        link.textContent = item.title;
+        const note = document.createElement("small");
+        const start = item.text.lastIndexOf(" ", Math.max(0, item.text.toLowerCase().indexOf(words[0]) - 12)) + 1;
+        const end = item.text.indexOf(" ", start + 48);
+        // 英文在空格处截断。中文很少有空格，最多多显示 12 个字。
+        note.textContent = `${item.page} · ${item.text.slice(start, end < 0 || end > start + 60 ? start + 48 : end)}`;
+        link.append(note);
+        results.append(link);
+    }
+
+    if (found.length === 0)
+        results.textContent = "Nothing found";
+};
+</script>
+</body>
+</html>

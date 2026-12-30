@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快速开始 - HexEngine</title>
+<style>
+:root {
+    color-scheme: light dark;
+    --text: light-dark(#1f2933, #dfe5ec); --muted: light-dark(#5b6875, #97a3b0); --line: light-dark(#e2e7ec, #2c353f);
+    --back: light-dark(#fff, #14191f); --side: light-dark(#f6f8fa, #1a2027); --accent: light-dark(#0b66c3, #6cb2ff);
+    --code: light-dark(#f3f5f7, #1e252d); --comment: light-dark(#5d7a5d, #8bab8b); --string: light-dark(#a3431f, #e8a27c);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; color: var(--text); background: var(--back); font: 16px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav { position: fixed; inset: 0 auto 0 0; width: 260px; padding: 20px 12px; overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text); }
+nav a:hover { background: var(--line); text-decoration: none; }
+nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
+nav a.home { font-size: 17px; font-weight: 700; }
+nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+#search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
+#results a { padding: 7px 12px; }
+#results small { display: block; color: var(--muted); }
+main { margin: 0 240px 0 260px; padding: 28px 40px 80px; }
+article { max-width: 820px; margin: 0 auto; }
+aside { position: fixed; inset: 0 0 0 auto; width: 230px; padding: 32px 20px; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+aside a { display: block; padding: 3px 0; color: var(--muted); }
+aside a.level3 { padding-left: 14px; }
+h1 { font-size: 30px; line-height: 1.3; }
+h2, h3 { margin-top: 36px; line-height: 1.4; }
+code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.comment { color: var(--comment); }
+.string { color: var(--string); }
+.keyword { color: var(--accent); }
+.copy { position: absolute; top: 8px; right: 8px; padding: 3px 10px; font: 12px sans-serif; color: var(--muted); background: var(--back); border: 1px solid var(--line); border-radius: 5px; opacity: 0; cursor: pointer; }
+pre:hover .copy, .copy:focus { opacity: 1; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 15px; }
+th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { background: var(--side); }
+blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+#menu { display: none; }
+@media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
+@media (max-width: 800px) {
+    main { margin-left: 0; padding: 60px 18px 60px; }
+    nav { z-index: 1; width: min(300px, 86vw); padding-top: 60px; transform: translateX(-100%); }
+    nav.open { transform: none; }
+    #menu { display: block; position: fixed; z-index: 2; top: 10px; left: 10px; padding: 8px 14px; font: 14px sans-serif; color: var(--text); background: var(--side); border: 1px solid var(--line); border-radius: 6px; }
+    .copy { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<button id="menu">目录</button>
+<nav>
+<input id="search" type="search" placeholder="搜索" aria-label="搜索">
+<div id="results"></div>
+<div id="pages">
+<a class="home" href="../Doc/README.html">HexEngine 文档</a>
+<h2>指南</h2>
+<a href="../Doc/environment.html">运行环境</a>
+<a href="../Doc/getting-started.html" class="active">快速开始</a>
+<a href="../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../Doc/new-project.html">创建新项目</a>
+<a href="../Doc/reference-game.html">参考游戏</a>
+<a href="../Doc/sdk.html">SDK 与渠道</a>
+<a href="../Doc/release.html">构建与发布</a>
+<a href="../Doc/store-checklist.html">上架检查清单</a>
+<a href="../Doc/versioning.html">版本与升级</a>
+<a href="../CI/README.html">测试与构建命令</a>
+<a href="../Tools/README.html">工具</a>
+<a href="../AGENTS.html">协作规范</a>
+<h2>总览</h2>
+<a href="../Doc/modules/overview.html">模块一览</a>
+<h2>程序结构</h2>
+<a href="../Doc/modules/host.html">宿主与服务</a>
+<a href="../Doc/modules/procedure.html">流程与状态机</a>
+<a href="../Doc/modules/events.html">事件与定时器</a>
+<a href="../Doc/modules/hotfix.html">热更代码</a>
+<a href="../Doc/modules/settings.html">应用配置</a>
+<h2>资源和更新</h2>
+<a href="../Doc/modules/assets.html">资源</a>
+<a href="../Doc/modules/update.html">更新</a>
+<a href="../Doc/modules/scene.html">场景切换</a>
+<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<h2>界面</h2>
+<a href="../Doc/modules/ui.html">界面</a>
+<a href="../Doc/modules/reddot.html">红点</a>
+<a href="../Doc/modules/guide.html">新手引导</a>
+<a href="../Doc/modules/localization.html">多语言</a>
+<h2>数据</h2>
+<a href="../Doc/modules/config.html">配表</a>
+<a href="../Doc/modules/save.html">存档与玩家数据</a>
+<a href="../Doc/modules/storage.html">文件与设置</a>
+<h2>网络</h2>
+<a href="../Doc/modules/http.html">HTTP</a>
+<a href="../Doc/modules/network.html">长连接</a>
+<a href="../Doc/modules/clock.html">服务器时间</a>
+<a href="../Doc/server.html">游戏服务器协议</a>
+<h2>表现</h2>
+<a href="../Doc/modules/audio.html">音频</a>
+<a href="../Doc/modules/input.html">输入</a>
+<a href="../Doc/modules/rendering.html">画质与相机</a>
+<h2>平台和排查</h2>
+<a href="../Doc/modules/platform.html">平台能力</a>
+<a href="../Doc/modules/logging.html">日志</a>
+<a href="../Doc/modules/debugger.html">调试面板</a>
+<a href="../Doc/modules/performance.html">性能统计</a>
+<h2>编辑器</h2>
+<a href="../Doc/modules/build.html">构建工具</a>
+</div>
+</nav>
+<main><article>
+<h1 id="快速开始">快速开始</h1>
+<p>中文 | <a href="../Doc/getting-started.en.html">English</a></p>
+<p>从克隆仓库到打出一个能运行的安装包，每一步都写了应该看到什么。只做前四步大约半小时，其中多半时间在等第一次导入。</p>
+<p>开始前先装好 Unity <code>6000.3.31f1</code> 和 git，见<a href="../Doc/environment.html">运行环境</a>。</p>
+<h2 id="1-打开工程">1. 打开工程</h2>
+<p>克隆仓库，需要先有访问权限：</p>
+<pre><button class="copy">复制</button><code>git clone &lt;repository-url&gt; HexEngine</code></pre>
+<p>在 Unity Hub 里点“添加”，选择仓库里的 <code>HexClient</code> 目录，不是仓库的根目录。然后打开它。</p>
+<p>第一次打开会下载依赖包，再导入全部资源，需要几分钟。</p>
+<p><strong>应该看到</strong>：编辑器正常打开，控制台没有红色错误，菜单栏多出 <code>Hex</code>、<code>HybridCLR</code> 和 <code>YooAsset</code>。</p>
+<h2 id="2-运行参考游戏">2. 运行参考游戏</h2>
+<p>打开场景 <code>Assets/HexApp/Scenes/HexApp.unity</code>，点运行。这是唯一的入口场景，不要从其他场景开始运行。</p>
+<p><strong>应该看到</strong>：</p>
+<ol><li>启动界面。</li><li>第一次运行时出现隐私政策，点同意。</li><li>登录界面，点“开始游戏”会以游客身份登录，不需要服务器。</li><li>主界面，点开始玩一局“接金币”。键盘用 A、D 或者左右方向键，也可以用鼠标拖动篮子。</li></ol>
+<p>屏幕左上角的帧率可以点开，里面是日志、性能和 GM 命令，见<a href="../Doc/modules/debugger.html">调试面板</a>。</p>
+<p>想从头再来时，退出运行，删除 <code>Application.persistentDataPath</code> 目录里的 <code>Save</code> 和 <code>Settings.json</code>。
+macOS 上是 <code>~/Library/Application Support/&lt;公司名&gt;/&lt;产品名&gt;</code>，Windows 上是 <code>%USERPROFILE%\AppData\LocalLow\&lt;公司名&gt;\&lt;产品名&gt;</code>。</p>
+<h2 id="3-认识目录">3. 认识目录</h2>
+<div class="table"><table><thead><tr><th>目录</th><th>内容</th><th>什么时候改</th></tr></thead><tbody><tr><td><code>HexClient/Assets/HexApp/Hotfix</code></td><td>业务代码：玩法、页面、流程，可以热更</td><td>天天改</td></tr><tr><td><code>HexClient/Assets/ArtRes</code></td><td>可以加载的资源：预制体、场景、音频、图集</td><td>天天改</td></tr><tr><td><code>HexClient/Assets/ArtRaw</code></td><td>只被引用的素材：散图、字体文件</td><td>加图片时</td></tr><tr><td><code>Config</code></td><td>策划表和网络协议</td><td>改数值和文字时</td></tr><tr><td><code>HexClient/Assets/HexApp/Settings</code></td><td>应用、环境、渠道和 SDK 的配置</td><td>接入服务器和 SDK 时</td></tr><tr><td><code>HexClient/Assets/HexApp/Runtime</code></td><td>入口、启动和更新流程，跟随安装包，不能热更</td><td>很少改</td></tr><tr><td><code>HexClient/Packages/com.hex.*</code></td><td>框架</td><td>不改，升级时整个替换</td></tr></tbody></table></div>
+<p>代码的依赖只朝一个方向，下层不认识上层：</p>
+<pre><button class="copy">复制</button><code>HexApp.Hotfix -&gt; HexApp.Runtime -&gt; Hex.Modules.* / Hex.Provider.* -&gt; Hex.Core</code></pre>
+<h2 id="4-写第一段代码">4. 写第一段代码</h2>
+<p>加一个服务，记录玩家第几次打开游戏。它用到了框架里最重要的三个约定：服务是普通的 C# 类，依赖从构造函数传入，在 <code>HotfixEntry</code> 里登记。</p>
+<p>新建 <code>Assets/HexApp/Hotfix/Welcome/WelcomeService.cs</code>：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Core;
+
+<span class="keyword">namespace</span> HexApp.Hotfix
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// 记录玩家打开过几次游戏。</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> WelcomeService
+    {
+        <span class="keyword">private</span> <span class="keyword">readonly</span> ISettingService _settings;
+
+        <span class="keyword">public</span> WelcomeService(ISettingService settings)
+        {
+            _settings = settings;
+        }
+
+        <span class="comment">/// &lt;summary&gt;次数加一，返回这是第几次。&lt;/summary&gt;</span>
+        <span class="keyword">public</span> <span class="keyword">int</span> CountVisit()
+        {
+            <span class="keyword">var</span> count = _settings.Get(<span class="string">"visits"</span>, 0) + 1;
+            _settings.Set(<span class="string">"visits"</span>, count);
+            <span class="keyword">return</span> count;
+        }
+    }
+}</code></pre>
+<p>打开 <code>HotfixEntry.cs</code>，在 <code>Install</code> 的最后登记它：</p>
+<pre><button class="copy">复制</button><code>registry.Add(services =&gt; <span class="keyword">new</span> WelcomeService(services.Get&lt;ISettingService&gt;()));</code></pre>
+<p>再在 <code>Start</code> 的最后使用它：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">var</span> visits = services.Get&lt;WelcomeService&gt;().CountVisit();
+Log.Info(<span class="string">$"Visit {visits}."</span>, <span class="string">"Welcome"</span>);</code></pre>
+<p><strong>应该看到</strong>：运行后控制台里有 <code>[Welcome] Visit 1.</code>，停止再运行变成 <code>[Welcome] Visit 2.</code>。</p>
+<p>保存、存盘时机和文件损坏都由 <code>ISettingService</code> 处理，业务代码只管读和写。其他能力的用法相同：在构造函数里要一个接口，然后调用它。有哪些接口见<a href="../Doc/modules/overview.html">模块一览</a>。</p>
+<h2 id="5-改一个数值">5. 改一个数值</h2>
+<p>这一步需要 <a href="../Doc/environment.html#按需安装">.NET 10 运行时</a>。</p>
+<ol><li>用 Excel、Numbers 或 WPS 打开 <code>Config/Data/Battle.xlsx</code>，把 <code>duration</code>（一局多少秒）改成 <code>10</code>，保存并关闭。</li><li>在编辑器里打开菜单 <code>Hex/Config Tables</code>，点“导表”。</li><li>运行游戏，玩一局。</li></ol>
+<p><strong>应该看到</strong>：窗口里的数据变成 10，一局只有 10 秒。填成 <code>0</code> 再导一次，会提示超出范围并且不导出，原来的数据不受影响。</p>
+<p>写法和校验规则见<a href="../Doc/modules/config.html">配表</a>。看完以后把数值改回来。</p>
+<h2 id="6-跑一次测试">6. 跑一次测试</h2>
+<p>打开 <code>Window/General/Test Runner</code>，在 EditMode 页点 <code>Run All</code>。</p>
+<p><strong>应该看到</strong>：全部是绿色，大约需要一两分钟。每次修改代码后都跑一遍；改动了启动流程、场景或资源加载时，再跑 PlayMode 页。</p>
+<p>命令行的写法见<a href="../CI/README.html#跑测试">跑测试</a>。</p>
+<h2 id="7-打一个安装包">7. 打一个安装包</h2>
+<p>以 macOS 为例，其他平台只是配置不同，需要的工具见<a href="../Doc/environment.html#构建各平台需要的">构建各平台需要的</a>。</p>
+<ol><li>第一次构建之前，执行菜单 <code>HybridCLR/Installer...</code>，点安装，等它完成。</li><li>打开菜单 <code>Hex/Player Builder</code>，构建配置选 <code>macOSTest</code>。Windows 上选 <code>Windows</code>。</li><li>点“构建”。如果按钮上写的是“切换到 …”，先点它切换平台，等导入完成。</li></ol>
+<p><strong>应该看到</strong>：十几分钟后提示构建成功，安装包在 <code>HexClient/Builds/macOSTest/{版本号}.{构建号}</code> 里，双击可以运行。</p>
+<p>名字带 <code>Test</code> 的配置保留日志和调试面板，用来测试；不带的用来上架。</p>
+<h2 id="编辑器菜单">编辑器菜单</h2>
+<div class="table"><table><thead><tr><th>菜单</th><th>用途</th><th>什么时候用</th></tr></thead><tbody><tr><td><code>Hex/Config Tables</code></td><td>查看配表、导表</td><td>改完表</td></tr><tr><td><code>Hex/Generate Asset Keys</code></td><td>生成资源地址常量</td><td>在 <code>ArtRes</code> 里新增、移动或删除资源后</td></tr><tr><td><code>Hex/Generate UI Code</code></td><td>生成界面的控件代码</td><td>改完界面预制体</td></tr><tr><td><code>Hex/Update Fonts</code></td><td>把用到的字加进字体</td><td>改完多语言文本</td></tr><tr><td><code>Hex/Generate Game Events</code></td><td>生成统计事件的方法</td><td>改完事件表</td></tr><tr><td><code>Hex/Collect Shader Variants</code></td><td>收集要预热的着色器</td><td>发布前，画面有明显变化时</td></tr><tr><td><code>Hex/Asset Usage</code></td><td>查看没有释放的资源</td><td>排查资源泄漏</td></tr><tr><td><code>Hex/Red Dots</code>、<code>Hex/Missing Texts</code></td><td>查看运行中的红点、缺少的文字</td><td>排查界面问题</td></tr><tr><td><code>Hex/Player Builder</code>、<code>Hex/Bundle Builder</code></td><td>构建安装包、资源包</td><td>打包</td></tr><tr><td><code>Hex/Release</code></td><td>生成密钥和发布文件</td><td>发布热更</td></tr><tr><td><code>Hex/Generate API List</code></td><td>更新公共接口清单</td><td>改了框架的公共接口</td></tr></tbody></table></div>
+<h2 id="接下来">接下来</h2>
+<div class="table"><table><thead><tr><th>想做什么</th><th>看哪里</th></tr></thead><tbody><tr><td>跟着做一个完整的功能，用到配表、界面、存档和测试</td><td><a href="../Doc/first-feature.html">加一个带界面的功能</a></td></tr><tr><td>建自己的项目</td><td><a href="../Doc/new-project.html">创建新项目</a></td></tr><tr><td>查某个模块怎么用</td><td><a href="../Doc/modules/overview.html">模块一览</a></td></tr><tr><td>看一个完整的游戏是怎么写的</td><td><a href="../Doc/reference-game.html">参考游戏</a></td></tr></tbody></table></div>
+<h2 id="常见错误">常见错误</h2>
+<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>菜单栏没有 <code>Hex</code></td><td>有编译错误，先处理控制台里的第一条红色错误</td></tr><tr><td>运行后只有空场景</td><td>打开的不是 <code>HexApp.unity</code></td></tr><tr><td><code>Service 'WelcomeService' is not registered.</code></td><td>第 4 步没有在 <code>Install</code> 里登记，或者写到了 <code>Start</code> 里</td></tr><tr><td>改了表，游戏里没有变化</td><td>改完没有导表。导表时关闭 Excel，否则文件可能被占用</td></tr><tr><td>点构建后提示没有安装平台模块</td><td>在 Unity Hub 里给 <code>6000.3.31f1</code> 添加对应的平台模块，然后重启编辑器</td></tr></tbody></table></div>
+</article></main>
+<aside><a class="level2" href="#1-打开工程">1. 打开工程</a><a class="level2" href="#2-运行参考游戏">2. 运行参考游戏</a><a class="level2" href="#3-认识目录">3. 认识目录</a><a class="level2" href="#4-写第一段代码">4. 写第一段代码</a><a class="level2" href="#5-改一个数值">5. 改一个数值</a><a class="level2" href="#6-跑一次测试">6. 跑一次测试</a><a class="level2" href="#7-打一个安装包">7. 打一个安装包</a><a class="level2" href="#编辑器菜单">编辑器菜单</a><a class="level2" href="#接下来">接下来</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<script src="../search.js"></script>
+<script>
+const root = "../";
+const search = document.getElementById("search");
+const results = document.getElementById("results");
+
+document.getElementById("menu").onclick = () => document.querySelector("nav").classList.toggle("open");
+
+document.querySelectorAll(".copy").forEach(button => button.onclick = async () => {
+    await navigator.clipboard.writeText(button.nextElementSibling.textContent);
+    button.textContent = "已复制";
+    setTimeout(() => button.textContent = "复制", 1500);
+});
+
+// 全部词都出现才算找到，出现在标题里的排在前面。
+search.oninput = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    document.getElementById("pages").hidden = words.length > 0;
+    results.replaceChildren();
+    if (words.length === 0)
+        return;
+
+    const found = [];
+    for (const [url, page, anchor, title, text] of sections) {
+        const all = `${page} ${title} ${text}`.toLowerCase();
+        if (words.every(word => all.includes(word)))
+            found.push({ url, page, anchor, title, text, score: words.filter(word => title.toLowerCase().includes(word)).length });
+    }
+
+    found.sort((a, b) => b.score - a.score);
+    for (const item of found.slice(0, 30)) {
+        const link = document.createElement("a");
+        link.href = `${root}${item.url}#${item.anchor}`;
+        link.textContent = item.title;
+        const note = document.createElement("small");
+        const start = item.text.lastIndexOf(" ", Math.max(0, item.text.toLowerCase().indexOf(words[0]) - 12)) + 1;
+        const end = item.text.indexOf(" ", start + 48);
+        // 英文在空格处截断。中文很少有空格，最多多显示 12 个字。
+        note.textContent = `${item.page} · ${item.text.slice(start, end < 0 || end > start + 60 ? start + 48 : end)}`;
+        link.append(note);
+        results.append(link);
+    }
+
+    if (found.length === 0)
+        results.textContent = "没有找到";
+};
+</script>
+</body>
+</html>

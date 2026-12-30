@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio - HexEngine</title>
+<style>
+:root {
+    color-scheme: light dark;
+    --text: light-dark(#1f2933, #dfe5ec); --muted: light-dark(#5b6875, #97a3b0); --line: light-dark(#e2e7ec, #2c353f);
+    --back: light-dark(#fff, #14191f); --side: light-dark(#f6f8fa, #1a2027); --accent: light-dark(#0b66c3, #6cb2ff);
+    --code: light-dark(#f3f5f7, #1e252d); --comment: light-dark(#5d7a5d, #8bab8b); --string: light-dark(#a3431f, #e8a27c);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; color: var(--text); background: var(--back); font: 16px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav { position: fixed; inset: 0 auto 0 0; width: 260px; padding: 20px 12px; overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text); }
+nav a:hover { background: var(--line); text-decoration: none; }
+nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
+nav a.home { font-size: 17px; font-weight: 700; }
+nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+#search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
+#results a { padding: 7px 12px; }
+#results small { display: block; color: var(--muted); }
+main { margin: 0 240px 0 260px; padding: 28px 40px 80px; }
+article { max-width: 820px; margin: 0 auto; }
+aside { position: fixed; inset: 0 0 0 auto; width: 230px; padding: 32px 20px; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+aside a { display: block; padding: 3px 0; color: var(--muted); }
+aside a.level3 { padding-left: 14px; }
+h1 { font-size: 30px; line-height: 1.3; }
+h2, h3 { margin-top: 36px; line-height: 1.4; }
+code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.comment { color: var(--comment); }
+.string { color: var(--string); }
+.keyword { color: var(--accent); }
+.copy { position: absolute; top: 8px; right: 8px; padding: 3px 10px; font: 12px sans-serif; color: var(--muted); background: var(--back); border: 1px solid var(--line); border-radius: 5px; opacity: 0; cursor: pointer; }
+pre:hover .copy, .copy:focus { opacity: 1; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 15px; }
+th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { background: var(--side); }
+blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+#menu { display: none; }
+@media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
+@media (max-width: 800px) {
+    main { margin-left: 0; padding: 60px 18px 60px; }
+    nav { z-index: 1; width: min(300px, 86vw); padding-top: 60px; transform: translateX(-100%); }
+    nav.open { transform: none; }
+    #menu { display: block; position: fixed; z-index: 2; top: 10px; left: 10px; padding: 8px 14px; font: 14px sans-serif; color: var(--text); background: var(--side); border: 1px solid var(--line); border-radius: 6px; }
+    .copy { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<button id="menu">Menu</button>
+<nav>
+<input id="search" type="search" placeholder="Search" aria-label="Search">
+<div id="results"></div>
+<div id="pages">
+<a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
+<h2>Guides</h2>
+<a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/getting-started.en.html">Getting started</a>
+<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
+<a href="../../Doc/reference-game.en.html">Reference game</a>
+<a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/release.en.html">Build and release</a>
+<a href="../../Doc/store-checklist.en.html">Store checklist</a>
+<a href="../../Doc/versioning.en.html">Versions and upgrades</a>
+<a href="../../CI/README.en.html">Test and build commands</a>
+<a href="../../Tools/README.en.html">Tools</a>
+<a href="../../AGENTS.en.html">Repository guidelines</a>
+<h2>Overview</h2>
+<a href="../../Doc/modules/overview.en.html">All modules</a>
+<h2>Program structure</h2>
+<a href="../../Doc/modules/host.en.html">Host and services</a>
+<a href="../../Doc/modules/procedure.en.html">Procedures and state machines</a>
+<a href="../../Doc/modules/events.en.html">Events and timers</a>
+<a href="../../Doc/modules/hotfix.en.html">Hot-update code</a>
+<a href="../../Doc/modules/settings.en.html">App settings</a>
+<h2>Assets and updates</h2>
+<a href="../../Doc/modules/assets.en.html">Assets</a>
+<a href="../../Doc/modules/update.en.html">Updates</a>
+<a href="../../Doc/modules/scene.en.html">Scenes</a>
+<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<h2>UI</h2>
+<a href="../../Doc/modules/ui.en.html">UI</a>
+<a href="../../Doc/modules/reddot.en.html">Red dots</a>
+<a href="../../Doc/modules/guide.en.html">Tutorial</a>
+<a href="../../Doc/modules/localization.en.html">Localization</a>
+<h2>Data</h2>
+<a href="../../Doc/modules/config.en.html">Config tables</a>
+<a href="../../Doc/modules/save.en.html">Saves and player data</a>
+<a href="../../Doc/modules/storage.en.html">Files and settings</a>
+<h2>Network</h2>
+<a href="../../Doc/modules/http.en.html">HTTP</a>
+<a href="../../Doc/modules/network.en.html">Network connection</a>
+<a href="../../Doc/modules/clock.en.html">Server time</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
+<h2>Presentation</h2>
+<a href="../../Doc/modules/audio.en.html" class="active">Audio</a>
+<a href="../../Doc/modules/input.en.html">Input</a>
+<a href="../../Doc/modules/rendering.en.html">Graphics quality and camera</a>
+<h2>Platform and diagnostics</h2>
+<a href="../../Doc/modules/platform.en.html">Platform features</a>
+<a href="../../Doc/modules/logging.en.html">Logging</a>
+<a href="../../Doc/modules/debugger.en.html">Debug panel</a>
+<a href="../../Doc/modules/performance.en.html">Performance</a>
+<h2>Editor</h2>
+<a href="../../Doc/modules/build.en.html">Build tools</a>
+</div>
+</nav>
+<main><article>
+<h1 id="audio">Audio</h1>
+<p><a href="../../Doc/modules/audio.html">中文</a> | English</p>
+<p>Plays music and sounds and saves the volume the player chose.</p>
+<h2 id="enable">Enable</h2>
+<p>Register it in <code>AppComposition</code>. The reference game already does. Your code asks for <code>IAudioService</code> in the constructor:</p>
+<pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> AudioInstaller(settings.AudioMixer)) <span class="comment">// The mixer is optional</span></code></pre>
+<h2 id="playing">Playing</h2>
+<pre><button class="copy">Copy</button><code>audio.PlayMusic(AssetKeys.Audio.HomeMusic);        <span class="comment">// Loops and cross-fades from the previous track</span>
+audio.PlaySound(AssetKeys.Audio.Coin);
+audio.PlaySound(AssetKeys.Audio.Coin, pitch: 1.2f); <span class="comment">// A higher pitch, for example during a combo</span>
+audio.PlaySound(AssetKeys.Audio.Bomb, position);   <span class="comment">// Played at this position, quieter from far away</span>
+audio.MusicVolume = 0.5f;                          <span class="comment">// Saved automatically</span></code></pre>
+<ul><li>Put audio files in <code>Assets/ArtRes/Audio</code>. They are loaded when first used, and the ones not playing are released when memory is low.</li><li>At most 4 instances of the same sound play at once, and plays that follow too closely are skipped, so hitting many enemies at once does not clip.</li><li>Make mixing effects in <code>Assets/HexApp/Settings/AudioMixer.mixer</code>. Do not rename the groups <code>Music</code> and <code>Sound</code>.</li><li>For long music choose <code>Streaming</code> in the import settings to save a lot of memory.</li></ul>
+<h2 id="complete-example">Complete example</h2>
+<p>The sounds of a battle. The pitch rises with every catch in a row, and the music stops when leaving:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Modules.Audio;
+<span class="keyword">using</span> UnityEngine;
+
+<span class="keyword">namespace</span> HexApp.Hotfix
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// The music and sounds of a battle.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> BattleSounds
+    {
+        <span class="keyword">private</span> <span class="keyword">const</span> <span class="keyword">float</span> PitchStep = 0.05f;
+        <span class="keyword">private</span> <span class="keyword">const</span> <span class="keyword">float</span> MaxPitch = 1.5f;
+
+        <span class="keyword">private</span> <span class="keyword">readonly</span> IAudioService _audio;
+        <span class="keyword">private</span> <span class="keyword">int</span> _combo;
+
+        <span class="keyword">public</span> BattleSounds(IAudioService audio)
+        {
+            _audio = audio;
+        }
+
+        <span class="keyword">public</span> <span class="keyword">void</span> Enter()
+        {
+            _combo = 0;
+            _audio.PlayMusic(AssetKeys.Audio.BattleMusic, fadeDuration: 0.5f);
+        }
+
+        <span class="keyword">public</span> <span class="keyword">void</span> Catch(Vector3 position)
+        {
+            <span class="keyword">var</span> pitch = Mathf.Min(MaxPitch, 1f + (_combo * PitchStep));
+            _combo++;
+            _audio.PlaySound(AssetKeys.Audio.Coin, position, pitch);
+        }
+
+        <span class="keyword">public</span> <span class="keyword">void</span> HitBomb(Vector3 position)
+        {
+            _combo = 0;
+            _audio.PlaySound(AssetKeys.Audio.Bomb, position);
+        }
+
+        <span class="keyword">public</span> <span class="keyword">void</span> Leave()
+        {
+            _audio.StopMusic();
+        }
+    }
+}</code></pre>
+<p>Volume sliders on a settings page. The range is 0 to 1 and changes are saved automatically:</p>
+<pre><button class="copy">Copy</button><code>musicSlider.SetValueWithoutNotify(audio.MusicVolume);
+musicSlider.onValueChanged.AddListener(value =&gt; audio.MusicVolume = value);
+soundSlider.SetValueWithoutNotify(audio.SoundVolume);
+soundSlider.onValueChanged.AddListener(value =&gt; audio.SoundVolume = value);</code></pre>
+<h2 id="common-errors">Common errors</h2>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Audio mixer 'X' has no group named 'Music'.</code></td><td>A group in the mixer was renamed. The names have to be <code>Music</code> and <code>Sound</code></td></tr><tr><td>No sound at first in the browser</td><td>Browsers require a click from the player first. The sound then resumes automatically</td></tr><tr><td>Some plays are missing when playing quickly</td><td>At most 4 instances of the same sound play at once, and plays that follow too closely are skipped</td></tr></tbody></table></div>
+</article></main>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#playing">Playing</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<script src="../../search.en.js"></script>
+<script>
+const root = "../../";
+const search = document.getElementById("search");
+const results = document.getElementById("results");
+
+document.getElementById("menu").onclick = () => document.querySelector("nav").classList.toggle("open");
+
+document.querySelectorAll(".copy").forEach(button => button.onclick = async () => {
+    await navigator.clipboard.writeText(button.nextElementSibling.textContent);
+    button.textContent = "Copied";
+    setTimeout(() => button.textContent = "Copy", 1500);
+});
+
+// 全部词都出现才算找到，出现在标题里的排在前面。
+search.oninput = () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    document.getElementById("pages").hidden = words.length > 0;
+    results.replaceChildren();
+    if (words.length === 0)
+        return;
+
+    const found = [];
+    for (const [url, page, anchor, title, text] of sections) {
+        const all = `${page} ${title} ${text}`.toLowerCase();
+        if (words.every(word => all.includes(word)))
+            found.push({ url, page, anchor, title, text, score: words.filter(word => title.toLowerCase().includes(word)).length });
+    }
+
+    found.sort((a, b) => b.score - a.score);
+    for (const item of found.slice(0, 30)) {
+        const link = document.createElement("a");
+        link.href = `${root}${item.url}#${item.anchor}`;
+        link.textContent = item.title;
+        const note = document.createElement("small");
+        const start = item.text.lastIndexOf(" ", Math.max(0, item.text.toLowerCase().indexOf(words[0]) - 12)) + 1;
+        const end = item.text.indexOf(" ", start + 48);
+        // 英文在空格处截断。中文很少有空格，最多多显示 12 个字。
+        note.textContent = `${item.page} · ${item.text.slice(start, end < 0 || end > start + 60 ? start + 48 : end)}`;
+        link.append(note);
+        results.append(link);
+    }
+
+    if (found.length === 0)
+        results.textContent = "Nothing found";
+};
+</script>
+</body>
+</html>
