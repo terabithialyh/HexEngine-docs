@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/rendering.en.html">English</a></p>
 <p>画质分档和自动选择、相机震动和模糊背景。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。业务从构造函数拿 <code>IGraphicsService</code> 和 <code>ICameraService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IGraphicsService</code> 和 <code>ICameraService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> RenderingInstaller(minFrameRate: 40f)) <span class="comment">// 自动画质时，持续低于这个帧率就降一档</span></code></pre>
 <h2 id="画质">画质</h2>
 <p>有低、中、高、极高四档，每档对应 <code>Assets/Settings/Urp</code> 里的一份 URP 配置。手机和网页没有极高。默认按设备自动选择，持续卡顿时降一档。设置界面里这样用：</p>

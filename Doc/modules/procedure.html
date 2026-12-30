@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,14 +121,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/procedure.en.html">English</a></p>
 <p>流程负责有先后顺序的异步工作，例如启动、登录、进入玩法。状态机负责角色和 AI 这类每帧更新的同步逻辑。</p>
 <h2 id="启用">启用</h2>
-<p>流程机由应用的 <code>AppInstaller</code> 创建，已经登记。新的流程在 <code>HotfixEntry.Start</code> 里加入，依赖从构造函数传入：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">var</span> procedures = services.Get&lt;ProcedureMachine&gt;();
-procedures.Add(<span class="keyword">new</span> LoadLevelProcedure(services.Get&lt;IAssetService&gt;()));</code></pre>
+<p>流程机由应用的 <code>AppInstaller</code> 创建，已经登记。热更层里继承 <code>Procedure</code> 的类会<a href="../../Doc/modules/host.html#自动登记">自动加入</a>，需要的服务写在构造函数里：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> LoadLevelProcedure : Procedure
+{
+    <span class="keyword">public</span> LoadLevelProcedure(IAssetService assets)</code></pre>
 <p>状态机不需要登记，直接 <code>new Fsm&lt;TOwner&gt;(...)</code>。</p>
 <h2 id="流程">流程</h2>
-<p>有先后顺序或异步的工作写成 <code>Procedure</code>，例如资源初始化、更新、登录。流程在 <code>AppInstaller</code> 里创建，依赖从构造函数传入。</p>
-<ul><li><code>OnEnterAsync</code> 完成后才开始调用 <code>OnUpdate</code>。</li><li>用 <code>ChangeTo&lt;T&gt;()</code> 切换。在 <code>OnEnterAsync</code> 里调用时，等它执行完才切换。</li><li>流程在进入或退出时抛出异常，流程机记录日志、停止并触发 <code>Failed</code>，可以在 <code>Failed</code> 里重新启动。
-<code>OnUpdate</code> 抛出的异常由宿主记录，流程继续运行。</li><li>流程机关闭时，传给 <code>OnEnterAsync</code> 的取消令牌会被取消。</li></ul>
+<p>有先后顺序或异步的工作写成 <code>Procedure</code>，例如资源初始化、更新、登录。</p>
+<ul><li><code>OnEnterAsync</code> 完成后才开始调用 <code>OnUpdate</code>。</li><li>用 <code>ChangeTo&lt;T&gt;()</code> 切换。在 <code>OnEnterAsync</code> 里调用时，等它执行完才切换。</li><li>离开流程或流程机关闭时，传给 <code>OnEnterAsync</code> 的取消令牌会被取消，然后执行 <code>OnExit</code>。进入之后还在进行的异步操作也用这个令牌，例如等广告播完再打开界面，先看它有没有取消。</li><li>流程在进入或退出时抛出异常，流程机记录日志、停止并触发 <code>Failed</code>。进入途中出错也会执行 <code>OnExit</code>，清理时要考虑只准备了一部分的情况。<code>OnUpdate</code> 抛出的异常由宿主记录，流程继续运行。</li><li>在 <code>Failed</code> 里切换到能让玩家重试的流程，否则游戏会停住。起步项目切换到 <code>RecoverProcedure</code>，它提示玩家，点重试后从 <code>PreloadProcedure</code> 重新开始。</li></ul>
 <p>切换时可以给目标流程传参，在它进入之前执行：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> BattleProcedure : Procedure
 {
@@ -176,10 +176,11 @@ ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3);</code></pre>
         }
     }
 }</code></pre>
-<ul><li>第一次调用 <code>ChangeTo</code> 就开始运行。<code>Stop</code> 退出当前状态，之后可以再次 <code>ChangeTo</code>。</li><li>切换立即执行。切换途中再次请求时，等当前切换完成后执行，多次请求以最后一次为准。</li><li>状态在进入或退出时抛出异常，状态机记录日志并停止。<code>OnUpdate</code> 的异常直接抛给调用 <code>Update</code> 的代码。</li><li>传参只设置这一次的值，不传时状态保留原来的值。</li></ul>
+<ul><li>第一次调用 <code>ChangeTo</code> 就开始运行。<code>Stop</code> 退出当前状态，之后可以再次 <code>ChangeTo</code>。</li><li>切换立即执行。切换途中再次请求时，等当前切换完成后执行，多次请求以最后一次为准。</li><li>状态在进入或退出时抛出异常，状态机记录日志并停止，进入途中出错也会执行 <code>OnExit</code>。
+<code>OnUpdate</code> 的异常直接抛给调用 <code>Update</code> 的代码。</li><li>传参只设置这一次的值，不传时状态保留原来的值。</li></ul>
 <p><code>ProcedureMachine</code> 就是在它上面增加了异步进入和取消。</p>
 <h2 id="完整示例">完整示例</h2>
-<p>加载一关，完成后倒计时三秒开始。加载失败时流程机会停止，所以能处理的错误在流程里处理掉：</p>
+<p>加载一关，完成后倒计时三秒开始。没有处理的错误会让玩家从头进入游戏，所以能处理的错误在流程里处理掉：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Core;
@@ -238,7 +239,7 @@ ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3);</code></pre>
 <p>从页面或服务里切换：</p>
 <pre><button class="copy">复制</button><code>procedures.ChangeTo&lt;LoadLevelProcedure&gt;(procedure =&gt; procedure.LevelId = 3);</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>State 'RankProcedure' is not added.</code></td><td>没有用 <code>procedures.Add</code> 加入流程机，或者没有传给 <code>Fsm</code> 的构造函数</td></tr><tr><td><code>State 'X' already belongs to another state machine.</code></td><td>同一个实例加进了两个状态机，每个状态机创建自己的实例</td></tr><tr><td><code>OnUpdate</code> 没有执行</td><td><code>OnEnterAsync</code> 还没有完成，它完成后才开始更新</td></tr><tr><td>流程停住不动</td><td>进入或退出时抛出了异常，流程机已经停止，看日志里的错误</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>State 'RankProcedure' is not added.</code></td><td>所在的程序集没有<a href="../../Doc/modules/host.html#自动登记">自动登记</a>，也没有用 <code>procedures.Add</code> 加入流程机，或者没有传给 <code>Fsm</code> 的构造函数</td></tr><tr><td><code>State 'X' already belongs to another state machine.</code></td><td>同一个实例加进了两个状态机，每个状态机创建自己的实例</td></tr><tr><td><code>OnUpdate</code> 没有执行</td><td><code>OnEnterAsync</code> 还没有完成，它完成后才开始更新</td></tr><tr><td>流程停住不动</td><td>进入或退出时抛出了异常，流程机已经停止，看日志里的错误。在 <code>Failed</code> 里切换到能重试的流程</td></tr><tr><td>弹出“进入游戏失败，请重试。”</td><td>某个流程进入或退出时抛出了异常，看日志里 <code>State '…' failed.</code> 后面的错误</td></tr><tr><td>已经离开流程，之前的异步操作还在继续</td><td>把 <code>OnEnterAsync</code> 的取消令牌传给它，或者等待以后检查令牌有没有取消</td></tr></tbody></table></div>
 </article></main>
 <aside><a class="level2" href="#启用">启用</a><a class="level2" href="#流程">流程</a><a class="level2" href="#状态机">状态机</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>

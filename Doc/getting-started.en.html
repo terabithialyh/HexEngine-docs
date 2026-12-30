@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../Doc/environment.en.html">Environment</a>
+<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/getting-started.en.html" class="active">Getting started</a>
 <a href="../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../Doc/release.en.html">Build and release</a>
@@ -119,18 +119,18 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="getting-started">Getting started</h1>
 <p><a href="../Doc/getting-started.html">中文</a> | English</p>
-<p>From cloning the repository to a player you can run. Every step says what you should see. The first four steps take about half an hour, most of which is waiting for the first import.</p>
+<p>From opening the project to your first page in about ten minutes, not counting the first import. Every step says what you should see. If something differs, see <a href="#common-errors">Common errors</a>.</p>
 <p>Before you start, install Unity <code>6000.3.31f1</code> and git, see <a href="../Doc/environment.en.html">Environment</a>.</p>
+<p>If you do not have a project yet, <a href="../Doc/new-project.en.html">create one</a> with one command. You can also open the framework repository itself. It contains the reference game, and the steps below work the same.</p>
 <h2 id="1-open-the-project">1. Open the project</h2>
-<p>Clone the repository. You need access to it first:</p>
-<pre><button class="copy">Copy</button><code>git clone &lt;repository-url&gt; HexEngine</code></pre>
-<p>In Unity Hub click "Add" and choose the <code>HexClient</code> folder inside the repository, not the root of the repository. Then open it.</p>
+<p>In Unity Hub click "Add" and choose the <code>HexClient</code> folder inside the project, not the root of the project. Then open it.</p>
 <p>The first time, Unity downloads the packages and imports every asset, which takes a few minutes.</p>
 <p><strong>You should see</strong>: the Editor opens normally, the Console has no red errors, and the menu bar has <code>Hex</code>, <code>HybridCLR</code> and <code>YooAsset</code>.</p>
-<h2 id="2-run-the-reference-game">2. Run the reference game</h2>
-<p>Open the scene <code>Assets/HexApp/Scenes/HexApp.unity</code> and press Play. It is the only entry scene. Do not start from any other scene.</p>
+<h2 id="2-run-it">2. Run it</h2>
+<p>Press Play. Whichever scene is open, the game starts from its only entry scene <code>Assets/HexApp/Scenes/HexApp.unity</code>.</p>
 <p><strong>You should see</strong>:</p>
-<ol><li>The launch screen.</li><li>The privacy policy on the first run. Click the button to accept it.</li><li>The login screen. The start button logs you in as a guest and does not need a server.</li><li>The home screen. Start a round of "Garden Snake". Steer with WASD or the arrow keys and hold Space to boost, or drag the joystick in the bottom left corner with the mouse.</li></ol>
+<ol><li>The launch screen.</li><li>The privacy policy on the first run. Click the button to accept it.</li><li>The login screen. The start button logs you in as a guest and does not need a server.</li><li>The home screen. The first time a guide points at the play button. Click it to enter the gameplay, and the guide does not appear again. It is an empty scene in the starter project, and "Garden Snake" if the reference game is included.</li></ol>
+<p>While you work on the gameplay, turn on the menu item <code>Hex/Play/Go Straight To Battle</code>. The game then logs in and enters the gameplay by itself.</p>
 <p>Click the frame rate in the top left corner to open logs, performance and cheat commands, see <a href="../Doc/modules/debugger.en.html">Debug panel</a>.</p>
 <p>To start over, leave Play mode and delete <code>Save</code> and <code>Settings.json</code> in the <code>Application.persistentDataPath</code> folder.
 On macOS that is <code>~/Library/Application Support/&lt;company name&gt;/&lt;product name&gt;</code>, on Windows <code>%USERPROFILE%\AppData\LocalLow\&lt;company name&gt;\&lt;product name&gt;</code>.</p>
@@ -138,16 +138,22 @@ On macOS that is <code>~/Library/Application Support/&lt;company name&gt;/&lt;pr
 <div class="table"><table><thead><tr><th>Folder</th><th>Contents</th><th>When you change it</th></tr></thead><tbody><tr><td><code>HexClient/Assets/HexApp/Hotfix</code></td><td>Game code: gameplay, pages, procedures. Can be hot-updated</td><td>Every day</td></tr><tr><td><code>HexClient/Assets/ArtRes</code></td><td>Assets that can be loaded: prefabs, scenes, audio, atlases</td><td>Every day</td></tr><tr><td><code>HexClient/Assets/ArtRaw</code></td><td>Source art that is only referenced: single sprites, font files</td><td>When adding images</td></tr><tr><td><code>Config</code></td><td>Config tables and the network protocol</td><td>When changing numbers and texts</td></tr><tr><td><code>HexClient/Assets/HexApp/Settings</code></td><td>Settings for the app, environments, channels and SDKs</td><td>When connecting a server or an SDK</td></tr><tr><td><code>HexClient/Assets/HexApp/Runtime</code></td><td>The entry point, launch and update. Ships with the player and cannot be hot-updated</td><td>Rarely</td></tr><tr><td><code>HexClient/Packages/com.hex.*</code></td><td>The framework</td><td>Never. Replace it as a whole when upgrading</td></tr></tbody></table></div>
 <p>Code depends in one direction only. Lower layers do not know about upper layers:</p>
 <pre><button class="copy">Copy</button><code>HexApp.Hotfix -&gt; HexApp.Runtime -&gt; Hex.Modules.* / Hex.Provider.* -&gt; Hex.Core</code></pre>
-<h2 id="4-write-your-first-code">4. Write your first code</h2>
-<p>Add a service that counts how often the player has opened the game. It uses the three most important conventions of the framework: a service is a plain C# class, its dependencies are passed to the constructor, and it is registered in <code>HotfixEntry</code>.</p>
-<p>Create <code>Assets/HexApp/Hotfix/Welcome/WelcomeService.cs</code>:</p>
+<h2 id="4-make-your-first-page">4. Make your first page</h2>
+<p>Make a "Welcome" popup that shows how often the player has opened it, reached from a button on the home page.</p>
+<p><strong>Create the page</strong>: run the menu item <code>Hex/New Page</code>, enter the name <code>Welcome</code>, choose the template <code>Popup</code>, click "新建" (create) and wait until it has compiled.</p>
+<p><strong>You should see</strong>: the prefab <code>WelcomeUI</code> in <code>ArtRes/Prefabs/Modules</code> and the page class <code>WelcomePage</code> in <code>HexApp/Hotfix/Pages</code>.</p>
+<p><strong>Place the controls</strong>: open <code>WelcomeUI</code>, duplicate <code>Title</code>, rename the copy to <code>@CountText</code>, move it down a little and clear the <code>Key</code> of its <code>Localized Text</code> component. Save and leave the prefab.
+Nodes whose names start with <code>@</code> become properties automatically. Once it has compiled you can write <code>UI.CountText</code> in code.</p>
+<p><strong>Write the rules</strong>: rules go into a service, not into the page. A service is a plain C# class. <code>[Service]</code> registers it, and other services it needs are parameters of the constructor.
+Create <code>Assets/HexApp/Hotfix/Welcome/WelcomeService.cs</code>:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Core;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// Counts how often the player has opened the game.</span>
+    <span class="comment">/// Counts how often the player has been here.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
+    [Service]
     <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> WelcomeService
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> ISettingService _settings;
@@ -166,19 +172,36 @@ On macOS that is <code>~/Library/Application Support/&lt;company name&gt;/&lt;pr
         }
     }
 }</code></pre>
-<p>Open <code>HotfixEntry.cs</code> and register it at the end of <code>Install</code>:</p>
-<pre><button class="copy">Copy</button><code>registry.Add(services =&gt; <span class="keyword">new</span> WelcomeService(services.Get&lt;ISettingService&gt;()));</code></pre>
-<p>Then use it at the end of <code>Start</code>:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">var</span> visits = services.Get&lt;WelcomeService&gt;().CountVisit();
-Log.Info(<span class="string">$"Visit {visits}."</span>, <span class="string">"Welcome"</span>);</code></pre>
-<p><strong>You should see</strong>: <code>[Welcome] Visit 1.</code> in the Console when you run the game, and <code>[Welcome] Visit 2.</code> when you stop and run it again.</p>
-<p><code>ISettingService</code> takes care of saving, when to write the file, and damaged files. Your code only reads and writes values. Every other feature works the same way: ask for an interface in the constructor, then call it.
-For the list of interfaces see <a href="../Doc/modules/overview.en.html">All modules</a>.</p>
-<h2 id="5-change-a-number">5. Change a number</h2>
+<p><code>ISettingService</code> takes care of saving, when to write to disk, and damaged files. For everything else you can use this way see <a href="../Doc/modules/overview.en.html">Modules</a>.</p>
+<p><strong>Show it</strong>: change <code>WelcomePage</code> to this. The <code>WelcomeService</code> is passed in automatically:</p>
+<pre><button class="copy">Copy</button><code>[Page(AssetKeys.Prefabs.WelcomeUI, Layer = PageLayer.Popup)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> WelcomePage : Page&lt;WelcomeUI&gt;
+{
+    <span class="keyword">private</span> <span class="keyword">readonly</span> WelcomeService _welcome;
+
+    <span class="keyword">public</span> WelcomePage(WelcomeService welcome)
+    {
+        _welcome = welcome;
+    }
+
+    <span class="keyword">protected</span> <span class="keyword">override</span> <span class="keyword">async</span> UniTask OnOpenAsync()
+    {
+        UI.CountText.SetText(<span class="string">"welcome.count"</span>, _welcome.CountVisit());
+        UI.CloseButton.onClick.AddListener(Close);
+        <span class="keyword">await</span> UI.Background.CaptureAsync();
+    }
+}</code></pre>
+<p><strong>Open it from the home page</strong>: open the prefab <code>HomeUI</code>, duplicate <code>@SettingsButton</code>, rename the copy to <code>@WelcomeButton</code>, move it to a free spot, then save and leave.
+Once it has compiled, add a line to <code>OnOpenAsync</code> in <code>HomePage</code>:</p>
+<pre><button class="copy">Copy</button><code>UI.WelcomeButton.onClick.AddListener(() =&gt; _ui.OpenAsync&lt;WelcomePage&gt;().Forget());</code></pre>
+<p><strong>You should see</strong>: the home page has one more button. It opens the popup, and the close button closes it. The texts are still <code>welcome.title</code> and <code>welcome.count</code>. The next step fills them in.</p>
+<h2 id="5-fill-in-the-texts">5. Fill in the texts</h2>
 <p>This step needs the <a href="../Doc/environment.en.html#optional">.NET 10 runtime</a>.</p>
-<ol><li>Open <code>Config/Data/Battle.xlsx</code> in Excel, Numbers or WPS, set <code>duration</code> (the seconds of a round) to <code>10</code>, save and close the file.</li><li>In the Editor open the menu item <code>Hex/Config Tables</code> and click <code>导表</code> (Export).</li><li>Run the game and play a round.</li></ol>
-<p><strong>You should see</strong>: the value in the window is 10 and a round lasts only 10 seconds. Enter <code>0</code> and export again: it reports a value out of range and exports nothing, and the previous data stays as it was.</p>
-<p>For the format and the validation rules see <a href="../Doc/modules/config.en.html">Config tables</a>. Change the number back when you are done.</p>
+<ol><li><p>Open <code>Config/Data/Text/Common.xlsx</code> in Excel, Numbers or WPS, add two rows at the end, save and close it:</p>
+<div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>welcome.title</td><td>欢迎</td><td>Welcome</td></tr><tr><td>welcome.count</td><td>第 {0} 次来</td><td>Visit {0}</td></tr></tbody></table></div></li></ol>
+<ol><li>In the Editor open the menu item <code>Hex/Config Tables</code> and click "导表" (export).</li><li>Run the menu item <code>Hex/Update Fonts</code> to add the new characters to the fonts. Without this they appear as boxes.</li></ol>
+<p><strong>You should see</strong>: the title of the popup is "欢迎", below it "第 2 次来", one more each time you open it. After switching to English on the login screen it becomes <code>Visit 3</code>.</p>
+<p>Numbers are changed the same way. The tables are in <code>Config/Data</code>. If a value is wrong, the cell is reported and nothing is exported. For the syntax and the checks see <a href="../Doc/modules/config.en.html">Config tables</a>.</p>
 <h2 id="6-run-the-tests">6. Run the tests</h2>
 <p>Open <code>Window/General/Test Runner</code> and click <code>Run All</code> on the EditMode tab.</p>
 <p><strong>You should see</strong>: everything is green after a minute or two. Run them after every code change. When you change launch, scenes or asset loading, run the PlayMode tab as well.</p>
@@ -189,13 +212,13 @@ For the list of interfaces see <a href="../Doc/modules/overview.en.html">All mod
 <p><strong>You should see</strong>: after ten minutes or more it reports success. The player is in <code>HexClient/Builds/macOSTest/{version}.{build number}</code>. Double-click it to run it.</p>
 <p>Profiles whose name ends in <code>Test</code> keep the logs and the debug panel and are for testing. The others are for the stores.</p>
 <h2 id="editor-menu">Editor menu</h2>
-<div class="table"><table><thead><tr><th>Menu item</th><th>Purpose</th><th>When to use it</th></tr></thead><tbody><tr><td><code>Hex/Config Tables</code></td><td>View and export config tables</td><td>After changing a table</td></tr><tr><td><code>Hex/Generate Asset Keys</code></td><td>Generate the constants for asset addresses</td><td>After adding, moving or deleting assets in <code>ArtRes</code></td></tr><tr><td><code>Hex/Generate UI Code</code></td><td>Generate the code for the controls of a page</td><td>After changing a UI prefab</td></tr><tr><td><code>Hex/Update Fonts</code></td><td>Add the characters in use to the fonts</td><td>After changing localized texts</td></tr><tr><td><code>Hex/Generate Game Events</code></td><td>Generate the methods for analytics events</td><td>After changing the event table</td></tr><tr><td><code>Hex/Collect Shader Variants</code></td><td>Collect the shaders to warm up</td><td>Before a release, when the visuals changed noticeably</td></tr><tr><td><code>Hex/Asset Usage</code></td><td>Show assets that were not released</td><td>When looking for asset leaks</td></tr><tr><td><code>Hex/Red Dots</code>, <code>Hex/Missing Texts</code></td><td>Show the red dots of the running game and missing texts</td><td>When a page looks wrong</td></tr><tr><td><code>Hex/Player Builder</code>, <code>Hex/Bundle Builder</code></td><td>Build players and asset bundles</td><td>When building</td></tr><tr><td><code>Hex/Release</code></td><td>Create keys and release files</td><td>When publishing a hot update</td></tr><tr><td><code>Hex/Generate API List</code></td><td>Update the list of public APIs</td><td>After changing a public API of the framework</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Menu item</th><th>Purpose</th><th>When to use it</th></tr></thead><tbody><tr><td><code>Hex/Config Tables</code></td><td>View and export config tables</td><td>After changing a table</td></tr><tr><td><code>Hex/New Page</code></td><td>Create the prefab and the code of a page</td><td>To add a new page</td></tr><tr><td><code>Hex/Play/Always Start From HexApp Scene</code></td><td>Start from the entry scene whichever scene is open. On by default</td><td>Turn it off to run only the current scene</td></tr><tr><td><code>Hex/Play/Go Straight To Battle</code></td><td>Log in and enter the battle automatically after pressing Play</td><td>While you work on the gameplay</td></tr><tr><td><code>Hex/Generate Asset Keys</code></td><td>Generate the constants for asset addresses</td><td>Normally updated automatically. Run it when they differ after a merge</td></tr><tr><td><code>Hex/Generate UI Code</code></td><td>Generate the code for the controls of a page</td><td>Normally updated automatically. Run it when they differ after a merge</td></tr><tr><td><code>Hex/Update Fonts</code></td><td>Add the characters in use to the fonts</td><td>After changing localized texts</td></tr><tr><td><code>Hex/Generate Game Events</code></td><td>Generate the methods for analytics events</td><td>After changing the event table</td></tr><tr><td><code>Hex/Collect Shader Variants</code></td><td>Collect the shaders to warm up</td><td>Before a release, when the visuals changed noticeably</td></tr><tr><td><code>Hex/Asset Usage</code></td><td>Show assets that were not released</td><td>When looking for asset leaks</td></tr><tr><td><code>Hex/Red Dots</code>, <code>Hex/Missing Texts</code></td><td>Show the red dots of the running game and missing texts</td><td>When a page looks wrong</td></tr><tr><td><code>Hex/Player Builder</code>, <code>Hex/Bundle Builder</code></td><td>Build players and asset bundles</td><td>When building</td></tr><tr><td><code>Hex/Release</code></td><td>Create keys and release files</td><td>When publishing a hot update</td></tr><tr><td><code>Hex/Generate API List</code></td><td>Update the list of public APIs</td><td>After changing a public API of the framework</td></tr></tbody></table></div>
 <h2 id="next">Next</h2>
 <div class="table"><table><thead><tr><th>What you want to do</th><th>Where to look</th></tr></thead><tbody><tr><td>Follow a complete feature with tables, UI, saves and tests</td><td><a href="../Doc/first-feature.en.html">Add a feature with UI</a></td></tr><tr><td>Create your own project</td><td><a href="../Doc/new-project.en.html">Create a new project</a></td></tr><tr><td>Look up how to use a module</td><td><a href="../Doc/modules/overview.en.html">All modules</a></td></tr><tr><td>See how a finished game is written</td><td><a href="../Doc/reference-game.en.html">Reference game</a></td></tr></tbody></table></div>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td>There is no <code>Hex</code> menu</td><td>There are compile errors. Fix the first red error in the Console</td></tr><tr><td>Only an empty scene appears when running</td><td>The open scene is not <code>HexApp.unity</code></td></tr><tr><td><code>Service 'WelcomeService' is not registered.</code></td><td>Step 4 did not register it in <code>Install</code>, or registered it in <code>Start</code></td></tr><tr><td>You changed a table but the game did not change</td><td>The table was not exported. Close Excel before exporting, otherwise the file may be locked</td></tr><tr><td>The build says the platform module is missing</td><td>Add the module for <code>6000.3.31f1</code> in Unity Hub and restart the Editor</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td>There is no <code>Hex</code> menu</td><td>There are compile errors. Fix the first red error in the Console</td></tr><tr><td>Only an empty scene appears when running</td><td>The open scene is not <code>HexApp.unity</code>, and the menu item <code>Hex/Play/Always Start From HexApp Scene</code> is turned off</td></tr><tr><td><code>Service 'WelcomeService' is not registered.</code></td><td>The class in step 4 has no <code>[Service]</code></td></tr><tr><td>You changed a table but the game did not change</td><td>The table was not exported. Close Excel before exporting, otherwise the file may be locked</td></tr><tr><td>The build says the platform module is missing</td><td>Add the module for <code>6000.3.31f1</code> in Unity Hub and restart the Editor</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#1-open-the-project">1. Open the project</a><a class="level2" href="#2-run-the-reference-game">2. Run the reference game</a><a class="level2" href="#3-know-the-folders">3. Know the folders</a><a class="level2" href="#4-write-your-first-code">4. Write your first code</a><a class="level2" href="#5-change-a-number">5. Change a number</a><a class="level2" href="#6-run-the-tests">6. Run the tests</a><a class="level2" href="#7-build-a-player">7. Build a player</a><a class="level2" href="#editor-menu">Editor menu</a><a class="level2" href="#next">Next</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#1-open-the-project">1. Open the project</a><a class="level2" href="#2-run-it">2. Run it</a><a class="level2" href="#3-know-the-folders">3. Know the folders</a><a class="level2" href="#4-make-your-first-page">4. Make your first page</a><a class="level2" href="#5-fill-in-the-texts">5. Fill in the texts</a><a class="level2" href="#6-run-the-tests">6. Run the tests</a><a class="level2" href="#7-build-a-player">7. Build a player</a><a class="level2" href="#editor-menu">Editor menu</a><a class="level2" href="#next">Next</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../search.en.js"></script>
 <script>
 const root = "../";

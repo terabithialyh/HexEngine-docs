@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,12 +121,12 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/guide.en.html">English</a></p>
 <p>一步一步带着玩家点击界面，内容由配表决定。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。业务从构造函数拿 <code>IGuideService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IGuideService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> GuideInstaller())</code></pre>
-<p>启动时设置一次内容从哪里来，参考游戏写在 <code>HotfixEntry.Start</code> 里：</p>
-<pre><button class="copy">复制</button><code>guides.SetSource(<span class="keyword">new</span> ConfigGuideSource(configs, localization, players));</code></pre>
+<p>启动时设置一次内容从哪里来，起步项目写在 <code>HotfixEntry.Start</code> 里：</p>
+<pre><button class="copy">复制</button><code>services.Get&lt;IGuideService&gt;().SetSource(services.Get&lt;ConfigGuideSource&gt;());</code></pre>
 <h2 id="设置步骤">设置步骤</h2>
-<p>参考游戏的内容写在 <code>Config/Data/Guide.xlsx</code>，进度存在玩家数据里：</p>
+<p>起步项目的内容写在 <code>Config/Data/Guide</code>，进度存在玩家数据里：</p>
 <div class="table"><table><thead><tr><th>列</th><th>填什么</th></tr></thead><tbody><tr><td><code>guide</code></td><td>引导的名字，多步写成多行，按 <code>id</code> 从小到大进行</td></tr><tr><td><code>target</code></td><td>点击哪里，和界面上 <code>GuideTarget</code> 组件填的名字一样</td></tr><tr><td><code>text</code></td><td>提示文字的键</td></tr><tr><td><code>isForced</code></td><td>是否挡住其他地方，只能点目标</td></tr></tbody></table></div>
 <p>在需要点击的节点上加 <code>GuideTarget</code> 组件，然后开始：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> guides.RunAsync(<span class="string">"first_battle"</span>);</code></pre>

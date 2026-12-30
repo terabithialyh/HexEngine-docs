@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,27 +121,29 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/debugger.html">中文</a> | English</p>
 <p>View logs and performance and run cheat commands on a phone. Only included in test players.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The reference game already does. Put it first so that you also see the logs of other modules starting:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does. Put it first so that you also see the logs of other modules starting:</p>
 <pre><button class="copy">Copy</button><code>#<span class="keyword">if</span> HEX_DEBUG
 .Use(<span class="keyword">new</span> Hex.Modules.Debugger.DebuggerInstaller(settings.IsDebugPanelVisible))
 #endif</code></pre>
 <h2 id="using-the-panel">Using the panel</h2>
 <p>When <code>HEX_DEBUG</code> is defined, the frame rate appears in the top left corner of the screen. Tap it to open the panel, or drag it when it covers something. It turns red after an error was logged.
 The panel has two pages of its own. The log page filters by level and shows the full text and call stack of an entry when you tap it. The performance page shows the frame rate, memory and device information.</p>
-<p>To add your own page, write a class and mark methods or properties with <code>[DebugItem]</code>:</p>
+<p>To add your own page, write a class that adds itself to the panel in its constructor, and mark methods or properties with <code>[DebugItem]</code>:</p>
 <pre><button class="copy">Copy</button><code>#<span class="keyword">if</span> HEX_DEBUG
+[Service]
 <span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> BattleCommands
 {
+    <span class="keyword">public</span> BattleCommands(IDebugService debug)
+    {
+        debug.AddPage(<span class="string">"Battle"</span>, <span class="keyword">this</span>);
+    }
+
     [DebugItem(<span class="string">"Game speed"</span>, Min = 0.1f, Max = 3f)]
     <span class="keyword">private</span> <span class="keyword">float</span> Speed { <span class="keyword">get</span> =&gt; Time.timeScale; <span class="keyword">set</span> =&gt; Time.timeScale = value; }
 
     [DebugItem(<span class="string">"Give item"</span>)]
     <span class="keyword">private</span> <span class="keyword">void</span> GiveItem(<span class="keyword">int</span> id = 1001, <span class="keyword">int</span> count = 1) { }
 }
-#endif</code></pre>
-<p>Then add it to the panel:</p>
-<pre><button class="copy">Copy</button><code>#<span class="keyword">if</span> HEX_DEBUG
-services.Get&lt;IDebugService&gt;().AddPage(<span class="string">"Battle"</span>, <span class="keyword">new</span> BattleCommands());
 #endif</code></pre>
 <ul><li>A method becomes a button. Its parameters can be edited in the panel, and the defaults are the ones in the code. Methods that return <code>UniTask</code> work too.</li><li>A property becomes a value you can change: numbers and texts are input fields, with a slider when <code>Min</code> and <code>Max</code> are set; tapping a <code>bool</code> or an enum switches to the next value.
 A property without <code>set</code> is only displayed and refreshes automatically.</li><li>When something fails, an error is logged and the game continues.</li><li>It works the same in hot-update code, see <code>Assets/HexApp/Hotfix/Debugging/GmCommands.cs</code>. Pages for the state of other modules are also written in the app;
@@ -150,6 +152,7 @@ modules do not reference the debug panel themselves.</li><li>Without <code>HEX_D
 <p>A cheat page for the game: change player data, adjust the speed, watch the state. The whole file is inside <code>#if HEX_DEBUG</code>:</p>
 <pre><button class="copy">Copy</button><code>#<span class="keyword">if</span> HEX_DEBUG
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
+<span class="keyword">using</span> Hex.Core;
 <span class="keyword">using</span> Hex.Modules.Debugger;
 <span class="keyword">using</span> Hex.Modules.Save;
 <span class="keyword">using</span> UnityEngine;
@@ -159,13 +162,15 @@ modules do not reference the debug panel themselves.</li><li>Without <code>HEX_D
     <span class="comment">/// &lt;summary&gt;</span>
     <span class="comment">/// The gameplay page of the debug panel.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
+    [Service]
     <span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> CheatCommands
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
 
-        <span class="keyword">public</span> CheatCommands(IPlayerDataService players)
+        <span class="keyword">public</span> CheatCommands(IDebugService debug, IPlayerDataService players)
         {
             _players = players;
+            debug.AddPage(<span class="string">"Cheats"</span>, <span class="keyword">this</span>);
         }
 
         <span class="comment">// A read-only property refreshes automatically.</span>
@@ -194,10 +199,6 @@ modules do not reference the debug panel themselves.</li><li>Without <code>HEX_D
         }
     }
 }
-#endif</code></pre>
-<p>Add it to the panel in <code>HotfixEntry.Start</code>:</p>
-<pre><button class="copy">Copy</button><code>#<span class="keyword">if</span> HEX_DEBUG
-services.Get&lt;IDebugService&gt;().AddPage(<span class="string">"Cheats"</span>, <span class="keyword">new</span> CheatCommands(services.Get&lt;IPlayerDataService&gt;()));
 #endif</code></pre>
 <h2 id="common-errors">Common errors</h2>
 <div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>'X' has nothing to show.</code></td><td>The class has no method or property marked with <code>[DebugItem]</code></td></tr><tr><td><code>Parameter 'x' of 'X.Y' is a ...</code></td><td>Parameters can only be integers, decimals, <code>bool</code>, texts and enums</td></tr><tr><td><code>Hex.Modules.Debugger</code> is not found when building a store player</td><td>Code that uses the debug panel is not inside <code>#if HEX_DEBUG</code></td></tr></tbody></table></div>

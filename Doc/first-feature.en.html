@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../Doc/environment.en.html">Environment</a>
+<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/getting-started.en.html">Getting started</a>
 <a href="../Doc/first-feature.en.html" class="active">Add a feature with UI</a>
-<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../Doc/release.en.html">Build and release</a>
@@ -119,9 +119,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="add-a-feature-with-ui">Add a feature with UI</h1>
 <p><a href="../Doc/first-feature.html">中文</a> | English</p>
-<p>This page adds "News" to the reference game: designers write the content in a table, the home page has an entry with a red dot, and opening the page marks everything as read.
+<p>This page continues from <a href="../Doc/getting-started.en.html">Getting started</a> and adds "News" to the game: designers write the content in a table, the home page has an entry with a red dot, and opening the page marks everything as read.
 Along the way you use config tables, player data, UI, red dots and tests. Every other feature follows the same steps. The first time takes about two to three hours.</p>
-<p>First open and run the project once with <a href="../Doc/getting-started.en.html">Getting started</a> and check that you reach the home page. Changing tables needs the <a href="../Doc/environment.en.html#optional">.NET 10 runtime</a>.</p>
+<p>First finish <a href="../Doc/getting-started.en.html">Getting started</a>, so that you know how to create a page, place controls and write a service. Changing tables needs the <a href="../Doc/environment.en.html#optional">.NET 10 runtime</a>.</p>
 <p>All game code is in <code>Assets/HexApp/Hotfix</code>. A feature has three parts, and dependencies go in one direction only:</p>
 <pre><button class="copy">Copy</button><code>NoticePage (page)       -&gt;  NoticeService (service)  -&gt;  config table, player data
 display and clicks          rules and calculations       data</code></pre>
@@ -137,8 +137,8 @@ display and clicks          rules and calculations       data</code></pre>
 &lt;/module&gt;</code></pre>
 <p>Create the table <code>Config/Data/Notice.xlsx</code>:</p>
 <div class="table"><table><thead><tr><th><code>##var</code></th><th>id</th><th>text</th></tr></thead><tbody><tr><td><code>##</code></td><td>Id</td><td>Key of the content</td></tr><tr><td></td><td>1</td><td>notice.welcome</td></tr><tr><td></td><td>2</td><td>notice.update</td></tr></tbody></table></div>
-<p>Add the texts to <code>Config/Data/Text.xlsx</code>:</p>
-<div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>notice.title</td><td>公告</td><td>News</td></tr><tr><td>notice.welcome</td><td>欢迎来到游戏</td><td>Welcome to the game</td></tr><tr><td>notice.update</td><td>新增升级和签到</td><td>Upgrades and daily rewards</td></tr></tbody></table></div>
+<p>Add the texts to <code>Config/Data/Text/Common.xlsx</code>:</p>
+<div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>notice.title</td><td>公告</td><td>News</td></tr><tr><td>notice.welcome</td><td>欢迎来到游戏</td><td>Welcome to the game</td></tr><tr><td>notice.update</td><td>这里会显示最新的消息</td><td>The latest news appears here</td></tr></tbody></table></div>
 <p>Open the menu item <code>Hex/Config Tables</code> and click <code>导表</code> (Export). A mistake is reported with its cell. On success <code>NoticeTable</code> and <code>NoticeRow</code> are generated.
 Then run the menu item <code>Hex/Update Fonts</code> to add the new characters to the font. Otherwise they appear as boxes.</p>
 <h2 id="2-write-the-rules">2. Write the rules</h2>
@@ -168,6 +168,7 @@ Then run the menu item <code>Hex/Update Fonts</code> to add the new characters t
     <span class="comment">/// &lt;summary&gt;</span>
     <span class="comment">/// News: which entries exist and how many are unread.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
+    [Service]
     <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticeService
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> IConfigService _configs;
@@ -191,14 +192,15 @@ Then run the menu item <code>Hex/Update Fonts</code> to add the new characters t
 }</code></pre>
 <p>Always change player data with <code>Change</code>. It saves the data and notifies the pages that show it.</p>
 <h2 id="3-make-the-ui">3. Make the UI</h2>
-<p>The records page is also a list, so copying it is the fastest way:</p>
-<ol><li>In <code>Assets/ArtRes/Prefabs/Modules</code> copy the folder <code>RecordsUI</code> and name it <code>NoticeUI</code>.
-Rename the two prefabs in it to <code>NoticeUI</code> and <code>NoticeItemUI</code>.</li><li>Open <code>NoticeItemUI</code>. Delete the <code>Record Item UI</code> component on the root and <code>@ScoreText</code>, rename <code>@IndexText</code> to <code>@ContentText</code> and set its width to 760.</li><li>Open <code>NoticeUI</code>. Delete the <code>Records UI</code> component on the root and <code>@EmptyText</code>. Enter <code>notice.title</code> in the <code>Localized Text</code> of <code>Title</code>.
-Rename <code>@RecordList</code> to <code>@NoticeList</code> and set its <code>Item Template</code> to <code>NoticeItemUI</code>.</li><li>Open <code>HomeUI</code>, copy <code>@UpgradeButton</code> and name it <code>@NoticeButton</code>. The <code>Menu</code> at the bottom is full, so drag it under <code>SafeArea</code> and place it on the left of the screen. Enter <code>notice.title</code> in its text
-and set the <code>Path</code> of the <code>Red Dot</code> component on the button to <code>home/notice</code>.</li><li>Run the menu items <code>Hex/Generate Asset Keys</code> and <code>Hex/Generate UI Code</code>.</li></ol>
+<ol><li>Run the menu item <code>Hex/New Page</code> with the name <code>Notice</code> and the template <code>Popup</code>.</li><li>Make one item of the list. Open <code>NoticeUI</code> and create an empty node <code>NoticeItemUI</code> under <code>Panel</code> with the size 840 × 72.
+Copy <code>Title</code> under it, rename the copy to <code>@ContentText</code>, stretch it over its parent, set the font size to 40 and clear the <code>Key</code> of its <code>Localized Text</code>.
+Then drag <code>NoticeItemUI</code> into the folder <code>ArtRes/Prefabs/Modules/NoticeUI</code> in the Project window to make a prefab, and delete it from the page.</li><li>Make the list. Right-click <code>Panel</code>, choose <code>UI (Canvas)/Scroll View</code>, rename it to <code>@NoticeList</code> and place it between the title and the button.
+Delete the two <code>Scrollbar</code> nodes inside and turn off <code>Horizontal</code> on the <code>Scroll Rect</code>.
+Add the component <code>Virtual List</code>, set <code>Item Template</code> to the <code>NoticeItemUI</code> you just made and <code>Spacing</code> to 12.</li><li>Make the entry. Open <code>HomeUI</code>, copy <code>@SettingsButton</code>, rename the copy to <code>@NoticeButton</code> and move it to a free spot.
+Copy <code>Dot</code> from <code>@PlayButton</code> under it. Add the component <code>Red Dot</code> to the button, enter <code>home/notice</code> as the <code>Path</code> and set <code>Dot</code> to the node you just copied.</li><li>Save and leave the prefabs. The code for the controls is generated automatically.</li></ol>
 <p>Nodes whose name starts with <code>@</code> become properties. <code>@NoticeList</code>, for example, is <code>UI.NoticeList</code>.</p>
 <h2 id="4-write-the-page">4. Write the page</h2>
-<p>Create <code>Pages/NoticePage.cs</code>:</p>
+<p>Change <code>Pages/NoticePage.cs</code> to:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Modules.UI;
 
@@ -229,12 +231,8 @@ and set the <code>Path</code> of the <code>Red Dot</code> component on the butto
     }
 }</code></pre>
 <h2 id="5-connect-everything">5. Connect everything</h2>
-<p>Register the service and the page in <code>HotfixEntry.cs</code>. Add to <code>Install</code>:</p>
-<pre><button class="copy">Copy</button><code>registry.Add(services =&gt; <span class="keyword">new</span> NoticeService(
-    services.Get&lt;IConfigService&gt;(), services.Get&lt;IPlayerDataService&gt;()));</code></pre>
-<p>Add to <code>AddPages</code>:</p>
-<pre><button class="copy">Copy</button><code>ui.Add(() =&gt; <span class="keyword">new</span> NoticePage(services.Get&lt;NoticeService&gt;()));</code></pre>
-<p>Let the constructor of <code>HomePage</code> take a <code>NoticeService</code> as well and store it in <code>_notices</code>, and pass it where <code>AddPages</code> creates the page. Then add to <code>OnOpenAsync</code>:</p>
+<p>The service and the page are <a href="../Doc/modules/host.en.html#automatic-registration">registered automatically</a>. You only have to open the page from the home page.</p>
+<p>Add two parameters to the constructor of <code>HomePage</code>: a <code>NoticeService</code> stored in <code>_notices</code> and an <code>IRedDotService</code> stored in <code>_redDots</code>. Skip the ones that are already there. Then add to <code>OnOpenAsync</code>:</p>
 <pre><button class="copy">Copy</button><code>UI.NoticeButton.onClick.AddListener(() =&gt; OpenPage(<span class="string">"notice"</span>));
 ShowNotices(_players.Get&lt;NoticeProgress&gt;());
 DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></pre>
@@ -243,7 +241,7 @@ DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></p
 {
     _redDots.SetCount(<span class="string">"home/notice"</span>, _notices.UnreadCount);
 }</code></pre>
-<p>Finally add a case to <code>OpenPage</code>. Push messages and links open pages through it too, so <code>hexengine://notice</code> works right away:</p>
+<p>Finally add a case to <code>OpenPage</code>. Push messages and links open pages through it too, so a push message with <code>notice</code> opens the news directly:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">case</span> <span class="string">"notice"</span>:
     _ui.OpenAsync&lt;NoticePage&gt;().Forget();
     <span class="keyword">break</span>;</code></pre>

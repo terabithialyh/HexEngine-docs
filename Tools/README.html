@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../Doc/environment.html">运行环境</a>
+<a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
 <a href="../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
 <a href="../Doc/release.html">构建与发布</a>
@@ -141,8 +141,15 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>需要先安装官方的 <code>protoc</code>。macOS 执行 <code>brew install protobuf</code>，Windows 从
 <a href="https://github.com/protocolbuffers/protobuf/releases">官方 Release</a> 下载。装在别的位置时，把环境变量 <code>PROTOC</code> 设置成它的路径。工程使用的 <code>Google.Protobuf.dll</code> 是 3.31.1，<code>protoc</code> 不要比 31.1 新，否则生成的代码可能不能编译。</p>
 <div class="table"><table><thead><tr><th>位置</th><th>内容</th></tr></thead><tbody><tr><td><code>Config/Proto/options.proto</code></td><td>消息编号的选项，不用改</td></tr><tr><td><code>Config/Proto/*.proto</code></td><td>游戏的协议</td></tr><tr><td><code>HexClient/Assets/HexApp/Hotfix/Proto</code></td><td>生成的代码，要入库，不要在里面手写代码</td></tr></tbody></table></div>
+<h2 id="自动登记的生成器">自动登记的生成器</h2>
+<p><code>Generators</code> 是编译时登记服务、页面和流程的源生成器，编译好的 DLL 在 <code>com.hex.core/Runtime/Analyzers</code> 里，平时不用管它。改了它的代码以后，在仓库根目录重新编译，需要 .NET SDK 8 或更新的版本：</p>
+<pre><button class="copy">复制</button><code>Tools/Generators/build.sh</code></pre>
+<p>加上 <code>--check</code> 只检查 DLL 是不是用现在的代码编译的。用法见<a href="../Doc/modules/host.html#自动登记">自动登记</a>。</p>
 <h2 id="创建新项目">创建新项目</h2>
 <p><code>Tools/Template/create.py</code> 从框架创建一个新项目，用法见<a href="../Doc/new-project.html">创建新项目</a>。</p>
+<p>默认得到起步项目：去掉各处名叫 <code>Sample</code> 的参考游戏，再用 <code>Tools/Template/Starter</code> 里的文件覆盖同名文件，见<a href="../Doc/new-project.html">创建新项目</a>。主界面、玩法入口或公用的配表改了以后，这里对应的文件也要改，然后检查创建出来的工程，配表数据用 <code>--update</code> 更新：</p>
+<pre><button class="copy">复制</button><code>python3 Tools/Template/check.py</code></pre>
+<p>加上 <code>--unity</code> 再跑新项目自己的 EditMode 和 PlayMode 测试。</p>
 <h2 id="文档网页">文档网页</h2>
 <p>把 <code>Doc</code> 和各个说明文件生成可以搜索的网页，不需要安装别的工具：</p>
 <pre><button class="copy">复制</button><code>python3 Tools/Docs/build.py</code></pre>
@@ -156,7 +163,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <pre><button class="copy">复制</button><code>Tools/Docs/publish.sh</code></pre>
 <ul><li>默认推送到源码仓库同名加 <code>-docs</code> 的仓库，换别的仓库用环境变量 <code>HEX_DOCS_REPOSITORY</code>。第一次使用前先建好这个仓库，在它的 Settings → Pages 里选择从 <code>main</code> 分支发布。</li><li>公开版不含内部文档：开发计划、架构规划、安全检查和真机验收清单。名单是 <code>Tools/Docs/build.py</code> 里的 <code>INTERNAL</code>，指向它们的链接会自动去掉。</li><li>需要登录 GitHub CLI（<code>gh auth login</code>）。文档改完不会自动发布，要更新网站时运行一次。</li></ul>
 </article></main>
-<aside><a class="level2" href="#导表">导表</a><a class="level3" href="#升级-luban">升级 Luban</a><a class="level2" href="#生成协议代码">生成协议代码</a><a class="level2" href="#创建新项目">创建新项目</a><a class="level2" href="#文档网页">文档网页</a><a class="level3" href="#中文和英文">中文和英文</a><a class="level3" href="#公开发布">公开发布</a></aside>
+<aside><a class="level2" href="#导表">导表</a><a class="level3" href="#升级-luban">升级 Luban</a><a class="level2" href="#生成协议代码">生成协议代码</a><a class="level2" href="#自动登记的生成器">自动登记的生成器</a><a class="level2" href="#创建新项目">创建新项目</a><a class="level2" href="#文档网页">文档网页</a><a class="level3" href="#中文和英文">中文和英文</a><a class="level3" href="#公开发布">公开发布</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

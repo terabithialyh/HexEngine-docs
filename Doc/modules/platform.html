@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/platform.en.html">English</a></p>
 <p>网络状态、磁盘、分享、震动、打开网址和本地通知。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。业务从构造函数拿 <code>IPlatformService</code> 和 <code>INotificationService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IPlatformService</code> 和 <code>INotificationService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> PlatformInstaller(<span class="keyword">new</span> PlatformOptions
 {
     TargetFrameRate = 60,
@@ -135,7 +135,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
     QuietStartHour = 22,
     QuietEndHour = 8,
 }))</code></pre>
-<p>参考游戏的这些值写在 <code>AppSettings</code> 里。</p>
+<p>起步项目的这些值写在 <code>AppSettings</code> 里。</p>
 <h2 id="平台能力的用法">平台能力的用法</h2>
 <p>业务从构造函数拿 <code>IPlatformService</code>，不需要自己判断平台：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">if</span> (platform.Network == NetworkType.Mobile)

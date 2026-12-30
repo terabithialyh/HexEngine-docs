@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../Doc/environment.html">运行环境</a>
+<a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
 <a href="../Doc/first-feature.html" class="active">加一个带界面的功能</a>
-<a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
 <a href="../Doc/release.html">构建与发布</a>
@@ -119,8 +119,8 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="加一个带界面的功能">加一个带界面的功能</h1>
 <p>中文 | <a href="../Doc/first-feature.en.html">English</a></p>
-<p>跟着这一页给参考游戏加一个“公告”：内容由策划填表，主界面有入口和红点，打开后全部标记为已读。做完就用过了配表、玩家数据、界面、红点和测试，其他功能都是同样的步骤。第一次做大约需要两三个小时。</p>
-<p>开始前先跟着<a href="../Doc/getting-started.html">快速开始</a>打开工程运行一次，确认能进入主界面。改表需要安装 <a href="../Doc/environment.html#按需安装">.NET 10 运行时</a>。</p>
+<p>这一页是<a href="../Doc/getting-started.html">快速开始</a>的进阶，给游戏加一个“公告”：内容由策划填表，主界面有入口和红点，打开后全部标记为已读。做完就用过了配表、玩家数据、界面、红点和测试，其他功能都是同样的步骤。第一次做大约需要两三个小时。</p>
+<p>开始前先做完<a href="../Doc/getting-started.html">快速开始</a>，知道怎么新建界面、摆控件和写服务。改表需要安装 <a href="../Doc/environment.html#按需安装">.NET 10 运行时</a>。</p>
 <p>业务代码都在 <code>Assets/HexApp/Hotfix</code>。每个功能由三部分组成，依赖只朝一个方向：</p>
 <pre><button class="copy">复制</button><code>页面 NoticePage  -&gt;  服务 NoticeService  -&gt;  配表、玩家数据
 显示和点击           规则和计算               数据</code></pre>
@@ -136,8 +136,8 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 &lt;/module&gt;</code></pre>
 <p>新建表格 <code>Config/Data/Notice.xlsx</code>：</p>
 <div class="table"><table><thead><tr><th><code>##var</code></th><th>id</th><th>text</th></tr></thead><tbody><tr><td><code>##</code></td><td>编号</td><td>内容的键</td></tr><tr><td></td><td>1</td><td>notice.welcome</td></tr><tr><td></td><td>2</td><td>notice.update</td></tr></tbody></table></div>
-<p>在 <code>Config/Data/Text.xlsx</code> 里加上用到的文字：</p>
-<div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>notice.title</td><td>公告</td><td>News</td></tr><tr><td>notice.welcome</td><td>欢迎来到游戏</td><td>Welcome to the game</td></tr><tr><td>notice.update</td><td>新增升级和签到</td><td>Upgrades and daily rewards</td></tr></tbody></table></div>
+<p>在 <code>Config/Data/Text/Common.xlsx</code> 里加上用到的文字：</p>
+<div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>notice.title</td><td>公告</td><td>News</td></tr><tr><td>notice.welcome</td><td>欢迎来到游戏</td><td>Welcome to the game</td></tr><tr><td>notice.update</td><td>这里会显示最新的消息</td><td>The latest news appears here</td></tr></tbody></table></div>
 <p>在菜单 <code>Hex/Config Tables</code> 打开的窗口里点“导表”。填错时会指出是哪一格，成功后生成 <code>NoticeTable</code> 和 <code>NoticeRow</code>。再执行菜单 <code>Hex/Update Fonts</code>，把新用到的字加进字体，否则会显示成方块。</p>
 <h2 id="2-写规则">2. 写规则</h2>
 <p>玩家看到了第几条，要跟着账号保存。新建 <code>Notice/NoticeProgress.cs</code>：</p>
@@ -166,6 +166,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
     <span class="comment">/// &lt;summary&gt;</span>
     <span class="comment">/// 公告：有哪些，还有几条没看。</span>
     <span class="comment">/// &lt;/summary&gt;</span>
+    [Service]
     <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticeService
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> IConfigService _configs;
@@ -189,12 +190,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 }</code></pre>
 <p>修改玩家数据一定要用 <code>Change</code>，它负责保存，并通知正在显示这份数据的界面。</p>
 <h2 id="3-做界面">3. 做界面</h2>
-<p>战绩页也是一个列表，复制它来改最快：</p>
-<ol><li>在 <code>Assets/ArtRes/Prefabs/Modules</code> 里复制 <code>RecordsUI</code> 目录，改名为 <code>NoticeUI</code>。里面的两个预制体改名为 <code>NoticeUI</code> 和 <code>NoticeItemUI</code>。</li><li>打开 <code>NoticeItemUI</code>，删掉根节点上的 <code>Record Item UI</code> 组件和 <code>@ScoreText</code>，把 <code>@IndexText</code> 改名为 <code>@ContentText</code>，宽度改成 760。</li><li>打开 <code>NoticeUI</code>，删掉根节点上的 <code>Records UI</code> 组件和 <code>@EmptyText</code>。<code>Title</code> 的 <code>Localized Text</code> 填 <code>notice.title</code>。
-<code>@RecordList</code> 改名为 <code>@NoticeList</code>，它的 <code>Item Template</code> 换成 <code>NoticeItemUI</code>。</li><li>打开 <code>HomeUI</code>，复制 <code>@UpgradeButton</code>，改名为 <code>@NoticeButton</code>。底部的 <code>Menu</code> 已经排满，把它拖到 <code>SafeArea</code> 下，放在画面左侧。里面的文字填 <code>notice.title</code>，按钮上 <code>Red Dot</code> 组件的 <code>Path</code> 改成 <code>home/notice</code>。</li><li>依次执行菜单 <code>Hex/Generate Asset Keys</code> 和 <code>Hex/Generate UI Code</code>。</li></ol>
+<ol><li>执行菜单 <code>Hex/New Page</code>，名字填 <code>Notice</code>，模板选 <code>Popup</code>。</li><li>做列表里的一项。打开 <code>NoticeUI</code>，在 <code>Panel</code> 下新建空节点 <code>NoticeItemUI</code>，大小设成 840 × 72。把 <code>Title</code> 复制到它下面，改名为 <code>@ContentText</code>，铺满父节点，字号改成 40，把 <code>Localized Text</code> 的 <code>Key</code> 清空。再把 <code>NoticeItemUI</code> 拖到 Project 窗口的 <code>ArtRes/Prefabs/Modules/NoticeUI</code> 目录里做成预制体，然后从界面里删掉。</li><li>做列表。右键 <code>Panel</code>，选 <code>UI (Canvas)/Scroll View</code>，改名为 <code>@NoticeList</code>，放在标题和按钮之间。删掉里面的两个 <code>Scrollbar</code>，去掉 <code>Scroll Rect</code> 上 <code>Horizontal</code> 的勾。加上 <code>Virtual List</code> 组件，<code>Item Template</code> 填刚才的 <code>NoticeItemUI</code>，<code>Spacing</code> 填 12。</li><li>做入口。打开 <code>HomeUI</code>，复制 <code>@SettingsButton</code>，改名为 <code>@NoticeButton</code>，放到空的地方。把 <code>@PlayButton</code> 里的 <code>Dot</code> 复制到它下面，给按钮加上 <code>Red Dot</code> 组件，<code>Path</code> 填 <code>home/notice</code>，<code>Dot</code> 填刚复制的节点。</li><li>保存并退出预制体，控件的代码会自动生成。</li></ol>
 <p>名字以 <code>@</code> 开头的节点会生成为属性，例如 <code>@NoticeList</code> 对应 <code>UI.NoticeList</code>。</p>
 <h2 id="4-写页面">4. 写页面</h2>
-<p>新建 <code>Pages/NoticePage.cs</code>：</p>
+<p>把 <code>Pages/NoticePage.cs</code> 改成：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Modules.UI;
 
@@ -225,12 +224,8 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
     }
 }</code></pre>
 <h2 id="5-接起来">5. 接起来</h2>
-<p>在 <code>HotfixEntry.cs</code> 里登记服务和页面。<code>Install</code> 里加：</p>
-<pre><button class="copy">复制</button><code>registry.Add(services =&gt; <span class="keyword">new</span> NoticeService(
-    services.Get&lt;IConfigService&gt;(), services.Get&lt;IPlayerDataService&gt;()));</code></pre>
-<p><code>AddPages</code> 里加：</p>
-<pre><button class="copy">复制</button><code>ui.Add(() =&gt; <span class="keyword">new</span> NoticePage(services.Get&lt;NoticeService&gt;()));</code></pre>
-<p><code>HomePage</code> 的构造函数多接收一个 <code>NoticeService</code>，存到 <code>_notices</code>，<code>AddPages</code> 里创建它的地方也传进去。然后在 <code>OnOpenAsync</code> 里加：</p>
+<p>服务和页面都会<a href="../Doc/modules/host.html#自动登记">自动登记</a>，只要在主界面打开它。</p>
+<p><code>HomePage</code> 的构造函数加两个参数：<code>NoticeService</code> 存到 <code>_notices</code>，<code>IRedDotService</code> 存到 <code>_redDots</code>，已经有的不用再加。然后在 <code>OnOpenAsync</code> 里加：</p>
 <pre><button class="copy">复制</button><code>UI.NoticeButton.onClick.AddListener(() =&gt; OpenPage(<span class="string">"notice"</span>));
 ShowNotices(_players.Get&lt;NoticeProgress&gt;());
 DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></pre>
@@ -239,7 +234,7 @@ DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></p
 {
     _redDots.SetCount(<span class="string">"home/notice"</span>, _notices.UnreadCount);
 }</code></pre>
-<p>最后在 <code>OpenPage</code> 里加一个分支。推送和网址也通过它打开页面，所以 <code>hexengine://notice</code> 会直接生效：</p>
+<p>最后在 <code>OpenPage</code> 里加一个分支。推送和网址也通过它打开页面，以后在推送里写 <code>notice</code> 就能直接打开公告：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">case</span> <span class="string">"notice"</span>:
     _ui.OpenAsync&lt;NoticePage&gt;().Forget();
     <span class="keyword">break</span>;</code></pre>

@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../Doc/environment.html">运行环境</a>
+<a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html" class="active">快速开始</a>
 <a href="../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
 <a href="../Doc/release.html">构建与发布</a>
@@ -119,18 +119,18 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="快速开始">快速开始</h1>
 <p>中文 | <a href="../Doc/getting-started.en.html">English</a></p>
-<p>从克隆仓库到打出一个能运行的安装包，每一步都写了应该看到什么。只做前四步大约半小时，其中多半时间在等第一次导入。</p>
+<p>从打开工程到做出第一个界面，大约十分钟，不算第一次导入。每一步都写了应该看到什么，对不上时看<a href="#常见错误">常见错误</a>。</p>
 <p>开始前先装好 Unity <code>6000.3.31f1</code> 和 git，见<a href="../Doc/environment.html">运行环境</a>。</p>
+<p>还没有项目时，先用一条命令<a href="../Doc/new-project.html">创建新项目</a>。也可以直接打开框架仓库，它带着参考游戏，下面的步骤一样能做。</p>
 <h2 id="1-打开工程">1. 打开工程</h2>
-<p>克隆仓库，需要先有访问权限：</p>
-<pre><button class="copy">复制</button><code>git clone &lt;repository-url&gt; HexEngine</code></pre>
-<p>在 Unity Hub 里点“添加”，选择仓库里的 <code>HexClient</code> 目录，不是仓库的根目录。然后打开它。</p>
+<p>在 Unity Hub 里点“添加”，选择项目里的 <code>HexClient</code> 目录，不是项目的根目录。然后打开它。</p>
 <p>第一次打开会下载依赖包，再导入全部资源，需要几分钟。</p>
 <p><strong>应该看到</strong>：编辑器正常打开，控制台没有红色错误，菜单栏多出 <code>Hex</code>、<code>HybridCLR</code> 和 <code>YooAsset</code>。</p>
-<h2 id="2-运行参考游戏">2. 运行参考游戏</h2>
-<p>打开场景 <code>Assets/HexApp/Scenes/HexApp.unity</code>，点运行。这是唯一的入口场景，不要从其他场景开始运行。</p>
+<h2 id="2-运行">2. 运行</h2>
+<p>点运行。不管打开的是哪个场景，都会从唯一的入口场景 <code>Assets/HexApp/Scenes/HexApp.unity</code> 开始。</p>
 <p><strong>应该看到</strong>：</p>
-<ol><li>启动界面。</li><li>第一次运行时出现隐私政策，点同意。</li><li>登录界面，点“开始游戏”会以游客身份登录，不需要服务器。</li><li>主界面，点开始玩一局“花园小蛇”。键盘用 WASD 或者方向键转向，按住空格加速，也可以用鼠标拖动左下角的摇杆。</li></ol>
+<ol><li>启动界面。</li><li>第一次运行时出现隐私政策，点同意。</li><li>登录界面，点“开始游戏”会以游客身份登录，不需要服务器。</li><li>主界面。第一次有新手引导，跟着它点“开始游戏”进入玩法，之后不再出现。起步项目里是一个空场景，带参考游戏时是“花园小蛇”。</li></ol>
+<p>反复调玩法时，打开菜单 <code>Hex/Play/Go Straight To Battle</code>，运行后自动登录并进入玩法。</p>
 <p>屏幕左上角的帧率可以点开，里面是日志、性能和 GM 命令，见<a href="../Doc/modules/debugger.html">调试面板</a>。</p>
 <p>想从头再来时，退出运行，删除 <code>Application.persistentDataPath</code> 目录里的 <code>Save</code> 和 <code>Settings.json</code>。
 macOS 上是 <code>~/Library/Application Support/&lt;公司名&gt;/&lt;产品名&gt;</code>，Windows 上是 <code>%USERPROFILE%\AppData\LocalLow\&lt;公司名&gt;\&lt;产品名&gt;</code>。</p>
@@ -138,16 +138,20 @@ macOS 上是 <code>~/Library/Application Support/&lt;公司名&gt;/&lt;产品名
 <div class="table"><table><thead><tr><th>目录</th><th>内容</th><th>什么时候改</th></tr></thead><tbody><tr><td><code>HexClient/Assets/HexApp/Hotfix</code></td><td>业务代码：玩法、页面、流程，可以热更</td><td>天天改</td></tr><tr><td><code>HexClient/Assets/ArtRes</code></td><td>可以加载的资源：预制体、场景、音频、图集</td><td>天天改</td></tr><tr><td><code>HexClient/Assets/ArtRaw</code></td><td>只被引用的素材：散图、字体文件</td><td>加图片时</td></tr><tr><td><code>Config</code></td><td>策划表和网络协议</td><td>改数值和文字时</td></tr><tr><td><code>HexClient/Assets/HexApp/Settings</code></td><td>应用、环境、渠道和 SDK 的配置</td><td>接入服务器和 SDK 时</td></tr><tr><td><code>HexClient/Assets/HexApp/Runtime</code></td><td>入口、启动和更新流程，跟随安装包，不能热更</td><td>很少改</td></tr><tr><td><code>HexClient/Packages/com.hex.*</code></td><td>框架</td><td>不改，升级时整个替换</td></tr></tbody></table></div>
 <p>代码的依赖只朝一个方向，下层不认识上层：</p>
 <pre><button class="copy">复制</button><code>HexApp.Hotfix -&gt; HexApp.Runtime -&gt; Hex.Modules.* / Hex.Provider.* -&gt; Hex.Core</code></pre>
-<h2 id="4-写第一段代码">4. 写第一段代码</h2>
-<p>加一个服务，记录玩家第几次打开游戏。它用到了框架里最重要的三个约定：服务是普通的 C# 类，依赖从构造函数传入，在 <code>HotfixEntry</code> 里登记。</p>
-<p>新建 <code>Assets/HexApp/Hotfix/Welcome/WelcomeService.cs</code>：</p>
+<h2 id="4-做第一个界面">4. 做第一个界面</h2>
+<p>做一个“欢迎”弹窗，显示玩家第几次打开它，从主界面的一个按钮进入。</p>
+<p><strong>新建界面</strong>：执行菜单 <code>Hex/New Page</code>，名字填 <code>Welcome</code>，模板选 <code>Popup</code>，点“新建”，等编译完。</p>
+<p><strong>应该看到</strong>：<code>ArtRes/Prefabs/Modules</code> 里多了预制体 <code>WelcomeUI</code>，<code>HexApp/Hotfix/Pages</code> 里多了页面类 <code>WelcomePage</code>。</p>
+<p><strong>摆控件</strong>：打开 <code>WelcomeUI</code>，复制里面的 <code>Title</code>，改名为 <code>@CountText</code>，往下移一些，把 <code>Localized Text</code> 组件的 <code>Key</code> 清空。保存并退出预制体。名字以 <code>@</code> 开头的节点会自动生成为属性，编译完就能在代码里写 <code>UI.CountText</code>。</p>
+<p><strong>写规则</strong>：规则放在服务里，不放在界面里。服务是普通的 C# 类，加上 <code>[Service]</code> 就会登记，要用别的服务时写在构造函数的参数里。新建 <code>Assets/HexApp/Hotfix/Welcome/WelcomeService.cs</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Core;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// 记录玩家打开过几次游戏。</span>
+    <span class="comment">/// 记录玩家来过几次。</span>
     <span class="comment">/// &lt;/summary&gt;</span>
+    [Service]
     <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> WelcomeService
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> ISettingService _settings;
@@ -166,18 +170,35 @@ macOS 上是 <code>~/Library/Application Support/&lt;公司名&gt;/&lt;产品名
         }
     }
 }</code></pre>
-<p>打开 <code>HotfixEntry.cs</code>，在 <code>Install</code> 的最后登记它：</p>
-<pre><button class="copy">复制</button><code>registry.Add(services =&gt; <span class="keyword">new</span> WelcomeService(services.Get&lt;ISettingService&gt;()));</code></pre>
-<p>再在 <code>Start</code> 的最后使用它：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">var</span> visits = services.Get&lt;WelcomeService&gt;().CountVisit();
-Log.Info(<span class="string">$"Visit {visits}."</span>, <span class="string">"Welcome"</span>);</code></pre>
-<p><strong>应该看到</strong>：运行后控制台里有 <code>[Welcome] Visit 1.</code>，停止再运行变成 <code>[Welcome] Visit 2.</code>。</p>
-<p>保存、存盘时机和文件损坏都由 <code>ISettingService</code> 处理，业务代码只管读和写。其他能力的用法相同：在构造函数里要一个接口，然后调用它。有哪些接口见<a href="../Doc/modules/overview.html">模块一览</a>。</p>
-<h2 id="5-改一个数值">5. 改一个数值</h2>
+<p>保存、存盘时机和文件损坏都由 <code>ISettingService</code> 处理。有哪些能力可以这样用，见<a href="../Doc/modules/overview.html">模块一览</a>。</p>
+<p><strong>显示出来</strong>：把 <code>WelcomePage</code> 改成下面这样，<code>WelcomeService</code> 会自动传进来：</p>
+<pre><button class="copy">复制</button><code>[Page(AssetKeys.Prefabs.WelcomeUI, Layer = PageLayer.Popup)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> WelcomePage : Page&lt;WelcomeUI&gt;
+{
+    <span class="keyword">private</span> <span class="keyword">readonly</span> WelcomeService _welcome;
+
+    <span class="keyword">public</span> WelcomePage(WelcomeService welcome)
+    {
+        _welcome = welcome;
+    }
+
+    <span class="keyword">protected</span> <span class="keyword">override</span> <span class="keyword">async</span> UniTask OnOpenAsync()
+    {
+        UI.CountText.SetText(<span class="string">"welcome.count"</span>, _welcome.CountVisit());
+        UI.CloseButton.onClick.AddListener(Close);
+        <span class="keyword">await</span> UI.Background.CaptureAsync();
+    }
+}</code></pre>
+<p><strong>从主界面打开</strong>：打开预制体 <code>HomeUI</code>，复制 <code>@SettingsButton</code>，改名为 <code>@WelcomeButton</code>，移到空的地方，保存并退出。编译完以后，在 <code>HomePage</code> 的 <code>OnOpenAsync</code> 里加一行：</p>
+<pre><button class="copy">复制</button><code>UI.WelcomeButton.onClick.AddListener(() =&gt; _ui.OpenAsync&lt;WelcomePage&gt;().Forget());</code></pre>
+<p><strong>应该看到</strong>：运行后主界面多了一个按钮，点它打开弹窗，点“关闭”收起。上面的文字还是 <code>welcome.title</code> 和 <code>welcome.count</code>，下一步填上。</p>
+<h2 id="5-填文字">5. 填文字</h2>
 <p>这一步需要 <a href="../Doc/environment.html#按需安装">.NET 10 运行时</a>。</p>
-<ol><li>用 Excel、Numbers 或 WPS 打开 <code>Config/Data/Battle.xlsx</code>，把 <code>duration</code>（一局多少秒）改成 <code>10</code>，保存并关闭。</li><li>在编辑器里打开菜单 <code>Hex/Config Tables</code>，点“导表”。</li><li>运行游戏，玩一局。</li></ol>
-<p><strong>应该看到</strong>：窗口里的数据变成 10，一局只有 10 秒。填成 <code>0</code> 再导一次，会提示超出范围并且不导出，原来的数据不受影响。</p>
-<p>写法和校验规则见<a href="../Doc/modules/config.html">配表</a>。看完以后把数值改回来。</p>
+<ol><li><p>用 Excel、Numbers 或 WPS 打开 <code>Config/Data/Text/Common.xlsx</code>，在最后加两行，保存并关闭：</p>
+<div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>welcome.title</td><td>欢迎</td><td>Welcome</td></tr><tr><td>welcome.count</td><td>第 {0} 次来</td><td>Visit {0}</td></tr></tbody></table></div></li></ol>
+<ol><li>在编辑器里打开菜单 <code>Hex/Config Tables</code>，点“导表”。</li><li>执行菜单 <code>Hex/Update Fonts</code>，把新用到的字加进字体，否则会显示成方块。</li></ol>
+<p><strong>应该看到</strong>：弹窗的标题是“欢迎”，下面写着“第 2 次来”，每打开一次加一。在登录界面切换成英文后变成 <code>Visit 3</code>。</p>
+<p>数值也这样改：表格在 <code>Config/Data</code>，填错时会指出是哪一格，并且不导出。写法和校验规则见<a href="../Doc/modules/config.html">配表</a>。</p>
 <h2 id="6-跑一次测试">6. 跑一次测试</h2>
 <p>打开 <code>Window/General/Test Runner</code>，在 EditMode 页点 <code>Run All</code>。</p>
 <p><strong>应该看到</strong>：全部是绿色，大约需要一两分钟。每次修改代码后都跑一遍；改动了启动流程、场景或资源加载时，再跑 PlayMode 页。</p>
@@ -188,13 +209,13 @@ Log.Info(<span class="string">$"Visit {visits}."</span>, <span class="string">"W
 <p><strong>应该看到</strong>：十几分钟后提示构建成功，安装包在 <code>HexClient/Builds/macOSTest/{版本号}.{构建号}</code> 里，双击可以运行。</p>
 <p>名字带 <code>Test</code> 的配置保留日志和调试面板，用来测试；不带的用来上架。</p>
 <h2 id="编辑器菜单">编辑器菜单</h2>
-<div class="table"><table><thead><tr><th>菜单</th><th>用途</th><th>什么时候用</th></tr></thead><tbody><tr><td><code>Hex/Config Tables</code></td><td>查看配表、导表</td><td>改完表</td></tr><tr><td><code>Hex/Generate Asset Keys</code></td><td>生成资源地址常量</td><td>在 <code>ArtRes</code> 里新增、移动或删除资源后</td></tr><tr><td><code>Hex/Generate UI Code</code></td><td>生成界面的控件代码</td><td>改完界面预制体</td></tr><tr><td><code>Hex/Update Fonts</code></td><td>把用到的字加进字体</td><td>改完多语言文本</td></tr><tr><td><code>Hex/Generate Game Events</code></td><td>生成统计事件的方法</td><td>改完事件表</td></tr><tr><td><code>Hex/Collect Shader Variants</code></td><td>收集要预热的着色器</td><td>发布前，画面有明显变化时</td></tr><tr><td><code>Hex/Asset Usage</code></td><td>查看没有释放的资源</td><td>排查资源泄漏</td></tr><tr><td><code>Hex/Red Dots</code>、<code>Hex/Missing Texts</code></td><td>查看运行中的红点、缺少的文字</td><td>排查界面问题</td></tr><tr><td><code>Hex/Player Builder</code>、<code>Hex/Bundle Builder</code></td><td>构建安装包、资源包</td><td>打包</td></tr><tr><td><code>Hex/Release</code></td><td>生成密钥和发布文件</td><td>发布热更</td></tr><tr><td><code>Hex/Generate API List</code></td><td>更新公共接口清单</td><td>改了框架的公共接口</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>菜单</th><th>用途</th><th>什么时候用</th></tr></thead><tbody><tr><td><code>Hex/Config Tables</code></td><td>查看配表、导表</td><td>改完表</td></tr><tr><td><code>Hex/New Page</code></td><td>新建一个页面的预制体和代码</td><td>加新的界面</td></tr><tr><td><code>Hex/Play/Always Start From HexApp Scene</code></td><td>打开任何场景都从入口开始运行，默认打开</td><td>只想单独运行当前场景时关掉</td></tr><tr><td><code>Hex/Play/Go Straight To Battle</code></td><td>运行后自动登录并进入玩法</td><td>反复调玩法时打开</td></tr><tr><td><code>Hex/Generate Asset Keys</code></td><td>生成资源地址常量</td><td>平时自动更新，合并代码后不一致时执行</td></tr><tr><td><code>Hex/Generate UI Code</code></td><td>生成界面的控件代码</td><td>平时自动更新，合并代码后不一致时执行</td></tr><tr><td><code>Hex/Update Fonts</code></td><td>把用到的字加进字体</td><td>改完多语言文本</td></tr><tr><td><code>Hex/Generate Game Events</code></td><td>生成统计事件的方法</td><td>改完事件表</td></tr><tr><td><code>Hex/Collect Shader Variants</code></td><td>收集要预热的着色器</td><td>发布前，画面有明显变化时</td></tr><tr><td><code>Hex/Asset Usage</code></td><td>查看没有释放的资源</td><td>排查资源泄漏</td></tr><tr><td><code>Hex/Red Dots</code>、<code>Hex/Missing Texts</code></td><td>查看运行中的红点、缺少的文字</td><td>排查界面问题</td></tr><tr><td><code>Hex/Player Builder</code>、<code>Hex/Bundle Builder</code></td><td>构建安装包、资源包</td><td>打包</td></tr><tr><td><code>Hex/Release</code></td><td>生成密钥和发布文件</td><td>发布热更</td></tr><tr><td><code>Hex/Generate API List</code></td><td>更新公共接口清单</td><td>改了框架的公共接口</td></tr></tbody></table></div>
 <h2 id="接下来">接下来</h2>
 <div class="table"><table><thead><tr><th>想做什么</th><th>看哪里</th></tr></thead><tbody><tr><td>跟着做一个完整的功能，用到配表、界面、存档和测试</td><td><a href="../Doc/first-feature.html">加一个带界面的功能</a></td></tr><tr><td>建自己的项目</td><td><a href="../Doc/new-project.html">创建新项目</a></td></tr><tr><td>查某个模块怎么用</td><td><a href="../Doc/modules/overview.html">模块一览</a></td></tr><tr><td>看一个完整的游戏是怎么写的</td><td><a href="../Doc/reference-game.html">参考游戏</a></td></tr></tbody></table></div>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>菜单栏没有 <code>Hex</code></td><td>有编译错误，先处理控制台里的第一条红色错误</td></tr><tr><td>运行后只有空场景</td><td>打开的不是 <code>HexApp.unity</code></td></tr><tr><td><code>Service 'WelcomeService' is not registered.</code></td><td>第 4 步没有在 <code>Install</code> 里登记，或者写到了 <code>Start</code> 里</td></tr><tr><td>改了表，游戏里没有变化</td><td>改完没有导表。导表时关闭 Excel，否则文件可能被占用</td></tr><tr><td>点构建后提示没有安装平台模块</td><td>在 Unity Hub 里给 <code>6000.3.31f1</code> 添加对应的平台模块，然后重启编辑器</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>菜单栏没有 <code>Hex</code></td><td>有编译错误，先处理控制台里的第一条红色错误</td></tr><tr><td>运行后只有空场景</td><td>打开的不是 <code>HexApp.unity</code>，并且关掉了菜单 <code>Hex/Play/Always Start From HexApp Scene</code></td></tr><tr><td><code>Service 'WelcomeService' is not registered.</code></td><td>第 4 步的类上没有加 <code>[Service]</code></td></tr><tr><td>改了表，游戏里没有变化</td><td>改完没有导表。导表时关闭 Excel，否则文件可能被占用</td></tr><tr><td>点构建后提示没有安装平台模块</td><td>在 Unity Hub 里给 <code>6000.3.31f1</code> 添加对应的平台模块，然后重启编辑器</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#1-打开工程">1. 打开工程</a><a class="level2" href="#2-运行参考游戏">2. 运行参考游戏</a><a class="level2" href="#3-认识目录">3. 认识目录</a><a class="level2" href="#4-写第一段代码">4. 写第一段代码</a><a class="level2" href="#5-改一个数值">5. 改一个数值</a><a class="level2" href="#6-跑一次测试">6. 跑一次测试</a><a class="level2" href="#7-打一个安装包">7. 打一个安装包</a><a class="level2" href="#编辑器菜单">编辑器菜单</a><a class="level2" href="#接下来">接下来</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#1-打开工程">1. 打开工程</a><a class="level2" href="#2-运行">2. 运行</a><a class="level2" href="#3-认识目录">3. 认识目录</a><a class="level2" href="#4-做第一个界面">4. 做第一个界面</a><a class="level2" href="#5-填文字">5. 填文字</a><a class="level2" href="#6-跑一次测试">6. 跑一次测试</a><a class="level2" href="#7-打一个安装包">7. 打一个安装包</a><a class="level2" href="#编辑器菜单">编辑器菜单</a><a class="level2" href="#接下来">接下来</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

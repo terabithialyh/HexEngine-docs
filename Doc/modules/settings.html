@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -122,7 +122,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>应用、环境和渠道的配置写在哪里。</p>
 <h2 id="启用">启用</h2>
 <p><code>AppSettings</code> 由 <code>AppInstaller</code> 登记，业务从构造函数拿它：</p>
-<pre><button class="copy">复制</button><code>registry.Add(services =&gt; <span class="keyword">new</span> HelpService(services.Get&lt;AppSettings&gt;(), services.Get&lt;IPlatformService&gt;()));</code></pre>
+<pre><button class="copy">复制</button><code><span class="keyword">public</span> HelpService(AppSettings settings, IPlatformService platform)</code></pre>
 <h2 id="配置文件">配置文件</h2>
 <div class="table"><table><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody><tr><td><code>Assets/HexApp/Settings/AppSettings.asset</code></td><td>运行、资源和调试配置</td></tr><tr><td><code>Assets/HexApp/Settings/BuildInfo.asset</code></td><td>环境、渠道、是否开启远程资源</td></tr><tr><td><code>Assets/Settings/Hex/BundleBuildSettings.asset</code></td><td>资源包构建的平台、包名、版本和输出目录</td></tr><tr><td><code>Assets/Settings/Hex/YooAssetBuildSettings.asset</code></td><td>YooAsset 的压缩、文件名，以及哪些内容放进安装包</td></tr><tr><td><code>Assets/Settings/Hex/AssetGroupRules.asset</code></td><td>资源目录、分组和地址常量的生成位置</td></tr><tr><td><code>Assets/Settings/YooAsset/AssetBundleCollectorSetting.asset</code></td><td>YooAsset 采集配置，由 <code>AssetGroupRules</code> 生成</td></tr></tbody></table></div>
 <h2 id="环境和渠道">环境和渠道</h2>

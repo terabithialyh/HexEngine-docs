@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/clock.en.html">English</a></p>
 <p>倒计时和每日刷新使用的时间，玩家改本机时间不影响。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。业务从构造函数拿 <code>IClockService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IClockService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> ClockInstaller(<span class="keyword">new</span> ClockOptions
 {
     TimeZone = TimeSpan.FromHours(8), <span class="comment">// 按哪个时区算一天，默认北京时间</span>

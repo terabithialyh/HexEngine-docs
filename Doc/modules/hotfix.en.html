@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,22 +121,24 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/hotfix.html">中文</a> | English</p>
 <p>Update C# code with HybridCLR, without the player installing the app again. All game code lives in this layer.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The reference game already does. The argument is the assembly that contains the entry point:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does. The argument is the assembly that contains the entry point:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> HybridClrInstaller(<span class="string">"HexApp.Hotfix"</span>))</code></pre>
 <p><code>HotfixProcedure</code> loads it; your code does not call it. In the Editor the code runs directly without HybridCLR.</p>
 <h2 id="writing-hot-update-code">Writing hot-update code</h2>
-<p>Game code goes into <code>Assets/HexApp/Hotfix</code> and is written like any other module: register services in <code>HotfixEntry</code>, then continue with your own procedures.</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> HotfixEntry : IHotfixEntry
+<p>Game code goes into <code>Assets/HexApp/Hotfix</code> and is <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a>: put <code>[Service]</code> on services and derive procedures from <code>Procedure</code>. <code>HotfixEntry</code> is the entry point and decides which procedure comes first.</p>
+<pre><button class="copy">Copy</button><code>[assembly: AutoRegister]
+
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> HotfixEntry : IHotfixEntry
 {
     <span class="keyword">public</span> <span class="keyword">void</span> Install(IServiceRegistry registry)
     {
-        registry.Add&lt;IRankService&gt;(services =&gt; <span class="keyword">new</span> RankService(services.Get&lt;ISaveService&gt;()));
+        Registrations.AddServices(registry);
     }
 
     <span class="keyword">public</span> <span class="keyword">void</span> Start(IServiceResolver services)
     {
         <span class="keyword">var</span> procedures = services.Get&lt;ProcedureMachine&gt;();
-        procedures.Add(<span class="keyword">new</span> RankProcedure(services.Get&lt;IRankService&gt;()));
+        Registrations.AddProcedures(procedures, services);
         procedures.ChangeTo&lt;RankProcedure&gt;();
     }
 }</code></pre>
@@ -175,6 +177,8 @@ older players do not contain it and the component is missing after loading. Rele
 }</code></pre>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Core;
 
+[assembly: AutoRegister]
+
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
@@ -185,13 +189,14 @@ older players do not contain it and the component is missing after loading. Rele
         <span class="comment">// Registers the game services. They cannot be used yet.</span>
         <span class="keyword">public</span> <span class="keyword">void</span> Install(IServiceRegistry registry)
         {
+            Registrations.AddServices(registry);
         }
 
         <span class="comment">// All services exist now. Adds pages and procedures, then starts the first procedure.</span>
         <span class="keyword">public</span> <span class="keyword">void</span> Start(IServiceResolver services)
         {
             <span class="keyword">var</span> procedures = services.Get&lt;ProcedureMachine&gt;();
-            procedures.Add(<span class="keyword">new</span> HelloProcedure(services.Get&lt;ISettingService&gt;(), services.Get&lt;ILaunchView&gt;()));
+            Registrations.AddProcedures(procedures, services);
             procedures.ChangeTo&lt;HelloProcedure&gt;();
         }
     }

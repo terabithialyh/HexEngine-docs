@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../Doc/environment.en.html">Environment</a>
+<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/getting-started.en.html">Getting started</a>
 <a href="../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../Doc/release.en.html">Build and release</a>
@@ -143,8 +143,17 @@ SHA-256 of <code>Luban.7z</code>, and the next export downloads it. A download w
 <a href="https://github.com/protocolbuffers/protobuf/releases">official releases</a>. If it is in another location, set the environment variable <code>PROTOC</code> to its path.
 The project uses <code>Google.Protobuf.dll</code> 3.31.1. <code>protoc</code> must not be newer than 31.1, or the generated code may not compile.</p>
 <div class="table"><table><thead><tr><th>Location</th><th>Contents</th></tr></thead><tbody><tr><td><code>Config/Proto/options.proto</code></td><td>The option for message ids. No need to change it</td></tr><tr><td><code>Config/Proto/*.proto</code></td><td>The protocol of the game</td></tr><tr><td><code>HexClient/Assets/HexApp/Hotfix/Proto</code></td><td>The generated code. Commit it, and do not write code there by hand</td></tr></tbody></table></div>
+<h2 id="the-generator-for-automatic-registration">The generator for automatic registration</h2>
+<p><code>Generators</code> is the source generator that registers services, pages and procedures at compile time. The compiled DLL is in <code>com.hex.core/Runtime/Analyzers</code>,
+and normally you do not touch it. After changing its code, build it again in the repository root. This needs .NET SDK 8 or newer:</p>
+<pre><button class="copy">Copy</button><code>Tools/Generators/build.sh</code></pre>
+<p>With <code>--check</code> it only checks whether the DLL was built from the current code. For how to use it see <a href="../Doc/modules/host.en.html#automatic-registration">Automatic registration</a>.</p>
 <h2 id="creating-a-new-project">Creating a new project</h2>
 <p><code>Tools/Template/create.py</code> creates a new project from the framework, see <a href="../Doc/new-project.en.html">Create a new project</a>.</p>
+<p>By default you get the starter project: everything of the reference game named <code>Sample</code> is removed, then the files in <code>Tools/Template/Starter</code> replace the files with the same names, see <a href="../Doc/new-project.en.html">Create a new project</a>.
+When the home page, the entry to the gameplay or a shared table changes, change the matching files there too, then check the created project. <code>--update</code> updates the table data:</p>
+<pre><button class="copy">Copy</button><code>python3 Tools/Template/check.py</code></pre>
+<p>Add <code>--unity</code> to run the EditMode and PlayMode tests of the new project as well.</p>
 <h2 id="documentation-website">Documentation website</h2>
 <p>Turns <code>Doc</code> and the other documents into a searchable website, without installing anything else:</p>
 <pre><button class="copy">Copy</button><code>python3 Tools/Docs/build.py</code></pre>
@@ -160,7 +169,7 @@ The check compares heading levels, table rows and code. C# code has to be identi
 <pre><button class="copy">Copy</button><code>Tools/Docs/publish.sh</code></pre>
 <ul><li>By default it pushes to the repository named like the source repository plus <code>-docs</code>. Set the environment variable <code>HEX_DOCS_REPOSITORY</code> to use another one. Before the first use, create that repository and choose the <code>main</code> branch in its Settings → Pages.</li><li>The public version leaves out internal documents: the development plans, the architecture, the security check and the device checklist. The list is <code>INTERNAL</code> in <code>Tools/Docs/build.py</code>, and links to them are removed automatically.</li><li>You have to be signed in to the GitHub CLI (<code>gh auth login</code>). Changing a document does not publish it, so run this when the website should be updated.</li></ul>
 </article></main>
-<aside><a class="level2" href="#exporting-config-tables">Exporting config tables</a><a class="level3" href="#upgrading-luban">Upgrading Luban</a><a class="level2" href="#generating-protocol-code">Generating protocol code</a><a class="level2" href="#creating-a-new-project">Creating a new project</a><a class="level2" href="#documentation-website">Documentation website</a><a class="level3" href="#chinese-and-english">Chinese and English</a><a class="level3" href="#publishing">Publishing</a></aside>
+<aside><a class="level2" href="#exporting-config-tables">Exporting config tables</a><a class="level3" href="#upgrading-luban">Upgrading Luban</a><a class="level2" href="#generating-protocol-code">Generating protocol code</a><a class="level2" href="#the-generator-for-automatic-registration">The generator for automatic registration</a><a class="level2" href="#creating-a-new-project">Creating a new project</a><a class="level2" href="#documentation-website">Documentation website</a><a class="level3" href="#chinese-and-english">Chinese and English</a><a class="level3" href="#publishing">Publishing</a></aside>
 <script src="../search.en.js"></script>
 <script>
 const root = "../";

@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/config.en.html">English</a></p>
 <p>策划在 Excel 里填数值，导出成强类型的代码和数据。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。业务从构造函数拿 <code>IConfigService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IConfigService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> LubanInstaller())</code></pre>
 <p>启动时由 <code>PreloadProcedure</code> 读入一次，之后就能取表：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> configs.LoadAsync&lt;Tables&gt;();</code></pre>
@@ -152,6 +152,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <div class="table"><table><thead><tr><th><code>##var</code></th><th>id</th><th>name</th><th>weaponId</th></tr></thead><tbody><tr><td><code>##</code></td><td>英雄编号</td><td>名称</td><td>初始武器</td></tr><tr><td></td><td>1</td><td>战士</td><td>2001</td></tr></tbody></table></div>
 <p>最后运行<a href="../../Tools/README.html">导表命令</a>，就可以用 <code>configs.Get&lt;HeroTable&gt;()</code> 了。</p>
 <p>只有一行的配置表加上 <code>mode="one"</code>，写法参考 <code>Config/Schema/Global.xml</code>；枚举和多态参考 <code>Config/Schema/Item.xml</code>。</p>
+<p>一张表可以分成几个文件，<code>input</code> 填目录的名字。例如 <code>Config/Schema/Text.xml</code> 里是 <code>input="Text"</code>，会读取 <code>Config/Data/Text</code> 里的全部表格。</p>
 <h2 id="校验">校验</h2>
 <p>规则写在字段类型后面，导表时检查，有一处不通过就不导出：</p>
 <div class="table"><table><thead><tr><th>检查</th><th>写法</th></tr></thead><tbody><tr><td>引用的编号存在</td><td><code>int#ref=ItemTable</code></td></tr><tr><td>数值在范围内</td><td><code>int#range=[0,99999]</code></td></tr><tr><td>资源存在</td><td><code>string#path=normal;*.prefab</code></td></tr></tbody></table></div>

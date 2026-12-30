@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,14 +121,17 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/procedure.html">中文</a> | English</p>
 <p>Procedures are for asynchronous work in a fixed order, such as launch, login and entering the battle. State machines are for synchronous logic that updates every frame, such as characters and AI.</p>
 <h2 id="enable">Enable</h2>
-<p>The procedure machine is created by <code>AppInstaller</code> of the app and is already registered. Add new procedures in <code>HotfixEntry.Start</code> and pass their dependencies to the constructor:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">var</span> procedures = services.Get&lt;ProcedureMachine&gt;();
-procedures.Add(<span class="keyword">new</span> LoadLevelProcedure(services.Get&lt;IAssetService&gt;()));</code></pre>
+<p>The procedure machine is created by <code>AppInstaller</code> of the app and is already registered. Classes derived from <code>Procedure</code> in the hot-update layer are <a href="../../Doc/modules/host.en.html#automatic-registration">added automatically</a>. List the services they need in the constructor:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> LoadLevelProcedure : Procedure
+{
+    <span class="keyword">public</span> LoadLevelProcedure(IAssetService assets)</code></pre>
 <p>A state machine needs no registration. Write <code>new Fsm&lt;TOwner&gt;(...)</code>.</p>
 <h2 id="procedures">Procedures</h2>
-<p>Write ordered or asynchronous work as a <code>Procedure</code>, for example initializing assets, updating or logging in. The first procedures are created in <code>AppInstaller</code>, with their dependencies passed to the constructor.</p>
-<ul><li><code>OnUpdate</code> is only called after <code>OnEnterAsync</code> has finished.</li><li>Switch with <code>ChangeTo&lt;T&gt;()</code>. When you call it inside <code>OnEnterAsync</code>, the switch happens after that method has finished.</li><li>When a procedure throws while entering or leaving, the machine logs the error, stops and raises <code>Failed</code>. You can restart it in <code>Failed</code>.
-An exception in <code>OnUpdate</code> is logged by the host and the procedure continues.</li><li>When the machine is closed, the cancellation token passed to <code>OnEnterAsync</code> is cancelled.</li></ul>
+<p>Write ordered or asynchronous work as a <code>Procedure</code>, for example initializing assets, updating or logging in.</p>
+<ul><li><code>OnUpdate</code> is only called after <code>OnEnterAsync</code> has finished.</li><li>Switch with <code>ChangeTo&lt;T&gt;()</code>. When you call it inside <code>OnEnterAsync</code>, the switch happens after that method has finished.</li><li>When a procedure is left or the machine is closed, the cancellation token passed to <code>OnEnterAsync</code> is cancelled, and then <code>OnExit</code> runs.
+Use the same token for asynchronous work that continues after entering. For example, check it after an ad and before opening a page.</li><li>When a procedure throws while entering or leaving, the machine logs the error, stops and raises <code>Failed</code>. <code>OnExit</code> also runs when entering fails,
+so it has to handle a procedure that is only partly prepared. An exception in <code>OnUpdate</code> is logged by the host and the procedure continues.</li><li>In <code>Failed</code>, switch to a procedure that lets the player try again, or the game stops there. The starter project switches to <code>RecoverProcedure</code>,
+which tells the player and starts again from <code>PreloadProcedure</code> after a tap on Retry.</li></ul>
 <p>You can pass arguments to the target procedure. They are set before it is entered:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> BattleProcedure : Procedure
 {
@@ -176,10 +179,11 @@ ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3);</code></pre>
         }
     }
 }</code></pre>
-<ul><li>The first call to <code>ChangeTo</code> starts the machine. <code>Stop</code> leaves the current state, and you can call <code>ChangeTo</code> again later.</li><li>A switch happens at once. A request during a switch runs after the current one is done, and of several requests the last one wins.</li><li>When a state throws while entering or leaving, the machine logs the error and stops. An exception in <code>OnUpdate</code> goes straight to the code that called <code>Update</code>.</li><li>Arguments only set the values for this switch. Without arguments a state keeps its previous values.</li></ul>
+<ul><li>The first call to <code>ChangeTo</code> starts the machine. <code>Stop</code> leaves the current state, and you can call <code>ChangeTo</code> again later.</li><li>A switch happens at once. A request during a switch runs after the current one is done, and of several requests the last one wins.</li><li>When a state throws while entering or leaving, the machine logs the error and stops. <code>OnExit</code> also runs when entering fails.
+An exception in <code>OnUpdate</code> goes straight to the code that called <code>Update</code>.</li><li>Arguments only set the values for this switch. Without arguments a state keeps its previous values.</li></ul>
 <p><code>ProcedureMachine</code> is the same thing with asynchronous entering and cancellation added.</p>
 <h2 id="complete-example">Complete example</h2>
-<p>Load a level and start after a three second countdown. The machine stops when loading fails, so handle the errors you can handle inside the procedure:</p>
+<p>Load a level and start after a three second countdown. An error that is not handled sends the player back to the start of the game, so handle the errors you can handle inside the procedure:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Core;
@@ -238,7 +242,7 @@ ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3);</code></pre>
 <p>Switching from a page or a service:</p>
 <pre><button class="copy">Copy</button><code>procedures.ChangeTo&lt;LoadLevelProcedure&gt;(procedure =&gt; procedure.LevelId = 3);</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>State 'RankProcedure' is not added.</code></td><td>It was not added to the machine with <code>procedures.Add</code>, or not passed to the constructor of the <code>Fsm</code></td></tr><tr><td><code>State 'X' already belongs to another state machine.</code></td><td>The same instance was added to two machines. Create one instance per machine</td></tr><tr><td><code>OnUpdate</code> does not run</td><td><code>OnEnterAsync</code> has not finished yet. Updates start after it</td></tr><tr><td>A procedure stops and nothing happens</td><td>It threw an exception while entering or leaving and the machine stopped. See the error in the log</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>State 'RankProcedure' is not added.</code></td><td>Its assembly is not <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a> and it was not added to the machine with <code>procedures.Add</code>, or not passed to the constructor of the <code>Fsm</code></td></tr><tr><td><code>State 'X' already belongs to another state machine.</code></td><td>The same instance was added to two machines. Create one instance per machine</td></tr><tr><td><code>OnUpdate</code> does not run</td><td><code>OnEnterAsync</code> has not finished yet. Updates start after it</td></tr><tr><td>A procedure stops and nothing happens</td><td>It threw an exception while entering or leaving and the machine stopped. See the error in the log, and switch to a procedure that can retry in <code>Failed</code></td></tr><tr><td>"Something went wrong. Please try again." appears</td><td>A procedure threw an exception while entering or leaving. See the error after <code>State '…' failed.</code> in the log</td></tr><tr><td>Asynchronous work continues after its procedure was left</td><td>Pass the token of <code>OnEnterAsync</code> to it, or check the token after waiting</td></tr></tbody></table></div>
 </article></main>
 <aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#procedures">Procedures</a><a class="level2" href="#state-machine">State machine</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>

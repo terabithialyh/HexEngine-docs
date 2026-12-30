@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/assets.html">中文</a> | English</p>
 <p>Load and release assets. Your code only sees <code>IAssetService</code>, so switching to another asset framework does not change it.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The reference game already does. Your code asks for <code>IAssetService</code> in the constructor:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IAssetService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> YooAssetInstaller(<span class="keyword">new</span> YooAssetOptions(<span class="string">"Main"</span>, YooAssetMode.Offline)))</code></pre>
 <p>The package name, the mode and the addresses come from <code>AppSettings</code> and <code>BuildInfo</code>, see <a href="#play-modes">Play modes</a>.</p>
 <h2 id="loading-and-releasing">Loading and releasing</h2>
@@ -137,7 +137,7 @@ _assets.Dispose();</code></pre>
 <p>For assets used in a single method, write <code>using var assets = new AssetScope(assetService, "Import");</code>. They are released when the method ends.</p>
 <ul><li>A failed load throws <code>AssetLoadException</code>.</li><li>If the scope is closed while something is loading, the code that waits gets an <code>OperationCanceledException</code>, and the asset is released as soon as it has loaded.</li><li>Loading the same asset again in one scope does not count twice.</li></ul>
 <p>Anything you put into <code>Assets/ArtRes</code> can be loaded. The address is the path relative to that folder without the extension, such as <code>Prefabs/Modules/LoginUI/LoginUI</code>.
-The menu item <code>Hex/Generate Asset Keys</code> generates all addresses as constants in <code>AssetKeys</code>. After you rename an asset, code that uses the old address no longer compiles.</p>
+All addresses are generated as constants in <code>AssetKeys</code>. They are updated as soon as you add, move or delete an asset, and code that uses an old address no longer compiles.</p>
 <ul><li>Assets without references are unloaded one second after the last release.</li><li>Assets are initialized in <code>LaunchProcedure</code>. Loading before that throws an exception.</li><li>For objects that appear and disappear repeatedly use <code>EntityScope</code> from <a href="../../Doc/modules/entity.en.html">Spawned objects</a>, which handles loading, reuse and release. For plain C# objects use Unity's own <code>ObjectPool&lt;T&gt;</code>.</li></ul>
 <p>When you need to release one asset early, use <code>IAssetService</code> directly and keep the handle yourself:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> handle = <span class="keyword">await</span> assetService.LoadAsync&lt;Texture2D&gt;(<span class="string">"Textures/Poster"</span>);
@@ -274,7 +274,7 @@ The Editor reads assets directly from the project by default. To test the built 
     }
 }</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>AssetLoadException</code></td><td>The address is wrong, or the asset is not in <code>Assets/ArtRes</code>. Use the constants in <code>AssetKeys</code>, and run <code>Hex/Generate Asset Keys</code> again after renaming an asset</td></tr><tr><td><code>Assets are not ready.</code></td><td>An asset was loaded before <code>LaunchProcedure</code> finished</td></tr><tr><td>Leaving Play mode reports assets that were not released</td><td>An <code>AssetScope</code> was not disposed. The <code>Hex/Asset Usage</code> window shows the line that loaded them</td></tr><tr><td><code>这些资源的地址无法区分</code> (these assets have the same address)</td><td>Two assets in one folder differ only in extension or upper and lower case. Rename one of them</td></tr><tr><td><code>The app contains no assets.</code> when the player starts</td><td>The bundles were not built before the player. Building with a <a href="../../Doc/release.en.html#building-a-player">build profile</a> does it for you</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>AssetLoadException</code></td><td>The address is wrong, or the asset is not in <code>Assets/ArtRes</code>. Use the constants in <code>AssetKeys</code> instead of writing addresses by hand</td></tr><tr><td><code>Assets are not ready.</code></td><td>An asset was loaded before <code>LaunchProcedure</code> finished</td></tr><tr><td>Leaving Play mode reports assets that were not released</td><td>An <code>AssetScope</code> was not disposed. The <code>Hex/Asset Usage</code> window shows the line that loaded them</td></tr><tr><td><code>这些资源的地址无法区分</code> (these assets have the same address)</td><td>Two assets in one folder differ only in extension or upper and lower case. Rename one of them</td></tr><tr><td><code>The app contains no assets.</code> when the player starts</td><td>The bundles were not built before the player. Building with a <a href="../../Doc/release.en.html#building-a-player">build profile</a> does it for you</td></tr></tbody></table></div>
 </article></main>
 <aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#loading-and-releasing">Loading and releasing</a><a class="level2" href="#checking-for-leaks">Checking for leaks</a><a class="level2" href="#play-modes">Play modes</a><a class="level2" href="#asset-groups">Asset groups</a><a class="level2" href="#downloadable-content">Downloadable content</a><a class="level2" href="#switching-the-asset-framework">Switching the asset framework</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>

@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/update.html">中文</a> | English</p>
 <p>Update assets and hot-update code without installing the app again, and return to the previous version when something goes wrong.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The reference game already does. It is used by <code>LaunchProcedure</code>, <code>UpdateProcedure</code> and <code>HotfixProcedure</code>:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does. It is used by <code>LaunchProcedure</code>, <code>UpdateProcedure</code> and <code>HotfixProcedure</code>:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> UpdateInstaller(<span class="keyword">new</span> UpdateOptions
 {
     Target = <span class="string">"Android/1.0.0"</span>,                         <span class="comment">// The platform and app version, the same as the release folder</span>
@@ -142,7 +142,7 @@ The private key is in <code>HexClient/ReleaseKey</code>. It is not in the reposi
 and check <code>Development Build</code>.</p>
 <p>For building a player, uploading, staged rollout and returning to an older version see <a href="../../Doc/release.en.html">Build and release</a>.</p>
 <h2 id="complete-example">Complete example</h2>
-<p><code>UpdateProcedure</code> of the reference game already handles maintenance, outdated apps, a full disk and mobile data warnings, and usually needs no change. If you write your own, this is the minimum:</p>
+<p><code>UpdateProcedure</code> of the starter project already handles maintenance, outdated apps, a full disk and mobile data warnings, and usually needs no change. If you write your own, this is the minimum:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
@@ -192,7 +192,7 @@ and check <code>Development Build</code>.</p>
         }
     }
 }</code></pre>
-<p>Confirm once the game really works, and it does not return to the old version any more. The reference game does this in <code>LoginProcedure</code> after showing the login page:</p>
+<p>Confirm once the game really works, and it does not return to the old version any more. The starter project does this in <code>LoginProcedure</code> after showing the login page:</p>
 <pre><button class="copy">Copy</button><code>updates.Confirm();</code></pre>
 <h2 id="common-errors">Common errors</h2>
 <div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Updates require a public key.</code></td><td><code>Release Public Key</code> in <code>AppSettings</code> is empty</td></tr><tr><td><code>The release file has an invalid signature.</code></td><td>The release file was altered, or the private key used for signing does not match the public key in the player</td></tr><tr><td><code>The release is for 'Android/1.0.0', but this app is 'Android/1.1.0'.</code></td><td>It was published to the folder of another platform or app version</td></tr><tr><td>The update worked, but after a few launches the old version is back</td><td><code>Confirm</code> was not reached 3 times in a row. Look for the error the new version has at launch</td></tr><tr><td>No update is found after publishing</td><td>The player is not part of the rollout, or the CDN still serves a cached <code>release.txt</code></td></tr></tbody></table></div>

@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/rendering.html">中文</a> | English</p>
 <p>Quality levels with automatic selection, camera shake and blurred backgrounds.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The reference game already does. Your code asks for <code>IGraphicsService</code> and <code>ICameraService</code> in the constructor:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IGraphicsService</code> and <code>ICameraService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> RenderingInstaller(minFrameRate: 40f)) <span class="comment">// With automatic quality, a frame rate that stays below this lowers the level</span></code></pre>
 <h2 id="graphics-quality">Graphics quality</h2>
 <p>There are four levels: low, medium, high and ultra. Each has its own URP asset in <code>Assets/Settings/Urp</code>. Phones and Web have no ultra.

@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/network.html">中文</a> | English</p>
 <p>Talk to the game server over WebSocket, with automatic reconnection.</p>
 <h2 id="enable">Enable</h2>
-<p>The messages are defined in the hot-update layer, so register it in <code>HotfixEntry.Install</code>. The reference game already does. Your code asks for <code>INetworkService</code> in the constructor:</p>
+<p>The messages are defined in the hot-update layer, so register it in <code>HotfixEntry.Install</code>. The starter project already does. Your code asks for <code>INetworkService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">new</span> ProtobufInstaller(GameReflection.Descriptor).Install(registry); <span class="comment">// One Descriptor per .proto file</span>
 <span class="keyword">new</span> NetworkInstaller(<span class="keyword">new</span> NetworkOptions
 {

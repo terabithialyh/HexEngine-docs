@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/assets.en.html">English</a></p>
 <p>加载和释放资源。业务只看得到 <code>IAssetService</code>，换成别的资源框架时不用改业务代码。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。业务从构造函数拿 <code>IAssetService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IAssetService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> YooAssetInstaller(<span class="keyword">new</span> YooAssetOptions(<span class="string">"Main"</span>, YooAssetMode.Offline)))</code></pre>
 <p>资源包的名称、模式和地址来自 <code>AppSettings</code> 和 <code>BuildInfo</code>，见<a href="#运行模式">运行模式</a>。</p>
 <h2 id="加载和释放">加载和释放</h2>
@@ -136,7 +136,7 @@ Object.Destroy(_view);
 _assets.Dispose();</code></pre>
 <p>只在一个方法里用到的资源写成 <code>using var assets = new AssetScope(assetService, "Import");</code>，方法结束时自动释放。</p>
 <ul><li>加载失败时抛出 <code>AssetLoadException</code>。</li><li>加载途中作用域关闭时，等待的地方收到 <code>OperationCanceledException</code>，资源加载完成后自动释放。</li><li>在作用域里重复加载同一个资源不会重复占用。</li></ul>
-<p>资源放进 <code>Assets/ArtRes</code> 就能加载，地址是相对这个目录的路径，不带扩展名，例如 <code>Prefabs/Modules/LoginUI/LoginUI</code>。执行菜单 <code>Hex/Generate Asset Keys</code> 会把全部地址生成为 <code>AssetKeys</code> 里的常量，资源改名后用到旧地址的代码会编译失败。</p>
+<p>资源放进 <code>Assets/ArtRes</code> 就能加载，地址是相对这个目录的路径，不带扩展名，例如 <code>Prefabs/Modules/LoginUI/LoginUI</code>。全部地址自动生成为 <code>AssetKeys</code> 里的常量，新增、移动或删除资源后马上更新，用到旧地址的代码会编译失败。</p>
 <ul><li>最后一次释放 1 秒后自动清理没有引用的资源。</li><li>资源在 <code>LaunchProcedure</code> 里初始化，完成前调用加载方法会抛出异常。</li><li>反复出现和消失的物体用<a href="../../Doc/modules/entity.html">反复出现的物体</a>里的 <code>EntityScope</code>，加载、复用和释放都在里面。普通 C# 对象用 Unity 自带的 <code>ObjectPool&lt;T&gt;</code>。</li></ul>
 <p>需要提前释放某一个资源时，直接用 <code>IAssetService</code>，自己保存句柄：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> handle = <span class="keyword">await</span> assetService.LoadAsync&lt;Texture2D&gt;(<span class="string">"Textures/Poster"</span>);
@@ -267,7 +267,7 @@ assetService.Release(handle);</code></pre>
     }
 }</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>AssetLoadException</code></td><td>地址不对，或者资源不在 <code>Assets/ArtRes</code> 里。用 <code>AssetKeys</code> 里的常量，资源改名后重新执行 <code>Hex/Generate Asset Keys</code></td></tr><tr><td><code>Assets are not ready.</code></td><td>在 <code>LaunchProcedure</code> 完成之前加载了资源</td></tr><tr><td>退出 Play 时提示有资源没有释放</td><td><code>AssetScope</code> 没有 <code>Dispose</code>，在 <code>Hex/Asset Usage</code> 窗口里看是哪一行代码加载的</td></tr><tr><td>提示“这些资源的地址无法区分”</td><td>同一个目录里有两个资源只有扩展名或大小写不同，改掉其中一个的名字</td></tr><tr><td>安装包启动时报 <code>The app contains no assets.</code></td><td>构建安装包之前没有构建资源包，用<a href="../../Doc/release.html#构建安装包">构建配置</a>构建会自动处理</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>AssetLoadException</code></td><td>地址不对，或者资源不在 <code>Assets/ArtRes</code> 里。用 <code>AssetKeys</code> 里的常量，不要手写地址</td></tr><tr><td><code>Assets are not ready.</code></td><td>在 <code>LaunchProcedure</code> 完成之前加载了资源</td></tr><tr><td>退出 Play 时提示有资源没有释放</td><td><code>AssetScope</code> 没有 <code>Dispose</code>，在 <code>Hex/Asset Usage</code> 窗口里看是哪一行代码加载的</td></tr><tr><td>提示“这些资源的地址无法区分”</td><td>同一个目录里有两个资源只有扩展名或大小写不同，改掉其中一个的名字</td></tr><tr><td>安装包启动时报 <code>The app contains no assets.</code></td><td>构建安装包之前没有构建资源包，用<a href="../../Doc/release.html#构建安装包">构建配置</a>构建会自动处理</td></tr></tbody></table></div>
 </article></main>
 <aside><a class="level2" href="#启用">启用</a><a class="level2" href="#加载和释放">加载和释放</a><a class="level2" href="#检查泄漏">检查泄漏</a><a class="level2" href="#运行模式">运行模式</a><a class="level2" href="#资源分组">资源分组</a><a class="level2" href="#下载扩展内容">下载扩展内容</a><a class="level2" href="#更换资源框架">更换资源框架</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>

@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,12 +121,12 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/localization.html">中文</a> | English</p>
 <p>Texts, images and fonts change with the language.</p>
 <h2 id="enable">Enable</h2>
-<p>Register the supported languages in <code>AppComposition</code>. The first one is the default. The reference game already does. Your code asks for <code>ILocalizationService</code> in the constructor:</p>
+<p>Register the supported languages in <code>AppComposition</code>. The first one is the default. The starter project already does. Your code asks for <code>ILocalizationService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> LocalizationInstaller(<span class="string">"zh"</span>, <span class="string">"en"</span>))</code></pre>
-<p><code>PreloadProcedure</code> sets once where the texts come from. In the reference game they come from a config table:</p>
+<p><code>PreloadProcedure</code> sets once where the texts come from. In the starter project they come from a config table:</p>
 <pre><button class="copy">Copy</button><code>localization.SetTextSource(<span class="keyword">new</span> ConfigTextSource(configs));</code></pre>
 <h2 id="texts-and-images">Texts and images</h2>
-<p>Texts are in <code>Config/Data/Text.xlsx</code>, one column per language. Images and fonts are in the same table, as asset addresses:</p>
+<p>Texts are in the tables in <code>Config/Data/Text</code>, one column per language. You can split them into several files. Images and fonts are in the same table, as asset addresses:</p>
 <div class="table"><table><thead><tr><th><code>##var</code></th><th>key</th><th>values</th><th></th></tr></thead><tbody><tr><td><code>##var</code></td><td></td><td>zh</td><td>en</td></tr><tr><td><code>##</code></td><td>Key</td><td>Chinese</td><td>English</td></tr><tr><td></td><td>app.title</td><td>花园小蛇</td><td>Garden Snake</td></tr><tr><td></td><td>login.version</td><td>版本 {0}</td><td>Version {0}</td></tr><tr><td></td><td>login.language_icon</td><td>Textures/Login/Language_zh</td><td>Textures/Login/Language_en</td></tr><tr><td></td><td>font</td><td>Fonts/NotoSansSC</td><td>Fonts/LiberationSans</td></tr></tbody></table></div>
 <p>After a change run the <a href="../../Tools/README.en.html">export</a> and then the menu item <code>Hex/Update Fonts</code>, which adds the new characters to the fonts.</p>
 <p>Texts and images on a page need no code and update automatically when the language changes:</p>

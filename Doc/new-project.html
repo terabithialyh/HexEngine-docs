@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../Doc/environment.html">运行环境</a>
+<a href="../Doc/new-project.html" class="active">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
 <a href="../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../Doc/new-project.html" class="active">创建新项目</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
 <a href="../Doc/release.html">构建与发布</a>
@@ -119,23 +119,29 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="创建新项目">创建新项目</h1>
 <p>中文 | <a href="../Doc/new-project.en.html">English</a></p>
-<p>在框架仓库的根目录执行一条命令，新项目生成在仓库外面的目录里。需要 Python 3.9 以上，见<a href="../Doc/environment.html#按需安装">运行环境</a>。</p>
-<p>做游戏时从参考游戏开始，热更、导表、SDK 和发布流程都已经接好：</p>
+<p>在框架仓库的根目录执行一条命令，按提示回答几个问题，几秒钟后得到一个可以运行的项目。需要 git 和 Python 3.9 以上，见<a href="../Doc/environment.html#按需安装">运行环境</a>：</p>
+<pre><button class="copy">复制</button><code>python3 Tools/Template/create.py</code></pre>
+<p>也可以一次写完，不再提问：</p>
 <pre><button class="copy">复制</button><code>python3 Tools/Template/create.py ../MyGame --name "My Game" --id com.company.mygame</code></pre>
-<p>只要其中几个模块时加上 <code>--with</code>，得到一个空场景和一个空的流程：</p>
+<p>得到的是起步项目：启动、更新、热更、配表、登录、主界面和设置都已经接好，玩法是一个空场景，从 <code>BattleProcedure</code> 开始写。</p>
+<h2 id="其他起点">其他起点</h2>
+<p>想带着“花园小蛇”一起看，或者在它上面改，加上 <code>--sample</code>，内容见<a href="../Doc/reference-game.html">参考游戏</a>：</p>
+<pre><button class="copy">复制</button><code>python3 Tools/Template/create.py ../MyGame --name "My Game" --id com.company.mygame --sample</code></pre>
+<p>不做游戏，只要其中几个模块时用 <code>--with</code>，得到一个空场景和一个空的流程：</p>
 <pre><button class="copy">复制</button><code>python3 Tools/Template/create.py ../MyTool --name "My Tool" --id com.company.mytool --with UI,Save</code></pre>
-<ul><li>用到的其他模块会自动加上，例如界面需要加载资源，会加上 YooAsset。想换成 Addressables 时写 <code>--with UI,Addressables</code>。</li><li><code>--with ""</code> 只包含内核，是最小的工程。<code>--list</code> 列出全部可以选的模块。</li><li>热更、在线更新、配表和各家 SDK 需要配套的启动流程和工具，只在参考游戏里。</li><li><code>--company</code> 是公司名，不写时取包名的第二段。</li></ul>
-<h2 id="创建时改了什么">创建时改了什么</h2>
-<div class="table"><table><thead><tr><th>内容</th><th>新的值</th></tr></thead><tbody><tr><td>产品名、公司名、包名</td><td>命令里填写的</td></tr><tr><td>打开应用的网址协议</td><td>包名的最后一段，例如 <code>mygame://</code></td></tr><tr><td>工程编号</td><td>重新生成。Unity 云服务的编号清空，要用时在 Project Settings 里重新关联</td></tr><tr><td>版本号</td><td><code>0.1.0</code></td></tr></tbody></table></div>
-<p>框架的开发计划和这个工具不会复制过去。</p>
+<ul><li>用到的其他模块会自动加上，例如界面需要加载资源，会加上 YooAsset。想换成 Addressables 时写 <code>--with UI,Addressables</code>。</li><li><code>--with ""</code> 只包含内核，是最小的工程。<code>--list</code> 列出全部可以选的模块。</li><li>热更、在线更新、配表和各家 SDK 需要配套的启动流程和工具，不能用 <code>--with</code> 单独选。</li></ul>
+<h2 id="创建时做了什么">创建时做了什么</h2>
+<div class="table"><table><thead><tr><th>内容</th><th>结果</th></tr></thead><tbody><tr><td>产品名、公司名、包名</td><td>命令里填写的。公司名默认取包名的第二段，用 <code>--company</code> 指定</td></tr><tr><td>打开应用的网址协议</td><td>包名的最后一段，例如 <code>mygame://</code></td></tr><tr><td>工程编号</td><td>重新生成。Unity 云服务的编号清空，要用时在 Project Settings 里重新关联</td></tr><tr><td>版本号</td><td><code>0.1.0</code></td></tr><tr><td>git</td><td>建好仓库并提交一次，不需要时加 <code>--no-git</code></td></tr></tbody></table></div>
+<p>只复制框架仓库里已经提交的内容，正在改的文件和本机的设置不会带过去。框架的开发计划和这个工具也不会。</p>
+<p>最后会检查这台电脑上有没有需要的 Unity 和 .NET，缺少时告诉你怎么安装。</p>
 <h2 id="之后要做的">之后要做的</h2>
-<ol><li>用命令最后提示的 Unity 版本打开 <code>HexClient/</code>，第一次打开需要导入几分钟。</li><li>运行场景 <code>Assets/HexApp/Scenes/HexApp.unity</code>。</li><li>在新目录里执行 <code>git init</code> 并提交一次。</li><li>从参考游戏开始时，跟着<a href="../Doc/first-feature.html">加一个带界面的功能</a>熟悉写法，再按<a href="../Doc/README.html#开始一个新游戏">文档首页</a>里的表替换玩法。</li></ol>
-<p>上线之前还要换成自己的：</p>
-<ul><li>在菜单 <code>Hex/Release</code> 里创建发布密钥，每个项目一份，见<a href="../Doc/modules/update.html#准备">更新</a>。</li><li>在 <code>AppSettings</code> 里填写服务器、CDN、隐私政策和用户协议的地址。</li><li>图标 <code>Assets/ArtRaw/App/AppIcon.png</code> 和启动界面 <code>AppEntry.prefab</code>。</li></ul>
+<p>打开新项目，跟着<a href="../Doc/getting-started.html">快速开始</a>十分钟做出第一个界面，再看<a href="../Doc/first-feature.html">加一个带界面的功能</a>。</p>
+<p>上线之前要换成自己的，新项目的 <code>README.md</code> 里也有这份清单：</p>
+<ul><li>游戏名：<code>Config/Data/Text</code> 里的 <code>app.title</code>。</li><li>图标 <code>Assets/ArtRaw/App/AppIcon.png</code>，登录和主界面的图片 <code>Assets/ArtRaw/Common</code>，启动界面 <code>AppEntry.prefab</code>。</li><li>在菜单 <code>Hex/Release</code> 里创建发布密钥，每个项目一份，见<a href="../Doc/modules/update.html#准备">更新</a>。</li><li>在 <code>AppSettings</code> 里填写服务器、CDN、隐私政策和用户协议的地址。</li></ul>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>提示“目录不是空的”</td><td>换一个目录，这个工具不会覆盖已有的文件</td></tr><tr><td>提示包名的格式不对</td><td>至少三段，每段以字母开头，只能用字母和数字。上架以后不能再改</td></tr><tr><td>打开后 Package Manager 报错</td><td>没有安装 git，或者连不上 <code>github.com</code> 和 <code>package.openupm.com</code></td></tr><tr><td>以后想加一个模块</td><td>从框架仓库复制 <code>Packages</code> 里对应的目录，在 <code>AppComposition</code> 里加一行 <code>.Use(...)</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>提示“目录不是空的”</td><td>换一个目录，这个工具不会覆盖已有的文件</td></tr><tr><td>提示包名至少三段</td><td>每段以字母开头，只能用字母和数字。上架以后不能再改</td></tr><tr><td>提示第一次提交失败</td><td>用 <code>git config --global user.name</code> 和 <code>user.email</code> 设置名字和邮箱，再自己提交</td></tr><tr><td>新项目里没有刚改的框架代码</td><td>先在框架仓库里提交，或者加上 <code>--working-tree</code></td></tr><tr><td>打开后 Package Manager 报错</td><td>连不上 <code>github.com</code> 或 <code>package.openupm.com</code></td></tr><tr><td>以后想加一个模块</td><td>从框架仓库复制 <code>Packages</code> 里对应的目录，在 <code>AppComposition</code> 里加一行 <code>.Use(...)</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#创建时改了什么">创建时改了什么</a><a class="level2" href="#之后要做的">之后要做的</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#其他起点">其他起点</a><a class="level2" href="#创建时做了什么">创建时做了什么</a><a class="level2" href="#之后要做的">之后要做的</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

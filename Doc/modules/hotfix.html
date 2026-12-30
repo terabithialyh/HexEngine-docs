@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,22 +121,24 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/hotfix.en.html">English</a></p>
 <p>用 HybridCLR 更新 C# 代码，玩家不用重新安装应用。业务代码都写在这一层。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。参数是入口所在的程序集：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。参数是入口所在的程序集：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> HybridClrInstaller(<span class="string">"HexApp.Hotfix"</span>))</code></pre>
 <p>由 <code>HotfixProcedure</code> 加载，业务不用调用。编辑器里直接运行，不经过 HybridCLR。</p>
 <h2 id="写热更代码">写热更代码</h2>
-<p>业务代码写在 <code>Assets/HexApp/Hotfix</code>，写法和其他模块一样：在 <code>HotfixEntry</code> 里登记服务，再接上自己的流程。</p>
-<pre><button class="copy">复制</button><code><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> HotfixEntry : IHotfixEntry
+<p>业务代码写在 <code>Assets/HexApp/Hotfix</code>，服务加上 <code>[Service]</code>，流程继承 <code>Procedure</code>，会<a href="../../Doc/modules/host.html#自动登记">自动登记</a>。<code>HotfixEntry</code> 是入口，决定从哪个流程开始。</p>
+<pre><button class="copy">复制</button><code>[assembly: AutoRegister]
+
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> HotfixEntry : IHotfixEntry
 {
     <span class="keyword">public</span> <span class="keyword">void</span> Install(IServiceRegistry registry)
     {
-        registry.Add&lt;IRankService&gt;(services =&gt; <span class="keyword">new</span> RankService(services.Get&lt;ISaveService&gt;()));
+        Registrations.AddServices(registry);
     }
 
     <span class="keyword">public</span> <span class="keyword">void</span> Start(IServiceResolver services)
     {
         <span class="keyword">var</span> procedures = services.Get&lt;ProcedureMachine&gt;();
-        procedures.Add(<span class="keyword">new</span> RankProcedure(services.Get&lt;IRankService&gt;()));
+        Registrations.AddProcedures(procedures, services);
         procedures.ChangeTo&lt;RankProcedure&gt;();
     }
 }</code></pre>
@@ -173,6 +175,8 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 }</code></pre>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Core;
 
+[assembly: AutoRegister]
+
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
@@ -183,13 +187,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         <span class="comment">// 登记业务服务，这时还不能使用它们。</span>
         <span class="keyword">public</span> <span class="keyword">void</span> Install(IServiceRegistry registry)
         {
+            Registrations.AddServices(registry);
         }
 
         <span class="comment">// 全部服务已经创建。登记页面和流程，然后开始第一个流程。</span>
         <span class="keyword">public</span> <span class="keyword">void</span> Start(IServiceResolver services)
         {
             <span class="keyword">var</span> procedures = services.Get&lt;ProcedureMachine&gt;();
-            procedures.Add(<span class="keyword">new</span> HelloProcedure(services.Get&lt;ISettingService&gt;(), services.Get&lt;ILaunchView&gt;()));
+            Registrations.AddProcedures(procedures, services);
             procedures.ChangeTo&lt;HelloProcedure&gt;();
         }
     }

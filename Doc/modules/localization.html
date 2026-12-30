@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,12 +121,12 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/localization.en.html">English</a></p>
 <p>文字、图片和字体随语言切换。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记支持的语言，第一个是默认语言。参考游戏已经登记。业务从构造函数拿 <code>ILocalizationService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记支持的语言，第一个是默认语言。起步项目已经登记。业务从构造函数拿 <code>ILocalizationService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> LocalizationInstaller(<span class="string">"zh"</span>, <span class="string">"en"</span>))</code></pre>
-<p>文本从哪里来由 <code>PreloadProcedure</code> 设置一次，参考游戏来自配表：</p>
+<p>文本从哪里来由 <code>PreloadProcedure</code> 设置一次，起步项目来自配表：</p>
 <pre><button class="copy">复制</button><code>localization.SetTextSource(<span class="keyword">new</span> ConfigTextSource(configs));</code></pre>
 <h2 id="文本和图片">文本和图片</h2>
-<p>文本写在 <code>Config/Data/Text.xlsx</code> 里，每种语言一列。图片和字体也在这张表里，填的是资源地址：</p>
+<p>文本写在 <code>Config/Data/Text</code> 目录的表格里，每种语言一列，可以按功能分成几个文件。图片和字体也在这张表里，填的是资源地址：</p>
 <div class="table"><table><thead><tr><th><code>##var</code></th><th>key</th><th>values</th><th></th></tr></thead><tbody><tr><td><code>##var</code></td><td></td><td>zh</td><td>en</td></tr><tr><td><code>##</code></td><td>键</td><td>中文</td><td>英文</td></tr><tr><td></td><td>app.title</td><td>花园小蛇</td><td>Garden Snake</td></tr><tr><td></td><td>login.version</td><td>版本 {0}</td><td>Version {0}</td></tr><tr><td></td><td>login.language_icon</td><td>Textures/Login/Language_zh</td><td>Textures/Login/Language_en</td></tr><tr><td></td><td>font</td><td>Fonts/NotoSansSC</td><td>Fonts/LiberationSans</td></tr></tbody></table></div>
 <p>改完后运行<a href="../../Tools/README.html">导表命令</a>，再执行菜单 <code>Hex/Update Fonts</code>，把新用到的字加进字体。</p>
 <p>界面上的文字和图片不用写代码，切换语言时自动更新：</p>

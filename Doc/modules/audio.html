@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/audio.en.html">English</a></p>
 <p>播放音乐和音效，保存玩家设置的音量。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。业务从构造函数拿 <code>IAudioService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IAudioService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> AudioInstaller(settings.AudioMixer)) <span class="comment">// 混音器可以不传</span></code></pre>
 <h2 id="播放">播放</h2>
 <pre><button class="copy">复制</button><code>audio.PlayMusic(AssetKeys.Audio.HomeMusic);        <span class="comment">// 循环播放，和上一首淡入淡出</span>

@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,9 +121,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/scene.en.html">English</a></p>
 <p>带转场界面地切换游戏场景。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。业务从构造函数拿 <code>ISceneService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>ISceneService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> SceneInstaller())</code></pre>
-<p>场景文件放在 <code>Assets/ArtRes/Scenes</code>，执行菜单 <code>Hex/Generate Asset Keys</code> 后就有 <code>AssetKeys.Scenes</code> 里的常量，不用加到 Build Profiles。</p>
+<p>场景文件放在 <code>Assets/ArtRes/Scenes</code>，会自动生成 <code>AssetKeys.Scenes</code> 里的常量，不用加到 Build Profiles。</p>
 <h2 id="切换">切换</h2>
 <p>入口场景一直保留，游戏场景叠加在它上面：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> scenes.SwitchAsync(AssetKeys.Scenes.Battle, PrepareAsync);</code></pre>

@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,12 +121,12 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/guide.html">中文</a> | English</p>
 <p>Leads the player through the UI step by step. The content comes from a config table.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The reference game already does. Your code asks for <code>IGuideService</code> in the constructor:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IGuideService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> GuideInstaller())</code></pre>
-<p>Set once at launch where the content comes from. The reference game does it in <code>HotfixEntry.Start</code>:</p>
-<pre><button class="copy">Copy</button><code>guides.SetSource(<span class="keyword">new</span> ConfigGuideSource(configs, localization, players));</code></pre>
+<p>Set once at launch where the content comes from. The starter project does it in <code>HotfixEntry.Start</code>:</p>
+<pre><button class="copy">Copy</button><code>services.Get&lt;IGuideService&gt;().SetSource(services.Get&lt;ConfigGuideSource&gt;());</code></pre>
 <h2 id="defining-the-steps">Defining the steps</h2>
-<p>The reference game keeps the content in <code>Config/Data/Guide.xlsx</code> and the progress in the player data:</p>
+<p>The starter project keeps the content in <code>Config/Data/Guide</code> and the progress in the player data:</p>
 <div class="table"><table><thead><tr><th>Column</th><th>Value</th></tr></thead><tbody><tr><td><code>guide</code></td><td>The name of the tutorial. Several steps are several rows, in the order of <code>id</code></td></tr><tr><td><code>target</code></td><td>What to click, the same name as in the <code>GuideTarget</code> component on the page</td></tr><tr><td><code>text</code></td><td>The key of the hint</td></tr><tr><td><code>isForced</code></td><td>Whether everything else is blocked so that only the target can be clicked</td></tr></tbody></table></div>
 <p>Add a <code>GuideTarget</code> component to the nodes the player should click, then start the tutorial:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">await</span> guides.RunAsync(<span class="string">"first_battle"</span>);</code></pre>

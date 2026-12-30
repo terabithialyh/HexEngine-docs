@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -234,7 +234,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <div class="table"><table><thead><tr><th>字段</th><th>填什么</th></tr></thead><tbody><tr><td>Folder</td><td>相对 <code>Assets/ArtRes</code> 的目录，例如 <code>Levels/Chapter2</code></td></tr><tr><td>Split</td><td><code>Folder</code> 每个目录一个包，<code>Group</code> 整个目录一个包，<code>File</code> 每个文件一个包</td></tr><tr><td>Tags</td><td><a href="../../Doc/modules/assets.html#下载扩展内容">下载扩展内容</a>时用的标签，多个用分号隔开</td></tr><tr><td>Is Generated</td><td>由工具生成、代码不直接加载的内容，勾选后不生成地址常量</td></tr></tbody></table></div>
 <p>编辑器工具里要知道一个文件的地址时，读取同一份规则：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> rules = SettingsAsset.LoadOrCreate&lt;AssetGroupRules&gt;();
-<span class="keyword">var</span> address = rules.GetAddress(<span class="string">"Assets/ArtRes/Audio/Eat.wav"</span>); <span class="comment">// Audio/Eat</span></code></pre>
+<span class="keyword">var</span> address = rules.GetAddress(<span class="string">"Assets/ArtRes/Audio/Click.wav"</span>); <span class="comment">// Audio/Click</span></code></pre>
 <h2 id="常见错误">常见错误</h2>
 <div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>自己写的步骤没有执行</td><td>类不在编辑器程序集里，或者没有不带参数的构造函数</td></tr><tr><td>构建以后工程里多了改动</td><td>直接修改了配置资产，改用 <code>context.Edit</code></td></tr><tr><td><code>请用 -builder 指定构建后端</code></td><td>有不止一个后端。在构建配置的 Bundle Builder 里填写名字，命令行加 <code>-builder</code></td></tr></tbody></table></div>
 </article></main>

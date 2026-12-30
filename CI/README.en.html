@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../Doc/environment.en.html">Environment</a>
+<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/getting-started.en.html">Getting started</a>
 <a href="../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../Doc/release.en.html">Build and release</a>
@@ -126,6 +126,7 @@ No <a href="#preparing-a-build-machine">build machine</a> is registered yet, so 
 <h2 id="checks-before-a-merge">Checks before a merge</h2>
 <p>Close the Editor first. The script checks for committed secrets, whether the public APIs are compatible with the previous version, whether the links in the documentation work, and whether the release script can upload and publish. It then validates the config tables, compiles, runs the EditMode and PlayMode tests, and finally lists everything that failed:</p>
 <pre><button class="copy">Copy</button><code>CI/check.sh</code></pre>
+<p>In the framework repository it also checks the command that <a href="../Doc/new-project.en.html">creates a project</a>: the result must not have broken references, and its tables and documentation have to pass the checks.</p>
 <p>The Editor version comes from the project. If it is not in the default location, set the environment variable <code>UNITY</code>.</p>
 <h2 id="running-tests">Running tests</h2>
 <p>To run only one kind of test, close the Editor first. It quits when done; do not add <code>-quit</code>. Replace <code>EditMode</code> with <code>PlayMode</code> for the cold start tests:</p>

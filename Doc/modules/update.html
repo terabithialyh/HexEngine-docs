@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/update.en.html">English</a></p>
 <p>不重新安装应用就更新资源和热更代码，出问题时自动退回上一个版本。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记，由 <code>LaunchProcedure</code>、<code>UpdateProcedure</code> 和 <code>HotfixProcedure</code> 使用：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记，由 <code>LaunchProcedure</code>、<code>UpdateProcedure</code> 和 <code>HotfixProcedure</code> 使用：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> UpdateInstaller(<span class="keyword">new</span> UpdateOptions
 {
     Target = <span class="string">"Android/1.0.0"</span>,                         <span class="comment">// 平台和应用版本，要和发布目录一致</span>
@@ -138,7 +138,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>用本机的 HTTP 服务器测试更新时，把 <code>Player Settings</code> 的 <code>Allow downloads over HTTP</code> 改成 <code>Allowed in development builds</code>，并勾选 <code>Development Build</code>。</p>
 <p>构建安装包、上传、灰度发布和退回旧版本的步骤见<a href="../../Doc/release.html">构建与发布</a>。</p>
 <h2 id="完整示例">完整示例</h2>
-<p>参考游戏的 <code>UpdateProcedure</code> 已经处理了维护、应用过旧、磁盘不足和流量提醒，通常不用改。想自己写时，最少要做的是：</p>
+<p>起步项目的 <code>UpdateProcedure</code> 已经处理了维护、应用过旧、磁盘不足和流量提醒，通常不用改。想自己写时，最少要做的是：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
@@ -188,7 +188,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         }
     }
 }</code></pre>
-<p>游戏确实能用以后确认，以后不再换回旧版本。参考游戏在 <code>LoginProcedure</code> 显示登录界面后调用：</p>
+<p>游戏确实能用以后确认，以后不再换回旧版本。起步项目在 <code>LoginProcedure</code> 显示登录界面后调用：</p>
 <pre><button class="copy">复制</button><code>updates.Confirm();</code></pre>
 <h2 id="常见错误">常见错误</h2>
 <div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>Updates require a public key.</code></td><td><code>AppSettings</code> 的 <code>Release Public Key</code> 是空的</td></tr><tr><td><code>The release file has an invalid signature.</code></td><td>发布文件被改过，或者签名用的私钥和安装包里的公钥不是一对</td></tr><tr><td><code>The release is for 'Android/1.0.0', but this app is 'Android/1.1.0'.</code></td><td>发布到了别的平台或应用版本的目录</td></tr><tr><td>更新成功后，过几次启动又变回旧版本</td><td>连续 3 次没有走到 <code>Confirm</code>，查一下新版本启动时的错误</td></tr><tr><td>发布以后检查不到更新</td><td>玩家不在灰度范围里，或者 CDN 还在用缓存的 <code>release.txt</code></td></tr></tbody></table></div>

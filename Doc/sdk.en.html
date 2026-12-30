@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../Doc/environment.en.html">Environment</a>
+<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/getting-started.en.html">Getting started</a>
 <a href="../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html" class="active">SDKs and channels</a>
 <a href="../Doc/release.en.html">Build and release</a>
@@ -124,7 +124,7 @@ The channel settings decide which vendor is used, and changing it needs no code 
 <div class="table"><table><thead><tr><th>Interface</th><th>Feature</th><th>Existing implementation</th></tr></thead><tbody><tr><td><code>IConsentService</code></td><td>Privacy consent, withdrawal, tracking permission</td><td>Built in</td></tr><tr><td><code>IAccountProvider</code></td><td>Third-party login</td><td>Apple (iOS), Google (Android)</td></tr><tr><td><code>IPaymentService</code></td><td>Buying, delivering missed orders, restoring</td><td>Unity IAP (App Store, Google Play)</td></tr><tr><td><code>IAdService</code></td><td>Rewarded, interstitial, banner</td><td>LevelPlay, <a href="#ads">installed separately</a></td></tr><tr><td><code>IAnalyticsService</code></td><td>Analytics events</td><td>The mock SDK writes them to the log. No real vendor has been chosen</td></tr><tr><td><code>ICrashService</code></td><td>Errors and crashes</td><td>Reports to your own server</td></tr><tr><td><code>IPushService</code></td><td>Push from a server</td><td>Apple push. Android needs Firebase, which is not connected yet</td></tr><tr><td><code>IRemoteConfigService</code></td><td>Switches, A/B tests</td><td>Your own server</td></tr><tr><td><code>IAttributionService</code></td><td>Install source</td><td>No vendor has been chosen</td></tr></tbody></table></div>
 <p>A feature that is not configured can still be called. It simply returns a failure and its button is not shown, so you do not need checks everywhere.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The reference game already does. Your code asks for the interfaces above in the constructor:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for the interfaces above in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> SdkInstaller(options)) <span class="comment">// options is filled in by the SDK assets of the current channel</span></code></pre>
 <p>The Editor uses the mock SDK by default, so all examples below work right after opening the project, see <a href="#mock-sdk">Mock SDK</a>.</p>
 <h2 id="channels">Channels</h2>
@@ -171,7 +171,7 @@ account.Logout();
 <p>To show only the login methods that work on this device, use <code>account.AvailableMethods</code>.</p>
 <div class="table"><table><thead><tr><th>Method</th><th>What to prepare</th></tr></thead><tbody><tr><td>Apple</td><td>Turn on Sign in with Apple for the app id in the developer portal. The build adds the capability automatically</td></tr><tr><td>Google</td><td>Create an Android and a web client id in Google Cloud, and enter the web one in Web Client Id of the <code>GoogleSdk</code> asset</td></tr></tbody></table></div>
 <h2 id="payments">Payments</h2>
-<p>Products are in <code>Config/Data/Product.xlsx</code>. Their ids and kinds have to match the store.</p>
+<p><code>ShopService</code> of the reference game is a complete shop. Only projects created with <code>--sample</code> have it. Products are in <code>Config/Data/Sample/Product.xlsx</code>. Their ids and kinds have to match the store:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">await</span> shop.RefreshAsync();                      <span class="comment">// Reads local prices and delivers orders that were missed</span>
 <span class="keyword">foreach</span> (<span class="keyword">var</span> product <span class="keyword">in</span> shop.Products)
     Show(product.Title, product.Price);         <span class="comment">// The price includes the currency, so show it as it is</span>
@@ -183,14 +183,24 @@ account.Logout();
     <span class="keyword">case</span> PaymentResult.Failed: ShowFailed(); <span class="keyword">break</span>;
 }</code></pre>
 <ul><li>After the payment the server checks with the store, and the product is only delivered once it is confirmed. The delivery code is in one place in <code>ShopService</code>, used by normal purchases and missed orders alike.</li><li>When the network breaks or the app crashes, the order is kept and delivered at the next login or when the shop opens. Each order is delivered only once.</li><li>The reference game only has consumables and permanent products. Whether a subscription is active is decided by the server; do not calculate it on the client.</li></ul>
-<p>If you write your own shop instead of using <code>ShopService</code>, use <code>IPaymentService</code> directly. Delivery is only written in <code>DeliverAsync</code>:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Collections.Generic;
+<p>To write your own shop, use <code>IPaymentService</code> directly. Delivery is only written in <code>DeliverAsync</code>:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
+<span class="keyword">using</span> System.Collections.Generic;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Modules.Save;
 <span class="keyword">using</span> Hex.Sdk;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// Orders that have been delivered, saved with the account.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    [Serializable]
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ShopOrders
+    {
+        <span class="keyword">public</span> List&lt;<span class="keyword">string</span>&gt; Ids = <span class="keyword">new</span>();
+    }
+
     <span class="comment">/// &lt;summary&gt;</span>
     <span class="comment">/// A shop with one consumable and one subscription.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
@@ -228,15 +238,13 @@ account.Logout();
         <span class="comment">// A real game lets the server check order.Receipt first, and returns Rejected when it is refused or Retry when the server cannot be reached.</span>
         <span class="keyword">public</span> <span class="keyword">async</span> UniTask&lt;DeliveryStatus&gt; DeliverAsync(PaymentOrder order)
         {
-            _players.Change&lt;PlayerProfile&gt;(profile =&gt;
+            <span class="keyword">if</span> (!_players.Get&lt;ShopOrders&gt;().Ids.Contains(order.Id)) <span class="comment">// The same order can arrive again</span>
             {
-                <span class="keyword">if</span> (profile.Orders.Contains(order.Id))
-                    <span class="keyword">return</span>; <span class="comment">// The same order can arrive again</span>
-
-                profile.Orders.Add(order.Id);
+                _players.Change&lt;ShopOrders&gt;(orders =&gt; orders.Ids.Add(order.Id));
                 <span class="keyword">if</span> (order.ProductId == <span class="string">"gold_small"</span>)
-                    profile.Gold += 500;
-            });
+                    _players.Change&lt;PlayerProfile&gt;(profile =&gt; profile.Gold += 500);
+            }
+
             <span class="keyword">await</span> _players.SaveAsync(); <span class="comment">// Save first, then confirm with the store</span>
             <span class="keyword">return</span> DeliveryStatus.Delivered;
         }
@@ -253,8 +261,8 @@ ads.SetBannerVisible(<span class="keyword">true</span>);</code></pre>
 <p>LevelPlay brings the native libraries of several ad networks, so it is not installed by default. To use it:</p>
 <ol><li>Install Ads Mediation (<code>com.unity.services.levelplay</code>, 9.5.0 or later) in the Package Manager. <code>Hex.Sdk.LevelPlay</code> only compiles after that.</li><li>Install the dependency manager when asked, then switch to Android and to iOS and resolve the dependencies once on each.</li><li>Right-click <code>Create &gt; Hex &gt; SDK &gt; LevelPlay</code> to create the asset, enter the App Key and the ad unit ids for both platforms, and add it to Sdks of the channel.</li><li>On iOS enter the purpose of the tracking permission in the <code>AppleSdk</code> asset. On Android add the permission <code>com.google.android.gms.permission.AD_ID</code> to the manifest of the app.</li></ol>
 <h2 id="analytics">Analytics</h2>
-<p>Events are defined in <code>Config/Data/Event.xlsx</code>. The menu item <code>Hex/Generate Game Events</code> generates methods, so names and parameters cannot be misspelled:</p>
-<pre><button class="copy">Copy</button><code>analytics.TrackBattleEnd(score, isRecord);</code></pre>
+<p>Events are defined in the tables in <code>Config/Data/Event</code>. The menu item <code>Hex/Generate Game Events</code> generates methods, so names and parameters cannot be misspelled:</p>
+<pre><button class="copy">Copy</button><code>analytics.TrackBattleStart();</code></pre>
 <p><code>TrackXxx</code> sends the event to every analytics backend in the channel. Send occasional events that are not in the table directly, and set the account once after login:</p>
 <pre><button class="copy">Copy</button><code>analytics.SetUserId(accountId);
 analytics.Track(<span class="string">"level_up"</span>, (<span class="string">"level"</span>, 5), (<span class="string">"seconds"</span>, 42.5f));</code></pre>
@@ -276,7 +284,7 @@ crashes.Report(exception);       <span class="comment">// An exception you handl
 
 push.Disable();                                    <span class="comment">// The player turned off reminders</span>
 _subscription = push.SubscribeOpened(OpenLink);    <span class="comment">// Runs when a push message opened the game. The argument is its link</span></code></pre>
-<p>The reference game already contains this: the switch is in <code>ReminderService</code> and the links are in <code>LinkService</code>.</p>
+<p>The starter project already contains this: the switch is in <code>ReminderService</code> and the links are in <code>LinkService</code>.</p>
 <p>Turning on reminders on the settings page asks for the permission and sends the push token of the device to the server. Push messages and links use the same addresses:</p>
 <div class="table"><table><thead><tr><th>Link</th><th>Opens</th></tr></thead><tbody><tr><td><code>hexengine://upgrade</code></td><td>Upgrades</td></tr><tr><td><code>hexengine://daily</code></td><td>Daily rewards</td></tr><tr><td><code>hexengine://shop</code></td><td>Shop</td></tr><tr><td><code>hexengine://records</code></td><td>Records</td></tr><tr><td><code>hexengine://settings</code></td><td>Settings</td></tr></tbody></table></div>
 <p>When the server sends an Apple push, it puts the link into the <code>link</code> field of the content. To make another page reachable, add a line in <code>HomePage.OpenPage</code>.

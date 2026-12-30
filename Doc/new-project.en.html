@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../Doc/environment.en.html">Environment</a>
+<a href="../Doc/new-project.en.html" class="active">Create a new project</a>
 <a href="../Doc/getting-started.en.html">Getting started</a>
 <a href="../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../Doc/new-project.en.html" class="active">Create a new project</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../Doc/release.en.html">Build and release</a>
@@ -119,23 +119,29 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="create-a-new-project">Create a new project</h1>
 <p><a href="../Doc/new-project.html">中文</a> | English</p>
-<p>Run one command in the root of the framework repository. The new project is created in a folder outside the repository. It needs Python 3.9 or later, see <a href="../Doc/environment.en.html#optional">Environment</a>.</p>
-<p>For a game start from the reference game, where hot updates, config tables, SDKs and releases are already connected:</p>
+<p>Run one command in the root of the framework repository and answer a few questions. A few seconds later you have a project that runs. It needs git and Python 3.9 or later, see <a href="../Doc/environment.en.html#optional">Environment</a>:</p>
+<pre><button class="copy">Copy</button><code>python3 Tools/Template/create.py</code></pre>
+<p>You can also write everything at once, and nothing is asked:</p>
 <pre><button class="copy">Copy</button><code>python3 Tools/Template/create.py ../MyGame --name "My Game" --id com.company.mygame</code></pre>
-<p>If you only want some of the modules, add <code>--with</code> to get an empty scene and an empty procedure:</p>
+<p>You get the starter project: launch, updates, hot updates, config tables, login, the home page and the settings are already connected. The gameplay is an empty scene that starts in <code>BattleProcedure</code>.</p>
+<h2 id="other-starting-points">Other starting points</h2>
+<p>To read "Garden Snake" next to your game, or to change it into your own, add <code>--sample</code>. See <a href="../Doc/reference-game.en.html">Reference game</a>:</p>
+<pre><button class="copy">Copy</button><code>python3 Tools/Template/create.py ../MyGame --name "My Game" --id com.company.mygame --sample</code></pre>
+<p>If you do not make a game and only want some of the modules, use <code>--with</code> to get an empty scene and an empty procedure:</p>
 <pre><button class="copy">Copy</button><code>python3 Tools/Template/create.py ../MyTool --name "My Tool" --id com.company.mytool --with UI,Save</code></pre>
-<ul><li>Other modules they need are added automatically. UI loads assets, for example, so YooAsset is added. For Addressables write <code>--with UI,Addressables</code>.</li><li><code>--with ""</code> only contains the core, which is the smallest project. <code>--list</code> lists all modules you can choose.</li><li>Hot updates, online updates, config tables and the vendor SDKs need their own launch flow and tools and are only part of the reference game.</li><li><code>--company</code> is the company name. Without it the second part of the bundle id is used.</li></ul>
-<h2 id="what-is-changed">What is changed</h2>
-<div class="table"><table><thead><tr><th>Item</th><th>New value</th></tr></thead><tbody><tr><td>Product name, company name, bundle id</td><td>The ones in the command</td></tr><tr><td>Link scheme that opens the app</td><td>The last part of the bundle id, such as <code>mygame://</code></td></tr><tr><td>Project id</td><td>Generated again. The id for Unity cloud services is cleared; link it in the Project Settings when you need it</td></tr><tr><td>Version</td><td><code>0.1.0</code></td></tr></tbody></table></div>
-<p>The development plan of the framework and this tool are not copied.</p>
+<ul><li>Other modules they need are added automatically. UI loads assets, for example, so YooAsset is added. For Addressables write <code>--with UI,Addressables</code>.</li><li><code>--with ""</code> only contains the core, which is the smallest project. <code>--list</code> lists all modules you can choose.</li><li>Hot updates, online updates, config tables and the vendor SDKs need their own launch flow and tools and cannot be chosen with <code>--with</code>.</li></ul>
+<h2 id="what-the-command-does">What the command does</h2>
+<div class="table"><table><thead><tr><th>Item</th><th>Result</th></tr></thead><tbody><tr><td>Product name, company name, bundle id</td><td>The ones in the command. The company name is the second part of the bundle id unless you pass <code>--company</code></td></tr><tr><td>Link scheme that opens the app</td><td>The last part of the bundle id, such as <code>mygame://</code></td></tr><tr><td>Project id</td><td>Generated again. The id for Unity cloud services is cleared; link it in the Project Settings when you need it</td></tr><tr><td>Version</td><td><code>0.1.0</code></td></tr><tr><td>git</td><td>Creates a repository with a first commit. Add <code>--no-git</code> if you do not want it</td></tr></tbody></table></div>
+<p>Only what is committed in the framework repository is copied. Files you are working on and the settings of your computer stay behind, and so do the development plan of the framework and this tool.</p>
+<p>At the end it checks whether the Unity and .NET versions you need are on this computer, and tells you how to install what is missing.</p>
 <h2 id="what-to-do-next">What to do next</h2>
-<ol><li>Open <code>HexClient/</code> with the Unity version shown at the end of the command. The first import takes a few minutes.</li><li>Run the scene <code>Assets/HexApp/Scenes/HexApp.unity</code>.</li><li>Run <code>git init</code> in the new folder and make a first commit.</li><li>If you started from the reference game, follow <a href="../Doc/first-feature.en.html">Add a feature with UI</a> to learn how code is written, then replace the gameplay using the table on the <a href="../Doc/README.en.html#starting-a-new-game">documentation home</a>.</li></ol>
-<p>Before a release also replace these with your own:</p>
-<ul><li>Create release keys in the menu item <code>Hex/Release</code>, separate ones for every project, see <a href="../Doc/modules/update.en.html#preparation">Updates</a>.</li><li>Enter the addresses of the server, the CDN, the privacy policy and the terms of service in <code>AppSettings</code>.</li><li>The icon <code>Assets/ArtRaw/App/AppIcon.png</code> and the launch screen in <code>AppEntry.prefab</code>.</li></ul>
+<p>Open the new project and make your first page in ten minutes with <a href="../Doc/getting-started.en.html">Getting started</a>, then read <a href="../Doc/first-feature.en.html">Add a feature with UI</a>.</p>
+<p>Before a release replace these with your own. The <code>README.md</code> of the new project has the same list:</p>
+<ul><li>The name of the game: <code>app.title</code> in <code>Config/Data/Text</code>.</li><li>The icon <code>Assets/ArtRaw/App/AppIcon.png</code>, the images of the login and home pages in <code>Assets/ArtRaw/Common</code>, and the launch screen in <code>AppEntry.prefab</code>.</li><li>Create release keys in the menu item <code>Hex/Release</code>, separate ones for every project, see <a href="../Doc/modules/update.en.html#preparation">Updates</a>.</li><li>Enter the addresses of the server, the CDN, the privacy policy and the terms of service in <code>AppSettings</code>.</li></ul>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>目录 … 不是空的</code> (the folder is not empty)</td><td>Choose another folder. The tool does not overwrite existing files</td></tr><tr><td>The format of the bundle id is reported as wrong</td><td>It needs at least three parts. Each starts with a letter and only contains letters and digits. It cannot be changed after the release in a store</td></tr><tr><td>The Package Manager reports errors after opening</td><td>git is not installed, or <code>github.com</code> or <code>package.openupm.com</code> cannot be reached</td></tr><tr><td>You want to add a module later</td><td>Copy the matching folder in <code>Packages</code> from the framework repository and add a line <code>.Use(...)</code> in <code>AppComposition</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>目录 … 不是空的</code> (the folder is not empty)</td><td>Choose another folder. The tool does not overwrite existing files</td></tr><tr><td><code>包名至少三段</code> (the bundle id needs three parts)</td><td>Each part starts with a letter and only contains letters and digits. It cannot be changed after the release in a store</td></tr><tr><td><code>第一次提交失败</code> (the first commit failed)</td><td>Set your name and email with <code>git config --global user.name</code> and <code>user.email</code>, then commit yourself</td></tr><tr><td>The new project does not have the framework code you just changed</td><td>Commit it in the framework repository first, or add <code>--working-tree</code></td></tr><tr><td>The Package Manager reports errors after opening</td><td><code>github.com</code> or <code>package.openupm.com</code> cannot be reached</td></tr><tr><td>You want to add a module later</td><td>Copy the matching folder in <code>Packages</code> from the framework repository and add a line <code>.Use(...)</code> in <code>AppComposition</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#what-is-changed">What is changed</a><a class="level2" href="#what-to-do-next">What to do next</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#other-starting-points">Other starting points</a><a class="level2" href="#what-the-command-does">What the command does</a><a class="level2" href="#what-to-do-next">What to do next</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../search.en.js"></script>
 <script>
 const root = "../";

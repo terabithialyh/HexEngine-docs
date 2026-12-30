@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,7 +121,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/config.html">中文</a> | English</p>
 <p>Designers enter numbers in Excel, and the export turns them into strongly typed code and data.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The reference game already does. Your code asks for <code>IConfigService</code> in the constructor:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IConfigService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> LubanInstaller())</code></pre>
 <p><code>PreloadProcedure</code> loads the data once at launch. After that you can use the tables:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">await</span> configs.LoadAsync&lt;Tables&gt;();</code></pre>
@@ -152,6 +152,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <div class="table"><table><thead><tr><th><code>##var</code></th><th>id</th><th>name</th><th>weaponId</th></tr></thead><tbody><tr><td><code>##</code></td><td>Hero id</td><td>Name</td><td>First weapon</td></tr><tr><td></td><td>1</td><td>Warrior</td><td>2001</td></tr></tbody></table></div>
 <p>Finally run the <a href="../../Tools/README.en.html">export</a>, and <code>configs.Get&lt;HeroTable&gt;()</code> works.</p>
 <p>For a table with a single row add <code>mode="one"</code>, see <code>Config/Schema/Global.xml</code>. For enums and polymorphic types see <code>Config/Schema/Item.xml</code>.</p>
+<p>A table can be split into several files. Set <code>input</code> to the name of a folder. <code>Config/Schema/Text.xml</code>, for example, has <code>input="Text"</code> and reads every file in <code>Config/Data/Text</code>.</p>
 <h2 id="validation">Validation</h2>
 <p>Rules follow the field type and are checked during the export. If one check fails, nothing is exported:</p>
 <div class="table"><table><thead><tr><th>Check</th><th>How to write it</th></tr></thead><tbody><tr><td>The referenced id exists</td><td><code>int#ref=ItemTable</code></td></tr><tr><td>The number is in range</td><td><code>int#range=[0,99999]</code></td></tr><tr><td>The asset exists</td><td><code>string#path=normal;*.prefab</code></td></tr></tbody></table></div>

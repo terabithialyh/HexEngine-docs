@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../Doc/environment.html">运行环境</a>
+<a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
 <a href="../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
 <a href="../Doc/release.html">构建与发布</a>
@@ -125,6 +125,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <h2 id="合并前检查">合并前检查</h2>
 <p>关闭编辑器后执行，依次检查有没有误提交的密钥、公共接口和上一个版本是否兼容、文档里的链接是否有效、发布脚本能不能上传和发布、校验策划表、编译、跑 EditMode 和 PlayMode 测试，最后列出没有通过的项：</p>
 <pre><button class="copy">复制</button><code>CI/check.sh</code></pre>
+<p>框架仓库里还会检查<a href="../Doc/new-project.html">创建新项目</a>的命令，得到的工程不能缺少引用，配表和文档要能通过检查。</p>
 <p>编辑器版本取自工程。没有装在默认位置时，用环境变量 <code>UNITY</code> 指定。</p>
 <h2 id="跑测试">跑测试</h2>
 <p>只跑一种测试时关闭编辑器后执行，结束后自动退出，不要加 <code>-quit</code>。把 <code>EditMode</code> 换成 <code>PlayMode</code> 可以跑冷启动测试：</p>

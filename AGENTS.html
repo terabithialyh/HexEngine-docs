@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="Doc/environment.html">运行环境</a>
+<a href="Doc/new-project.html">创建新项目</a>
 <a href="Doc/getting-started.html">快速开始</a>
 <a href="Doc/first-feature.html">加一个带界面的功能</a>
-<a href="Doc/new-project.html">创建新项目</a>
 <a href="Doc/reference-game.html">参考游戏</a>
 <a href="Doc/sdk.html">SDK 与渠道</a>
 <a href="Doc/release.html">构建与发布</a>
@@ -128,6 +128,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>其他目录：<code>Assets/Settings</code> 是编辑器配置，<code>Assets/ArtRaw</code> 和 <code>Assets/ArtRes</code> 是原始资源和可构建资源，
 <code>Assets/StreamingAssets/yoo</code> 是 YooAsset 构建产物，<code>Assets/ArtRes/Code</code> 是编译出来的热更 DLL，
 <code>ReleaseKey</code> 是发布用的私钥，都不入库。仓库根目录的 <code>Config</code> 是策划表和协议，<code>Tools/Luban</code> 是导表工具，<code>Tools/Protobuf</code> 是协议代码的生成工具，<code>Tools/Server</code> 是开发用的游戏服务器，用法见 <a href="Tools/README.html">工具说明</a>。</p>
+<p><a href="Doc/reference-game.html">参考游戏</a>的代码、资源、配表和测试都放在名叫 <code>Sample</code> 的目录或文件里，创建新项目时整个去掉。其他地方不引用它们。</p>
 <h2 id="依赖规则">依赖规则</h2>
 <pre><button class="copy">复制</button><code>HexApp.Hotfix -&gt; HexApp.Runtime -&gt; Hex.Modules.* / Hex.Provider.* -&gt; Hex.Core</code></pre>
 <ul><li><code>Hex.Core</code> 只依赖 UnityEngine 和 UniTask。</li><li>模块、<code>Hex.Rendering</code> 和 Provider 的运行时程序集只依赖 <code>Hex.Core</code>，互相之间不引用。</li><li>框架包不引用 <code>HexApp</code>，运行时代码不引用 <code>UnityEditor</code>。</li><li>每家 SDK 的包只依赖 <code>Hex.Core</code> 和 <code>Hex.Sdk</code>，互相之间不引用。用哪些 SDK 由渠道配置决定，不改代码。</li><li>第三方类型只出现在对应的 Provider 或 SDK 包里，不进入公共接口。导表和协议生成的代码是例外，它们直接使用 Luban 和 Protobuf。</li><li>只有 <code>AppComposition</code> 可以选择具体 Provider。</li><li>模块和 Provider 的编辑器程序集可以额外引用 <code>Hex.Build.Editor</code>。</li></ul>
@@ -135,7 +136,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>运行时代码不直接使用 <code>Resources.Load</code>、<code>PlayerPrefs</code>、<code>Debug.Log</code>、线程等接口，也由它检查。完整列表、原因和替代做法见 <code>BannedApi.cs</code>。</p>
 <h2 id="模块设计">模块设计</h2>
 <p>启动过程见 <a href="Doc/README.html">文档首页</a>，每个模块的用法在 <code>Doc/modules</code> 里。</p>
-<ul><li>每个模块提供一个 <code>IModuleInstaller</code>，按契约登记服务。服务是普通 C# 类，不需要继承基类，也不挂到 Prefab 上。</li><li>依赖通过构造函数传入，在登记时用 <code>services.Get&lt;T&gt;()</code> 获取。启动顺序由依赖推导，关闭按相反顺序。</li><li>需要同步初始化时实现 <code>IInitializable</code>，需要逐帧更新时实现 <code>IUpdatable</code>，需要清理时实现 <code>IDisposable</code>。</li><li>异步或有先后顺序的步骤写成 <code>Procedure</code>，不放进服务的初始化里。</li><li>不使用全局单例和静态服务定位。业务代码只从构造函数拿依赖。</li><li>配置集中在 <code>AppSettings</code>，各环境的不同之处也填在里面，渠道的不同之处和使用的 SDK 填在 <code>ChannelProfile</code>。每次打包会变的参数放在 <code>BuildInfo</code>。</li></ul>
+<ul><li>每个模块提供一个 <code>IModuleInstaller</code>，按契约登记服务。服务是普通 C# 类，不需要继承基类，也不挂到 Prefab 上。</li><li>依赖通过构造函数传入，在登记时用 <code>services.Get&lt;T&gt;()</code> 获取。启动顺序由依赖推导，关闭按相反顺序。</li><li>热更层的服务加 <code>[Service]</code>，由 <code>Tools/Generators</code> 里的生成器登记，页面和流程自动登记。只有要传入配置或选择实现的写在 <code>HotfixEntry</code> 里。</li><li>需要同步初始化时实现 <code>IInitializable</code>，需要逐帧更新时实现 <code>IUpdatable</code>，需要清理时实现 <code>IDisposable</code>。</li><li>异步或有先后顺序的步骤写成 <code>Procedure</code>，不放进服务的初始化里。</li><li>不使用全局单例和静态服务定位。业务代码只从构造函数拿依赖。</li><li>配置集中在 <code>AppSettings</code>，各环境的不同之处也填在里面，渠道的不同之处和使用的 SDK 填在 <code>ChannelProfile</code>。每次打包会变的参数放在 <code>BuildInfo</code>。</li></ul>
 <h2 id="对外接口">对外接口</h2>
 <p>对外接口必须简单、容易理解。使用者只看名字和参数就知道怎么用，不需要先读实现。</p>
 <ul><li>常见用法一两行写完。先写出调用方的代码，再定接口。</li><li>只公开使用者会直接用到的类型和成员，其余一律 <code>internal</code>。没有实际调用者的能力先不加。</li><li>方法名直接说明做什么，用常见的词，例如 <code>Load</code>、<code>Save</code>、<code>Get</code>、<code>Set</code>。同一个意思在所有模块里用同一个词。</li><li>必填内容作为参数，参数不超过 3 个；可选内容给合理的默认值，多了就收进一个 <code>Options</code> 类型。</li><li>不要求调用方按特定顺序调用多个方法，也不暴露内部状态、第三方类型和实现细节。</li><li>出错时异常信息说明原因和处理办法。失败属于正常情况时，用返回值表达。</li><li>1.0 以后公共接口保持兼容。改动后测试会要求更新清单 <code>Doc/api</code>，弃用和升级的做法见 <a href="Doc/versioning.html">版本与升级</a>。</li><li>每个公共接口有一句话的 <code>summary</code>。每个模块在 <code>Doc/modules</code> 里有一页，写明用途、怎么启用、能直接复制的示例和常见错误。</li><li>文档有中文和英文两份，<code>ui.md</code> 的英文版是 <code>ui.en.md</code>，一起修改，<code>python3 Tools/Docs/build.py --check</code> 会比较两份是否一致。</li></ul>
@@ -155,6 +156,7 @@ unity command test run --mode editor --project-path ./HexClient</code></pre>
 <pre><button class="copy">复制</button><code>"$UNITY" -batchmode -nographics -projectPath ./HexClient -buildTarget Android \
   -executeMethod Hex.Build.Editor.BundleBuildCommand.Run -buildVersion 1.0.0</code></pre>
 <p>平台由 <code>-buildTarget</code> 决定。可选参数有 <code>-builder</code>、<code>-packageName</code>、<code>-buildVersion</code>、<code>-outputRoot</code>，省略时使用 <code>Assets/Settings/Hex/BundleBuildSettings.asset</code> 里的值。编辑器里对应的窗口是 <code>Hex/Bundle Builder</code>。</p>
+<p>改了主界面、玩法入口、公用的配表或文档后，检查<a href="Doc/new-project.html">创建新项目</a>的命令是否正常：<code>python3 Tools/Template/check.py</code>。加上 <code>--unity</code> 再跑新项目自己的测试。</p>
 <p>纯逻辑优先写 EditMode 测试，启动、场景和资源加载用 PlayMode 测试。</p>
 <p>构建安装包、上传和发布的步骤见<a href="Doc/release.html">构建与发布</a>。</p>
 <p>功能先在编辑器里做完并跑通，日常改动只跑测试。各平台的 Player 构建和真机测试放到最后统一执行。</p>
@@ -172,7 +174,7 @@ Prefab、场景和配置资源，避免重命名导致序列化数据丢失。</
 <p>每个类型单独放在同名文件中，只被外层使用的类型写成嵌套类型。模块内部实现优先使用 <code>internal</code>，避免扩大公共 API。类写得太大时按职责拆成多个类，不用 <code>partial</code> 拆文件。</p>
 <p>注释只写代码本身看不出来的原因和约束，不复述代码。不留注释掉的代码、空基类和没有调用者的重载。</p>
 <h2 id="unity-项目协作规则">Unity 项目协作规则</h2>
-<ul><li>资源、脚本和文件夹的重命名或移动优先在 Unity Editor 中完成，避免丢失 GUID。</li><li>任何新增、删除、移动资源都必须连同对应 <code>.meta</code> 提交。</li><li>不要提交 <code>Library/</code>、<code>Logs/</code>、<code>UserSettings/</code>、自动生成的 <code>.csproj</code> 或 <code>.sln</code>。</li><li>修改 scene、prefab、asset 时只提交必要变化，避免无关的全量 reserialize。</li><li>修改 <code>ProjectSettings</code>、<code>Packages/manifest.json</code> 或 asmdef 时，在 PR 中说明原因和影响。</li><li><code>Assets/ArtRes</code> 里新增、移动或删除资源后，执行菜单 <code>Hex/Generate Asset Keys</code> 并提交生成的代码。</li><li>YooAsset 采集配置由 <code>AssetGroupRules</code> 自动生成，不要手动修改。</li><li>修改启动流程、模块登记或资源初始化时，运行 PlayMode 测试并冷启动 <code>HexApp.unity</code>。</li><li><code>AppEntry</code> 跨场景保留，业务场景中不要再放置入口 Prefab。</li><li>调整资源目录时同步检查运行时加载路径和 YooAsset 构建配置。</li></ul>
+<ul><li>资源、脚本和文件夹的重命名或移动优先在 Unity Editor 中完成，避免丢失 GUID。</li><li>任何新增、删除、移动资源都必须连同对应 <code>.meta</code> 提交。</li><li>不要提交 <code>Library/</code>、<code>Logs/</code>、<code>UserSettings/</code>、自动生成的 <code>.csproj</code> 或 <code>.sln</code>。</li><li>修改 scene、prefab、asset 时只提交必要变化，避免无关的全量 reserialize。</li><li>修改 <code>ProjectSettings</code>、<code>Packages/manifest.json</code> 或 asmdef 时，在 PR 中说明原因和影响。</li><li><code>Assets/ArtRes</code> 里新增、移动或删除资源后，<code>AssetKeys</code> 会自动更新，把它一起提交。命令行里不会自动更新，要执行菜单 <code>Hex/Generate Asset Keys</code>。</li><li>YooAsset 采集配置由 <code>AssetGroupRules</code> 自动生成，不要手动修改。</li><li>修改启动流程、模块登记或资源初始化时，运行 PlayMode 测试并冷启动 <code>HexApp.unity</code>。</li><li><code>AppEntry</code> 跨场景保留，业务场景中不要再放置入口 Prefab。</li><li>调整资源目录时同步检查运行时加载路径和 YooAsset 构建配置。</li></ul>
 <h2 id="提交与-pr">提交与 PR</h2>
 <p>提交主题保持简短、聚焦，可使用中文或简洁英文，例如 <code>开放模块查询接口</code>。一次提交只处理一件事。</p>
 <p>PR 至少包含变更目的、验证方式和影响范围。涉及编辑器窗口、UI、场景、Prefab 或资源构建结果时附截图或录屏。影响资源管线、入口场景、包依赖或程序集边界时单独列出风险。</p>

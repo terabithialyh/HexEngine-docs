@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,9 +121,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/scene.html">中文</a> | English</p>
 <p>Switch game scenes behind a transition.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The reference game already does. Your code asks for <code>ISceneService</code> in the constructor:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>ISceneService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> SceneInstaller())</code></pre>
-<p>Put scene files into <code>Assets/ArtRes/Scenes</code> and run the menu item <code>Hex/Generate Asset Keys</code>. The constants are then in <code>AssetKeys.Scenes</code>. You do not add scenes to the Build Profiles.</p>
+<p>Put scene files into <code>Assets/ArtRes/Scenes</code>. The constants in <code>AssetKeys.Scenes</code> are generated automatically. You do not add scenes to the Build Profiles.</p>
 <h2 id="switching">Switching</h2>
 <p>The entry scene always stays, and game scenes are loaded on top of it:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">await</span> scenes.SwitchAsync(AssetKeys.Scenes.Battle, PrepareAsync);</code></pre>

@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -121,8 +121,26 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p><a href="../../Doc/modules/host.html">中文</a> | English</p>
 <p>Creates, updates and cleans up all services. Read this page before you write a new module.</p>
 <h2 id="enable">Enable</h2>
-<p><code>AppHostBuilder</code> is used in <code>AppComposition</code> and created once per app. Services that ship with the player are registered in <code>AppComposition</code>,
-game services in <code>HotfixEntry.Install</code>. Both look the same:</p>
+<p>Put <code>[Service]</code> on a game service and list what it needs as constructor parameters. There is nothing else to do:</p>
+<pre><button class="copy">Copy</button><code>[Service]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ShopTimer
+{
+    <span class="keyword">private</span> <span class="keyword">readonly</span> IClockService _clock;
+
+    <span class="keyword">public</span> ShopTimer(IClockService clock)
+    {
+        _clock = clock;
+    }
+}</code></pre>
+<p>Other classes get it by writing <code>ShopTimer timer</code> in their constructor. To ask for it by an interface, write <code>[Service(typeof(IRankService))]</code>.</p>
+<p>Modules that ship with the player are listed in <code>AppComposition</code> and registered by <code>AppHostBuilder</code>, which is created once per app.</p>
+<h3 id="automatic-registration">Automatic registration</h3>
+<p>For an assembly with <code>[assembly: AutoRegister]</code>, the compiler generates a class <code>Registrations</code>. It is the same code you would write by hand and uses no reflection.
+The hot-update layer is already set up, and <code>HotfixEntry</code> calls it:</p>
+<div class="table"><table><thead><tr><th>Method</th><th>What it registers</th></tr></thead><tbody><tr><td><code>Registrations.AddServices(registry)</code></td><td>Classes with <code>[Service]</code></td></tr><tr><td><code>Registrations.AddPages(ui, services)</code></td><td>Pages with <code>[Page]</code></td></tr><tr><td><code>Registrations.AddProcedures(procedures, services)</code></td><td>Every <code>Procedure</code></td></tr></tbody></table></div>
+<ul><li>The class needs exactly one public constructor, and all of its parameters have to be services. It can also ask for <code>IServiceResolver</code> and get other services itself.</li><li>A parameter that is not a service, such as a number or a text, is a compile error. In a page or a procedure, make it a property and set it when opening or switching. Register a service by hand instead.</li><li>Abstract classes, generic classes and private nested classes are not registered.</li></ul>
+<h3 id="registering-by-hand">Registering by hand</h3>
+<p>When you have to pass settings or choose between implementations, remove <code>[Service]</code> and write this in <code>HotfixEntry.Install</code>:</p>
 <pre><button class="copy">Copy</button><code>registry.Add&lt;IRankService&gt;(services =&gt; <span class="keyword">new</span> RankService(services.Get&lt;ISaveService&gt;())); <span class="comment">// Registered with an interface</span>
 registry.Add(services =&gt; <span class="keyword">new</span> ShopTimer(services.Get&lt;IClockService&gt;()));                <span class="comment">// Registered with the class itself</span></code></pre>
 <h2 id="life-cycle-of-a-service">Life cycle of a service</h2>
@@ -205,9 +223,9 @@ registry.Add(services =&gt; <span class="keyword">new</span> ShopTimer(services.
 <p>Then add a line <code>.Use(new RankInstaller())</code> to <code>AppComposition</code>. To drop the module, delete that line.</p>
 <p>This example depends on saves, and framework modules must not reference each other, so it belongs in the app.</p>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Service 'IRankService' is not registered.</code></td><td>It is not registered in <code>AppComposition</code> or <code>HotfixEntry</code>, or it was registered with another type than the one you ask for</td></tr><tr><td><code>Service 'IRankService' is already registered.</code></td><td>The same contract is registered twice. Keep one</td></tr><tr><td><code>Circular service dependency: A -&gt; B -&gt; A.</code></td><td>Two services depend on each other. Move the shared part into a third service, or notify with an <a href="../../Doc/modules/events.en.html">event</a></td></tr><tr><td>Logs such as <code>'RankService' OnPause failed.</code></td><td>The service threw an exception. The others keep running. See the call stack in the log</td></tr><tr><td><code>OnPause</code> or a similar method is not called</td><td>The method is not <code>public</code>, or its parameters differ from the interface</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Service 'IRankService' is not registered.</code></td><td>The class has no <code>[Service]</code> and is not registered in <code>AppComposition</code> or <code>HotfixEntry</code>, or it was registered with another type than the one you ask for</td></tr><tr><td><code>Service 'IRankService' is already registered.</code></td><td>The same contract is registered twice. Keep one</td></tr><tr><td>Compile error <code>HEX001</code></td><td>A class that is registered automatically has no public constructor, or several. Keep one</td></tr><tr><td>Compile error <code>HEX002</code></td><td>A constructor parameter is not a service. Follow the message</td></tr><tr><td><code>Circular service dependency: A -&gt; B -&gt; A.</code></td><td>Two services depend on each other. Move the shared part into a third service, or notify with an <a href="../../Doc/modules/events.en.html">event</a></td></tr><tr><td>Logs such as <code>'RankService' OnPause failed.</code></td><td>The service threw an exception. The others keep running. See the call stack in the log</td></tr><tr><td><code>OnPause</code> or a similar method is not called</td><td>The method is not <code>public</code>, or its parameters differ from the interface</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#life-cycle-of-a-service">Life cycle of a service</a><a class="level2" href="#adding-a-module">Adding a module</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level3" href="#automatic-registration">Automatic registration</a><a class="level3" href="#registering-by-hand">Registering by hand</a><a class="level2" href="#life-cycle-of-a-service">Life cycle of a service</a><a class="level2" href="#adding-a-module">Adding a module</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

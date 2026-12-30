@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
 <a href="../../Doc/environment.en.html">Environment</a>
+<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
 <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
 <a href="../../Doc/release.en.html">Build and release</a>
@@ -122,7 +122,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>Where to put the settings for the app, its environments and its channels.</p>
 <h2 id="enable">Enable</h2>
 <p><code>AppInstaller</code> registers <code>AppSettings</code>, and your code asks for it in the constructor:</p>
-<pre><button class="copy">Copy</button><code>registry.Add(services =&gt; <span class="keyword">new</span> HelpService(services.Get&lt;AppSettings&gt;(), services.Get&lt;IPlatformService&gt;()));</code></pre>
+<pre><button class="copy">Copy</button><code><span class="keyword">public</span> HelpService(AppSettings settings, IPlatformService platform)</code></pre>
 <h2 id="settings-files">Settings files</h2>
 <div class="table"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code>Assets/HexApp/Settings/AppSettings.asset</code></td><td>Settings for running, assets and debugging</td></tr><tr><td><code>Assets/HexApp/Settings/BuildInfo.asset</code></td><td>Environment, channel, and whether remote content is on</td></tr><tr><td><code>Assets/Settings/Hex/BundleBuildSettings.asset</code></td><td>Platform, package name, version and output folder for asset bundles</td></tr><tr><td><code>Assets/Settings/Hex/YooAssetBuildSettings.asset</code></td><td>Compression and file names of YooAsset, and what is packed into the player</td></tr><tr><td><code>Assets/Settings/Hex/AssetGroupRules.asset</code></td><td>Asset folders, groups, and where address constants are generated</td></tr><tr><td><code>Assets/Settings/YooAsset/AssetBundleCollectorSetting.asset</code></td><td>Collection settings of YooAsset, generated from <code>AssetGroupRules</code></td></tr></tbody></table></div>
 <h2 id="environments-and-channels">Environments and channels</h2>

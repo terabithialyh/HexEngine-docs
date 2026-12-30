@@ -65,9 +65,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a class="home" href="../../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
 <a href="../../Doc/environment.html">运行环境</a>
+<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
 <a href="../../Doc/first-feature.html">加一个带界面的功能</a>
-<a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
 <a href="../../Doc/release.html">构建与发布</a>
@@ -121,11 +121,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <p>中文 | <a href="../../Doc/modules/ui.en.html">English</a></p>
 <p>打开和关闭页面、绑定控件、长列表和屏幕适配。第一次做页面，先跟着<a href="../../Doc/first-feature.html">加一个带界面的功能</a>做一遍。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，参考游戏已经登记。业务从构造函数拿 <code>IUIService</code>：</p>
+<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IUIService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> UIInstaller())</code></pre>
 <h2 id="做一个页面">做一个页面</h2>
 <p>一个页面由两部分组成：预制体，和一个写了 <code>[Page]</code> 的类。</p>
-<ol><li>在 <code>Assets/ArtRes/Prefabs</code> 里做预制体，带上自己的 <code>Canvas</code>。需要用代码控制的节点，名字以 <code>@</code> 开头，例如 <code>@BuyButton</code>。</li><li>执行菜单 <code>Hex/Generate UI Code</code>。它按预制体的名字生成组件 <code>ShopUI</code>，挂到预制体上并填好引用。</li><li>写页面，参数和返回值就是它的属性：</li></ol>
+<ol><li>执行菜单 <code>Hex/New Page</code>，填名字 <code>Shop</code>，选一个模板。它会新建预制体 <code>ShopUI</code> 和页面类 <code>ShopPage</code>，已经可以打开。</li><li>打开预制体摆放控件。需要用代码控制的节点，名字以 <code>@</code> 开头，例如 <code>@BuyButton</code>。保存并退出预制体后，页面类里就能用 <code>UI.BuyButton</code>。</li><li>写页面，需要的服务放在构造函数里，参数和返回值就是它的属性：</li></ol>
 <pre><button class="copy">复制</button><code>[Page(AssetKeys.Prefabs.ShopUI, Layer = PageLayer.Popup)]
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ShopPage : Page&lt;ShopUI&gt;
 {
@@ -164,17 +164,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         UI.GoldText.SetText(<span class="string">"home.gold"</span>, profile.Gold);
     }
 }</code></pre>
-<p>在 <code>HotfixEntry.Start</code> 里登记一次，之后随处可以打开：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">var</span> ui = services.Get&lt;IUIService&gt;();
-ui.Add(() =&gt; <span class="keyword">new</span> ShopPage(services.Get&lt;IPlayerDataService&gt;()));
-
-<span class="keyword">var</span> shop = <span class="keyword">await</span> ui.OpenAsync&lt;ShopPage&gt;(page =&gt; page.TabId = 2);
+<p>写好就能打开，带有 <code>[Page]</code> 的类会<a href="../../Doc/modules/host.html#自动登记">自动登记</a>：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">var</span> shop = <span class="keyword">await</span> ui.OpenAsync&lt;ShopPage&gt;(page =&gt; page.TabId = 2);
 
 <span class="comment">// 需要结果时等它关闭。</span>
 <span class="keyword">await</span> shop.WaitForCloseAsync();
 <span class="keyword">if</span> (shop.IsBought) { }</code></pre>
 <ul><li><code>OnOpenAsync</code> 执行完才显示，可以在里面用 <code>await Assets.LoadAsync&lt;Sprite&gt;(key)</code> 加载图片，关闭时自动释放。打开期间全部界面不能点击，避免点两次。</li><li>页面里的异步操作传入 <code>CloseToken</code>，关闭后自动停止。其他收尾写在 <code>OnClose</code> 里。</li><li><code>Layer</code> 有 <code>Normal</code>、<code>Popup</code>、<code>Top</code> 三层，同一层里后打开的在上面。</li><li>经常打开的页面加上 <code>IsCached = true</code>，关闭后保留预制体，低内存时自动释放。</li><li>按返回键或 Esc 会关闭最上面的页面，只剩一个时不处理。要改变行为，重写 <code>OnBack</code>。</li><li>切换流程时用 <code>ui.CloseAll()</code> 关闭全部页面。</li><li>打开失败会抛出异常，不会留下半个界面。</li></ul>
-<p>改了预制体以后再执行一次 <code>Hex/Generate UI Code</code>，生成的文件会整个覆盖，自己的代码写在页面类里不受影响。一个节点上有多个组件时引用哪一个、代码生成到哪里，在 <code>Assets/Settings/Hex/UICodeSettings.asset</code> 里设置。带 <code>@</code> 节点的预制体嵌套在别的预制体里时，也把它的名字改成 <code>@</code> 开头，外层就能拿到它的组件。</p>
+<p>预制体的控件由组件 <code>ShopUI</code> 引用，它在保存预制体后自动更新，生成的文件会整个覆盖，自己的代码写在页面类里不受影响。正在编辑预制体或者运行游戏时，会等到结束以后再更新。命令行里不自动更新，也可以用菜单 <code>Hex/Generate UI Code</code> 手动执行。一个节点上有多个组件时引用哪一个、代码生成到哪里，在 <code>Assets/Settings/Hex/UICodeSettings.asset</code> 里设置。带 <code>@</code> 节点的预制体嵌套在别的预制体里时，也把它的名字改成 <code>@</code> 开头，外层就能拿到它的组件。</p>
 <h2 id="长列表">长列表</h2>
 <p>数据多的列表，在 <code>ScrollRect</code> 上加 <code>VirtualList</code> 组件，指定一项的样子，再告诉它有多少条、每条怎么填：</p>
 <pre><button class="copy">复制</button><code>UI.RankList.Show&lt;RankItemUI&gt;(ranks.Count, (item, index) =&gt; item.NameText.text = ranks[index].Name);</code></pre>
@@ -225,8 +222,7 @@ ui.Add(() =&gt; <span class="keyword">new</span> ShopPage(services.Get&lt;IPlaye
         }
     }
 }</code></pre>
-<p>登记，然后写成扩展方法，用的时候只要一行：</p>
-<pre><button class="copy">复制</button><code>ui.Add(() =&gt; <span class="keyword">new</span> CountPage());</code></pre>
+<p>写成扩展方法，用的时候只要一行：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Modules.UI;
 
@@ -250,7 +246,7 @@ ui.Add(() =&gt; <span class="keyword">new</span> ShopPage(services.Get&lt;IPlaye
 <span class="keyword">if</span> (count &gt; 0)
     Sell(itemId, count);</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>Page 'X' is not added.</code></td><td>没有在 <code>HotfixEntry</code> 的 <code>AddPages</code> 里登记</td></tr><tr><td><code>'X' has no [Page] attribute.</code></td><td>页面类上没有写 <code>[Page(AssetKeys.Prefabs.XxxUI)]</code></td></tr><tr><td><code>The prefab of 'X' has no XxxUI on its root.</code></td><td>改了预制体以后没有执行 <code>Hex/Generate UI Code</code></td></tr><tr><td><code>Page prefab 'X' has no Canvas.</code></td><td>预制体上没有 <code>Canvas</code></td></tr><tr><td><code>'X' was already opened.</code></td><td><code>Add</code> 里返回了同一个页面对象，要每次 <code>new</code> 一个</td></tr><tr><td>提示“是手写的代码，不能覆盖”</td><td>手写的类和要生成的组件重名，页面类用 <code>Page</code> 结尾，预制体用 <code>UI</code> 结尾</td></tr><tr><td><code>The item template of virtual list 'X' has no Y on its root.</code></td><td><code>Show&lt;Y&gt;</code> 的类型和列表项预制体上的组件不一样</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>Page 'X' is not added.</code></td><td>类上没有 <code>[Page]</code>，或者所在的程序集没有<a href="../../Doc/modules/host.html#自动登记">自动登记</a></td></tr><tr><td><code>'X' has no [Page] attribute.</code></td><td>页面类上没有写 <code>[Page(AssetKeys.Prefabs.XxxUI)]</code></td></tr><tr><td><code>The prefab of 'X' has no XxxUI on its root.</code></td><td>控件的代码还没有更新。先解决编译错误和控制台里关于预制体的提示，再执行 <code>Hex/Generate UI Code</code></td></tr><tr><td><code>Page prefab 'X' has no Canvas.</code></td><td>预制体上没有 <code>Canvas</code></td></tr><tr><td><code>'X' was already opened.</code></td><td><code>Add</code> 里返回了同一个页面对象，要每次 <code>new</code> 一个</td></tr><tr><td>提示“是手写的代码，不能覆盖”</td><td>手写的类和要生成的组件重名，页面类用 <code>Page</code> 结尾，预制体用 <code>UI</code> 结尾</td></tr><tr><td><code>The item template of virtual list 'X' has no Y on its root.</code></td><td><code>Show&lt;Y&gt;</code> 的类型和列表项预制体上的组件不一样</td></tr></tbody></table></div>
 </article></main>
 <aside><a class="level2" href="#启用">启用</a><a class="level2" href="#做一个页面">做一个页面</a><a class="level2" href="#长列表">长列表</a><a class="level2" href="#适配">适配</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
