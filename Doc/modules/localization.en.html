@@ -127,7 +127,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <pre><button class="copy">Copy</button><code>localization.SetTextSource(<span class="keyword">new</span> ConfigTextSource(configs));</code></pre>
 <h2 id="texts-and-images">Texts and images</h2>
 <p>Texts are in <code>Config/Data/Text.xlsx</code>, one column per language. Images and fonts are in the same table, as asset addresses:</p>
-<div class="table"><table><thead><tr><th><code>##var</code></th><th>key</th><th>values</th><th></th></tr></thead><tbody><tr><td><code>##var</code></td><td></td><td>zh</td><td>en</td></tr><tr><td><code>##</code></td><td>Key</td><td>Chinese</td><td>English</td></tr><tr><td></td><td>app.title</td><td>接金币</td><td>Coin Catcher</td></tr><tr><td></td><td>login.version</td><td>版本 {0}</td><td>Version {0}</td></tr><tr><td></td><td>login.language_icon</td><td>Textures/Login/Language_zh</td><td>Textures/Login/Language_en</td></tr><tr><td></td><td>font</td><td>Fonts/NotoSansSC</td><td>Fonts/LiberationSans</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th><code>##var</code></th><th>key</th><th>values</th><th></th></tr></thead><tbody><tr><td><code>##var</code></td><td></td><td>zh</td><td>en</td></tr><tr><td><code>##</code></td><td>Key</td><td>Chinese</td><td>English</td></tr><tr><td></td><td>app.title</td><td>花园小蛇</td><td>Garden Snake</td></tr><tr><td></td><td>login.version</td><td>版本 {0}</td><td>Version {0}</td></tr><tr><td></td><td>login.language_icon</td><td>Textures/Login/Language_zh</td><td>Textures/Login/Language_en</td></tr><tr><td></td><td>font</td><td>Fonts/NotoSansSC</td><td>Fonts/LiberationSans</td></tr></tbody></table></div>
 <p>After a change run the <a href="../../Tools/README.en.html">export</a> and then the menu item <code>Hex/Update Fonts</code>, which adds the new characters to the fonts.</p>
 <p>Texts and images on a page need no code and update automatically when the language changes:</p>
 <ul><li>Text: add <code>Localized Text</code> to the TextMeshPro text and enter the key of the text. When languages use different fonts, also enter the key of the font.</li><li>Image: add <code>Localized Image</code> to the <code>Image</code> and enter the key of the image.</li></ul>
@@ -198,7 +198,7 @@ The included <code>NotoSansSC.ttf</code> has all common characters of GB2312. It
     {
         <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">readonly</span> Dictionary&lt;<span class="keyword">string</span>, (<span class="keyword">string</span> Chinese, <span class="keyword">string</span> English)&gt; s_texts = <span class="keyword">new</span>()
         {
-            [<span class="string">"app.title"</span>] = (<span class="string">"接金币"</span>, <span class="string">"Coin Catcher"</span>),
+            [<span class="string">"app.title"</span>] = (<span class="string">"花园小蛇"</span>, <span class="string">"Garden Snake"</span>),
             [<span class="string">"home.gold"</span>] = (<span class="string">"金币 {0}"</span>, <span class="string">"Gold {0}"</span>),
         };
 

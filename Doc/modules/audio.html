@@ -125,13 +125,13 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> AudioInstaller(settings.AudioMixer)) <span class="comment">// 混音器可以不传</span></code></pre>
 <h2 id="播放">播放</h2>
 <pre><button class="copy">复制</button><code>audio.PlayMusic(AssetKeys.Audio.HomeMusic);        <span class="comment">// 循环播放，和上一首淡入淡出</span>
-audio.PlaySound(AssetKeys.Audio.Coin);
-audio.PlaySound(AssetKeys.Audio.Coin, pitch: 1.2f); <span class="comment">// 音调更高，例如连击时</span>
-audio.PlaySound(AssetKeys.Audio.Bomb, position);   <span class="comment">// 从这个位置发出，离得远就小声</span>
+audio.PlaySound(AssetKeys.Audio.Eat);
+audio.PlaySound(AssetKeys.Audio.Eat, pitch: 1.2f); <span class="comment">// 音调更高，例如连续吃到时</span>
+audio.PlaySound(AssetKeys.Audio.Crash, position);   <span class="comment">// 从这个位置发出，离得远就小声</span>
 audio.MusicVolume = 0.5f;                          <span class="comment">// 自动保存</span></code></pre>
 <ul><li>声音放在 <code>Assets/ArtRes/Audio</code>，用到时才加载，低内存时释放没有在播放的。</li><li>同一个音效同时最多 4 个，间隔太短的会跳过，一次打中很多敌人时不会爆音。</li><li>混音效果在 <code>Assets/HexApp/Settings/AudioMixer.mixer</code> 里做，分组 <code>Music</code> 和 <code>Sound</code> 的名字不能改。</li><li>较长的音乐在导入设置里选 <code>Streaming</code>，可以少占很多内存。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>战斗里的声音。连续接住时音调越来越高，离开时停掉音乐：</p>
+<p>战斗里的声音。连续吃到时音调越来越高，离开时停掉音乐：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Modules.Audio;
 <span class="keyword">using</span> UnityEngine;
 
@@ -146,7 +146,7 @@ audio.MusicVolume = 0.5f;                          <span class="comment">// 自�
         <span class="keyword">private</span> <span class="keyword">const</span> <span class="keyword">float</span> MaxPitch = 1.5f;
 
         <span class="keyword">private</span> <span class="keyword">readonly</span> IAudioService _audio;
-        <span class="keyword">private</span> <span class="keyword">int</span> _combo;
+        <span class="keyword">private</span> <span class="keyword">int</span> _chain;
 
         <span class="keyword">public</span> BattleSounds(IAudioService audio)
         {
@@ -155,21 +155,21 @@ audio.MusicVolume = 0.5f;                          <span class="comment">// 自�
 
         <span class="keyword">public</span> <span class="keyword">void</span> Enter()
         {
-            _combo = 0;
+            _chain = 0;
             _audio.PlayMusic(AssetKeys.Audio.BattleMusic, fadeDuration: 0.5f);
         }
 
-        <span class="keyword">public</span> <span class="keyword">void</span> Catch(Vector3 position)
+        <span class="keyword">public</span> <span class="keyword">void</span> Eat(Vector3 position)
         {
-            <span class="keyword">var</span> pitch = Mathf.Min(MaxPitch, 1f + (_combo * PitchStep));
-            _combo++;
-            _audio.PlaySound(AssetKeys.Audio.Coin, position, pitch);
+            <span class="keyword">var</span> pitch = Mathf.Min(MaxPitch, 1f + (_chain * PitchStep));
+            _chain++;
+            _audio.PlaySound(AssetKeys.Audio.Eat, position, pitch);
         }
 
-        <span class="keyword">public</span> <span class="keyword">void</span> HitBomb(Vector3 position)
+        <span class="keyword">public</span> <span class="keyword">void</span> Crash(Vector3 position)
         {
-            _combo = 0;
-            _audio.PlaySound(AssetKeys.Audio.Bomb, position);
+            _chain = 0;
+            _audio.PlaySound(AssetKeys.Audio.Crash, position);
         }
 
         <span class="keyword">public</span> <span class="keyword">void</span> Leave()

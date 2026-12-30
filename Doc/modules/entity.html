@@ -125,30 +125,30 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <h2 id="生成和回收">生成和回收</h2>
 <p>敌人、子弹、特效这类物体用 <code>EntityScope</code> 生成，回收后重复使用。每一局创建一个：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> entities = <span class="keyword">new</span> EntityScope(assets, <span class="string">"Battle"</span>);
-<span class="keyword">await</span> entities.LoadAsync(AssetKeys.Prefabs.Coin, 12);  <span class="comment">// 提前创建 12 个，避免第一次出现时卡顿</span>
+<span class="keyword">await</span> entities.LoadAsync(AssetKeys.Prefabs.Strawberry, 12);  <span class="comment">// 提前创建 12 个，避免第一次出现时卡顿</span>
 
-<span class="keyword">var</span> coin = entities.Spawn&lt;Coin&gt;(AssetKeys.Prefabs.Coin, position);
-entities.Despawn(coin);
+<span class="keyword">var</span> fruit = entities.Spawn&lt;Fruit&gt;(AssetKeys.Prefabs.Strawberry, position);
+entities.Despawn(fruit);
 
 entities.Dispose();                                    <span class="comment">// 一局结束，全部销毁并释放资源</span></code></pre>
-<ul><li><code>Coin</code> 是预制体根节点上的组件。每次生成都会执行它的 <code>OnEnable</code>，在那里恢复初始状态。</li><li>挂在角色手上的武器，第三个参数传角色的节点。角色被回收时，武器一起回收。</li><li>再来一局时用 <code>DespawnAll</code> 回收全部。<code>ActiveCount</code> 是正在使用的数量，用来检查有没有忘记回收。</li></ul>
+<ul><li><code>Fruit</code> 是预制体根节点上的组件。每次生成都会执行它的 <code>OnEnable</code>，在那里恢复初始状态。</li><li>挂在角色手上的武器，第三个参数传角色的节点。角色被回收时，武器一起回收。</li><li>再来一局时用 <code>DespawnAll</code> 回收全部。<code>ActiveCount</code> 是正在使用的数量，用来检查有没有忘记回收。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>金币组件放在预制体的根节点上，落到底部时通知：</p>
+<p>水果组件放在预制体的根节点上，落到底部时通知：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> UnityEngine;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// 一枚下落的金币。</span>
+    <span class="comment">/// 一个下落的水果。</span>
     <span class="comment">/// &lt;/summary&gt;</span>
-    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> FallingCoin : MonoBehaviour
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> FallingFruit : MonoBehaviour
     {
         <span class="keyword">private</span> <span class="keyword">const</span> <span class="keyword">float</span> Speed = 3f;
         <span class="keyword">private</span> <span class="keyword">const</span> <span class="keyword">float</span> Bottom = -6f;
 
         <span class="comment">/// &lt;summary&gt;落到底部时执行。&lt;/summary&gt;</span>
-        <span class="keyword">public</span> Action&lt;FallingCoin&gt; Landed { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+        <span class="keyword">public</span> Action&lt;FallingFruit&gt; Landed { <span class="keyword">get</span>; <span class="keyword">set</span>; }
 
         <span class="comment">// 每次生成都会执行，恢复上次留下的状态。</span>
         <span class="keyword">private</span> <span class="keyword">void</span> OnEnable()
@@ -164,7 +164,7 @@ entities.Dispose();                                    <span class="comment">// 
         }
     }
 }</code></pre>
-<p>每隔半秒生成一枚，落地后回收，一局结束时全部销毁：</p>
+<p>每隔半秒生成一个，落地后回收，一局结束时全部销毁：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Core;
@@ -175,23 +175,23 @@ entities.Dispose();                                    <span class="comment">// 
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// 金币雨。每一局创建一个，结束时释放。</span>
+    <span class="comment">/// 水果雨。每一局创建一个，结束时释放。</span>
     <span class="comment">/// &lt;/summary&gt;</span>
-    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> CoinRain : IDisposable
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> FruitRain : IDisposable
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> EntityScope _entities;
         <span class="keyword">private</span> <span class="keyword">readonly</span> ITimerService _timers;
         <span class="keyword">private</span> TimerHandle _timer;
 
-        <span class="keyword">public</span> CoinRain(IAssetService assets, ITimerService timers)
+        <span class="keyword">public</span> FruitRain(IAssetService assets, ITimerService timers)
         {
-            _entities = <span class="keyword">new</span> EntityScope(assets, <span class="string">"CoinRain"</span>);
+            _entities = <span class="keyword">new</span> EntityScope(assets, <span class="string">"FruitRain"</span>);
             _timers = timers;
         }
 
         <span class="keyword">public</span> <span class="keyword">async</span> UniTask StartAsync()
         {
-            <span class="keyword">await</span> _entities.LoadAsync(AssetKeys.Prefabs.Coin, 12);
+            <span class="keyword">await</span> _entities.LoadAsync(AssetKeys.Prefabs.Strawberry, 12);
             _timer = _timers.ScheduleRepeating(0.5f, Spawn);
         }
 
@@ -204,8 +204,8 @@ entities.Dispose();                                    <span class="comment">// 
         <span class="keyword">private</span> <span class="keyword">void</span> Spawn()
         {
             <span class="keyword">var</span> position = <span class="keyword">new</span> Vector3(Random.Range(-4f, 4f), 6f);
-            <span class="keyword">var</span> coin = _entities.Spawn&lt;FallingCoin&gt;(AssetKeys.Prefabs.Coin, position);
-            coin.Landed = _entities.Despawn;
+            <span class="keyword">var</span> fruit = _entities.Spawn&lt;FallingFruit&gt;(AssetKeys.Prefabs.Strawberry, position);
+            fruit.Landed = _entities.Despawn;
         }
     }
 }</code></pre>
@@ -219,7 +219,7 @@ pool.Release(item);
 
 pool.Dispose();                                                 <span class="comment">// 销毁池里的物体</span></code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>'X' is not loaded. Call LoadAsync("X") first.</code></td><td>生成之前没有加载</td></tr><tr><td><code>Prefab 'X' has no Coin on its root.</code></td><td>组件挂在了子节点上，要放到根节点</td></tr><tr><td><code>'X' was not spawned by an entity scope.</code></td><td>回收了用 <code>Instantiate</code> 创建的物体，它要自己销毁</td></tr><tr><td>再次出现时保留着上次的状态</td><td>在 <code>OnEnable</code> 里恢复，<code>Awake</code> 只执行一次</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>'X' is not loaded. Call LoadAsync("X") first.</code></td><td>生成之前没有加载</td></tr><tr><td><code>Prefab 'X' has no Fruit on its root.</code></td><td>组件挂在了子节点上，要放到根节点</td></tr><tr><td><code>'X' was not spawned by an entity scope.</code></td><td>回收了用 <code>Instantiate</code> 创建的物体，它要自己销毁</td></tr><tr><td>再次出现时保留着上次的状态</td><td>在 <code>OnEnable</code> 里恢复，<code>Awake</code> 只执行一次</td></tr></tbody></table></div>
 </article></main>
 <aside><a class="level2" href="#启用">启用</a><a class="level2" href="#生成和回收">生成和回收</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#只要对象池">只要对象池</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>

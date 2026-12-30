@@ -125,13 +125,13 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> AudioInstaller(settings.AudioMixer)) <span class="comment">// The mixer is optional</span></code></pre>
 <h2 id="playing">Playing</h2>
 <pre><button class="copy">Copy</button><code>audio.PlayMusic(AssetKeys.Audio.HomeMusic);        <span class="comment">// Loops and cross-fades from the previous track</span>
-audio.PlaySound(AssetKeys.Audio.Coin);
-audio.PlaySound(AssetKeys.Audio.Coin, pitch: 1.2f); <span class="comment">// A higher pitch, for example during a combo</span>
-audio.PlaySound(AssetKeys.Audio.Bomb, position);   <span class="comment">// Played at this position, quieter from far away</span>
+audio.PlaySound(AssetKeys.Audio.Eat);
+audio.PlaySound(AssetKeys.Audio.Eat, pitch: 1.2f); <span class="comment">// A higher pitch, for example when eating in a row</span>
+audio.PlaySound(AssetKeys.Audio.Crash, position);   <span class="comment">// Played at this position, quieter from far away</span>
 audio.MusicVolume = 0.5f;                          <span class="comment">// Saved automatically</span></code></pre>
 <ul><li>Put audio files in <code>Assets/ArtRes/Audio</code>. They are loaded when first used, and the ones not playing are released when memory is low.</li><li>At most 4 instances of the same sound play at once, and plays that follow too closely are skipped, so hitting many enemies at once does not clip.</li><li>Make mixing effects in <code>Assets/HexApp/Settings/AudioMixer.mixer</code>. Do not rename the groups <code>Music</code> and <code>Sound</code>.</li><li>For long music choose <code>Streaming</code> in the import settings to save a lot of memory.</li></ul>
 <h2 id="complete-example">Complete example</h2>
-<p>The sounds of a battle. The pitch rises with every catch in a row, and the music stops when leaving:</p>
+<p>The sounds of a battle. The pitch rises with every bite in a row, and the music stops when leaving:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Modules.Audio;
 <span class="keyword">using</span> UnityEngine;
 
@@ -146,7 +146,7 @@ audio.MusicVolume = 0.5f;                          <span class="comment">// Save
         <span class="keyword">private</span> <span class="keyword">const</span> <span class="keyword">float</span> MaxPitch = 1.5f;
 
         <span class="keyword">private</span> <span class="keyword">readonly</span> IAudioService _audio;
-        <span class="keyword">private</span> <span class="keyword">int</span> _combo;
+        <span class="keyword">private</span> <span class="keyword">int</span> _chain;
 
         <span class="keyword">public</span> BattleSounds(IAudioService audio)
         {
@@ -155,21 +155,21 @@ audio.MusicVolume = 0.5f;                          <span class="comment">// Save
 
         <span class="keyword">public</span> <span class="keyword">void</span> Enter()
         {
-            _combo = 0;
+            _chain = 0;
             _audio.PlayMusic(AssetKeys.Audio.BattleMusic, fadeDuration: 0.5f);
         }
 
-        <span class="keyword">public</span> <span class="keyword">void</span> Catch(Vector3 position)
+        <span class="keyword">public</span> <span class="keyword">void</span> Eat(Vector3 position)
         {
-            <span class="keyword">var</span> pitch = Mathf.Min(MaxPitch, 1f + (_combo * PitchStep));
-            _combo++;
-            _audio.PlaySound(AssetKeys.Audio.Coin, position, pitch);
+            <span class="keyword">var</span> pitch = Mathf.Min(MaxPitch, 1f + (_chain * PitchStep));
+            _chain++;
+            _audio.PlaySound(AssetKeys.Audio.Eat, position, pitch);
         }
 
-        <span class="keyword">public</span> <span class="keyword">void</span> HitBomb(Vector3 position)
+        <span class="keyword">public</span> <span class="keyword">void</span> Crash(Vector3 position)
         {
-            _combo = 0;
-            _audio.PlaySound(AssetKeys.Audio.Bomb, position);
+            _chain = 0;
+            _audio.PlaySound(AssetKeys.Audio.Crash, position);
         }
 
         <span class="keyword">public</span> <span class="keyword">void</span> Leave()

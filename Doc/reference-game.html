@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>参考游戏“接金币” - HexEngine</title>
+<title>参考游戏“花园小蛇” - HexEngine</title>
 <style>
 :root {
     color-scheme: light dark;
@@ -117,27 +117,35 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 </div>
 </nav>
 <main><article>
-<h1 id="参考游戏接金币">参考游戏“接金币”</h1>
+<h1 id="参考游戏花园小蛇">参考游戏“花园小蛇”</h1>
 <p>中文 | <a href="../Doc/reference-game.en.html">English</a></p>
 <p>打开 <code>HexApp.unity</code> 运行的就是这个小游戏。它用到了框架的主要模块，新游戏可以照着它的写法做，也可以在它上面改。</p>
 <h2 id="玩法">玩法</h2>
-<p>左右移动篮子，接住掉下来的东西，时间到了结算金币。</p>
-<ul><li>连续接住会累积连击，连击越多得分倍数越高，碰到炸弹从头算。</li><li>掉落越来越快、越来越密，宝石、时钟和炸弹在开局几秒后才出现。</li><li>切到后台自动暂停，恢复后由玩家点“继续”。</li><li>金币用来升级篮子大小、移动速度和一局时间，每天签到也能领金币。</li></ul>
-<div class="table"><table><thead><tr><th>要改的内容</th><th>改哪里</th></tr></thead><tbody><tr><td>一局多久、掉落快慢、连击和金币</td><td><code>Config/Data/Battle.xlsx</code></td></tr><tr><td>掉落什么、多常见、什么时候出现</td><td><code>Config/Data/Drop.xlsx</code>，加一种掉落物只要加一行和一个预制体</td></tr><tr><td>升级的效果和价格</td><td><code>Config/Data/Upgrade.xlsx</code></td></tr><tr><td>每天签到的金币</td><td><code>Config/Data/DailyReward.xlsx</code></td></tr><tr><td>规则</td><td><code>Hotfix/Battle/BattleGame.cs</code>，不关心界面和声音</td></tr><tr><td>接住时的特效、飘字和音效</td><td><code>Hotfix/Battle/BattleEffects.cs</code></td></tr></tbody></table></div>
+<p>一条小蛇在花园里吃水果，越吃越长。时间到了，或者撞上围栏和别的蛇，这一局就结束，按得分结算金币。</p>
+<ul><li>左边拖动摇杆转向，右边按住加速。键盘用 WASD 或者方向键，空格加速；手柄用左摇杆和下面的按键。加速会消耗身长，太短时不能加速。</li><li>场上有五条电脑控制的蛇，会找食物、躲开障碍，胆子大的还会抢到你前面拦路。它们撞到你就会散成一串果冻，谁都可以吃。</li><li>磁铁能吸住周围的食物，护盾能挡住一次撞击。开局有几秒护盾。</li><li>切到后台自动暂停，恢复后由玩家点“继续”。</li><li>金币用来升级转向、加速和开局的身长，每天签到也能领金币。</li></ul>
+<div class="table"><table><thead><tr><th>要改的内容</th><th>改哪里</th></tr></thead><tbody><tr><td>一局多久、移动快慢、花园大小和金币</td><td><code>Config/Data/Battle.xlsx</code></td></tr><tr><td>有哪些食物、多常见、吃到有什么用</td><td><code>Config/Data/Food.xlsx</code>，加一种食物只要加一行和一个预制体</td></tr><tr><td>有哪些对手、多长、多大胆</td><td><code>Config/Data/Rival.xlsx</code>，加一条蛇只要加一行和一个预制体</td></tr><tr><td>升级的效果和价格</td><td><code>Config/Data/Upgrade.xlsx</code></td></tr><tr><td>每天签到的金币</td><td><code>Config/Data/DailyReward.xlsx</code></td></tr><tr><td>吃到和撞上时的特效、飘字和音效</td><td><code>Hotfix/Battle/BattleEffects.cs</code></td></tr></tbody></table></div>
 <p>签到按服务器时间算，改手机时间不能多领。没有服务器时用本机时间。</p>
+<h2 id="代码怎么分">代码怎么分</h2>
+<p>代码在 <code>Hotfix/Battle</code>，规则和显示分开：</p>
+<div class="table"><table><thead><tr><th>目录</th><th>内容</th></tr></thead><tbody><tr><td><code>Rules</code></td><td>规则：蛇怎么移动、吃到什么、撞上什么、电脑怎么走。不关心模型、界面和声音，可以直接写 EditMode 测试</td></tr><tr><td><code>Views</code></td><td>显示：把规则里的蛇和食物显示成模型，相机跟着玩家</td></tr><tr><td><code>BattleGame.cs</code></td><td>把操作、规则、显示和一局的开始结束接在一起</td></tr></tbody></table></div>
+<p>换成别的玩法时，保留 <code>BattleProcedure</code> 和 <code>BattleGame</code> 的开始、暂停、结束，其余换成自己的。</p>
 <h2 id="用到的模块">用到的模块</h2>
-<div class="table"><table><thead><tr><th>功能</th><th>模块和做法</th></tr></thead><tbody><tr><td>掉落物、篮子、特效</td><td><code>EntityScope</code>，对象池复用，离开场景时一起回收</td></tr><tr><td>左右移动</td><td>输入动作 <code>Battle/Move</code> 和 <code>Battle/Drag</code>，键盘、手柄和触摸都能玩，点在按钮上不会移动篮子</td></tr><tr><td>横屏和竖屏</td><td><code>ICameraService</code>，按看得见的宽度决定掉落范围</td></tr><tr><td>升级和签到</td><td><code>IPlayerDataService</code> 保存，<code>IRedDotService</code> 在能升级、能签到时显示红点</td></tr><tr><td>弹窗、暂停、结算</td><td><code>IUIService</code> 的页面，暂停盖在玩法上面</td></tr><tr><td>新手引导</td><td><code>IGuideService</code>，第一次进主界面时出现</td></tr><tr><td>看广告翻倍、商店</td><td><code>IAdService</code>、<code>IPaymentService</code>，编辑器里用模拟实现</td></tr><tr><td>事件统计</td><td><code>GameEvents</code>，由配表生成</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>功能</th><th>模块和做法</th></tr></thead><tbody><tr><td>蛇、食物、特效</td><td><code>EntityScope</code>，对象池复用，离开场景时一起回收</td></tr><tr><td>操作</td><td>输入动作 <code>Battle/Steer</code> 和 <code>Battle/Boost</code>。屏幕上的摇杆 <code>Joystick</code> 相当于手柄的摇杆，玩法不用区分是哪种设备</td></tr><tr><td>横屏和竖屏</td><td>相机按屏幕比例调整距离；界面上的 <code>WideLayout</code> 在横屏时换一个位置</td></tr><tr><td>低端手机</td><td><code>IGraphicsService</code> 选画质，最低画质不显示草叶、没有实时阴影，只留脚下的圆形影子</td></tr><tr><td>升级和签到</td><td><code>IPlayerDataService</code> 保存，<code>IRedDotService</code> 在能升级、能签到时显示红点</td></tr><tr><td>弹窗、暂停、结算</td><td><code>IUIService</code> 的页面，暂停盖在玩法上面</td></tr><tr><td>新手引导</td><td><code>IGuideService</code>，第一次进主界面时出现</td></tr><tr><td>看广告翻倍、商店</td><td><code>IAdService</code>、<code>IPaymentService</code>，编辑器里用模拟实现</td></tr><tr><td>事件统计</td><td><code>GameEvents</code>，由配表生成</td></tr></tbody></table></div>
 <p>长连接 <code>Hex.Modules.Network</code> 这个游戏用不到，写法见<a href="../Doc/modules/network.html">长连接</a>。</p>
-<h2 id="美术规范">美术规范</h2>
-<p>风格是深紫色描边、大圆角、亮色块的贴纸卡通，气氛是晴天的草坡。新加的图片和界面按下面的规则做，放在一起才像同一个游戏。</p>
-<div class="table"><table><thead><tr><th>用途</th><th>颜色</th></tr></thead><tbody><tr><td>描边和全部文字</td><td><code>#3B2E4F</code></td></tr><tr><td>弹窗底色</td><td><code>#FFF6E3</code></td></tr><tr><td>列表行、格子</td><td><code>#FFE8C4</code></td></tr><tr><td>主要按钮，一个界面最多一个</td><td><code>#FF9A52</code></td></tr><tr><td>次要按钮</td><td><code>#62D3C4</code></td></tr><tr><td>关闭、返回、取消</td><td><code>#DAD4EC</code></td></tr><tr><td>看广告</td><td><code>#FFC531</code></td></tr><tr><td>删除</td><td><code>#F58A80</code></td></tr><tr><td>天空</td><td><code>#409CE2</code> 到 <code>#C4EAFA</code></td></tr><tr><td>草地</td><td><code>#78C862</code></td></tr></tbody></table></div>
-<ul><li>按钮用 <code>GameUI/Button</code>，弹窗用 <code>GameUI/Panel</code>，列表行用 <code>GameUI/Flat</code>，都是九宫格，可以任意拉伸。按钮的颜色在 <code>Image</code> 上改。</li><li>按钮加 <code>ButtonFeedback</code>，按下时缩小并播放音效；弹窗的面板加 <code>PopIn</code>，打开时弹出。</li><li>标题和按钮用粗体，一行放不下时自动缩小，不换行。译文通常比中文长，做完界面要切到英文看一遍。</li><li>可以点的地方不小于 88×88，同一屏最小的文字不小于 24。</li><li>图片用 4 倍抗锯齿画出来，描边在 256 大小的图上约 10 像素。</li><li>篮子、金币等玩法图片放在 <code>Battle</code> 图集，界面图片放在 <code>GameUI</code> 图集，一起显示的放在同一个图集。</li></ul>
-<p><code>Battle</code>、<code>GameUI</code> 图集里的图片和音效是为这个项目画的和合成的，可以随项目一起发布。
-<code>CommonUI</code> 和 <code>RoleUI</code> 图集里的图片不在此列，发布前先确认授权，或者换成自己的。</p>
+<h2 id="画面怎么做">画面怎么做</h2>
+<p>风格是柔光立体：圆润的模型、柔和的明暗过渡、有光泽的鳞片，像动画电影。着色器在 <code>Assets/ArtRaw/Shaders</code>：</p>
+<div class="table"><table><thead><tr><th>着色器</th><th>用在哪里</th></tr></thead><tbody><tr><td><code>Soft Model</code></td><td>水果、蛇头、围栏和花草。暗部偏冷、边缘有一圈亮光，参数在材质上调</td></tr><tr><td><code>Snake Body</code></td><td>蛇的身体。所有蛇共用一段直的管子，由显卡按走过的路弯曲，多长都是一次绘制</td></tr><tr><td><code>Snake Shadow</code>、<code>Blob Shadow</code></td><td>蛇和食物贴着地面的影子，最低画质也有</td></tr><tr><td><code>Ground</code>、<code>Grass</code></td><td>草地和草叶，颜色取自同一张图，所以接得上</td></tr><tr><td><code>Bubble</code></td><td>护盾</td></tr></tbody></table></div>
+<p>加了新的着色器或材质以后，把各个画质都玩一遍，再执行菜单 <code>Hex/Collect Shader Variants</code>，第一次出现时就不会卡顿。</p>
+<p>加一种食物：模型不超过 1500 个三角形，贴图 512，材质用 <code>Soft Model</code> 并打开 GPU Instancing。预制体的根节点挂 <code>FoodView</code>，模型底部贴着地面，大小在 0.6 米左右。</p>
+<h2 id="界面规范">界面规范</h2>
+<p>界面和画面是同一种质感：木框、奶油色的底、果冻一样的按钮。新加的界面按下面的规则做，放在一起才像同一个游戏。</p>
+<div class="table"><table><thead><tr><th>用途</th><th>图片或颜色</th></tr></thead><tbody><tr><td>主要按钮，一个界面最多一个</td><td><code>GameUI/ButtonOrange</code></td></tr><tr><td>次要按钮</td><td><code>GameUI/ButtonGreen</code></td></tr><tr><td>关闭、返回、取消</td><td><code>GameUI/ButtonBlue</code></td></tr><tr><td>看广告</td><td><code>GameUI/ButtonYellow</code></td></tr><tr><td>删除</td><td><code>GameUI/ButtonRed</code></td></tr><tr><td>不显眼的按钮、数值的底</td><td><code>GameUI/ButtonCream</code></td></tr><tr><td>弹窗</td><td><code>GameUI/Panel</code></td></tr><tr><td>列表行、格子</td><td><code>GameUI/Flat</code>，颜色 <code>#F0CB90</code></td></tr><tr><td>浅色底上的文字</td><td><code>#5C3317</code></td></tr><tr><td>彩色按钮上的文字</td><td>白色，黄色和奶油色按钮用 <code>#5C3317</code></td></tr></tbody></table></div>
+<ul><li>按钮、弹窗和列表行都是九宫格，可以拉伸。换颜色时换图片，不要在 <code>Image</code> 上染色。</li><li>按钮加 <code>ButtonFeedback</code>，按下时缩小并播放音效；弹窗的面板加 <code>PopIn</code>，打开时弹出。</li><li>标题和按钮用粗体，一行放不下时自动缩小，不换行。译文通常比中文长，做完界面要切到英文看一遍。</li><li>文字直接放在画面上时，下面垫一块半透明的深色底，否则会和花草混在一起。</li><li>可以点的地方不小于 88×88，同一屏最小的文字不小于 24。</li><li>金币、时钟等玩法图片放在 <code>Battle</code> 图集，界面图片放在 <code>GameUI</code> 图集，一起显示的放在同一个图集。</li></ul>
+<p>图片和模型是用生成工具为这个项目做的，音效是合成的。拿去发布之前，先确认你使用的生成工具允许商用。字体是开源的思源黑体和 Liberation Sans，许可证和字体放在一起。</p>
 <h2 id="做的过程中补上的框架能力">做的过程中补上的框架能力</h2>
-<div class="table"><table><thead><tr><th>缺口</th><th>处理</th></tr></thead><tbody><tr><td>连击时音效不能越来越高</td><td><code>PlaySound</code> 增加 <code>pitch</code></td></tr><tr><td>没有办法拿到服务器时间，改手机时间可以多领签到</td><td><code>IGameServer.GetTimeAsync</code>，登录时校准 <code>IClockService</code></td></tr><tr><td>看广告时离开玩法，广告结束后结算界面又打开</td><td><code>BattleProcedure</code> 离开后不再处理广告结果</td></tr><tr><td>译文比中文长时按钮文字换行、溢出</td><td>界面文字统一自动缩小，规则写在美术规范里</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>缺口</th><th>处理</th></tr></thead><tbody><tr><td>连续吃到时音效不能越来越高</td><td><code>PlaySound</code> 增加 <code>pitch</code></td></tr><tr><td>没有办法拿到服务器时间，改手机时间可以多领签到</td><td><code>IGameServer.GetTimeAsync</code>，登录时校准 <code>IClockService</code></td></tr><tr><td>看广告时离开玩法，广告结束后结算界面又打开</td><td><code>BattleProcedure</code> 离开后不再处理广告结果</td></tr><tr><td>译文比中文长时按钮文字换行、溢出</td><td>界面文字统一自动缩小，规则写在界面规范里</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#玩法">玩法</a><a class="level2" href="#用到的模块">用到的模块</a><a class="level2" href="#美术规范">美术规范</a><a class="level2" href="#做的过程中补上的框架能力">做的过程中补上的框架能力</a></aside>
+<aside><a class="level2" href="#玩法">玩法</a><a class="level2" href="#代码怎么分">代码怎么分</a><a class="level2" href="#用到的模块">用到的模块</a><a class="level2" href="#画面怎么做">画面怎么做</a><a class="level2" href="#界面规范">界面规范</a><a class="level2" href="#做的过程中补上的框架能力">做的过程中补上的框架能力</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

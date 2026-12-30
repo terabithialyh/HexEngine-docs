@@ -149,7 +149,7 @@ assetService.Release(handle);</code></pre>
 <div class="table"><table><thead><tr><th>环境</th><th>模式</th><th>来源</th></tr></thead><tbody><tr><td>编辑器</td><td>由 <code>AppSettings</code> 的编辑器资源模式决定，默认直接读取工程资源</td><td>工程</td></tr><tr><td>Player，关闭远程资源</td><td><code>Offline</code></td><td>安装包</td></tr><tr><td>Player，开启远程资源</td><td><code>Remote</code></td><td>安装包和缓存，缺少时下载</td></tr></tbody></table></div>
 <p>是否开启远程资源由 <code>BuildInfo</code> 决定。Web 平台总是直接使用部署在网站上的资源，重新部署就是更新。</p>
 <h2 id="资源分组">资源分组</h2>
-<p>默认每个目录打一个包，场景单独一个包，不用配置。<code>Assets/ArtRaw</code> 放只被引用、不直接加载的素材，会打进 <code>Assets/ArtRes</code> 中同名目录的包，例如 <code>ArtRaw/Atlas/RoleUI</code> 的散图和 <code>ArtRes/Atlas/RoleUI</code> 的图集在一起。</p>
+<p>默认每个目录打一个包，场景单独一个包，不用配置。<code>Assets/ArtRaw</code> 放只被引用、不直接加载的素材，会打进 <code>Assets/ArtRes</code> 中同名目录的包，例如 <code>ArtRaw/Atlas/GameUI</code> 的散图和 <code>ArtRes/Atlas/GameUI</code> 的图集在一起。</p>
 <p>需要特别处理的目录写在 <code>Assets/Settings/Hex/AssetGroupRules.asset</code> 里，可以改拆包方式和下载标签。各资源框架的采集配置都由它生成。</p>
 <h2 id="下载扩展内容">下载扩展内容</h2>
 <p>关卡、语音这类不是一开始就要用的内容，在 <code>AssetGroupRules.asset</code> 里给目录填上标签，例如 <code>chapter2</code>，并把 <code>YooAssetBuildSettings.asset</code> 的 <code>Packaged Content</code> 设为 <code>Base</code>，它们就不进安装包，用到时再下载：</p>

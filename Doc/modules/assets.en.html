@@ -152,7 +152,7 @@ If assets are still loaded when you leave Play mode, the Console shows a warning
 <p>Whether remote content is on is stored in <code>BuildInfo</code>. Web always uses the assets deployed on the website directly; deploying again is the update.</p>
 <h2 id="asset-groups">Asset groups</h2>
 <p>By default every folder becomes one bundle and every scene its own bundle, with nothing to configure. <code>Assets/ArtRaw</code> holds source art that is only referenced and never loaded directly.
-It goes into the bundle of the folder with the same name in <code>Assets/ArtRes</code>; for example, the sprites in <code>ArtRaw/Atlas/RoleUI</code> end up with the atlas in <code>ArtRes/Atlas/RoleUI</code>.</p>
+It goes into the bundle of the folder with the same name in <code>Assets/ArtRes</code>; for example, the sprites in <code>ArtRaw/Atlas/GameUI</code> end up with the atlas in <code>ArtRes/Atlas/GameUI</code>.</p>
 <p>Folders that need special treatment are listed in <code>Assets/Settings/Hex/AssetGroupRules.asset</code>, where you can change how they are split and add download tags.
 The collection settings of every asset framework are generated from it.</p>
 <h2 id="downloadable-content">Downloadable content</h2>

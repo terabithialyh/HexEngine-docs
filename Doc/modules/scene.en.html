@@ -173,7 +173,7 @@ Everything that has to be ready before the player sees the scene, such as enemie
         <span class="keyword">private</span> <span class="keyword">async</span> UniTask PrepareAsync()
         {
             _entities = <span class="keyword">new</span> EntityScope(_assets, <span class="string">"Level"</span>);
-            <span class="keyword">await</span> _entities.LoadAsync(AssetKeys.Prefabs.Coin, 12);
+            <span class="keyword">await</span> _entities.LoadAsync(AssetKeys.Prefabs.Strawberry, 12);
             <span class="keyword">await</span> _ui.OpenAsync&lt;BattlePage&gt;();
         }
     }

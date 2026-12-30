@@ -128,14 +128,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <h2 id="读取操作">读取操作</h2>
 <p>有哪些操作、用哪些键，在 <code>Assets/ArtRes/Input/GameInput.inputactions</code> 里双击编辑，代码只关心操作的名字：</p>
 <pre><button class="copy">复制</button><code>input.SetGroupEnabled(<span class="string">"Battle"</span>, <span class="keyword">true</span>);   <span class="comment">// 进入战斗时打开，离开时关闭</span>
-<span class="keyword">var</span> move = input.GetAction(<span class="string">"Battle/Move"</span>).ReadValue&lt;<span class="keyword">float</span>&gt;();
-<span class="keyword">if</span> (input.GetAction(<span class="string">"Battle/Drag"</span>).WasPressedThisFrame() &amp;&amp; !input.IsPointerOverUI) { }</code></pre>
+<span class="keyword">var</span> steer = input.GetAction(<span class="string">"Battle/Steer"</span>).ReadValue&lt;Vector2&gt;();
+<span class="keyword">if</span> (input.GetAction(<span class="string">"Battle/Boost"</span>).WasPressedThisFrame() &amp;&amp; !input.IsPointerOverUI) { }</code></pre>
 <p>设置界面里改键：</p>
-<pre><button class="copy">复制</button><code>UI.KeyText.text = input.GetBindingText(<span class="string">"Battle/Move/negative"</span>);
-<span class="keyword">if</span> (<span class="keyword">await</span> input.RebindAsync(<span class="string">"Battle/Move/negative"</span>)) { }   <span class="comment">// 按 Esc 放弃时返回 false</span></code></pre>
-<ul><li>改过的按键自动保存。新的键已经用在同组的其他操作上时，两个操作交换按键。</li><li><code>DeviceKind</code> 是玩家最近在用的设备，换成手柄时用 <code>SubscribeDeviceKind</code> 更新界面上的按键提示。</li><li>界面的点击由 <code>EventSystem</code> 处理，不需要写在这里。</li></ul>
+<pre><button class="copy">复制</button><code>UI.KeyText.text = input.GetBindingText(<span class="string">"Battle/Steer/left"</span>);
+<span class="keyword">if</span> (<span class="keyword">await</span> input.RebindAsync(<span class="string">"Battle/Steer/left"</span>)) { }   <span class="comment">// 按 Esc 放弃时返回 false</span></code></pre>
+<ul><li>改过的按键自动保存。新的键已经用在同组的其他操作上时，两个操作交换按键。</li><li><code>DeviceKind</code> 是玩家最近在用的设备，换成手柄时用 <code>SubscribeDeviceKind</code> 更新界面上的按键提示。</li><li>手机上要屏幕摇杆和按钮时，用 Input System 自带的 <code>On-Screen Stick</code> 和 <code>On-Screen Button</code>，它们相当于手柄，读取操作的代码不用改。跟着手指移动的摇杆见示例里的 <code>Joystick</code>。</li><li>界面的点击由 <code>EventSystem</code> 处理，不需要写在这里。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>左右移动一个物体。实现 <code>IUpdatable</code> 并登记以后，<code>Update</code> 会自动执行：</p>
+<p>移动一个物体。实现 <code>IUpdatable</code> 并登记以后，<code>Update</code> 会自动执行：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Core;
 <span class="keyword">using</span> Hex.Modules.Input;
 <span class="keyword">using</span> UnityEngine;
@@ -143,7 +143,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// 用键盘、手柄或触摸左右移动。</span>
+    <span class="comment">/// 用键盘、手柄或触摸移动。</span>
     <span class="comment">/// &lt;/summary&gt;</span>
     <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ShipController : IUpdatable
     {
@@ -177,14 +177,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
             <span class="keyword">if</span> (_ship == <span class="keyword">null</span>)
                 <span class="keyword">return</span>;
 
-            <span class="keyword">var</span> direction = _input.GetAction(<span class="string">"Battle/Move"</span>).ReadValue&lt;<span class="keyword">float</span>&gt;();
-            _ship.position += Vector3.right * (direction * Speed * deltaTime);
+            <span class="keyword">var</span> direction = _input.GetAction(<span class="string">"Battle/Steer"</span>).ReadValue&lt;Vector2&gt;();
+            _ship.position += (Vector3)(direction * (Speed * deltaTime));
         }
     }
 }</code></pre>
 <p>按键提示随设备变化，页面关闭时自动取消：</p>
 <pre><button class="copy">复制</button><code>DisposeOnClose(input.SubscribeDeviceKind(kind =&gt;
-    UI.HintText.text = kind == InputDeviceKind.Touch ? <span class="string">""</span> : input.GetBindingText(<span class="string">"Battle/Move/negative"</span>)));</code></pre>
+    UI.HintText.text = kind == InputDeviceKind.Touch ? <span class="string">""</span> : input.GetBindingText(<span class="string">"Battle/Steer/left"</span>)));</code></pre>
 <h2 id="常见错误">常见错误</h2>
 <div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>Input actions are not loaded.</code></td><td>在 <code>PreloadProcedure</code> 完成之前读取了操作</td></tr><tr><td><code>'GameInput' has no action 'Fire'.</code></td><td>名字要带上分组，例如 <code>Battle/Fire</code></td></tr><tr><td>操作没有反应</td><td>没有用 <code>SetGroupEnabled</code> 打开所在的分组</td></tr><tr><td>点按钮时角色也动了</td><td>读取操作时先判断 <code>IsPointerOverUI</code></td></tr></tbody></table></div>
 </article></main>

@@ -128,14 +128,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <h2 id="reading-actions">Reading actions</h2>
 <p>Which actions exist and which keys they use is edited by double-clicking <code>Assets/ArtRes/Input/GameInput.inputactions</code>. Code only cares about the names:</p>
 <pre><button class="copy">Copy</button><code>input.SetGroupEnabled(<span class="string">"Battle"</span>, <span class="keyword">true</span>);   <span class="comment">// Turn it on when the battle starts and off when it ends</span>
-<span class="keyword">var</span> move = input.GetAction(<span class="string">"Battle/Move"</span>).ReadValue&lt;<span class="keyword">float</span>&gt;();
-<span class="keyword">if</span> (input.GetAction(<span class="string">"Battle/Drag"</span>).WasPressedThisFrame() &amp;&amp; !input.IsPointerOverUI) { }</code></pre>
+<span class="keyword">var</span> steer = input.GetAction(<span class="string">"Battle/Steer"</span>).ReadValue&lt;Vector2&gt;();
+<span class="keyword">if</span> (input.GetAction(<span class="string">"Battle/Boost"</span>).WasPressedThisFrame() &amp;&amp; !input.IsPointerOverUI) { }</code></pre>
 <p>Changing keys on a settings page:</p>
-<pre><button class="copy">Copy</button><code>UI.KeyText.text = input.GetBindingText(<span class="string">"Battle/Move/negative"</span>);
-<span class="keyword">if</span> (<span class="keyword">await</span> input.RebindAsync(<span class="string">"Battle/Move/negative"</span>)) { }   <span class="comment">// Returns false when the player presses Esc to give up</span></code></pre>
-<ul><li>Changed keys are saved automatically. When the new key is already used by another action in the same group, the two actions swap keys.</li><li><code>DeviceKind</code> is the device the player used last. Use <code>SubscribeDeviceKind</code> to update key hints when the player switches to a gamepad.</li><li>Clicks on the UI are handled by the <code>EventSystem</code> and do not need actions here.</li></ul>
+<pre><button class="copy">Copy</button><code>UI.KeyText.text = input.GetBindingText(<span class="string">"Battle/Steer/left"</span>);
+<span class="keyword">if</span> (<span class="keyword">await</span> input.RebindAsync(<span class="string">"Battle/Steer/left"</span>)) { }   <span class="comment">// Returns false when the player presses Esc to give up</span></code></pre>
+<ul><li>Changed keys are saved automatically. When the new key is already used by another action in the same group, the two actions swap keys.</li><li><code>DeviceKind</code> is the device the player used last. Use <code>SubscribeDeviceKind</code> to update key hints when the player switches to a gamepad.</li><li>For a joystick and buttons on the screen of a phone use <code>On-Screen Stick</code> and <code>On-Screen Button</code> of the Input System. They act as a gamepad, so the code that reads the actions stays the same. For a joystick that follows the finger see <code>Joystick</code> in the reference game.</li><li>Clicks on the UI are handled by the <code>EventSystem</code> and do not need actions here.</li></ul>
 <h2 id="complete-example">Complete example</h2>
-<p>Move an object left and right. After you implement <code>IUpdatable</code> and register the class, <code>Update</code> runs automatically:</p>
+<p>Move an object. After you implement <code>IUpdatable</code> and register the class, <code>Update</code> runs automatically:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Core;
 <span class="keyword">using</span> Hex.Modules.Input;
 <span class="keyword">using</span> UnityEngine;
@@ -143,7 +143,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// Moves left and right with keyboard, gamepad or touch.</span>
+    <span class="comment">/// Moves with keyboard, gamepad or touch.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
     <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ShipController : IUpdatable
     {
@@ -177,14 +177,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
             <span class="keyword">if</span> (_ship == <span class="keyword">null</span>)
                 <span class="keyword">return</span>;
 
-            <span class="keyword">var</span> direction = _input.GetAction(<span class="string">"Battle/Move"</span>).ReadValue&lt;<span class="keyword">float</span>&gt;();
-            _ship.position += Vector3.right * (direction * Speed * deltaTime);
+            <span class="keyword">var</span> direction = _input.GetAction(<span class="string">"Battle/Steer"</span>).ReadValue&lt;Vector2&gt;();
+            _ship.position += (Vector3)(direction * (Speed * deltaTime));
         }
     }
 }</code></pre>
 <p>Key hints that follow the device and stop when the page closes:</p>
 <pre><button class="copy">Copy</button><code>DisposeOnClose(input.SubscribeDeviceKind(kind =&gt;
-    UI.HintText.text = kind == InputDeviceKind.Touch ? <span class="string">""</span> : input.GetBindingText(<span class="string">"Battle/Move/negative"</span>)));</code></pre>
+    UI.HintText.text = kind == InputDeviceKind.Touch ? <span class="string">""</span> : input.GetBindingText(<span class="string">"Battle/Steer/left"</span>)));</code></pre>
 <h2 id="common-errors">Common errors</h2>
 <div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Input actions are not loaded.</code></td><td>An action was read before <code>PreloadProcedure</code> finished</td></tr><tr><td><code>'GameInput' has no action 'Fire'.</code></td><td>The name has to include the group, such as <code>Battle/Fire</code></td></tr><tr><td>An action does not react</td><td>Its group was not turned on with <code>SetGroupEnabled</code></td></tr><tr><td>Clicking a button also moves the character</td><td>Check <code>IsPointerOverUI</code> before reading the action</td></tr></tbody></table></div>
 </article></main>

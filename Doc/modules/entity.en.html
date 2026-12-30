@@ -125,30 +125,30 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <h2 id="spawning-and-despawning">Spawning and despawning</h2>
 <p>Use <code>EntityScope</code> for enemies, bullets, effects and similar objects. Despawned objects are reused. Create one per round:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> entities = <span class="keyword">new</span> EntityScope(assets, <span class="string">"Battle"</span>);
-<span class="keyword">await</span> entities.LoadAsync(AssetKeys.Prefabs.Coin, 12);  <span class="comment">// Creates 12 in advance to avoid a hitch when the first one appears</span>
+<span class="keyword">await</span> entities.LoadAsync(AssetKeys.Prefabs.Strawberry, 12);  <span class="comment">// Creates 12 in advance to avoid a hitch when the first one appears</span>
 
-<span class="keyword">var</span> coin = entities.Spawn&lt;Coin&gt;(AssetKeys.Prefabs.Coin, position);
-entities.Despawn(coin);
+<span class="keyword">var</span> fruit = entities.Spawn&lt;Fruit&gt;(AssetKeys.Prefabs.Strawberry, position);
+entities.Despawn(fruit);
 
 entities.Dispose();                                    <span class="comment">// At the end of the round, destroys everything and releases the assets</span></code></pre>
-<ul><li><code>Coin</code> is a component on the root of the prefab. Its <code>OnEnable</code> runs on every spawn; reset the object there.</li><li>For a weapon held by a character, pass the node of the character as the third argument. When the character is despawned, the weapon goes with it.</li><li>To play again, call <code>DespawnAll</code>. <code>ActiveCount</code> is the number of objects in use and shows whether you forgot to despawn something.</li></ul>
+<ul><li><code>Fruit</code> is a component on the root of the prefab. Its <code>OnEnable</code> runs on every spawn; reset the object there.</li><li>For a weapon held by a character, pass the node of the character as the third argument. When the character is despawned, the weapon goes with it.</li><li>To play again, call <code>DespawnAll</code>. <code>ActiveCount</code> is the number of objects in use and shows whether you forgot to despawn something.</li></ul>
 <h2 id="complete-example">Complete example</h2>
-<p>The coin component on the root of the prefab reports when it reaches the ground:</p>
+<p>The fruit component on the root of the prefab reports when it reaches the ground:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> UnityEngine;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// A falling coin.</span>
+    <span class="comment">/// A falling fruit.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
-    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> FallingCoin : MonoBehaviour
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> FallingFruit : MonoBehaviour
     {
         <span class="keyword">private</span> <span class="keyword">const</span> <span class="keyword">float</span> Speed = 3f;
         <span class="keyword">private</span> <span class="keyword">const</span> <span class="keyword">float</span> Bottom = -6f;
 
         <span class="comment">/// &lt;summary&gt;Runs when it reaches the ground.&lt;/summary&gt;</span>
-        <span class="keyword">public</span> Action&lt;FallingCoin&gt; Landed { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+        <span class="keyword">public</span> Action&lt;FallingFruit&gt; Landed { <span class="keyword">get</span>; <span class="keyword">set</span>; }
 
         <span class="comment">// Runs on every spawn and resets the previous state.</span>
         <span class="keyword">private</span> <span class="keyword">void</span> OnEnable()
@@ -175,23 +175,23 @@ entities.Dispose();                                    <span class="comment">// 
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
     <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// A rain of coins. Create one per round and dispose it at the end.</span>
+    <span class="comment">/// A rain of fruit. Create one per round and dispose it at the end.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
-    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> CoinRain : IDisposable
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> FruitRain : IDisposable
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> EntityScope _entities;
         <span class="keyword">private</span> <span class="keyword">readonly</span> ITimerService _timers;
         <span class="keyword">private</span> TimerHandle _timer;
 
-        <span class="keyword">public</span> CoinRain(IAssetService assets, ITimerService timers)
+        <span class="keyword">public</span> FruitRain(IAssetService assets, ITimerService timers)
         {
-            _entities = <span class="keyword">new</span> EntityScope(assets, <span class="string">"CoinRain"</span>);
+            _entities = <span class="keyword">new</span> EntityScope(assets, <span class="string">"FruitRain"</span>);
             _timers = timers;
         }
 
         <span class="keyword">public</span> <span class="keyword">async</span> UniTask StartAsync()
         {
-            <span class="keyword">await</span> _entities.LoadAsync(AssetKeys.Prefabs.Coin, 12);
+            <span class="keyword">await</span> _entities.LoadAsync(AssetKeys.Prefabs.Strawberry, 12);
             _timer = _timers.ScheduleRepeating(0.5f, Spawn);
         }
 
@@ -204,8 +204,8 @@ entities.Dispose();                                    <span class="comment">// 
         <span class="keyword">private</span> <span class="keyword">void</span> Spawn()
         {
             <span class="keyword">var</span> position = <span class="keyword">new</span> Vector3(Random.Range(-4f, 4f), 6f);
-            <span class="keyword">var</span> coin = _entities.Spawn&lt;FallingCoin&gt;(AssetKeys.Prefabs.Coin, position);
-            coin.Landed = _entities.Despawn;
+            <span class="keyword">var</span> fruit = _entities.Spawn&lt;FallingFruit&gt;(AssetKeys.Prefabs.Strawberry, position);
+            fruit.Landed = _entities.Despawn;
         }
     }
 }</code></pre>
@@ -219,7 +219,7 @@ pool.Release(item);
 
 pool.Dispose();                                                 <span class="comment">// Destroys the objects in the pool</span></code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>'X' is not loaded. Call LoadAsync("X") first.</code></td><td>It was not loaded before spawning</td></tr><tr><td><code>Prefab 'X' has no Coin on its root.</code></td><td>The component is on a child. Move it to the root</td></tr><tr><td><code>'X' was not spawned by an entity scope.</code></td><td>You despawned an object created with <code>Instantiate</code>. Destroy it yourself</td></tr><tr><td>An object still has its previous state when it appears again</td><td>Reset it in <code>OnEnable</code>. <code>Awake</code> runs only once</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>'X' is not loaded. Call LoadAsync("X") first.</code></td><td>It was not loaded before spawning</td></tr><tr><td><code>Prefab 'X' has no Fruit on its root.</code></td><td>The component is on a child. Move it to the root</td></tr><tr><td><code>'X' was not spawned by an entity scope.</code></td><td>You despawned an object created with <code>Instantiate</code>. Destroy it yourself</td></tr><tr><td>An object still has its previous state when it appears again</td><td>Reset it in <code>OnEnable</code>. <code>Awake</code> runs only once</td></tr></tbody></table></div>
 </article></main>
 <aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#spawning-and-despawning">Spawning and despawning</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#only-the-object-pool">Only the object pool</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
