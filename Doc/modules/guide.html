@@ -115,7 +115,7 @@ li.check input { margin: 0 8px 0 -22px; }
 <div class="table"><table><thead><tr><th>列</th><th>填写内容</th></tr></thead><tbody><tr><td><code>id</code></td><td>步骤的编号，同一个引导按从小到大的顺序进行</td></tr><tr><td><code>guide</code></td><td>引导的名称，同一个引导的各行填写相同的名称</td></tr><tr><td><code>type</code></td><td>怎样算完成，见下表</td></tr><tr><td><code>target</code></td><td>指着的位置，与界面上 <code>GuideTarget</code> 组件的 <code>Name</code> 相同</td></tr><tr><td><code>waitFor</code></td><td>等待哪一件事，只在 <code>type</code> 为「等待」时填写</td></tr><tr><td><code>text</code></td><td>提示文字的键，内容写在<a href="../../Doc/modules/localization.html#编辑文本表">文本表</a>中</td></tr><tr><td><code>isForced</code></td><td>是否挡住其他位置，只允许点击目标。只在 <code>type</code> 为「点击」时有效</td></tr></tbody></table></div>
 <p>步骤有三种，以下是<a href="../../Doc/reference-game.html">花园小蛇</a>的前三步：</p>
 <figure><a href="../../Doc/images/guide-steps.webp"><img src="../../Doc/images/guide-steps.webp" alt="依次是说明、点击和等待" loading="lazy"></a><figcaption>依次是说明、点击和等待</figcaption></figure>
-<div class="table"><table><thead><tr><th><code>type</code></th><th>怎样算完成</th><th><code>target</code></th></tr></thead><tbody><tr><td>说明</td><td>玩家点击任意位置</td><td>可以留空，文字显示在屏幕中间。填写时突出显示这个位置</td></tr><tr><td>点击</td><td>玩家点击目标</td><td>必须填写</td></tr><tr><td>等待</td><td>业务代码报告玩家做完了一件事，见<a href="#等待玩家完成">等待玩家完成</a></td><td>可以留空，文字显示在屏幕上方。这一步不挡住界面</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th><code>type</code></th><th>怎样算完成</th><th><code>target</code></th></tr></thead><tbody><tr><td>说明</td><td>玩家点击任意位置</td><td>可以留空，对话框显示在屏幕中间。填写时突出显示这个位置</td></tr><tr><td>点击</td><td>玩家点击目标</td><td>必须填写</td></tr><tr><td>等待</td><td>业务代码报告玩家做完了一件事，见<a href="#等待玩家完成">等待玩家完成</a></td><td>可以留空，对话框显示在屏幕上方。这一步不挡住界面</td></tr></tbody></table></div>
 <h2 id="开始引导">开始引导</h2>
 <p>在每个需要指着的节点上添加 <code>GuideTarget</code> 组件，填写 <code>Name</code>，然后在代码中开始：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> guides.RunAsync(<span class="string">"first_battle"</span>);</code></pre>
@@ -127,7 +127,14 @@ li.check input { margin: 0 8px 0 -22px; }
     guides.Report(<span class="string">"battle.steer"</span>);</code></pre>
 <p>没有步骤在等它时什么也不会发生，调用前不需要判断，每帧调用也没有问题。轮到这一步之前的报告不算。</p>
 <h2 id="自定义引导">自定义引导</h2>
-<ul><li><strong>引导界面</strong>：样式在预制体 <code>GuideUI</code> 中修改。不允许跳过时，删除其中的跳过按钮，并把 <code>GuideView</code> 组件的 <code>Skip Button</code> 留空。</li><li><strong>步骤和进度的来源</strong>：修改 <code>ConfigGuideSource</code>，或者实现自己的 <code>IGuideSource</code>，见<a href="#完整示例">完整示例</a>。</li></ul>
+<h3 id="引导界面">引导界面</h3>
+<p>引导界面是单独的预制体 <code>GuideUI</code>，盖在全部页面上面，样式都在其中修改。从下往上依次是：</p>
+<ol><li><strong>遮罩</strong>：把整个屏幕压暗，挡住点击。不挡住界面的步骤中隐藏。</li><li><strong>目标</strong>：<code>GuideTarget</code> 所在的节点连同子节点一起提到遮罩上面，形状完整，位置和大小不变。完成后放回原处。</li><li><strong>手和对话框</strong>：跟着目标移动，不会超出屏幕。</li></ol>
+<p>目标由引导模块提起和放回，业务代码不需要处理。根节点上的 <code>GuideView</code> 组件指定各个部分：</p>
+<div class="table"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>Mask</code></td><td>铺满屏幕的遮罩</td></tr><tr><td><code>Front</code></td><td>盖在目标上面的画布，手和对话框放在其中</td></tr><tr><td><code>Pointer</code></td><td>指着目标的手，动作由 <a href="../../Doc/modules/ui.html#动效"><code>TapMotion</code></a> 完成</td></tr><tr><td><code>Text Box</code>、<code>Text</code></td><td>对话框和其中的文字。对话框的宽度是上限，文字较短时自动收窄</td></tr><tr><td><code>Character</code></td><td>说话的角色，可以留空。不挡住界面的步骤中隐藏，避免遮住正在玩的位置</td></tr><tr><td><code>Continue Hint</code></td><td>提示点击任意位置继续，可以留空。只在「说明」中出现</td></tr><tr><td><code>Skip Button</code></td><td>跳过按钮。不允许跳过时删除按钮并留空</td></tr><tr><td><code>Spacing</code></td><td>对话框与目标、屏幕边缘的距离</td></tr></tbody></table></div>
+<p>换成自己的角色时，替换 <code>Character</code> 节点的图片。它画在对话框后面，只露出上半身。</p>
+<h3 id="步骤和进度的来源">步骤和进度的来源</h3>
+<p>修改 <code>ConfigGuideSource</code>，或者实现自己的 <code>IGuideSource</code>，见<a href="#完整示例">完整示例</a>。</p>
 <h2 id="完整示例">完整示例</h2>
 <p>步骤写在代码中，进度保存在本机设置中，适合步骤很少的游戏：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
@@ -186,9 +193,9 @@ li.check input { margin: 0 8px 0 -22px; }
     _guides.RunAsync(<span class="string">"first_battle"</span>, cancellationToken).Forget();
 }</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>The guide has no source.</code></td><td>没有调用 <code>SetSource</code></td><td>在 <code>HotfixEntry.Start</code> 中设置，见<a href="#启用">启用</a></td></tr><tr><td>一直停在「等待」的步骤</td><td>代码没有报告，或者名称与表格中的 <code>waitFor</code> 不同</td><td>在玩家做到时调用 <code>Report</code>，并核对两处的名称</td></tr><tr><td>引导没有出现</td><td>当前账号已经完成，或者 <code>GuideTarget</code> 的名称与表格中的 <code>target</code> 不同</td><td>换一个新账号测试，并核对两处的名称</td></tr><tr><td><code>Prefab 'X' has no GuideView on its root.</code></td><td>引导界面的预制体根节点上没有 <code>GuideView</code></td><td>在根节点上添加</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>The guide has no source.</code></td><td>没有调用 <code>SetSource</code></td><td>在 <code>HotfixEntry.Start</code> 中设置，见<a href="#启用">启用</a></td></tr><tr><td>一直停在「等待」的步骤</td><td>代码没有报告，或者名称与表格中的 <code>waitFor</code> 不同</td><td>在玩家做到时调用 <code>Report</code>，并核对两处的名称</td></tr><tr><td>引导没有出现</td><td>当前账号已经完成，或者 <code>GuideTarget</code> 的名称与表格中的 <code>target</code> 不同</td><td>换一个新账号测试，并核对两处的名称</td></tr><tr><td>目标只有一部分亮起来</td><td><code>GuideTarget</code> 加在了其中一个子节点上</td><td>加在包含图标、文字和红点的那个节点上</td></tr><tr><td><code>Prefab 'X' has no GuideView on its root.</code></td><td>引导界面的预制体根节点上没有 <code>GuideView</code></td><td>在根节点上添加</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#配置步骤">配置步骤</a><a class="level2" href="#开始引导">开始引导</a><a class="level3" href="#等待玩家完成">等待玩家完成</a><a class="level2" href="#自定义引导">自定义引导</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#配置步骤">配置步骤</a><a class="level2" href="#开始引导">开始引导</a><a class="level3" href="#等待玩家完成">等待玩家完成</a><a class="level2" href="#自定义引导">自定义引导</a><a class="level3" href="#引导界面">引导界面</a><a class="level3" href="#步骤和进度的来源">步骤和进度的来源</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";
