@@ -128,7 +128,7 @@ li.check input { margin: 0 8px 0 -22px; }
 <pre><button class="copy">Copy</button><code>_subscription = events.Subscribe&lt;LevelUp&gt;(message =&gt; ShowEffect(message.Level));
 _subscription.Dispose(); <span class="comment">// Cancel it when it is no longer needed</span></code></pre>
 <p>In a page, write <code>DisposeOnClose(events.Subscribe&lt;LevelUp&gt;(...))</code>. The subscription is cancelled when the page closes.</p>
-<p>You do not need your own event for changes of player data. Use <code>Subscribe</code> of <a href="../../Doc/modules/save.en.html#player-data">Player data</a>.</p>
+<p>You do not need your own event for changes of player data. Use <code>Subscribe</code> of <a href="../../Doc/modules/save.en.html#player-data">Player data</a>. The framework publishes <code>WorldVisibilityChanged</code> when a full-screen page hides or reveals the game world, see <a href="../../Doc/modules/rendering.en.html#drawing-stops-while-the-world-is-hidden">Drawing stops while the world is hidden</a>.</p>
 <h2 id="timers">Timers</h2>
 <p><code>Schedule</code> runs once after a delay and <code>ScheduleRepeating</code> runs repeatedly. Both return a <code>TimerHandle</code> that controls the timer:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> timer = timers.Schedule(3f, Explode);          <span class="comment">// Runs once after 3 seconds</span>

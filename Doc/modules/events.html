@@ -128,7 +128,7 @@ li.check input { margin: 0 8px 0 -22px; }
 <pre><button class="copy">复制</button><code>_subscription = events.Subscribe&lt;LevelUp&gt;(message =&gt; ShowEffect(message.Level));
 _subscription.Dispose(); <span class="comment">// 不再需要时取消</span></code></pre>
 <p>在页面中订阅时写成 <code>DisposeOnClose(events.Subscribe&lt;LevelUp&gt;(...))</code>，关闭页面时自动取消。</p>
-<p>玩家数据的变化不需要自己定义事件，使用<a href="../../Doc/modules/save.html#玩家数据">玩家数据</a>的 <code>Subscribe</code>。</p>
+<p>玩家数据的变化不需要自己定义事件，使用<a href="../../Doc/modules/save.html#玩家数据">玩家数据</a>的 <code>Subscribe</code>。全屏界面挡住或露出游戏世界时，框架发布 <code>WorldVisibilityChanged</code>，用法见<a href="../../Doc/modules/rendering.html#看不见时停止绘制">看不见时停止绘制</a>。</p>
 <h2 id="定时器">定时器</h2>
 <p><code>Schedule</code> 延迟执行一次，<code>ScheduleRepeating</code> 重复执行。两者都返回 <code>TimerHandle</code>，用来控制这个定时器：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> timer = timers.Schedule(3f, Explode);          <span class="comment">// 3 秒后执行一次</span>
