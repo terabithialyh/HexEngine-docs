@@ -111,15 +111,15 @@ li.check input { margin: 0 8px 0 -22px; }
 <p>The scene needs an <code>EventSystem</code>, otherwise the UI cannot be clicked. The entry scene of the starter project already has one.</p>
 <h2 id="creating-a-page">Creating a page</h2>
 <p>A page has two parts: a prefab, and a page class marked with <code>[Page]</code>.</p>
-<ol><li>Run the menu item <code>Hex/New Page</code>, enter the name <code>Shop</code>, choose the template <code>FullScreen</code> or <code>Popup</code>, and click <code>新建</code> (Create). The editor creates the prefab <code>ShopUI</code> and the page class <code>ShopPage</code>, which can be opened as soon as the code is compiled.</li><li>Open the prefab and place the controls. Names of nodes that code controls start with <code>@</code>, such as <code>@BuyButton</code>.</li><li>Save and leave the prefab. The code for the controls is updated, and the page class can use <code>UI.BuyButton</code>. For the naming rules see <a href="#binding-controls">Binding controls</a>.</li><li>Write the page class. The services it needs go into the constructor. The arguments for opening and the result after closing are properties:</li></ol>
+<ol><li>Run the menu item <code>Hex/New Feature</code>, enter <code>Shop</code> as <code>名字</code> (Name), choose <code>FullScreen</code> or <code>Popup</code> as <code>界面</code> (UI), and click <code>新建</code> (Create). The editor creates the prefab <code>ShopUI</code>, the page class <code>ShopPage</code> and <code>ShopService</code>, which opens it. They can be used as soon as the code is compiled. To add a page to an existing feature, select that feature as <code>功能</code> (Feature).</li><li>Open the prefab and place the controls. Names of nodes that code controls start with <code>@</code>, such as <code>@BuyButton</code>.</li><li>Save and leave the prefab. The code for the controls is updated, and the page class can use <code>UI.BuyButton</code>. For the naming rules see <a href="#binding-controls">Binding controls</a>.</li><li>Write the page class. The services it needs go into the constructor. The arguments for opening and the result after closing are properties:</li></ol>
 <pre><button class="copy">Copy</button><code>[Page(AssetKeys.Prefabs.ShopUI, Layer = PageLayer.Popup)]
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ShopPage : Page&lt;ShopUI&gt;
 {
-    <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
+    <span class="keyword">private</span> <span class="keyword">readonly</span> PlayerService _player;
 
-    <span class="keyword">public</span> ShopPage(IPlayerDataService players)
+    <span class="keyword">public</span> ShopPage(PlayerService player)
     {
-        _players = players;
+        _player = player;
     }
 
     <span class="comment">/// &lt;summary&gt;Which tab to open.&lt;/summary&gt;</span>
@@ -134,8 +134,8 @@ li.check input { margin: 0 8px 0 -22px; }
         UI.CloseButton.onClick.AddListener(Close);
 
         <span class="comment">// Refreshes when the data changes and stops when the page closes.</span>
-        ShowGold(_players.Get&lt;PlayerProfile&gt;());
-        DisposeOnClose(_players.Subscribe&lt;PlayerProfile&gt;(ShowGold));
+        ShowGold(_player.Gold);
+        DisposeOnClose(_player.SubscribeGold(ShowGold));
         <span class="keyword">return</span> UniTask.CompletedTask;
     }
 
@@ -145,15 +145,15 @@ li.check input { margin: 0 8px 0 -22px; }
         Close();
     }
 
-    <span class="keyword">private</span> <span class="keyword">void</span> ShowGold(PlayerProfile profile)
+    <span class="keyword">private</span> <span class="keyword">void</span> ShowGold(<span class="keyword">int</span> gold)
     {
-        UI.GoldText.SetText(<span class="string">"home.gold"</span>, profile.Gold);
+        UI.GoldText.SetText(<span class="string">"home.gold"</span>, gold);
     }
 }</code></pre>
 <p>Members you can use or override in a page class:</p>
 <div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>UI</code></td><td>The controls of the prefab</td></tr><tr><td><code>OnOpenAsync()</code></td><td>Runs after the view is created. The page appears when it has finished. Fill in content, listen to buttons and load images here</td></tr><tr><td><code>Assets</code></td><td>Loads assets, for example <code>await Assets.LoadAsync&lt;Sprite&gt;(key)</code>, and releases them when the page closes</td></tr><tr><td><code>CloseToken</code></td><td>Pass it to asynchronous work in the page, which then stops when the page closes</td></tr><tr><td><code>DisposeOnClose(disposable)</code></td><td>Disposes an object when the page closes, for example a data subscription</td></tr><tr><td><code>OnClose()</code></td><td>Runs when the page closes, for any other cleanup</td></tr><tr><td><code>OnBack()</code></td><td>Handles the back button. For the default behavior see <a href="#opening-and-closing-pages">Opening and closing pages</a></td></tr></tbody></table></div>
 <h2 id="opening-and-closing-pages">Opening and closing pages</h2>
-<p>Classes marked with <code>[Page]</code> are <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a>, so you can open them right away:</p>
+<p>Classes marked with <code>[Page]</code> are <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a>. The service of the feature opens its pages, and other code only calls that service, for example <code>shop.Open()</code>:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> shop = <span class="keyword">await</span> ui.OpenAsync&lt;ShopPage&gt;(page =&gt; page.TabId = 2);
 
 <span class="comment">// Wait for it to close when you need the result.</span>
@@ -198,13 +198,19 @@ ui.ShowToast(<span class="string">"account.linked"</span>);
 <h2 id="binding-controls">Binding controls</h2>
 <p>For every prefab with <code>@</code> nodes the editor generates a component of the same name, such as <code>ShopUI</code>, adds it to the root of the prefab and fills in the references.</p>
 <div class="alert important"><p class="label">Important</p><p>The generated file is overwritten completely every time, so do not write code in it. Your own code belongs in the page class and is not affected.</p></div>
-<ul><li><strong>Node names</strong>: after <code>@</code> the name starts with an uppercase letter and contains only letters and digits. It has to be unique within the prefab.</li><li><strong>Several components</strong>: when a node has several components, the one that comes first in the <code>Component Types</code> list is referenced, for example <code>Button</code> before <code>Image</code>. When none is in the list, <code>RectTransform</code> is used.</li><li><strong>Nested prefabs</strong>: when you put a prefab with <code>@</code> nodes into another prefab, give its node a name that starts with <code>@</code> too. The outer prefab can then reach its component.</li><li><strong>When it updates</strong>: automatically after the prefab is saved. While you edit a prefab or run the game, the update waits until you are done, and on the command line it does not run. To update by hand, use the menu item <code>Hex/Generate UI Code</code>.</li><li><strong>Settings</strong>: the <code>Component Types</code> list and the folder for the code are set in <code>Assets/Settings/Hex/UICodeSettings.asset</code>.</li></ul>
+<ul><li><strong>Node names</strong>: after <code>@</code> the name starts with an uppercase letter and contains only letters and digits. It has to be unique within the prefab.</li><li><strong>Several components</strong>: when a node has several components, the one that comes first in the <code>Component Types</code> list is referenced, for example <code>Button</code> before <code>Image</code>. When none is in the list, <code>RectTransform</code> is used.</li><li><strong>Nested prefabs</strong>: when you put a prefab with <code>@</code> nodes into another prefab, give its node a name that starts with <code>@</code> too. The outer prefab can then reach its component.</li><li><strong>When it updates</strong>: automatically after the prefab is saved. While you edit a prefab or run the game, the update waits until you are done, and on the command line it does not run. To update by hand, use the menu item <code>Hex/Generate UI Code</code>.</li><li><strong>Locations</strong>: prefabs go into <code>ArtRes/Prefabs/&lt;Feature&gt;</code>, and the code is generated into <code>Features/&lt;Feature&gt;/View</code>. The folders and the <code>Component Types</code> list are set in <code>Assets/Settings/Hex/UICodeSettings.asset</code>.</li></ul>
 <h2 id="nested-pages">Nested pages</h2>
-<p>For tabs and split views, write every part as a page of its own and let the outer page put it into one of its nodes:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">protected</span> <span class="keyword">override</span> <span class="keyword">async</span> UniTask OnOpenAsync()
+<p>For tabs and split views, write every part as a page of its own and put it into a node of the outer page. When the inner page belongs to another feature, the service of that feature opens it:</p>
+<pre><button class="copy">Copy</button><code><span class="comment">// UpgradeService: puts the upgrades into another page.</span>
+<span class="keyword">public</span> UniTask OpenInsideAsync(PageBase page, RectTransform parent)
 {
-    <span class="keyword">await</span> OpenInsideAsync&lt;UpgradePage&gt;(UI.UpgradeTab);
-    <span class="keyword">await</span> OpenInsideAsync&lt;ShopPage&gt;(UI.ShopTab, page =&gt; page.TabId = 2);
+    <span class="keyword">return</span> page.OpenInsideAsync&lt;UpgradePage&gt;(parent);
+}
+
+<span class="comment">// HomePage</span>
+<span class="keyword">protected</span> <span class="keyword">override</span> <span class="keyword">async</span> UniTask OnOpenAsync()
+{
+    <span class="keyword">await</span> _upgrades.OpenInsideAsync(<span class="keyword">this</span>, UI.UpgradeTab);
 }</code></pre>
 <ul><li><strong>Layout and closing</strong>: the inner page fills the node and closes together with the outer page. It can also close earlier on its own.</li><li><strong>Back button</strong>: only the outer page handles it.</li><li><strong>On its own</strong>: an inner page is written like any other page and can also be opened by itself with <code>OpenAsync</code>.</li></ul>
 <h3 id="tabs-that-slide">Tabs that slide</h3>
@@ -291,7 +297,7 @@ item.IconImage.Show(AssetKeys.Atlas.GameUI, row.Icon);      <span class="comment
         }
     }
 }</code></pre>
-<p>Put opening and waiting into an extension method, so that using the popup takes one line:</p>
+<p>Several features use this popup, so it goes into <code>Features/Common</code>. Put opening and waiting into an extension method, so that using it takes one line:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Modules.UI;
 

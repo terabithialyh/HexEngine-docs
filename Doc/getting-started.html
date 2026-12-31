@@ -121,77 +121,45 @@ li.check input { margin: 0 8px 0 -22px; }
 <p>数据目录是 <code>Application.persistentDataPath</code>：</p>
 <div class="table"><table><thead><tr><th>系统</th><th>位置</th></tr></thead><tbody><tr><td>macOS</td><td><code>~/Library/Application Support/&lt;公司名&gt;/&lt;产品名&gt;</code></td></tr><tr><td>Windows</td><td><code>%USERPROFILE%\AppData\LocalLow\&lt;公司名&gt;\&lt;产品名&gt;</code></td></tr></tbody></table></div>
 <h2 id="3-了解目录结构">3. 了解目录结构</h2>
-<div class="table"><table><thead><tr><th>目录</th><th>内容</th><th>修改频率</th></tr></thead><tbody><tr><td><code>Assets/HexApp/Hotfix</code></td><td>业务代码：玩法、页面和流程，可以热更</td><td>日常开发</td></tr><tr><td><code>Assets/ArtRes</code></td><td>可以加载的资源：预制体、场景、音频、图集</td><td>日常开发</td></tr><tr><td><code>Assets/ArtRaw</code></td><td>只被引用的素材：散图、字体文件</td><td>增加图片时</td></tr><tr><td><code>Config</code></td><td>策划表和网络协议</td><td>修改数值和文字时</td></tr><tr><td><code>Assets/HexApp/Settings</code></td><td>应用、环境、渠道和 SDK 的配置</td><td>接入服务器和 SDK 时</td></tr><tr><td><code>Assets/HexApp/Runtime</code></td><td>入口和组合根，跟随安装包，不能热更</td><td>很少</td></tr><tr><td><code>Packages</code></td><td>框架和第三方库的版本，在 Hub 中增减和升级</td><td>增加模块、升级时</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>目录</th><th>内容</th><th>修改频率</th></tr></thead><tbody><tr><td><code>Assets/HexApp/Hotfix</code></td><td>业务代码，可以热更。玩法和各个功能在 <code>Features</code> 中，一个功能一个文件夹</td><td>日常开发</td></tr><tr><td><code>Assets/ArtRes</code></td><td>可以加载的资源：预制体、场景、音频、图集</td><td>日常开发</td></tr><tr><td><code>Assets/ArtRaw</code></td><td>只被引用的素材：散图、字体文件</td><td>增加图片时</td></tr><tr><td><code>Config</code></td><td>策划表和网络协议</td><td>修改数值和文字时</td></tr><tr><td><code>Assets/HexApp/Settings</code></td><td>应用、环境、渠道和 SDK 的配置</td><td>接入服务器和 SDK 时</td></tr><tr><td><code>Assets/HexApp/Runtime</code></td><td>入口和组合根，跟随安装包，不能热更</td><td>很少</td></tr><tr><td><code>Packages</code></td><td>框架和第三方库的版本，在 Hub 中增减和升级</td><td>增加模块、升级时</td></tr></tbody></table></div>
 <p>代码的依赖是单向的，下层不引用上层：</p>
 <pre><button class="copy">复制</button><code>HexApp.Hotfix -&gt; HexApp.Runtime -&gt; Hex.Launch -&gt; Hex.Modules.* / Hex.Provider.* -&gt; Hex.Core</code></pre>
 <h2 id="4-制作第一个界面">4. 制作第一个界面</h2>
-<p>目标是一个“欢迎”弹窗，显示玩家第几次打开它，从主界面的按钮进入：</p>
+<p>目标是一个“欢迎”弹窗，显示玩家第几次打开它，从主界面右上角的按钮进入：</p>
 <figure><a href="../Doc/images/welcome.webp"><img src="../Doc/images/welcome.webp" alt="完成后的欢迎弹窗" loading="lazy"></a><figcaption>完成后的欢迎弹窗</figcaption></figure>
-<h3 id="新建页面">新建页面</h3>
-<ol><li>执行菜单 <code>Hex/New Page</code>。</li><li><p>名字填写 <code>Welcome</code>，模板选择 <code>Popup</code>，点击「新建」，等待编译完成。</p>
-<figure><a href="../Doc/images/new-page.webp"><img src="../Doc/images/new-page.webp" alt="新建页面的窗口" loading="lazy"></a><figcaption>新建页面的窗口</figcaption></figure></li></ol>
-<p><strong>预期结果</strong>：<code>ArtRes/Prefabs/Modules</code> 中出现预制体 <code>WelcomeUI</code>，<code>HexApp/Hotfix/Pages</code> 中出现页面类 <code>WelcomePage</code>。</p>
+<h3 id="新建功能">新建功能</h3>
+<p>一个功能放在一个文件夹中，由数据、服务和界面三部分组成，用菜单一次建好：</p>
+<ol><li>执行菜单 <code>Hex/New Feature</code>。</li><li>「名字」填写 <code>Welcome</code>，勾选「数据」，「界面」选择 <code>Popup</code>。窗口下方列出将要新建的文件。</li><li><p>点击「新建」，等待编译完成。</p>
+<figure><a href="../Doc/images/new-feature.webp"><img src="../Doc/images/new-feature.webp" alt="新建功能的窗口" loading="lazy"></a><figcaption>新建功能的窗口</figcaption></figure></li></ol>
+<p><strong>预期结果</strong>：<code>HexApp/Hotfix/Features/Welcome</code> 中出现以下文件，<code>ArtRes/Prefabs/Welcome</code> 中出现预制体 <code>WelcomeUI</code>。</p>
+<div class="table"><table><thead><tr><th>文件</th><th>作用</th><th>写什么</th></tr></thead><tbody><tr><td><code>Data/WelcomeRecords.cs</code></td><td>数据</td><td>需要保存的字段</td></tr><tr><td><code>Service/WelcomeService.cs</code></td><td>管理</td><td>规则、修改数据、打开界面。其他功能只调用它</td></tr><tr><td><code>View/WelcomePage.cs</code></td><td>视图</td><td>显示内容，监听按钮</td></tr></tbody></table></div>
 <h3 id="添加控件">添加控件</h3>
 <ol><li>打开预制体 <code>WelcomeUI</code>，复制其中的 <code>Title</code>，改名为 <code>@CountText</code>，并向下移动。</li><li>清空它的 <code>Localized Text</code> 组件的 <code>Key</code>。</li><li>保存并退出预制体，等待编译完成。</li></ol>
 <figure><a href="../Doc/images/welcome-tree.webp"><img src="../Doc/images/welcome-tree.webp" alt="添加控件后的节点" loading="lazy"></a><figcaption>添加控件后的节点</figcaption></figure>
 <p>名字以 <code>@</code> 开头的节点会自动生成为属性，因此代码中可以使用 <code>UI.CountText</code>。</p>
 <h3 id="编写规则">编写规则</h3>
-<p>规则写在服务中，不写在页面中。服务是普通的 C# 类，加上 <code>[Service]</code> 后自动登记，需要的其他服务写成构造函数的参数。</p>
-<p>新建 <code>Assets/HexApp/Hotfix/Welcome/WelcomeService.cs</code>：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Core;
-
-<span class="keyword">namespace</span> HexApp.Hotfix
+<p>规则写在服务中，不写在页面中。模板已经写好读取数据的 <code>Count</code> 和打开界面的 <code>Open</code>，只需要把 <code>WelcomeService</code> 中的 <code>Use</code> 改成：</p>
+<pre><button class="copy">复制</button><code><span class="comment">/// &lt;summary&gt;次数加一，返回这是第几次。&lt;/summary&gt;</span>
+<span class="keyword">public</span> <span class="keyword">int</span> CountVisit()
 {
-    <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// 记录玩家来过几次。</span>
-    <span class="comment">/// &lt;/summary&gt;</span>
-    [Service]
-    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> WelcomeService
-    {
-        <span class="keyword">private</span> <span class="keyword">readonly</span> ISettingService _settings;
-
-        <span class="keyword">public</span> WelcomeService(ISettingService settings)
-        {
-            _settings = settings;
-        }
-
-        <span class="comment">/// &lt;summary&gt;次数加一，返回这是第几次。&lt;/summary&gt;</span>
-        <span class="keyword">public</span> <span class="keyword">int</span> CountVisit()
-        {
-            <span class="keyword">var</span> count = _settings.Get(<span class="string">"visits"</span>, 0) + 1;
-            _settings.Set(<span class="string">"visits"</span>, count);
-            <span class="keyword">return</span> count;
-        }
-    }
+    _players.Change&lt;WelcomeRecords&gt;(records =&gt; records.Count++);
+    <span class="keyword">return</span> Count;
 }</code></pre>
-<p><code>ISettingService</code> 负责保存、写入时机和文件损坏的处理。其他可用的能力见<a href="../Doc/modules/overview.html">模块一览</a>。</p>
+<p><code>Change</code> 修改玩家数据，随后自动保存。服务需要的其他能力写成构造函数的参数，会自动传入，可用的能力见<a href="../Doc/modules/overview.html">模块一览</a>。</p>
 <h3 id="显示内容">显示内容</h3>
-<p>把 <code>WelcomePage</code> 改成以下内容，<code>WelcomeService</code> 会自动传入：</p>
-<pre><button class="copy">复制</button><code>[Page(AssetKeys.Prefabs.WelcomeUI, Layer = PageLayer.Popup)]
-<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> WelcomePage : Page&lt;WelcomeUI&gt;
-{
-    <span class="keyword">private</span> <span class="keyword">readonly</span> WelcomeService _welcome;
-
-    <span class="keyword">public</span> WelcomePage(WelcomeService welcome)
-    {
-        _welcome = welcome;
-    }
-
-    <span class="keyword">protected</span> <span class="keyword">override</span> <span class="keyword">async</span> UniTask OnOpenAsync()
-    {
-        UI.CountText.SetText(<span class="string">"welcome.count"</span>, _welcome.CountVisit());
-        UI.CloseButton.onClick.AddListener(Close);
-        <span class="keyword">await</span> UI.Background.CaptureAsync();
-    }
-}</code></pre>
-<h3 id="从主界面打开">从主界面打开</h3>
-<ol><li>打开预制体 <code>HomeUI</code>，复制 <code>@SettingsButton</code>，改名为 <code>@WelcomeButton</code>，移到空白位置。把它下面 <code>Icon</code> 的图片换成 <code>IconGift</code>，保存并退出。</li><li><p>编译完成后，在 <code>HomePage</code> 的 <code>OnOpenAsync</code> 中加一行：</p>
-<pre><button class="copy">复制</button><code>UI.WelcomeButton.onClick.AddListener(() =&gt; _ui.OpenAsync&lt;WelcomePage&gt;().Forget());</code></pre></li></ol>
-<p><strong>预期结果</strong>：主界面出现新按钮，点击后打开弹窗，点击右上角的叉收起。弹窗中的文字显示为 <code>welcome.title</code> 和 <code>welcome.count</code>，下一步补充。</p>
+<p>在 <code>WelcomePage</code> 的 <code>OnOpenAsync</code> 开头加一行：</p>
+<pre><button class="copy">复制</button><code>UI.CountText.SetText(<span class="string">"welcome.count"</span>, _service.CountVisit());</code></pre>
+<h3 id="放到主界面">放到主界面</h3>
+<p>主界面右上角的入口由各个功能自己登记，不需要修改主界面。给 <code>WelcomeService</code> 的构造函数增加参数 <code>HomeService home</code>，并在构造函数中加一行：</p>
+<pre><button class="copy">复制</button><code>home.AddEntry(<span class="string">"welcome"</span>, <span class="string">"IconGift"</span>, Open);</code></pre>
+<p>三个参数依次是名字、图集 <code>GameUI</code> 中的图标、点击后执行的方法。</p>
+<p><strong>预期结果</strong>：运行后主界面右上角出现新按钮，点击后打开弹窗，点击右上角的叉收起。弹窗中的文字显示为 <code>welcome.title</code> 和 <code>welcome.count</code>，下一步补充。</p>
+<div class="alert note"><p class="label">说明</p><p>到这里为止，所有改动都在 <code>Welcome</code> 自己的代码和预制体文件夹中。增加功能时尽量保持这样：不需要时直接删除这两个文件夹，不用修改其他地方，也不容易和其他人的改动冲突。</p></div>
 <h2 id="5-填写文字">5. 填写文字</h2>
 <p>这一步需要 <a href="../Doc/environment.html#可选工具">.NET 10 运行时</a>。</p>
-<ol><li><p>用 Excel、Numbers 或 WPS 打开 <code>Config/Data/Text/Common.xlsx</code>，在末尾加两行，保存并关闭：</p>
-<div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>welcome.title</td><td>欢迎</td><td>Welcome</td></tr><tr><td>welcome.count</td><td>第 {0} 次来</td><td>Visit {0}</td></tr></tbody></table></div></li><li><p>在编辑器中打开菜单 <code>Hex/Config Tables</code>，点击右上角的「导表」。完成后可以在这里查到新加的文字：</p>
+<ol><li><p>把 <code>Config/Data/Text/Game.xlsx</code> 复制一份，改名为 <code>Welcome.xlsx</code>。用 Excel、Numbers 或 WPS 打开，保留表头，把下面的内容换成这两行，保存并关闭：</p>
+<div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>welcome.title</td><td>欢迎</td><td>Welcome</td></tr><tr><td>welcome.count</td><td>第 {0} 次来</td><td>Visit {0}</td></tr></tbody></table></div>
+<p>这个目录中的表格会合并成一张，一个功能的文字放在自己的表格中。</p></li><li><p>在编辑器中打开菜单 <code>Hex/Config Tables</code>，点击右上角的「导表」。完成后可以在这里查到新加的文字：</p>
 <figure><a href="../Doc/images/config-tables.webp"><img src="../Doc/images/config-tables.webp" alt="在配表窗口中搜索 welcome" loading="lazy"></a><figcaption>在配表窗口中搜索 welcome</figcaption></figure></li><li>执行菜单 <code>Hex/Update Fonts</code>，把新用到的字加进字体。省略这一步时，新字会显示成方块。</li></ol>
 <p><strong>预期结果</strong>：弹窗的标题是“欢迎”，下方显示“第 2 次来”，每打开一次加一。在登录界面切换成英文后显示 <code>Visit 3</code>。</p>
 <p>数值用同样的方法修改，表格在 <code>Config/Data</code>。填写有误时会指出单元格，并且不导出。写法和校验规则见<a href="../Doc/modules/config.html">配表</a>。</p>
@@ -205,13 +173,13 @@ li.check input { margin: 0 8px 0 -22px; }
 <p><strong>预期结果</strong>：十几分钟后提示构建成功，安装包位于 <code>Builds/macOSTest/{版本号}.{构建号}</code>，双击即可运行。</p>
 <p>名字带 <code>Test</code> 的配置保留日志和调试面板，用于测试；其余配置用于正式发布。</p>
 <h2 id="编辑器菜单">编辑器菜单</h2>
-<div class="table"><table><thead><tr><th>菜单</th><th>用途</th><th>使用时机</th></tr></thead><tbody><tr><td><code>Hex/Hub</code></td><td>检查项目状态和环境，增减模块，升级，导入示例</td><td>项目状态异常时首先查看</td></tr><tr><td><code>Hex/New Page</code></td><td>新建页面的预制体和代码</td><td>增加界面</td></tr><tr><td><code>Hex/Config Tables</code></td><td>查看配表、导表</td><td>修改策划表后</td></tr><tr><td><code>Hex/Update Fonts</code></td><td>把用到的字加进字体</td><td>修改多语言文本后</td></tr><tr><td><code>Hex/Generate Game Events</code></td><td>生成统计事件的方法</td><td>修改事件表后</td></tr><tr><td><code>Hex/Generate Asset Keys</code></td><td>生成资源地址常量</td><td>平时自动更新，合并代码后不一致时执行</td></tr><tr><td><code>Hex/Generate UI Code</code></td><td>生成界面的控件代码</td><td>平时自动更新，合并代码后不一致时执行</td></tr><tr><td><code>Hex/Play/Always Start From Entry Scene</code></td><td>从任何场景运行都进入入口场景，默认打开</td><td>只需要运行当前场景时关闭</td></tr><tr><td><code>Hex/Play/Switch Entry Scene</code></td><td>切换入口场景，工程中有多个应用时可用</td><td>在自己的应用和示例之间切换</td></tr><tr><td><code>Hex/Play/Go Straight To Battle</code></td><td>运行后自动登录并进入玩法</td><td>反复调试玩法</td></tr><tr><td><code>Hex/Asset Usage</code></td><td>查看没有释放的资源</td><td>排查资源泄漏</td></tr><tr><td><code>Hex/Red Dots</code>、<code>Hex/Missing Texts</code></td><td>查看运行中的红点、缺少的文字</td><td>排查界面问题</td></tr><tr><td><code>Hex/Collect Shader Variants</code></td><td>收集需要预热的着色器</td><td>发布前，画面有明显变化时</td></tr><tr><td><code>Hex/Player Builder</code>、<code>Hex/Bundle Builder</code></td><td>构建安装包、资源包</td><td>打包</td></tr><tr><td><code>Hex/Release</code></td><td>生成密钥和发布文件</td><td>发布热更</td></tr><tr><td><code>Hex/Generate API List</code></td><td>更新公共接口清单</td><td>修改框架的公共接口后</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>菜单</th><th>用途</th><th>使用时机</th></tr></thead><tbody><tr><td><code>Hex/Hub</code></td><td>检查项目状态和环境，增减模块，升级，导入示例</td><td>项目状态异常时首先查看</td></tr><tr><td><code>Hex/New Feature</code></td><td>新建一个功能的数据、服务和界面</td><td>增加功能，或给已有的功能增加界面</td></tr><tr><td><code>Hex/Config Tables</code></td><td>查看配表、导表</td><td>修改策划表后</td></tr><tr><td><code>Hex/Update Fonts</code></td><td>把用到的字加进字体</td><td>修改多语言文本后</td></tr><tr><td><code>Hex/Generate Game Events</code></td><td>生成统计事件的方法</td><td>修改事件表后</td></tr><tr><td><code>Hex/Generate Asset Keys</code></td><td>生成资源地址常量</td><td>平时自动更新，合并代码后不一致时执行</td></tr><tr><td><code>Hex/Generate UI Code</code></td><td>生成界面的控件代码</td><td>平时自动更新，合并代码后不一致时执行</td></tr><tr><td><code>Hex/Play/Always Start From Entry Scene</code></td><td>从任何场景运行都进入入口场景，默认打开</td><td>只需要运行当前场景时关闭</td></tr><tr><td><code>Hex/Play/Switch Entry Scene</code></td><td>切换入口场景，工程中有多个应用时可用</td><td>在自己的应用和示例之间切换</td></tr><tr><td><code>Hex/Play/Go Straight To Battle</code></td><td>运行后自动登录并进入玩法</td><td>反复调试玩法</td></tr><tr><td><code>Hex/Asset Usage</code></td><td>查看没有释放的资源</td><td>排查资源泄漏</td></tr><tr><td><code>Hex/Red Dots</code>、<code>Hex/Missing Texts</code></td><td>查看运行中的红点、缺少的文字</td><td>排查界面问题</td></tr><tr><td><code>Hex/Collect Shader Variants</code></td><td>收集需要预热的着色器</td><td>发布前，画面有明显变化时</td></tr><tr><td><code>Hex/Player Builder</code>、<code>Hex/Bundle Builder</code></td><td>构建安装包、资源包</td><td>打包</td></tr><tr><td><code>Hex/Release</code></td><td>生成密钥和发布文件</td><td>发布热更</td></tr><tr><td><code>Hex/Generate API List</code></td><td>更新公共接口清单</td><td>修改框架的公共接口后</td></tr></tbody></table></div>
 <h2 id="后续阅读">后续阅读</h2>
 <div class="table"><table><thead><tr><th>目的</th><th>文档</th></tr></thead><tbody><tr><td>制作一个包含配表、界面、存档和测试的功能</td><td><a href="../Doc/first-feature.html">制作完整功能</a></td></tr><tr><td>创建自己的项目</td><td><a href="../Doc/new-project.html">创建新项目</a></td></tr><tr><td>查询某个模块的用法</td><td><a href="../Doc/modules/overview.html">模块一览</a></td></tr><tr><td>了解一个完整的游戏如何组织</td><td><a href="../Doc/reference-game.html">参考游戏</a></td></tr></tbody></table></div>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>菜单栏没有 <code>Hex</code></td><td>有编译错误</td><td>先处理控制台中的第一条红色错误</td></tr><tr><td>运行后只有空场景</td><td>当前场景不是 <code>HexApp.unity</code>，并且菜单 <code>Hex/Play/Always Start From Entry Scene</code> 已关闭</td><td>打开该菜单项</td></tr><tr><td><code>Service 'WelcomeService' is not registered.</code></td><td>第 4 步的服务类没有加 <code>[Service]</code></td><td>加上 <code>[Service]</code></td></tr><tr><td>修改了表格，游戏中没有变化</td><td>修改后没有导表，或文件被 Excel 占用</td><td>关闭 Excel 后重新导表</td></tr><tr><td>点击构建后提示没有安装平台模块</td><td>编辑器缺少对应的平台模块</td><td>在 Unity Hub 中为 <code>6000.3.31f1</code> 添加模块，然后重启编辑器</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>菜单栏没有 <code>Hex</code></td><td>有编译错误</td><td>先处理控制台中的第一条红色错误</td></tr><tr><td>运行后只有空场景</td><td>当前场景不是 <code>HexApp.unity</code>，并且菜单 <code>Hex/Play/Always Start From Entry Scene</code> 已关闭</td><td>打开该菜单项</td></tr><tr><td>修改了表格，游戏中没有变化</td><td>修改后没有导表，或文件被 Excel 占用</td><td>关闭 Excel 后重新导表</td></tr><tr><td>点击构建后提示没有安装平台模块</td><td>编辑器缺少对应的平台模块</td><td>在 Unity Hub 中为 <code>6000.3.31f1</code> 添加模块，然后重启编辑器</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#1-打开工程">1. 打开工程</a><a class="level2" href="#2-运行项目">2. 运行项目</a><a class="level2" href="#3-了解目录结构">3. 了解目录结构</a><a class="level2" href="#4-制作第一个界面">4. 制作第一个界面</a><a class="level3" href="#新建页面">新建页面</a><a class="level3" href="#添加控件">添加控件</a><a class="level3" href="#编写规则">编写规则</a><a class="level3" href="#显示内容">显示内容</a><a class="level3" href="#从主界面打开">从主界面打开</a><a class="level2" href="#5-填写文字">5. 填写文字</a><a class="level2" href="#6-运行测试">6. 运行测试</a><a class="level2" href="#7-构建安装包">7. 构建安装包</a><a class="level2" href="#编辑器菜单">编辑器菜单</a><a class="level2" href="#后续阅读">后续阅读</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#1-打开工程">1. 打开工程</a><a class="level2" href="#2-运行项目">2. 运行项目</a><a class="level2" href="#3-了解目录结构">3. 了解目录结构</a><a class="level2" href="#4-制作第一个界面">4. 制作第一个界面</a><a class="level3" href="#新建功能">新建功能</a><a class="level3" href="#添加控件">添加控件</a><a class="level3" href="#编写规则">编写规则</a><a class="level3" href="#显示内容">显示内容</a><a class="level3" href="#放到主界面">放到主界面</a><a class="level2" href="#5-填写文字">5. 填写文字</a><a class="level2" href="#6-运行测试">6. 运行测试</a><a class="level2" href="#7-构建安装包">7. 构建安装包</a><a class="level2" href="#编辑器菜单">编辑器菜单</a><a class="level2" href="#后续阅读">后续阅读</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

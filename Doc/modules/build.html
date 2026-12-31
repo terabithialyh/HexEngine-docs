@@ -235,7 +235,7 @@ li.check input { margin: 0 8px 0 -22px; }
 <h3 id="多个资源目录">多个资源目录</h3>
 <p>一个工程可以包含几套互相独立的内容，例如自己的应用和一个示例。每套内容打成单独的资源包，构建一个应用时不会带上另一个的资源。</p>
 <p>在这套内容的目录中再放一份同名的配置，编辑器工具会自动找到。目录删除后不再处理：</p>
-<div class="table"><table><thead><tr><th>文件</th><th>需要填写的内容</th></tr></thead><tbody><tr><td><code>AssetGroupRules.asset</code></td><td>资源目录、不重复的「Package Name」、地址常量的生成位置。有热更代码时，在「Hotfix Assembly」中填写入口所在的程序集，只打包它和它依赖的热更程序集</td></tr><tr><td><code>UICodeSettings.asset</code></td><td>预制体目录、控件代码的目录和命名空间</td></tr><tr><td><code>ConfigExportSettings.asset</code></td><td>配表目录，其中有自己的 <code>luban.conf</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>文件</th><th>需要填写的内容</th></tr></thead><tbody><tr><td><code>AssetGroupRules.asset</code></td><td>资源目录、不重复的「Package Name」、地址常量的生成位置。有热更代码时，在「Hotfix Assembly」中填写入口所在的程序集，只打包它和它依赖的热更程序集</td></tr><tr><td><code>UICodeSettings.asset</code></td><td>预制体目录、功能代码的目录和命名空间</td></tr><tr><td><code>ConfigExportSettings.asset</code></td><td>配表目录，其中有自己的 <code>luban.conf</code></td></tr></tbody></table></div>
 <p>选择使用哪一套内容：</p>
 <ul><li><strong>资源包</strong>：<code>AppSettings</code> 的「Asset Package Name」必须与 <code>AssetGroupRules</code> 中的「Package Name」一致。</li><li><strong>安装包的启动场景</strong>：由构建配置的「Scene」决定。</li><li><strong>编辑器的启动场景</strong>：用菜单 <code>Hex/Play/Switch Entry Scene</code> 切换点击运行时从哪个场景启动。</li></ul>
 <h2 id="常见错误">常见错误</h2>

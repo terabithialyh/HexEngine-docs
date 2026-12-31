@@ -116,7 +116,7 @@ redDots.SetCount(<span class="string">"mail/friend"</span>, 2);
 <div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>SetCount(path, count)</code></td><td>设置数量，0 表示没有新内容</td></tr><tr><td><code>GetCount(path)</code></td><td>读取数量，包括下面各级。没有设置过时是 0</td></tr><tr><td><code>Subscribe(path, handler)</code></td><td>数量变化时通知，释放返回值即取消</td></tr></tbody></table></div>
 <p>运行时执行菜单 <code>Hex/Red Dots</code>，可以查看全部红点和它们的数量。</p>
 <h2 id="显示红点">显示红点</h2>
-<p>在按钮这类始终显示的节点上添加 <code>RedDot</code> 组件，不需要写代码：</p>
+<p>起步项目中，用 <code>HomeService.AddEntry</code> 登记的主界面入口已经带有红点，路径是 <code>home/</code> 加上登记的名字。其他位置在按钮这类始终显示的节点上添加 <code>RedDot</code> 组件，不需要写代码：</p>
 <div class="table"><table><thead><tr><th>选项</th><th>填写内容</th></tr></thead><tbody><tr><td><code>Path</code></td><td>红点的路径，例如 <code>mail</code></td></tr><tr><td><code>Dot</code></td><td>有数量时显示、没有时隐藏的节点</td></tr><tr><td><code>Count Text</code></td><td>显示数量的文本，超过 99 时显示 <code>99+</code>。只需要一个点时留空</td></tr></tbody></table></div>
 <p>列表中各项的路径不同，在代码中设置：<code>item.RedDot.Path = $"mail/{id}"</code>。</p>
 <p>不使用 <code>RedDot</code> 组件时，在页面中先读取一次数量，再监听变化：</p>
@@ -125,7 +125,7 @@ DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt;
 <h2 id="规则与限制">规则与限制</h2>
 <ul><li><strong>只设置最下面一级</strong>：给上级也设置数量时，它会与下级的总和相加。</li><li><strong>切换账号</strong>：红点的数量不会自动清空，需要按新账号的数据重新设置。像完整示例那样监听玩家数据时，会自动重新计算。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>红点跟随玩家数据变化，业务只修改数据，不直接设置红点：</p>
+<p>红点由功能自己的服务设置，跟随玩家数据变化，界面不需要参与。登录后载入数据时也会执行一次，因此不用另外设置初始值：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Collections.Generic;
 
@@ -140,7 +140,7 @@ DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt;
         <span class="keyword">public</span> List&lt;<span class="keyword">string</span>&gt; Unread = <span class="keyword">new</span>();
     }
 }</code></pre>
-<pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
+<pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Core;
 <span class="keyword">using</span> Hex.Modules.RedDot;
 <span class="keyword">using</span> Hex.Modules.Save;
 
@@ -149,15 +149,15 @@ DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt;
     <span class="comment">/// &lt;summary&gt;</span>
     <span class="comment">/// 邮件，没有看过的显示红点。</span>
     <span class="comment">/// &lt;/summary&gt;</span>
-    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> MailService : IDisposable
+    [Service]
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> MailService
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
-        <span class="keyword">private</span> <span class="keyword">readonly</span> IDisposable _subscription;
 
         <span class="keyword">public</span> MailService(IPlayerDataService players, IRedDotService redDots)
         {
             _players = players;
-            _subscription = players.Subscribe&lt;MailBox&gt;(box =&gt; redDots.SetCount(<span class="string">"mail/system"</span>, box.Unread.Count));
+            players.Subscribe&lt;MailBox&gt;(box =&gt; redDots.SetCount(<span class="string">"mail/system"</span>, box.Unread.Count));
         }
 
         <span class="keyword">public</span> <span class="keyword">void</span> Receive(<span class="keyword">string</span> id)
@@ -168,11 +168,6 @@ DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt;
         <span class="keyword">public</span> <span class="keyword">void</span> Read(<span class="keyword">string</span> id)
         {
             _players.Change&lt;MailBox&gt;(box =&gt; box.Unread.Remove(id));
-        }
-
-        <span class="keyword">public</span> <span class="keyword">void</span> Dispose()
-        {
-            _subscription.Dispose();
         }
     }
 }</code></pre>

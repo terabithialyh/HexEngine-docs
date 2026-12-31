@@ -124,7 +124,7 @@ _assets.Dispose();</code></pre>
 <ul><li><strong>加载失败</strong>：抛出 <code>AssetLoadException</code>。</li><li><strong>加载途中关闭</strong>：等待加载的代码收到 <code>OperationCanceledException</code>，资源加载完成后自动释放。</li><li><strong>重复加载</strong>：在同一个作用域中重复加载同一个资源，不会重复占用。</li></ul>
 <p>反复出现和消失的物体使用<a href="../../Doc/modules/entity.html">实体</a>模块的 <code>EntityScope</code>，它同时负责加载、复用和释放。普通 C# 对象使用 Unity 自带的 <code>ObjectPool&lt;T&gt;</code>。</p>
 <h3 id="资源地址">资源地址</h3>
-<p>资源放入 <code>Assets/ArtRes</code> 后就可以加载。地址是相对这个目录的路径，不带扩展名，例如 <code>Prefabs/Modules/LoginUI/LoginUI</code>。</p>
+<p>资源放入 <code>Assets/ArtRes</code> 后就可以加载。地址是相对这个目录的路径，不带扩展名，例如 <code>Prefabs/Account/LoginUI</code>。</p>
 <p>全部地址会自动生成为 <code>AssetKeys</code> 中的常量，并在新增、移动或删除资源后更新。使用旧地址的代码会编译失败，因此不要手写地址。</p>
 <h3 id="提前释放单个资源">提前释放单个资源</h3>
 <p>需要提前释放某一个资源时，直接使用 <code>IAssetService</code>，并自己保存句柄：</p>

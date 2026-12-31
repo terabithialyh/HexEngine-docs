@@ -108,14 +108,15 @@ li.check input { margin: 0 8px 0 -22px; }
 <div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Interface</td><td><code>INetworkService</code></td></tr><tr><td>Registration</td><td><code>NetworkInstaller</code> in <code>HotfixEntry.Install</code>. Already registered in the starter project</td></tr><tr><td>Depends on</td><td>Message encoding (<code>IMessageCodec</code>), provided by <code>ProtobufInstaller</code></td></tr><tr><td>API list</td><td><code>Hex.Modules.Network</code>, <code>Hex.Provider.Protobuf</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
 <p>The messages are defined in the hot-update layer, so register the module in <code>HotfixEntry.Install</code> and not in <code>AppComposition</code>:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">new</span> ProtobufInstaller(GameReflection.Descriptor).Install(registry); <span class="comment">// One Descriptor per .proto file</span>
+<pre><button class="copy">Copy</button><code><span class="keyword">new</span> ProtobufInstaller(ProtoFiles.All).Install(registry); <span class="comment">// Every protocol file in Config/Proto</span>
 <span class="keyword">new</span> NetworkInstaller(<span class="keyword">new</span> NetworkOptions
 {
     Timeout = 10f,
     HeartbeatInterval = 4f,
     ReconnectTimeout = 60f,
 }).Install(registry);</code></pre>
-<p>All options are optional and in seconds:</p>
+<p><code>ProtoFiles</code> is created together with the messages when you <a href="../../Tools/README.en.html#generating-protocol-code">generate the protocol code</a>. A feature keeps its messages in its own <code>.proto</code> file, such as <code>Config/Proto/notice.proto</code>, which is registered the next time you generate the code.</p>
+<p>All options of <code>NetworkOptions</code> are optional and in seconds:</p>
 <div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>Timeout</code></td><td>10</td><td>The longest time to connect or to wait for a reply. The connection also counts as lost when nothing arrives for this long</td></tr><tr><td><code>HeartbeatInterval</code></td><td>4</td><td>A heartbeat is sent when nothing arrives for this long</td></tr><tr><td><code>ReconnectTimeout</code></td><td>60</td><td>How long to keep reconnecting after the connection is lost</td></tr></tbody></table></div>
 <h2 id="connecting-and-logging-in">Connecting and logging in</h2>
 <p>Pass your login method when you connect. <code>ConnectAsync</code> returns <code>true</code> when both steps succeed:</p>

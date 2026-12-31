@@ -198,11 +198,13 @@ account.Logout();
 
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPaymentService _payments;
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
+        <span class="keyword">private</span> <span class="keyword">readonly</span> PlayerService _player;
 
-        <span class="keyword">public</span> SimpleShop(IPaymentService payments, IPlayerDataService players)
+        <span class="keyword">public</span> SimpleShop(IPaymentService payments, IPlayerDataService players, PlayerService player)
         {
             _payments = payments;
             _players = players;
+            _player = player;
         }
 
         <span class="comment">/// &lt;summary&gt;Call it once after login. Reads local prices and delivers orders that were missed.&lt;/summary&gt;</span>
@@ -226,7 +228,7 @@ account.Logout();
             {
                 _players.Change&lt;ShopOrders&gt;(orders =&gt; orders.Ids.Add(order.Id));
                 <span class="keyword">if</span> (order.ProductId == <span class="string">"gold_small"</span>)
-                    _players.Change&lt;PlayerProfile&gt;(profile =&gt; profile.Gold += 500);
+                    _player.AddGold(500);
             }
 
             <span class="keyword">await</span> _players.SaveAsync(); <span class="comment">// Save first, then confirm with the store</span>
@@ -270,7 +272,7 @@ crashes.Report(exception);       <span class="comment">// An exception you handl
 push.Disable();                                    <span class="comment">// The player turned off reminders</span>
 _subscription = push.SubscribeOpened(OpenLink);    <span class="comment">// Runs when a push message opened the game. The argument is its link</span></code></pre>
 <p>The starter project already contains this: the reminder switch on the settings page is in <code>ReminderService</code>, and opening pages from push messages and links is in <code>LinkService</code>.</p>
-<p>Push messages and links use the same addresses. The starter project supports <code>hexengine://settings</code>, which opens the settings page. To make another page reachable, add a case in <code>HomePage.OpenPage</code>. For example, <code>shop</code> for the shop page makes the link <code>hexengine://shop</code>.</p>
+<p>Push messages and links use the same addresses. The starter project supports <code>hexengine://settings</code>, which opens the settings page. To make another page reachable, register it in the constructor of its own service: <code>links.Add("shop", Open);</code> makes the link <code>hexengine://shop</code>.</p>
 <ul><li><strong>Scheme</strong>: <code>Url Scheme</code> in the build profile sets it. The starter project only fills it in for the test profiles, so enter it yourself in the profiles for release.</li><li><strong>Push content</strong>: when the server sends an Apple push, it puts the link into the <code>link</code> field of the content.</li><li><strong>When the page opens</strong>: when the player is not logged in yet, it opens after reaching the home page.</li><li><strong>Quiet hours</strong>: by default <a href="../Doc/modules/platform.en.html#local-notifications">local notifications</a> are not sent between 10 pm and 8 am and are moved to 8 am. Change the times in <code>NotificationOptions</code>.</li><li><strong>Preparation</strong>: turn on Push Notifications for the app id in the Apple developer portal, and check <code>Is Push Enabled</code> in the <code>AppleSdk</code> asset. Android needs Firebase, which is not connected yet.</li></ul>
 <h2 id="remote-config">Remote config</h2>
 <p><code>IRemoteConfigService</code> reads switches and numbers from the server, so you can adjust them without publishing a hot update. The type of the default value decides how a value is read. <code>bool</code>, <code>int</code>, <code>float</code> and texts are supported:</p>

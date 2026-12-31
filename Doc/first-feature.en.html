@@ -110,10 +110,16 @@ li.check input { margin: 0 8px 0 -22px; }
 <figure><a href="../Doc/images/notice.webp"><img src="../Doc/images/notice.webp" alt="The entry on the home page and the list of news" loading="lazy"></a><figcaption>The entry on the home page and the list of news</figcaption></figure>
 <p>First finish <a href="../Doc/getting-started.en.html">Getting started</a>, so that you know how to create a page, add controls and write a service. Changing tables needs the <a href="../Doc/environment.en.html#optional-tools">.NET 10 runtime</a>.</p>
 <h2 id="structure-of-a-feature">Structure of a feature</h2>
-<p>All game code is in <code>Assets/HexApp/Hotfix</code>. A feature has three parts, and dependencies go in one direction only:</p>
-<pre><button class="copy">Copy</button><code>NoticePage (page)       -&gt;  NoticeService (service)  -&gt;  config table, player data
-display and clicks          rules and calculations       data</code></pre>
-<p>The rules go into the service, not into the page. They can then be tested alone and reused elsewhere.</p>
+<p>All game code is in <code>Assets/HexApp/Hotfix/Features</code>. Every feature has its own folder, with management, data and view separated:</p>
+<pre><button class="copy">Copy</button><code>Features/Notice/
+    Data/NoticeRecords.cs        data: which news the player has seen
+    Service/NoticeService.cs     management: rules, red dot, opening the page
+    View/NoticePage.cs           view: display and clicks
+    View/NoticeUI.cs             view: the controls of the prefab, generated</code></pre>
+<p>When you add something, this table tells you where it goes:</p>
+<div class="table"><table><thead><tr><th>Location</th><th>What goes in</th><th>What does not</th></tr></thead><tbody><tr><td><code>Data</code></td><td>The fields to save</td><td>Rules and methods</td></tr><tr><td><code>Service</code></td><td>Rules and calculations, reading and changing the data, opening its own page, updating its own red dot</td><td>How the controls of the page look</td></tr><tr><td><code>View</code></td><td>Shows what the service provides and calls the service on clicks</td><td>Rules, and direct changes to the player data</td></tr></tbody></table></div>
+<ul><li><strong>Only the service is visible outside</strong>: the home page and other features call <code>NoticeService</code> and do not use <code>NoticePage</code> and <code>NoticeRecords</code>. Later changes to the data or the page of the news do not affect them.</li><li><strong>Changes stay in your own folder</strong>: <code>NoticeService</code> registers the entry on the home page, the red dot and the link itself, and the texts and the table are in their own files. The home page and other features do not change.</li><li><strong>Leave out what you do not need</strong>: a feature that saves nothing has no <code>Data</code>, and one without a page has no <code>View</code>.</li><li><strong>Entering and leaving the gameplay</strong>: steps in a fixed order like these are a procedure, placed directly in the folder of the feature, such as <code>Features/Battle/BattleProcedure.cs</code>.</li><li><strong>Shared pages</strong>: toasts, confirmations and the loading page are in <code>Features/Common</code>, and every feature can use them directly.</li></ul>
+<p>The EditMode tests check these rules. They report the file, the line and how to fix it.</p>
 <h2 id="1-set-up-the-table">1. Set up the table</h2>
 <p>Create the structure <code>Config/Schema/Notice.xml</code>:</p>
 <pre><button class="copy">Copy</button><code>&lt;module name=""&gt;
@@ -126,13 +132,14 @@ display and clicks          rules and calculations       data</code></pre>
 &lt;/module&gt;</code></pre>
 <p>Create the table <code>Config/Data/Notice.xlsx</code>:</p>
 <div class="table"><table><thead><tr><th><code>##var</code></th><th>id</th><th>text</th></tr></thead><tbody><tr><td><code>##</code></td><td>Id</td><td>Key of the content</td></tr><tr><td></td><td>1</td><td>notice.welcome</td></tr><tr><td></td><td>2</td><td>notice.update</td></tr></tbody></table></div>
-<p>Add the texts to <code>Config/Data/Text/Common.xlsx</code>:</p>
+<p>Copy <code>Config/Data/Text/Game.xlsx</code>, name the copy <code>Notice.xlsx</code>, keep the header and replace the rows below it with the texts of the news:</p>
 <div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>notice.title</td><td>公告</td><td>News</td></tr><tr><td>notice.welcome</td><td>欢迎来到游戏</td><td>Welcome to the game</td></tr><tr><td>notice.update</td><td>这里会显示最新的消息</td><td>The latest news appears here</td></tr></tbody></table></div>
 <p>Then export them:</p>
 <ol><li>Open the menu item <code>Hex/Config Tables</code> and click <code>导表</code> (Export). A mistake is reported with its cell.</li><li>Run the menu item <code>Hex/Update Fonts</code> to add the new characters to the font. Otherwise they appear as boxes.</li></ol>
 <p><strong>Expected result</strong>: the classes <code>NoticeTable</code> and <code>NoticeRow</code> are generated.</p>
 <h2 id="2-write-the-rules">2. Write the rules</h2>
-<p>What the player has read is saved with the account. Create <code>Notice/NoticeProgress.cs</code>:</p>
+<p>Run the menu item <code>Hex/New Feature</code>, enter <code>Notice</code> as <code>名字</code> (Name), tick <code>数据</code> (Data), choose <code>Popup</code> as <code>界面</code> (UI) and click <code>新建</code> (Create).</p>
+<p>What the player has read is saved with the account. Change <code>Data/NoticeRecords.cs</code> to:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
@@ -141,17 +148,20 @@ display and clicks          rules and calculations       data</code></pre>
     <span class="comment">/// Which news the player has seen.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
     [Serializable]
-    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticeProgress
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticeRecords
     {
         <span class="comment">/// &lt;summary&gt;The largest id that was seen.&lt;/summary&gt;</span>
         <span class="keyword">public</span> <span class="keyword">int</span> LastReadId;
     }
 }</code></pre>
-<p>Create <code>Notice/NoticeService.cs</code>, which provides the list, the number of unread entries and a way to mark them as read:</p>
+<p>Change <code>Service/NoticeService.cs</code> to:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Collections.Generic;
 <span class="keyword">using</span> System.Linq;
+<span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Core;
+<span class="keyword">using</span> Hex.Modules.RedDot;
 <span class="keyword">using</span> Hex.Modules.Save;
+<span class="keyword">using</span> Hex.Modules.UI;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
@@ -161,39 +171,53 @@ display and clicks          rules and calculations       data</code></pre>
     [Service]
     <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticeService
     {
-        <span class="keyword">private</span> <span class="keyword">readonly</span> IConfigService _configs;
+        <span class="keyword">private</span> <span class="keyword">readonly</span> IUIService _ui;
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
+        <span class="keyword">private</span> <span class="keyword">readonly</span> IConfigService _configs;
 
-        <span class="keyword">public</span> NoticeService(IConfigService configs, IPlayerDataService players)
+        <span class="keyword">public</span> NoticeService(
+            IUIService ui, IPlayerDataService players, IConfigService configs, IRedDotService redDots,
+            HomeService home, LinkService links)
         {
-            _configs = configs;
+            _ui = ui;
             _players = players;
+            _configs = configs;
+
+            <span class="comment">// The entry in the top right corner of the home page. Its red dot is home/notice, which is</span>
+            <span class="comment">// updated when the data is loaded after the login, and when the news were read.</span>
+            home.AddEntry(<span class="string">"notice"</span>, <span class="string">"IconMail"</span>, Open);
+            players.Subscribe&lt;NoticeRecords&gt;(_ =&gt; redDots.SetCount(<span class="string">"home/notice"</span>, UnreadCount));
+
+            <span class="comment">// A push message or a link with hexengine://notice opens the news directly.</span>
+            links.Add(<span class="string">"notice"</span>, Open);
         }
 
         <span class="keyword">public</span> IReadOnlyList&lt;NoticeRow&gt; Rows =&gt; _configs.Get&lt;NoticeTable&gt;().DataList;
 
-        <span class="keyword">public</span> <span class="keyword">int</span> UnreadCount =&gt; Rows.Count(row =&gt; row.Id &gt; _players.Get&lt;NoticeProgress&gt;().LastReadId);
+        <span class="keyword">private</span> <span class="keyword">int</span> UnreadCount =&gt; Rows.Count(row =&gt; row.Id &gt; _players.Get&lt;NoticeRecords&gt;().LastReadId);
+
+        <span class="comment">/// &lt;summary&gt;Opens the news.&lt;/summary&gt;</span>
+        <span class="keyword">public</span> <span class="keyword">void</span> Open()
+        {
+            _ui.OpenAsync&lt;NoticePage&gt;().Forget();
+        }
 
         <span class="keyword">public</span> <span class="keyword">void</span> MarkAllRead()
         {
-            _players.Change&lt;NoticeProgress&gt;(progress =&gt; progress.LastReadId = Rows.Max(row =&gt; row.Id));
+            _players.Change&lt;NoticeRecords&gt;(records =&gt; records.LastReadId = Rows.Max(row =&gt; row.Id));
         }
     }
 }</code></pre>
-<div class="alert important"><p class="label">Important</p><p>Always change player data with <code>Change</code>. It saves the data and notifies the pages that show it.</p></div>
+<div class="alert important"><p class="label">Important</p><p>Always change player data with <code>Change</code>. It saves the data and notifies everything that observes it, such as the red dot above.</p></div>
 <h2 id="3-make-the-ui">3. Make the UI</h2>
-<p>Nodes whose names start with <code>@</code> become properties automatically. <code>@NoticeList</code>, for example, is <code>UI.NoticeList</code>.</p>
-<h3 id="create-the-page">Create the page</h3>
-<p>Run the menu item <code>Hex/New Page</code> with the name <code>Notice</code> and the template <code>Popup</code>.</p>
+<p>The prefab <code>NoticeUI</code> was created in the previous step and is in <code>ArtRes/Prefabs/Notice</code>. Nodes whose names start with <code>@</code> become properties automatically. <code>@NoticeList</code>, for example, is <code>UI.NoticeList</code>.</p>
 <h3 id="make-the-list-item">Make the list item</h3>
-<ol><li>Open <code>NoticeUI</code> and create an empty node <code>NoticeItemUI</code> under <code>Panel</code> with the size 840 × 72.</li><li>Copy <code>Title</code> under it, rename the copy to <code>@ContentText</code>, stretch it over its parent, set the font size to 40 and clear the <code>Key</code> of its <code>Localized Text</code>.</li><li>Drag <code>NoticeItemUI</code> into the folder <code>ArtRes/Prefabs/Modules/NoticeUI</code> in the Project window to make a prefab, then delete it from the page.</li></ol>
+<ol><li>Open <code>NoticeUI</code> and create an empty node <code>NoticeItemUI</code> under <code>Panel</code> with the size 840 × 72.</li><li>Copy <code>Title</code> under it, rename the copy to <code>@ContentText</code>, stretch it over its parent, set the font size to 40 and clear the <code>Key</code> of its <code>Localized Text</code>.</li><li>Drag <code>NoticeItemUI</code> into the folder <code>ArtRes/Prefabs/Notice</code> in the Project window to make a prefab, then delete it from the page.</li></ol>
 <h3 id="make-the-list">Make the list</h3>
 <ol><li>Right-click <code>Panel</code>, choose <code>UI (Canvas)/Scroll View</code>, rename it to <code>@NoticeList</code> and place it between the title and the button.</li><li>Delete the two <code>Scrollbar</code> nodes inside and turn off <code>Horizontal</code> on the <code>Scroll Rect</code>.</li><li>Add the component <code>Virtual List</code>, set <code>Item Template</code> to the prefab <code>NoticeItemUI</code> and <code>Spacing</code> to 12.</li></ol>
-<h3 id="make-the-entry">Make the entry</h3>
-<ol><li>Open <code>HomeUI</code>, copy <code>@SettingsButton</code>, rename the copy to <code>@NoticeButton</code>, move it to a free spot and change the image of <code>Icon</code> to <code>IconMail</code>.</li><li>Copy <code>Dot</code> from <code>@PlayButton</code> under it.</li><li>Add the component <code>Red Dot</code> to the button, enter <code>home/notice</code> as the <code>Path</code> and set <code>Dot</code> to the node you just copied.</li></ol>
 <p>The code for the controls is generated when you save and leave the prefabs.</p>
 <h2 id="4-write-the-page">4. Write the page</h2>
-<p>Change <code>Pages/NoticePage.cs</code> to:</p>
+<p>Change <code>View/NoticePage.cs</code> to:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Modules.UI;
 
@@ -202,7 +226,7 @@ display and clicks          rules and calculations       data</code></pre>
     <span class="comment">/// &lt;summary&gt;</span>
     <span class="comment">/// The news list with the newest on top. Opening it marks everything as read.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
-    [Page(AssetKeys.Prefabs.NoticeUI, Layer = PageLayer.Popup)]
+    [Page(AssetKeys.Prefabs.NoticeUI, Layer = PageLayer.Popup, IsFullScreen = <span class="keyword">true</span>)]
     <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticePage : Page&lt;NoticeUI&gt;
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> NoticeService _notices;
@@ -223,20 +247,9 @@ display and clicks          rules and calculations       data</code></pre>
         }
     }
 }</code></pre>
-<h2 id="5-connect-it-to-the-home-page">5. Connect it to the home page</h2>
-<p>The service and the page are <a href="../Doc/modules/host.en.html#automatic-registration">registered automatically</a>. You only have to open the page from the home page and update the red dot. All of these changes are in <code>HomePage</code>.</p>
-<ol><li>Add two parameters to the constructor: a <code>NoticeService</code> stored in <code>_notices</code> and an <code>IRedDotService</code> stored in <code>_redDots</code>. Skip the ones that are already there.</li><li><p>Observe the button and the data in <code>OnOpenAsync</code>:</p>
-<pre><button class="copy">Copy</button><code>UI.NoticeButton.onClick.AddListener(() =&gt; OpenPage(<span class="string">"notice"</span>));
-ShowNotices(_players.Get&lt;NoticeProgress&gt;());
-DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></pre></li><li><p>Add a method that updates the red dot when the data changes:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">private</span> <span class="keyword">void</span> ShowNotices(NoticeProgress progress)
-{
-    _redDots.SetCount(<span class="string">"home/notice"</span>, _notices.UnreadCount);
-}</code></pre></li><li><p>Add a case to <code>OpenPage</code>. Push messages and links open pages through it too, so a push message with <code>notice</code> opens the news directly:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">case</span> <span class="string">"notice"</span>:
-    _ui.OpenAsync&lt;NoticePage&gt;().Forget();
-    <span class="keyword">break</span>;</code></pre></li></ol>
-<p><strong>Expected result</strong>: the News button has a red dot when the game runs. After opening and closing the page the red dot is gone, and it does not come back after a restart.</p>
+<h2 id="5-run-it">5. Run it</h2>
+<p>The service and the page are <a href="../Doc/modules/host.en.html#automatic-registration">registered automatically</a>, and <code>NoticeService</code> has already added the entry and the red dot. The home page does not change, so just run the game.</p>
+<p><strong>Expected result</strong>: a News button with a red dot appears in the top right corner of the home page. After opening and closing the news the red dot is gone, and it does not come back after a restart.</p>
 <h2 id="6-write-a-test">6. Write a test</h2>
 <p>Create <code>Assets/HexApp/Tests/PlayMode/NoticePageTests.cs</code>, which checks the whole process from the login:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Collections;
@@ -262,7 +275,7 @@ DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></p
                 <span class="keyword">var</span> redDots = Entry.Host.Get&lt;IRedDotService&gt;();
                 Assert.That(redDots.GetCount(<span class="string">"home/notice"</span>), Is.EqualTo(2));
 
-                home.NoticeButton.onClick.Invoke();
+                ClickEntry(home, <span class="string">"notice"</span>);
                 <span class="keyword">var</span> page = <span class="keyword">await</span> WaitForAsync&lt;NoticeUI&gt;();
                 <span class="keyword">await</span> WaitUntilAsync(() =&gt; page.GetComponentsInChildren&lt;NoticeItemUI&gt;().Length == 2);
                 Assert.That(redDots.GetCount(<span class="string">"home/notice"</span>), Is.Zero);
@@ -274,9 +287,9 @@ DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></p
 <h2 id="7-release">7. Release</h2>
 <p>All changes are in the hot-update layer, so players do not install the app again. Build the asset bundles with a new version number and publish them, see <a href="../Doc/release.en.html">Build and release</a>.</p>
 <h2 id="next-steps">Next steps</h2>
-<div class="table"><table><thead><tr><th>Requirement</th><th>How</th></tr></thead><tbody><tr><td>Get the news from a server</td><td>Only change <code>NoticeService</code> and request it with <a href="../Doc/modules/http.en.html">HTTP</a>. The page stays the same</td></tr><tr><td>Remind the player at a certain time</td><td>Use <a href="../Doc/modules/platform.en.html#local-notifications">local notifications</a></td></tr><tr><td>Other features</td><td>Find them by purpose on the <a href="../Doc/README.en.html">documentation home</a></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Requirement</th><th>How</th></tr></thead><tbody><tr><td>Get the news from a server</td><td>Only change <code>NoticeService</code> and <a href="../Doc/server.en.html#adding-endpoints-for-a-feature">call an endpoint of your own</a>. The page stays the same</td></tr><tr><td>Remind the player at a certain time</td><td>Use <a href="../Doc/modules/platform.en.html#local-notifications">local notifications</a></td></tr><tr><td>Other features</td><td>Find them by purpose on the <a href="../Doc/README.en.html">documentation home</a></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#structure-of-a-feature">Structure of a feature</a><a class="level2" href="#1-set-up-the-table">1. Set up the table</a><a class="level2" href="#2-write-the-rules">2. Write the rules</a><a class="level2" href="#3-make-the-ui">3. Make the UI</a><a class="level3" href="#create-the-page">Create the page</a><a class="level3" href="#make-the-list-item">Make the list item</a><a class="level3" href="#make-the-list">Make the list</a><a class="level3" href="#make-the-entry">Make the entry</a><a class="level2" href="#4-write-the-page">4. Write the page</a><a class="level2" href="#5-connect-it-to-the-home-page">5. Connect it to the home page</a><a class="level2" href="#6-write-a-test">6. Write a test</a><a class="level2" href="#7-release">7. Release</a><a class="level2" href="#next-steps">Next steps</a></aside>
+<aside><a class="level2" href="#structure-of-a-feature">Structure of a feature</a><a class="level2" href="#1-set-up-the-table">1. Set up the table</a><a class="level2" href="#2-write-the-rules">2. Write the rules</a><a class="level2" href="#3-make-the-ui">3. Make the UI</a><a class="level3" href="#make-the-list-item">Make the list item</a><a class="level3" href="#make-the-list">Make the list</a><a class="level2" href="#4-write-the-page">4. Write the page</a><a class="level2" href="#5-run-it">5. Run it</a><a class="level2" href="#6-write-a-test">6. Write a test</a><a class="level2" href="#7-release">7. Release</a><a class="level2" href="#next-steps">Next steps</a></aside>
 <script src="../search.en.js"></script>
 <script>
 const root = "../";

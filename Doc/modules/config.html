@@ -131,7 +131,7 @@ li.check input { margin: 0 8px 0 -22px; }
 <h2 id="校验">校验</h2>
 <p>校验规则写在字段类型后面，导表时检查：</p>
 <div class="table"><table><thead><tr><th>检查</th><th>写法</th></tr></thead><tbody><tr><td>引用的编号存在</td><td><code>int#ref=ItemTable</code></td></tr><tr><td>数值在范围内</td><td><code>int#range=[0,99999]</code></td></tr><tr><td>资源存在</td><td><code>string#path=normal;*.prefab</code></td></tr><tr><td>资源存在，允许留空</td><td><code>string#path=normal?;*.prefab</code></td></tr></tbody></table></div>
-<ul><li><strong>资源地址</strong>：与代码中使用的地址相同，相对 <code>Assets/ArtRes</code>，不带扩展名，例如 <code>Prefabs/Modules/HomeUI/HomeUI</code>。扩展名写在规则中，填写其他类型的资源也会报错。</li><li><strong>错误位置</strong>：类型填写错误时给出单元格，例如 <code>[D6]</code>；违反规则时给出文件、工作表、编号和字段，例如 <code>ItemTable[1002].price</code>。</li><li><strong>大小写</strong>：macOS 和 Windows 的文件名不区分大小写，资源地址的大小写错误在导表时检查不出来，但加载会失败。区分大小写的 Linux 可以检查出来。</li></ul>
+<ul><li><strong>资源地址</strong>：与代码中使用的地址相同，相对 <code>Assets/ArtRes</code>，不带扩展名，例如 <code>Prefabs/Home/HomeUI</code>。扩展名写在规则中，填写其他类型的资源也会报错。</li><li><strong>错误位置</strong>：类型填写错误时给出单元格，例如 <code>[D6]</code>；违反规则时给出文件、工作表、编号和字段，例如 <code>ItemTable[1002].price</code>。</li><li><strong>大小写</strong>：macOS 和 Windows 的文件名不区分大小写，资源地址的大小写错误在导表时检查不出来，但加载会失败。区分大小写的 Linux 可以检查出来。</li></ul>
 <h2 id="导出">导出</h2>
 <p>有两种方式，结果相同：</p>
 <ul><li><strong>命令行</strong>：运行<a href="../../Tools/README.html">导表命令</a>，也可以只校验、不导出。</li><li><strong>编辑器</strong>：打开菜单 <code>Hex/Config Tables</code>，点击「导表」，错误直接显示在窗口中。</li></ul>

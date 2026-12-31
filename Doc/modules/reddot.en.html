@@ -116,7 +116,7 @@ redDots.SetCount(<span class="string">"mail/friend"</span>, 2);
 <div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>SetCount(path, count)</code></td><td>Sets the count. 0 means nothing is new</td></tr><tr><td><code>GetCount(path)</code></td><td>Reads the count, including the levels below. It is 0 when nothing was set</td></tr><tr><td><code>Subscribe(path, handler)</code></td><td>Notifies you when the count changes. Dispose the result to stop</td></tr></tbody></table></div>
 <p>While the game runs, the menu item <code>Hex/Red Dots</code> lists all red dots and their counts.</p>
 <h2 id="showing-a-red-dot">Showing a red dot</h2>
-<p>Add a <code>RedDot</code> component to a node that is always visible, such as a button. No code is needed:</p>
+<p>In the starter project, entries that <code>HomeService.AddEntry</code> adds to the home page already have a red dot. Its path is <code>home/</code> plus the name of the entry. Anywhere else, add a <code>RedDot</code> component to a node that is always visible, such as a button. No code is needed:</p>
 <div class="table"><table><thead><tr><th>Option</th><th>Value</th></tr></thead><tbody><tr><td><code>Path</code></td><td>The path of the red dot, such as <code>mail</code></td></tr><tr><td><code>Dot</code></td><td>The node that is shown when there is a count and hidden otherwise</td></tr><tr><td><code>Count Text</code></td><td>The text for the count. Above 99 it shows <code>99+</code>. Leave it empty when a dot is enough</td></tr></tbody></table></div>
 <p>Items of a list have different paths. Set them in code: <code>item.RedDot.Path = $"mail/{id}"</code>.</p>
 <p>Without the <code>RedDot</code> component, read the count once in the page and then observe changes:</p>
@@ -125,7 +125,7 @@ DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt;
 <h2 id="rules-and-limits">Rules and limits</h2>
 <ul><li><strong>Only set the lowest level</strong>: a count that you set on a parent is added to the sum of its children.</li><li><strong>Switching accounts</strong>: counts are not cleared automatically. Set them again from the data of the new account. When you observe the player data as in the complete example, this happens by itself.</li></ul>
 <h2 id="complete-example">Complete example</h2>
-<p>The red dot follows the player data. The rest of the code only changes the data and never sets the red dot:</p>
+<p>The service of the feature sets the red dot, which follows the player data, and no page takes part in it. It also runs when the data is loaded after the login, so there is no initial value to set:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Collections.Generic;
 
@@ -140,7 +140,7 @@ DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt;
         <span class="keyword">public</span> List&lt;<span class="keyword">string</span>&gt; Unread = <span class="keyword">new</span>();
     }
 }</code></pre>
-<pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Core;
 <span class="keyword">using</span> Hex.Modules.RedDot;
 <span class="keyword">using</span> Hex.Modules.Save;
 
@@ -149,15 +149,15 @@ DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt;
     <span class="comment">/// &lt;summary&gt;</span>
     <span class="comment">/// Mails. Unread ones show a red dot.</span>
     <span class="comment">/// &lt;/summary&gt;</span>
-    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> MailService : IDisposable
+    [Service]
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> MailService
     {
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
-        <span class="keyword">private</span> <span class="keyword">readonly</span> IDisposable _subscription;
 
         <span class="keyword">public</span> MailService(IPlayerDataService players, IRedDotService redDots)
         {
             _players = players;
-            _subscription = players.Subscribe&lt;MailBox&gt;(box =&gt; redDots.SetCount(<span class="string">"mail/system"</span>, box.Unread.Count));
+            players.Subscribe&lt;MailBox&gt;(box =&gt; redDots.SetCount(<span class="string">"mail/system"</span>, box.Unread.Count));
         }
 
         <span class="keyword">public</span> <span class="keyword">void</span> Receive(<span class="keyword">string</span> id)
@@ -168,11 +168,6 @@ DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt;
         <span class="keyword">public</span> <span class="keyword">void</span> Read(<span class="keyword">string</span> id)
         {
             _players.Change&lt;MailBox&gt;(box =&gt; box.Unread.Remove(id));
-        }
-
-        <span class="keyword">public</span> <span class="keyword">void</span> Dispose()
-        {
-            _subscription.Dispose();
         }
     }
 }</code></pre>

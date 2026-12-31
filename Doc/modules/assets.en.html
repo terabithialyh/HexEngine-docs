@@ -124,7 +124,7 @@ _assets.Dispose();</code></pre>
 <ul><li><strong>Failed loads</strong>: <code>AssetLoadException</code> is thrown.</li><li><strong>Closing while loading</strong>: the code that waits gets an <code>OperationCanceledException</code>, and the asset is released as soon as it has loaded.</li><li><strong>Loading twice</strong>: loading the same asset again in one scope does not count twice.</li></ul>
 <p>For objects that appear and disappear repeatedly use <code>EntityScope</code> of the <a href="../../Doc/modules/entity.en.html">entity</a> module, which handles loading, reuse and release. For plain C# objects use Unity's own <code>ObjectPool&lt;T&gt;</code>.</p>
 <h3 id="asset-addresses">Asset addresses</h3>
-<p>Anything you put into <code>Assets/ArtRes</code> can be loaded. The address is the path relative to that folder without the extension, such as <code>Prefabs/Modules/LoginUI/LoginUI</code>.</p>
+<p>Anything you put into <code>Assets/ArtRes</code> can be loaded. The address is the path relative to that folder without the extension, such as <code>Prefabs/Account/LoginUI</code>.</p>
 <p>All addresses are generated as constants in <code>AssetKeys</code> and updated after you add, move or delete an asset. Code that uses an old address no longer compiles, so do not write addresses by hand.</p>
 <h3 id="releasing-one-asset-early">Releasing one asset early</h3>
 <p>When you need to release one asset early, use <code>IAssetService</code> directly and keep the handle yourself:</p>

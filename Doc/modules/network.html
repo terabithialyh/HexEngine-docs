@@ -108,14 +108,15 @@ li.check input { margin: 0 8px 0 -22px; }
 <div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>INetworkService</code></td></tr><tr><td>登记</td><td><code>NetworkInstaller</code>，在 <code>HotfixEntry.Install</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>消息编码（<code>IMessageCodec</code>），由 <code>ProtobufInstaller</code> 提供</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.Network</code>、<code>Hex.Provider.Protobuf</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
 <p>消息由热更层定义，所以在 <code>HotfixEntry.Install</code> 中登记，而不是 <code>AppComposition</code>：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">new</span> ProtobufInstaller(GameReflection.Descriptor).Install(registry); <span class="comment">// 每个 .proto 文件一个 Descriptor</span>
+<pre><button class="copy">复制</button><code><span class="keyword">new</span> ProtobufInstaller(ProtoFiles.All).Install(registry); <span class="comment">// Config/Proto 中的全部协议</span>
 <span class="keyword">new</span> NetworkInstaller(<span class="keyword">new</span> NetworkOptions
 {
     Timeout = 10f,
     HeartbeatInterval = 4f,
     ReconnectTimeout = 60f,
 }).Install(registry);</code></pre>
-<p>选项都可以省略，单位是秒：</p>
+<p><code>ProtoFiles</code> 和消息一起由<a href="../../Tools/README.html#生成协议代码">协议生成</a>得到。一个功能的消息写在自己的 <code>.proto</code> 文件中，例如 <code>Config/Proto/notice.proto</code>，重新生成后自动登记。</p>
+<p><code>NetworkOptions</code> 的选项都可以省略，单位是秒：</p>
 <div class="table"><table><thead><tr><th>选项</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>Timeout</code></td><td>10</td><td>连接服务器和等待回复的最长时间。超过这个时间没有收到任何内容时，视为连接已断开</td></tr><tr><td><code>HeartbeatInterval</code></td><td>4</td><td>超过这个时间没有收到内容时，发送一次心跳</td></tr><tr><td><code>ReconnectTimeout</code></td><td>60</td><td>断开后最多重连多久</td></tr></tbody></table></div>
 <h2 id="连接和登录">连接和登录</h2>
 <p>连接服务器时传入登录方法，两步都成功时 <code>ConnectAsync</code> 返回 <code>true</code>：</p>

@@ -124,6 +124,16 @@ li.check input { margin: 0 8px 0 -22px; }
 <h3 id="订单状态">订单状态</h3>
 <p><code>POST /payment/deliver</code> 返回的 <code>status</code> 决定客户端如何处理订单：</p>
 <div class="table"><table><thead><tr><th><code>status</code></th><th>含义</th><th>客户端的处理</th></tr></thead><tbody><tr><td><code>delivered</code></td><td>已经发货，包括以前发过的</td><td>向商店确认订单</td></tr><tr><td><code>rejected</code></td><td>核对没有通过</td><td>不再重试</td></tr><tr><td>其他值</td><td>暂时不能处理</td><td>保留订单，下次登录时再试</td></tr></tbody></table></div>
+<h2 id="增加功能自己的接口">增加功能自己的接口</h2>
+<p>一个功能需要新的接口时，在它自己的服务中请求，不需要修改 <code>IGameServer</code>：</p>
+<pre><button class="copy">复制</button><code>[Serializable]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticeRequest { <span class="keyword">public</span> <span class="keyword">string</span> language; }
+
+[Serializable]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> NoticeReply { <span class="keyword">public</span> <span class="keyword">string</span> text; }</code></pre>
+<pre><button class="copy">复制</button><code><span class="keyword">var</span> reply = <span class="keyword">await</span> server.SendAsync&lt;NoticeReply&gt;(<span class="string">"notice/list"</span>, <span class="keyword">new</span> NoticeRequest { language = <span class="string">"zh"</span> });</code></pre>
+<p>它向 <code>Server Url</code> 后面加上 <code>/notice/list</code> 的地址发送 <code>POST</code> 请求，登录以后自动带上 <code>session</code>。连不上服务器，或者服务器返回错误时，抛出 <code>GameServerException</code>。</p>
+<div class="alert note"><p class="label">说明</p><p>没有填写 <code>Server Url</code> 时，功能自己的接口都视为连不上服务器。需要在编辑器中调试时，在 <code>Tools/Server/server.py</code> 中加上这个接口，再启动<a href="#本机服务器">本机服务器</a>。</p></div>
 <h2 id="崩溃上报内容">崩溃上报内容</h2>
 <p><code>POST /crash</code> 的请求包含 <code>deviceId</code>、<code>appVersion</code>、<code>contentVersion</code>、<code>channel</code>、<code>platform</code>、<code>device</code>、<code>system</code> 和 <code>reports</code>。客户端在玩家同意隐私政策后才发送，返回 200 后删除本机保存的报告。<code>reports</code> 的每一项包含：</p>
 <div class="table"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td><code>time</code></td><td>发生的时间（UTC）</td></tr><tr><td><code>kind</code></td><td>种类，见下表</td></tr><tr><td><code>message</code>、<code>stack</code></td><td>原因和堆栈，个人信息已经隐去</td></tr><tr><td><code>info</code></td><td>业务补充的信息，每项是 <code>name</code> 和 <code>value</code>，例如当前账号</td></tr></tbody></table></div>
@@ -135,7 +145,7 @@ li.check input { margin: 0 8px 0 -22px; }
 <ul><li>Apple 和 Google 登录用它们公布的公钥核对 <code>token</code> 的签名、有效期和 <code>aud</code>，玩家编号从 <code>token</code> 中取得。</li><li>游客只有编号，更换设备后无法找回账号，因此应用会引导玩家绑定其他登录方式。</li><li>游客的 <code>userId</code> 相当于密码，只保存散列值，不写入日志。</li><li><code>accountId</code> 会显示给玩家，必须另外生成，不能与 <code>userId</code> 相同。</li></ul></li><li><p><strong>付款</strong>：向商店核对订单，确认商品编号、应用包名、是否已经退款，以及订单是否属于这个玩家。</p>
 <ul><li>App Store 的 <code>receipt</code> 是一段 JWS，用 Apple 的根证书核对签名。</li><li>Google Play 的 <code>receipt</code> 中有 <code>purchaseToken</code>，用它调用 Google Play Developer API 查询。</li></ul></li><li><strong>去重</strong>：同一个 <code>orderId</code> 只发货一次。再次收到时仍然返回 <code>delivered</code>，客户端才会向商店确认。</li><li><strong>退款</strong>：接收 App Store Server Notifications 和 Google Play 的实时通知，收回已经发出的商品。</li><li><strong>进度</strong>：限制 <code>data</code> 的大小。它由客户端生成，不能用来判断玩家拥有什么，付费商品以订单为准。</li><li><strong>注销</strong>：删除账号、进度和个人数据。使用 Apple 登录的玩家，还要调用 Apple 的接口撤销授权。</li><li><strong>登录状态</strong>：<code>session</code> 用安全的随机数生成，设置有效期，只保存散列值。账号被盗或注销时，让它的全部 <code>session</code> 失效。</li><li><strong>限制请求</strong>：限制登录、付款和崩溃上报的频率和内容大小。这些接口不登录也能访问，或者会消耗较多资源。</li><li><strong>远程配置分组</strong>：按 <code>device</code> 计算分组，同一台设备始终在同一组，否则 AB 实验的结果没有意义。</li></ol>
 </article></main>
-<aside><a class="level2" href="#本机服务器">本机服务器</a><a class="level2" href="#通信约定">通信约定</a><a class="level2" href="#接口">接口</a><a class="level3" href="#保存进度">保存进度</a><a class="level3" href="#订单状态">订单状态</a><a class="level2" href="#崩溃上报内容">崩溃上报内容</a><a class="level2" href="#正式环境要求">正式环境要求</a></aside>
+<aside><a class="level2" href="#本机服务器">本机服务器</a><a class="level2" href="#通信约定">通信约定</a><a class="level2" href="#接口">接口</a><a class="level3" href="#保存进度">保存进度</a><a class="level3" href="#订单状态">订单状态</a><a class="level2" href="#增加功能自己的接口">增加功能自己的接口</a><a class="level2" href="#崩溃上报内容">崩溃上报内容</a><a class="level2" href="#正式环境要求">正式环境要求</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

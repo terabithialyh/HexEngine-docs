@@ -198,11 +198,13 @@ account.Logout();
 
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPaymentService _payments;
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
+        <span class="keyword">private</span> <span class="keyword">readonly</span> PlayerService _player;
 
-        <span class="keyword">public</span> SimpleShop(IPaymentService payments, IPlayerDataService players)
+        <span class="keyword">public</span> SimpleShop(IPaymentService payments, IPlayerDataService players, PlayerService player)
         {
             _payments = payments;
             _players = players;
+            _player = player;
         }
 
         <span class="comment">/// &lt;summary&gt;登录后调用一次：读取当地价格，补发上次没有发货的订单。&lt;/summary&gt;</span>
@@ -226,7 +228,7 @@ account.Logout();
             {
                 _players.Change&lt;ShopOrders&gt;(orders =&gt; orders.Ids.Add(order.Id));
                 <span class="keyword">if</span> (order.ProductId == <span class="string">"gold_small"</span>)
-                    _players.Change&lt;PlayerProfile&gt;(profile =&gt; profile.Gold += 500);
+                    _player.AddGold(500);
             }
 
             <span class="keyword">await</span> _players.SaveAsync(); <span class="comment">// 先存好，再向商店确认</span>
@@ -270,7 +272,7 @@ crashes.Report(exception);       <span class="comment">// 已经处理了，但�
 push.Disable();                                    <span class="comment">// 玩家关闭了提醒</span>
 _subscription = push.SubscribeOpened(OpenLink);    <span class="comment">// 点击推送进入游戏时执行，参数是推送里带的链接</span></code></pre>
 <p>起步项目已经实现了以上内容：设置界面的“提醒”开关在 <code>ReminderService</code>，点击推送或网址后的跳转在 <code>LinkService</code>。</p>
-<p>推送和网址使用同样的链接。起步项目支持 <code>hexengine://settings</code>，打开设置界面。新增可以跳转的界面时，在 <code>HomePage.OpenPage</code> 中增加一个分支，例如用 <code>shop</code> 打开商店，对应的链接是 <code>hexengine://shop</code>。</p>
+<p>推送和网址使用同样的链接。起步项目支持 <code>hexengine://settings</code>，打开设置界面。新增可以跳转的界面时，在它自己的服务的构造函数中登记：<code>links.Add("shop", Open);</code>，对应的链接是 <code>hexengine://shop</code>。</p>
 <ul><li><strong>协议名</strong>：由构建配置的 <code>Url Scheme</code> 决定。起步项目只在测试用的配置中填写了，正式发布的配置需要自己填写。</li><li><strong>推送内容</strong>：服务器发送 Apple 推送时，把链接放在内容的 <code>link</code> 字段中。</li><li><strong>跳转时机</strong>：玩家没有登录时，进入主界面后再打开。</li><li><strong>免打扰</strong>：<a href="../Doc/modules/platform.html#本地通知">本地通知</a>默认在晚上 10 点到早上 8 点之间不发送，推迟到早上 8 点。时间在 <code>NotificationOptions</code> 中修改。</li><li><strong>后台准备</strong>：在 Apple 开发者后台为应用编号打开 Push Notifications，并勾选 <code>AppleSdk</code> 资产的 <code>Is Push Enabled</code>。Android 需要 Firebase，还没有接入。</li></ul>
 <h2 id="远程配置">远程配置</h2>
 <p><code>IRemoteConfigService</code> 从服务器读取开关和数值，不发布热更也可以调整。按默认值的类型读取，支持 <code>bool</code>、<code>int</code>、<code>float</code> 和文字：</p>

@@ -134,7 +134,7 @@ li.check input { margin: 0 8px 0 -22px; }
     <span class="keyword">private</span> <span class="keyword">void</span> GiveItem(<span class="keyword">int</span> id = 1001, <span class="keyword">int</span> count = 1) { }
 }
 #endif</code></pre>
-<p>热更代码的写法相同，示例见 <code>Assets/HexApp/Hotfix/Debugging/GmCommands.cs</code>。</p>
+<p>热更代码的写法相同。每个功能的命令放在自己的文件夹中，不写进公共的类，示例见 <code>Assets/HexApp/Hotfix/Features/Player/Service/GmCommands.cs</code>。</p>
 <h2 id="条目的显示方式">条目的显示方式</h2>
 <div class="table"><table><thead><tr><th>成员</th><th>显示方式</th></tr></thead><tbody><tr><td>方法</td><td>按钮。参数可以在面板中填写，初始值是代码中的默认值。可以返回 <code>UniTask</code></td></tr><tr><td>数字和文字属性</td><td>输入框</td></tr><tr><td>设置了 <code>Min</code> 和 <code>Max</code> 的数字属性</td><td>滑条和输入框</td></tr><tr><td><code>bool</code> 和枚举属性</td><td>按钮，每次点击切换到下一个值</td></tr><tr><td>没有 <code>set</code> 的属性</td><td>只显示，自动刷新</td></tr></tbody></table></div>
 <p>方法的参数和可以修改的属性支持 <code>int</code>、<code>long</code>、<code>float</code>、<code>double</code>、<code>bool</code>、<code>string</code> 和枚举。</p>
@@ -157,16 +157,18 @@ li.check input { margin: 0 8px 0 -22px; }
     [Service]
     <span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> CheatCommands
     {
+        <span class="keyword">private</span> <span class="keyword">readonly</span> PlayerService _player;
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
 
-        <span class="keyword">public</span> CheatCommands(IDebugService debug, IPlayerDataService players)
+        <span class="keyword">public</span> CheatCommands(IDebugService debug, PlayerService player, IPlayerDataService players)
         {
+            _player = player;
             _players = players;
             debug.AddPage(<span class="string">"作弊"</span>, <span class="keyword">this</span>);
         }
 
         <span class="comment">// 只读的属性自动刷新。</span>
-        [DebugItem(<span class="string">"金币"</span>)] <span class="keyword">private</span> <span class="keyword">int</span> Gold =&gt; _players.Get&lt;PlayerProfile&gt;().Gold;
+        [DebugItem(<span class="string">"金币"</span>)] <span class="keyword">private</span> <span class="keyword">int</span> Gold =&gt; _player.Gold;
 
         <span class="comment">// 填了范围的数字带滑条。</span>
         [DebugItem(<span class="string">"游戏速度"</span>, Min = 0.1f, Max = 5f)]
@@ -180,7 +182,7 @@ li.check input { margin: 0 8px 0 -22px; }
         [DebugItem(<span class="string">"加金币"</span>)]
         <span class="keyword">private</span> <span class="keyword">void</span> AddGold(<span class="keyword">int</span> count = 1000)
         {
-            _players.Change&lt;PlayerProfile&gt;(profile =&gt; profile.Gold += count);
+            _player.AddGold(count);
         }
 
         <span class="comment">// 异步的方法返回 UniTask，出错时写进日志。</span>

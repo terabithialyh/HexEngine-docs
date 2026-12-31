@@ -134,7 +134,7 @@ li.check input { margin: 0 8px 0 -22px; }
     <span class="keyword">private</span> <span class="keyword">void</span> GiveItem(<span class="keyword">int</span> id = 1001, <span class="keyword">int</span> count = 1) { }
 }
 #endif</code></pre>
-<p>It works the same in hot-update code, see <code>Assets/HexApp/Hotfix/Debugging/GmCommands.cs</code>.</p>
+<p>It works the same in hot-update code. Every feature keeps its commands in its own folder instead of a shared class, see <code>Assets/HexApp/Hotfix/Features/Player/Service/GmCommands.cs</code>.</p>
 <h2 id="how-items-are-shown">How items are shown</h2>
 <div class="table"><table><thead><tr><th>Member</th><th>Shown as</th></tr></thead><tbody><tr><td>Method</td><td>A button. Its parameters can be edited in the panel and start with the defaults in the code. It may return <code>UniTask</code></td></tr><tr><td>Number and text properties</td><td>An input field</td></tr><tr><td>Number properties with <code>Min</code> and <code>Max</code></td><td>A slider and an input field</td></tr><tr><td><code>bool</code> and enum properties</td><td>A button that switches to the next value on every tap</td></tr><tr><td>Properties without <code>set</code></td><td>Display only, refreshed automatically</td></tr></tbody></table></div>
 <p>Method parameters and editable properties can be <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code>, <code>bool</code>, <code>string</code> and enums.</p>
@@ -157,16 +157,18 @@ li.check input { margin: 0 8px 0 -22px; }
     [Service]
     <span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> CheatCommands
     {
+        <span class="keyword">private</span> <span class="keyword">readonly</span> PlayerService _player;
         <span class="keyword">private</span> <span class="keyword">readonly</span> IPlayerDataService _players;
 
-        <span class="keyword">public</span> CheatCommands(IDebugService debug, IPlayerDataService players)
+        <span class="keyword">public</span> CheatCommands(IDebugService debug, PlayerService player, IPlayerDataService players)
         {
+            _player = player;
             _players = players;
             debug.AddPage(<span class="string">"Cheats"</span>, <span class="keyword">this</span>);
         }
 
         <span class="comment">// A read-only property refreshes automatically.</span>
-        [DebugItem(<span class="string">"Gold"</span>)] <span class="keyword">private</span> <span class="keyword">int</span> Gold =&gt; _players.Get&lt;PlayerProfile&gt;().Gold;
+        [DebugItem(<span class="string">"Gold"</span>)] <span class="keyword">private</span> <span class="keyword">int</span> Gold =&gt; _player.Gold;
 
         <span class="comment">// A number with a range gets a slider.</span>
         [DebugItem(<span class="string">"Game speed"</span>, Min = 0.1f, Max = 5f)]
@@ -180,7 +182,7 @@ li.check input { margin: 0 8px 0 -22px; }
         [DebugItem(<span class="string">"Add gold"</span>)]
         <span class="keyword">private</span> <span class="keyword">void</span> AddGold(<span class="keyword">int</span> count = 1000)
         {
-            _players.Change&lt;PlayerProfile&gt;(profile =&gt; profile.Gold += count);
+            _player.AddGold(count);
         }
 
         <span class="comment">// An async method returns UniTask. Errors are logged.</span>
