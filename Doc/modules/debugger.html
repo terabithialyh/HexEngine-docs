@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html" class="active">调试面板</a>
@@ -119,15 +133,20 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="调试面板">调试面板</h1>
 <p>中文 | <a href="../../Doc/modules/debugger.en.html">English</a></p>
-<p>在手机上看日志、性能和执行 GM 命令。只在测试包里有。</p>
+<p>调试面板在手机上查看日志和性能，并执行自定义的 GM 命令。它只存在于测试包中，正式包不包含这个模块。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>IDebugService</code></td></tr><tr><td>登记</td><td><code>DebuggerInstaller</code>，在 <code>AppComposition</code> 的最前面。起步项目已登记</td></tr><tr><td>依赖</td><td>无</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.Debugger</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。放在最前面，其他模块启动时的日志也能看到：</p>
+<p>登记在其他模块之前，这样它们启动时的日志也会显示在面板中：</p>
 <pre><button class="copy">复制</button><code>#<span class="keyword">if</span> HEX_DEBUG
 .Use(<span class="keyword">new</span> Hex.Modules.Debugger.DebuggerInstaller(settings.IsDebugPanelVisible))
 #endif</code></pre>
+<p>录制视频等不需要显示面板时，在 <code>AppSettings</code> 中关闭 <code>Is Debug Panel Visible</code>。</p>
+<div class="alert warning"><p class="label">警告</p><p>使用调试面板的代码必须放在 <code>#if HEX_DEBUG</code> 中。正式包没有定义 <code>HEX_DEBUG</code>，面板和 GM 命令不参与编译，因此不会发给玩家。商店包的构建配置不要勾选「Is Debug Enabled」，见<a href="../../Doc/modules/logging.html#日志级别">日志级别</a>。</p></div>
 <h2 id="使用面板">使用面板</h2>
-<p>定义了 <code>HEX_DEBUG</code> 时，屏幕左上角显示帧率，点一下打开面板，挡住界面时可以拖走。出现错误日志时它会变成红色。面板自带两页：日志可以按级别筛选，点一条查看全文和调用栈；性能页显示帧率、内存和设备信息。</p>
-<p>加自己的页面，写一个类，在构造函数里加到面板，在方法或属性上标 <code>[DebugItem]</code>：</p>
+<p>屏幕左上角显示当前帧率，点击后打开面板，挡住界面时可以拖动。出现错误日志后，它会变成红色。面板自带两页：</p>
+<div class="table"><table><thead><tr><th>页面</th><th>内容</th></tr></thead><tbody><tr><td>日志</td><td>按级别筛选，点击一条查看全文和调用栈</td></tr><tr><td>性能</td><td>帧率、内存和设备信息</td></tr></tbody></table></div>
+<h2 id="添加页面">添加页面</h2>
+<p>写一个类，在构造函数中调用 <code>AddPage</code>，并在需要显示的方法和属性上标记 <code>[DebugItem]</code>：</p>
 <pre><button class="copy">复制</button><code>#<span class="keyword">if</span> HEX_DEBUG
 [Service]
 <span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> BattleCommands
@@ -144,9 +163,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
     <span class="keyword">private</span> <span class="keyword">void</span> GiveItem(<span class="keyword">int</span> id = 1001, <span class="keyword">int</span> count = 1) { }
 }
 #endif</code></pre>
-<ul><li>方法显示成按钮，参数可以在面板里填写，默认值就是代码里写的默认值。返回 <code>UniTask</code> 的方法也可以。</li><li>属性显示成可以修改的值：数字和文字是输入框，填了 <code>Min</code> 和 <code>Max</code> 时带滑条，<code>bool</code> 和枚举点一下换到下一个，没有 <code>set</code> 的只显示并自动刷新。</li><li>执行失败时记录错误日志，不影响游戏。</li><li>热更代码里也这样写，示例见 <code>Assets/HexApp/Hotfix/Debugging/GmCommands.cs</code>。其他模块的状态也在应用里写成一页，模块自己不引用调试面板。</li><li>没有定义 <code>HEX_DEBUG</code> 时，这个模块不参与编译，用到它的代码也必须放在 <code>#if HEX_DEBUG</code> 里，所以 GM 命令不会进正式包。</li><li>录制视频时不想显示，在 <code>AppSettings</code> 里关闭 <code>Is Debug Panel Visible</code>。</li><li>网页和 iOS 上没有可用的中文系统字体，面板改用英文，自己加的条目显示成员的名字。</li></ul>
+<p>热更代码的写法相同，示例见 <code>Assets/HexApp/Hotfix/Debugging/GmCommands.cs</code>。</p>
+<h2 id="条目的显示方式">条目的显示方式</h2>
+<div class="table"><table><thead><tr><th>成员</th><th>显示方式</th></tr></thead><tbody><tr><td>方法</td><td>按钮。参数可以在面板中填写，初始值是代码中的默认值。可以返回 <code>UniTask</code></td></tr><tr><td>数字和文字属性</td><td>输入框</td></tr><tr><td>设置了 <code>Min</code> 和 <code>Max</code> 的数字属性</td><td>滑条和输入框</td></tr><tr><td><code>bool</code> 和枚举属性</td><td>按钮，每次点击切换到下一个值</td></tr><tr><td>没有 <code>set</code> 的属性</td><td>只显示，自动刷新</td></tr></tbody></table></div>
+<p>方法的参数和可以修改的属性支持 <code>int</code>、<code>long</code>、<code>float</code>、<code>double</code>、<code>bool</code>、<code>string</code> 和枚举。</p>
+<h2 id="规则与限制">规则与限制</h2>
+<ul><li><strong>执行失败</strong>：记录错误日志，不影响游戏运行。</li><li><strong>其他模块的状态</strong>：在应用中写成一页，模块自身不引用调试面板。</li><li><strong>网页和 iOS</strong>：没有可用的中文系统字体，面板改用英文，自定义条目显示成员的名称。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>玩法的 GM 页：修改玩家数据、调整速度、查看状态。整个文件放在 <code>#if HEX_DEBUG</code> 里：</p>
+<p>玩法的 GM 页：修改玩家数据、调整速度、查看状态。整个文件放在 <code>#if HEX_DEBUG</code> 中：</p>
 <pre><button class="copy">复制</button><code>#<span class="keyword">if</span> HEX_DEBUG
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Core;
@@ -198,9 +222,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 }
 #endif</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>'X' has nothing to show.</code></td><td>类里没有标了 <code>[DebugItem]</code> 的方法或属性</td></tr><tr><td><code>Parameter 'x' of 'X.Y' is a ...</code></td><td>参数只支持整数、小数、<code>bool</code>、文字和枚举</td></tr><tr><td>构建正式包时找不到 <code>Hex.Modules.Debugger</code></td><td>用到调试面板的代码没有放在 <code>#if HEX_DEBUG</code> 里</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>'X' has nothing to show.</code></td><td>类中没有标记 <code>[DebugItem]</code> 的方法或属性</td><td>至少标记一个成员</td></tr><tr><td><code>Parameter 'x' of 'X.Y' is a ...</code></td><td>方法的参数类型不受支持</td><td>改用<a href="#条目的显示方式">条目的显示方式</a>中列出的类型</td></tr><tr><td>构建正式包时找不到 <code>Hex.Modules.Debugger</code></td><td>使用调试面板的代码没有放在 <code>#if HEX_DEBUG</code> 中</td><td>用 <code>#if HEX_DEBUG</code> 包住整个文件</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#使用面板">使用面板</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#使用面板">使用面板</a><a class="level2" href="#添加页面">添加页面</a><a class="level2" href="#条目的显示方式">条目的显示方式</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

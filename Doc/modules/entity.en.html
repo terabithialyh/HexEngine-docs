@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spawned objects - HexEngine</title>
+<title>Entities - HexEngine</title>
 <style>
 :root {
     color-scheme: light dark;
@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html" class="active">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html" class="active">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -117,13 +131,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 </div>
 </nav>
 <main><article>
-<h1 id="spawned-objects">Spawned objects</h1>
+<h1 id="entities">Entities</h1>
 <p><a href="../../Doc/modules/entity.html">中文</a> | English</p>
-<p>Load, reuse and release enemies, bullets and effects.</p>
+<p>The entity module manages objects that appear and disappear repeatedly, such as enemies, bullets and effects. It loads the prefabs, reuses despawned objects and releases everything at the end of a round. Use <code>EntityScope</code> in most cases, and the object pool only when the prefab is already loaded.</p>
+<div class="table"><table><thead><tr><th>Aspect</th><th><code>EntityScope</code></th><th>Object pool <code>GameObjectPool</code></th></tr></thead><tbody><tr><td>Use it for</td><td>Prefabs that are loaded by address</td><td>Prefabs you already have a reference to and do not need to load</td></tr><tr><td>Loading and releasing</td><td>Automatic</td><td>Your code does it</td></tr><tr><td>Result of a spawn</td><td>A component on the root of the prefab</td><td>A <code>GameObject</code></td></tr><tr><td>Spare objects</td><td>Unlimited</td><td>Limited, 32 by default. Extra objects are destroyed when they are released</td></tr><tr><td>API list</td><td><code>Hex.Modules.Entity</code></td><td><code>Hex.Core</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
-<p>Nothing to register. Create an <code>EntityScope</code> with <code>new</code> and pass the <code>IAssetService</code> and a name. The name helps you find assets that were not released.</p>
+<p>Nothing to register. Create both with <code>new</code>. The constructor of <code>EntityScope</code> takes the <code>IAssetService</code> and a name. The name helps you find assets that were not released, see <a href="../../Doc/modules/assets.en.html#checking-for-leaks">Checking for leaks</a>.</p>
 <h2 id="spawning-and-despawning">Spawning and despawning</h2>
-<p>Use <code>EntityScope</code> for enemies, bullets, effects and similar objects. Despawned objects are reused. Create one per round:</p>
+<p>Create one <code>EntityScope</code> per round and dispose it at the end:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> entities = <span class="keyword">new</span> EntityScope(assets, <span class="string">"Battle"</span>);
 <span class="keyword">await</span> entities.LoadAsync(AssetKeys.Prefabs.Strawberry, 12);  <span class="comment">// Creates 12 in advance to avoid a hitch when the first one appears</span>
 
@@ -131,7 +146,21 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 entities.Despawn(fruit);
 
 entities.Dispose();                                    <span class="comment">// At the end of the round, destroys everything and releases the assets</span></code></pre>
-<ul><li><code>Fruit</code> is a component on the root of the prefab. Its <code>OnEnable</code> runs on every spawn; reset the object there.</li><li>For a weapon held by a character, pass the node of the character as the third argument. When the character is despawned, the weapon goes with it.</li><li>To play again, call <code>DespawnAll</code>. <code>ActiveCount</code> is the number of objects in use and shows whether you forgot to despawn something.</li></ul>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>LoadAsync(key, count = 0)</code></td><td>Loads a prefab and creates <code>count</code> objects in advance</td></tr><tr><td><code>Spawn&lt;T&gt;(key, position, parent)</code></td><td>Spawns an object and returns the component <code>T</code> on the root of the prefab. The last two parameters are optional</td></tr><tr><td><code>Despawn(entity)</code></td><td>Despawns one object</td></tr><tr><td><code>DespawnAll()</code></td><td>Despawns all objects, for example to play again</td></tr><tr><td><code>ActiveCount</code></td><td>The number of objects in use. Shows whether you forgot to despawn something</td></tr><tr><td><code>Dispose()</code></td><td>Destroys all objects and releases the assets</td></tr></tbody></table></div>
+<h3 id="despawning-by-itself">Despawning by itself</h3>
+<p>For effects, floating texts and anything else that disappears on its own, add the <code>AutoDespawn</code> component to the root of the prefab and enter the number of seconds. After spawning there is nothing left to do:</p>
+<pre><button class="copy">Copy</button><code>entities.Spawn&lt;ParticleSystem&gt;(AssetKeys.Prefabs.EatEffect, position);</code></pre>
+<p>The time stands still while the game is paused.</p>
+<h2 id="using-the-object-pool-directly">Using the object pool directly</h2>
+<pre><button class="copy">Copy</button><code><span class="keyword">var</span> pool = <span class="keyword">new</span> GameObjectPool(prefab, parent, maxInactive: 32); <span class="comment">// Keeps at most 32 spare objects and destroys the rest</span>
+pool.Prewarm(8);                                                <span class="comment">// Creates objects in advance</span>
+
+<span class="keyword">var</span> item = pool.Get(position);
+pool.Release(item);
+
+pool.Dispose();                                                 <span class="comment">// Destroys the objects in the pool</span></code></pre>
+<h2 id="rules-and-limits">Rules and limits</h2>
+<ul><li><strong>Component location</strong>: <code>Spawn&lt;T&gt;</code> only looks for the component on the root of the prefab, not on its children.</li><li><strong>Resetting state</strong>: a despawned object keeps its state. <code>OnEnable</code> runs on every spawn, so reset the object there.</li><li><strong>Attached objects</strong>: when an object follows another one, such as a weapon held by a character, pass the parent as the third argument of <code>Spawn</code>. When the character is despawned, the weapon goes with it.</li></ul>
 <h2 id="complete-example">Complete example</h2>
 <p>The fruit component on the root of the prefab reports when it reaches the ground:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
@@ -209,19 +238,10 @@ entities.Dispose();                                    <span class="comment">// 
         }
     }
 }</code></pre>
-<h2 id="only-the-object-pool">Only the object pool</h2>
-<p>When you already have the prefab and nothing has to be loaded, use the lower-level <code>GameObjectPool</code>:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">var</span> pool = <span class="keyword">new</span> GameObjectPool(prefab, parent, maxInactive: 32); <span class="comment">// Keeps at most 32 spare objects and destroys the rest</span>
-pool.Prewarm(8);                                                <span class="comment">// Creates objects in advance</span>
-
-<span class="keyword">var</span> item = pool.Get(position);
-pool.Release(item);
-
-pool.Dispose();                                                 <span class="comment">// Destroys the objects in the pool</span></code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>'X' is not loaded. Call LoadAsync("X") first.</code></td><td>It was not loaded before spawning</td></tr><tr><td><code>Prefab 'X' has no Fruit on its root.</code></td><td>The component is on a child. Move it to the root</td></tr><tr><td><code>'X' was not spawned by an entity scope.</code></td><td>You despawned an object created with <code>Instantiate</code>. Destroy it yourself</td></tr><tr><td>An object still has its previous state when it appears again</td><td>Reset it in <code>OnEnable</code>. <code>Awake</code> runs only once</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>'X' is not loaded. Call LoadAsync("X") first.</code></td><td>It was not loaded before spawning</td><td>Call <code>LoadAsync</code> first</td></tr><tr><td><code>Prefab 'X' has no Fruit on its root.</code></td><td>The component is on a child</td><td>Move it to the root of the prefab</td></tr><tr><td><code>'X' was not spawned by an entity scope.</code></td><td>You despawned an object created with <code>Instantiate</code></td><td>Destroy such objects yourself</td></tr><tr><td>An object still has its previous state when it appears again</td><td>The state is set in <code>Awake</code>, which runs only once</td><td>Reset it in <code>OnEnable</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#spawning-and-despawning">Spawning and despawning</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#only-the-object-pool">Only the object pool</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#spawning-and-despawning">Spawning and despawning</a><a class="level3" href="#despawning-by-itself">Despawning by itself</a><a class="level2" href="#using-the-object-pool-directly">Using the object pool directly</a><a class="level2" href="#rules-and-limits">Rules and limits</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

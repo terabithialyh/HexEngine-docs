@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,33 +133,61 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="app-settings">App settings</h1>
 <p><a href="../../Doc/modules/settings.html">中文</a> | English</p>
-<p>Where to put the settings for the app, its environments and its channels.</p>
+<p><code>AppSettings</code> holds the settings that ship with the player, such as the CDN address, the server address and the log level. Reading a value returns the one for the current environment and channel. Put values that change often in <a href="../../Doc/sdk.en.html#remote-config">remote config</a> or in a <a href="../../Doc/modules/config.en.html">config table</a>.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Types</td><td><code>AppSettings</code> (settings), <code>ChannelProfile</code> (a channel), <code>BuildInfo</code> (the current environment and channel), all in the package <code>com.hex.launch</code></td></tr><tr><td>Registration</td><td><code>LaunchInstaller</code> in <code>AppComposition</code>. Already registered in the starter project</td></tr><tr><td>API list</td><td><code>Hex.Launch</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
-<p><code>AppInstaller</code> registers <code>AppSettings</code>, and your code asks for it in the constructor:</p>
+<p>Ask for <code>AppSettings</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">public</span> HelpService(AppSettings settings, IPlatformService platform)</code></pre>
 <h2 id="settings-files">Settings files</h2>
 <div class="table"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code>Assets/HexApp/Settings/AppSettings.asset</code></td><td>Settings for running, assets and debugging</td></tr><tr><td><code>Assets/HexApp/Settings/BuildInfo.asset</code></td><td>Environment, channel, and whether remote content is on</td></tr><tr><td><code>Assets/Settings/Hex/BundleBuildSettings.asset</code></td><td>Platform, package name, version and output folder for asset bundles</td></tr><tr><td><code>Assets/Settings/Hex/YooAssetBuildSettings.asset</code></td><td>Compression and file names of YooAsset, and what is packed into the player</td></tr><tr><td><code>Assets/Settings/Hex/AssetGroupRules.asset</code></td><td>Asset folders, groups, and where address constants are generated</td></tr><tr><td><code>Assets/Settings/YooAsset/AssetBundleCollectorSetting.asset</code></td><td>Collection settings of YooAsset, generated from <code>AssetGroupRules</code></td></tr></tbody></table></div>
 <h2 id="environments-and-channels">Environments and channels</h2>
-<p>The upper half of <code>AppSettings</code> has the base values. The lower half lists what is different in the development, test and production environments; only checked values apply.
-What is different in a channel is in its <code>ChannelProfile</code>. When both are checked, the channel wins, see <a href="../../Doc/sdk.en.html#channels">SDKs and channels</a>.
-<code>BuildInfo</code> decides which environment and channel are current. Reading a value looks the same everywhere:</p>
+<p>A setting can be filled in at three places, which apply in this order. Values of an environment or a channel only apply when they are checked:</p>
+<div class="table"><table><thead><tr><th>Priority</th><th>Source</th><th>Where to fill it in</th></tr></thead><tbody><tr><td>1</td><td>Channel</td><td>The <code>ChannelProfile</code> of the channel, see <a href="../../Doc/sdk.en.html#channels">SDKs and channels</a></td></tr><tr><td>2</td><td>Environment: development, test, production</td><td>The lower half of <code>AppSettings</code></td></tr><tr><td>3</td><td>Base value</td><td>The upper half of <code>AppSettings</code></td></tr></tbody></table></div>
+<p>Environments and channels can override the CDN address, the backup CDN address, the server address, the feedback address and the log level.</p>
+<p><code>BuildInfo</code> decides which environment and channel are current. Reading a value looks the same everywhere:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> url = settings.CdnRoot; <span class="comment">// The value for the current environment and channel</span></code></pre>
-<ul><li>When remote content is on, the CDN address is checked at launch, and a missing or malformed address is an error. The production environment requires HTTPS.</li><li>To make another value overridable, add a field with the same name to <code>AppSettingsOverride</code> and read it the way <code>AppSettings.CdnRoot</code> does.</li></ul>
+<div class="alert important"><p class="label">Important</p><p>When remote content is on, a valid CDN address is required, and the production environment requires HTTPS. Otherwise the launch fails with an error and the app does not run.</p></div>
+<h2 id="rules-and-limits">Rules and limits</h2>
+<ul><li><strong>Updating</strong>: the settings and their code ship with the player, so a change needs a new player.</li><li><strong>Adding settings</strong>: when the game needs more settings, derive from <code>AppSettings</code> and <code>ChannelProfile</code>, see <a href="#complete-example">Complete example</a>. Upgrading the framework does not touch these subclasses.</li><li><strong>Checks at launch</strong>: to check your own settings, override <code>Validate</code>, call <code>base.Validate()</code> first and throw an exception when something is wrong.</li></ul>
 <h2 id="complete-example">Complete example</h2>
-<p>Add a help address that is different in the overseas channel:</p>
-<ol><li><p>Add a field and a property in <code>AppSettings.cs</code>:</p>
-<pre><button class="copy">Copy</button><code>[SerializeField, Tooltip(<span class="string">"The address of the help page"</span>)] <span class="keyword">private</span> <span class="keyword">string</span> _helpUrl = <span class="string">"https://example.com/help"</span>;
+<p>This example adds a help address that is different in the overseas channel:</p>
+<ol><li><p>Write two subclasses in <code>Assets/HexApp/Runtime</code>. <code>OverrideValue&lt;T&gt;</code> is a value with a checkbox. When it is not checked, the base value applies:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Launch;
+<span class="keyword">using</span> UnityEngine;
 
-<span class="keyword">public</span> <span class="keyword">string</span> HelpUrl =&gt; ChannelOverride.HelpUrl.Or(EnvironmentOverride.HelpUrl.Or(_helpUrl));</code></pre></li></ol>
-<ol><li><p>Add a field with the same name in <code>AppSettingsOverride.cs</code>, so that environments and channels can override it:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">public</span> OverrideValue&lt;<span class="keyword">string</span>&gt; HelpUrl;</code></pre></li></ol>
-<ol><li>Check <code>Help Url</code> in the <code>ChannelProfile</code> of the overseas channel and enter its address.</li><li><p>Read it in your code without checking the channel:</p>
+<span class="keyword">namespace</span> HexApp
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// The game settings a channel can override.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> GameChannel : ChannelProfile
+    {
+        [SerializeField] <span class="keyword">private</span> OverrideValue&lt;<span class="keyword">string</span>&gt; _helpUrl;
+
+        <span class="keyword">public</span> OverrideValue&lt;<span class="keyword">string</span>&gt; HelpUrl =&gt; _helpUrl;
+    }
+}</code></pre>
+<pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Launch;
+<span class="keyword">using</span> UnityEngine;
+
+<span class="keyword">namespace</span> HexApp
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// The settings of the game.</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> GameSettings : AppSettings
+    {
+        [SerializeField, Tooltip(<span class="string">"The address of the help page"</span>)] <span class="keyword">private</span> <span class="keyword">string</span> _helpUrl = <span class="string">"https://example.com/help"</span>;
+
+        <span class="keyword">public</span> <span class="keyword">string</span> HelpUrl =&gt; ((GameChannel)Channel).HelpUrl.Or(_helpUrl);
+    }
+}</code></pre></li><li>Change the type of the existing assets. Select <code>AppSettings.asset</code>, switch to <code>Debug</code> in the menu at the top right of the Inspector, set <code>Script</code> to <code>GameSettings</code> and switch back to <code>Normal</code>. The values you entered are kept. Change the asset of each channel to <code>GameChannel</code> in the same way.</li><li><p>Register it in <code>HotfixEntry.Install</code>, so that your code can ask for <code>GameSettings</code> in the constructor:</p>
+<pre><button class="copy">Copy</button><code>registry.Add(services =&gt; (GameSettings)services.Get&lt;AppSettings&gt;());</code></pre></li><li><p>Check <code>Help Url</code> in the overseas channel and enter its address. Read it in your code without checking the channel:</p>
 <pre><button class="copy">Copy</button><code>platform.OpenUrl(settings.HelpUrl);</code></pre></li></ol>
-<p>These two files ship with the player, so a change needs a new player. Values that change often belong in <a href="../../Doc/sdk.en.html#remote-config">remote config</a> or in a <a href="../../Doc/modules/config.en.html">config table</a>.</p>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td>The launch reports a wrong CDN address</td><td>It is required when remote content is on, and the production environment needs <code>https://</code></td></tr><tr><td>You changed a base value and nothing changed</td><td>The current environment or channel overrides it. Look at the checked values in the lower half of <code>AppSettings</code> and in <code>ChannelProfile</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>Production needs an HTTPS address, but Cdn Root is 'X'.</code></td><td>Remote content is on and the CDN address is missing or malformed, or the production environment does not use HTTPS</td><td>Enter a correct address. In production it starts with <code>https://</code></td></tr><tr><td>You changed a base value and nothing changed</td><td>The current environment or channel overrides it</td><td>Look at the checked values in the lower half of <code>AppSettings</code> and in <code>ChannelProfile</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#settings-files">Settings files</a><a class="level2" href="#environments-and-channels">Environments and channels</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#settings-files">Settings files</a><a class="level2" href="#environments-and-channels">Environments and channels</a><a class="level2" href="#rules-and-limits">Rules and limits</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

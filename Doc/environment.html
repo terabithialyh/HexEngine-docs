@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.html" class="active">运行环境</a>
 <a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
-<a href="../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../Doc/first-feature.html">制作完整功能</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
+<a href="../Doc/server.html">游戏服务器协议</a>
 <a href="../Doc/release.html">构建与发布</a>
 <a href="../Doc/store-checklist.html">上架检查清单</a>
 <a href="../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/events.html">事件与定时器</a>
 <a href="../Doc/modules/hotfix.html">热更代码</a>
 <a href="../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../Doc/modules/assets.html">资源</a>
 <a href="../Doc/modules/update.html">更新</a>
 <a href="../Doc/modules/scene.html">场景切换</a>
-<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../Doc/modules/ui.html">界面</a>
 <a href="../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.html">HTTP</a>
 <a href="../Doc/modules/network.html">长连接</a>
 <a href="../Doc/modules/clock.html">服务器时间</a>
-<a href="../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../Doc/modules/audio.html">音频</a>
 <a href="../Doc/modules/input.html">输入</a>
 <a href="../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../Doc/modules/platform.html">平台能力</a>
 <a href="../Doc/modules/logging.html">日志</a>
 <a href="../Doc/modules/debugger.html">调试面板</a>
@@ -119,46 +133,47 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="运行环境">运行环境</h1>
 <p>中文 | <a href="../Doc/environment.en.html">English</a></p>
-<p>开发、构建和运行各需要什么。只想先跑起来看看，装好第一张表里的两样，再看<a href="../Doc/getting-started.html">快速开始</a>。</p>
-<h2 id="必须安装">必须安装</h2>
-<div class="table"><table><thead><tr><th>工具</th><th>版本</th><th>说明</th></tr></thead><tbody><tr><td>Unity 编辑器</td><td><code>6000.3.31f1</code></td><td>用 <a href="https://unity.com/download">Unity Hub</a> 安装，版本要完全一致。需要激活许可证，个人版即可</td></tr><tr><td>git</td><td>2.x</td><td>除了克隆仓库，Unity 下载 UniTask、HybridCLR 和 Luban 时也要用到</td></tr></tbody></table></div>
-<p>第一次打开工程需要联网，要能访问 <code>packages.unity.com</code>、<code>github.com</code> 和 <code>package.openupm.com</code>。依赖下载完以后可以离线开发。</p>
-<h3 id="开发用的电脑">开发用的电脑</h3>
-<div class="table"><table><thead><tr><th>项目</th><th>要求</th></tr></thead><tbody><tr><td>Windows</td><td>Windows 10 21H1 以上（x64），或者 Windows 11 21H2 以上（Arm64）</td></tr><tr><td>macOS</td><td>macOS 13 以上，Intel 和 Apple 芯片都可以</td></tr><tr><td>Linux</td><td>Ubuntu 22.04 或 24.04</td></tr><tr><td>显卡</td><td>支持 DX11、DX12、Metal 或 Vulkan</td></tr><tr><td>硬盘</td><td>建议留出 50 GB。编辑器加上 Android、iOS、Web 的平台模块约 27 GB，构建过几个平台后工程的 <code>Library</code> 约 13 GB</td></tr></tbody></table></div>
-<p>系统和显卡的要求来自 <a href="https://docs.unity.com/en-us/engine/6000.3/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements">Unity 6.3 的说明</a>。这个框架目前只在 macOS（Apple 芯片）上完整验证过。Windows 有对应的 <code>.ps1</code> 脚本，但还没有在 Windows 上执行过；
-<code>CI</code> 和 <code>Tools/Release</code> 里的脚本是 bash 写的，只在 macOS 上用过。</p>
-<h2 id="按需安装">按需安装</h2>
-<p>缺少时不影响打开工程、写代码和在编辑器里运行。</p>
-<div class="table"><table><thead><tr><th>要做的事</th><th>需要</th></tr></thead><tbody><tr><td>改策划表（导表）</td><td><a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 运行时</a>。Luban 在第一次导表时自动下载</td></tr><tr><td>改网络协议</td><td>官方 <code>protoc</code>，不要比 31.1 新。macOS 执行 <code>brew install protobuf</code>，再用 <code>protoc --version</code> 看版本</td></tr><tr><td>创建新项目、生成文档网页、运行开发用的服务器</td><td>Python 3.9 以上，macOS 安装 Xcode 命令行工具后就有</td></tr><tr><td>编辑器开着时用命令行编译和测试</td><td>Unity CLI，命令是 <code>unity</code>。工程里已经有它需要的 <code>com.unity.pipeline</code> 包</td></tr><tr><td>把热更内容发布到对象存储</td><td><a href="https://rclone.org">rclone</a></td></tr><tr><td>使用 Addressables</td><td><code>com.unity.addressables</code> 的 <code>2.10.3</code> 版本，做法见<a href="../Doc/modules/assets.html#更换资源框架">更换资源框架</a></td></tr><tr><td>播放广告</td><td><code>com.unity.services.levelplay</code> 9.5.0 以上，做法见<a href="../Doc/sdk.html#广告">广告</a></td></tr></tbody></table></div>
-<h2 id="构建各平台需要的">构建各平台需要的</h2>
-<p>平台模块在 Unity Hub 里给编辑器添加，点编辑器右侧的齿轮，选择“添加模块”。</p>
-<div class="table"><table><thead><tr><th>平台</th><th>在哪里构建</th><th>Unity 平台模块</th><th>其他</th></tr></thead><tbody><tr><td>Android</td><td>任意系统</td><td>Android Build Support，勾选 SDK、NDK 和 OpenJDK</td><td>上传商店需要签名文件</td></tr><tr><td>iOS</td><td>只能在 Mac 上</td><td>iOS Build Support</td><td>Xcode。上传商店时的版本要求见<a href="../Doc/store-checklist.html#app-store">上架检查清单</a></td></tr><tr><td>macOS</td><td>只能在 Mac 上</td><td>Mac Build Support (IL2CPP)</td><td>Xcode。在商店以外发布需要 Developer ID 证书</td></tr><tr><td>Windows</td><td>只能在 Windows 上</td><td>Windows Build Support (IL2CPP)</td><td>Visual Studio 的“使用 C++ 的桌面开发”</td></tr><tr><td>Web</td><td>任意系统</td><td>Web Build Support</td><td>支持 HTTPS 的网站，见<a href="../Doc/release.html#web">构建与发布</a></td></tr></tbody></table></div>
-<p>本机第一次构建安装包之前，执行一次菜单 <code>HybridCLR/Installer...</code>，在窗口里点安装。只在编辑器里运行不需要。</p>
-<h2 id="玩家的设备">玩家的设备</h2>
-<div class="table"><table><thead><tr><th>平台</th><th>最低系统</th><th>图形接口</th><th>其他</th></tr></thead><tbody><tr><td>Android</td><td>Android 8.0（API 26）</td><td>Vulkan 或 OpenGL ES 3</td><td>只支持 64 位（ARM64）</td></tr><tr><td>iOS、iPadOS</td><td>16.0</td><td>Metal</td><td></td></tr><tr><td>macOS</td><td>12.0</td><td>Metal</td><td>同时支持 Apple 芯片和 Intel</td></tr><tr><td>Windows</td><td>Windows 10 21H1</td><td>DX11 或 DX12</td><td>64 位，需要 Visual C++ 运行库</td></tr><tr><td>Web</td><td>Chrome、Edge 80，Firefox 79，Safari 15.2</td><td>WebGL 2</td><td>网站要使用 HTTPS</td></tr></tbody></table></div>
-<p>Android 和 iOS 的最低版本写在 <code>Project Settings/Player</code> 里。调低之前先确认用到的 SDK 也支持。</p>
-<h2 id="主要依赖的版本">主要依赖的版本</h2>
-<p>版本固定在 <code>HexClient/Packages/manifest.json</code> 里，打开工程时自动下载，不用自己安装。</p>
-<div class="table"><table><thead><tr><th>依赖</th><th>版本</th><th>用途</th></tr></thead><tbody><tr><td>UniTask</td><td>2.5.12</td><td>异步</td></tr><tr><td>Universal Render Pipeline</td><td>17.3.0</td><td>渲染</td></tr><tr><td>uGUI 和 TextMeshPro</td><td>2.0.0</td><td>界面</td></tr><tr><td>Input System</td><td>1.20.2</td><td>输入</td></tr><tr><td>YooAsset</td><td>3.0.7</td><td>资源管理和更新</td></tr><tr><td>HybridCLR</td><td>9.2.1</td><td>代码热更</td></tr><tr><td>Luban</td><td>工具 5.3.0，运行时 1.2.0</td><td>配表</td></tr><tr><td>Google.Protobuf</td><td>3.31.1</td><td>网络协议</td></tr><tr><td>Unity IAP</td><td>5.4.4</td><td>支付</td></tr><tr><td>Mobile Notifications</td><td>2.5.0</td><td>本地通知和推送</td></tr></tbody></table></div>
-<h2 id="工程里的编译符号">工程里的编译符号</h2>
-<div class="table"><table><thead><tr><th>符号</th><th>作用</th><th>什么时候有</th></tr></thead><tbody><tr><td><code>HEX_LOG</code></td><td>保留 <code>Log.Info</code>、<code>Log.Warning</code> 等日志</td><td>工程给 Android、iOS 和桌面平台定义了。构建配置没有勾选「Is Debug Enabled」时，安装包里会去掉</td></tr><tr><td><code>HEX_DEBUG</code></td><td>保留调试面板和 GM 命令</td><td>同上</td></tr></tbody></table></div>
-<p>不要定义 <code>ENABLE_RUNTIME_PIPELINE</code>，它会让安装包里带上编辑器用的远程控制功能。</p>
-<h2 id="环境变量">环境变量</h2>
-<p>都可以不设置。</p>
-<div class="table"><table><thead><tr><th>名称</th><th>用途</th></tr></thead><tbody><tr><td><code>UNITY</code></td><td>编辑器没有装在默认位置时，告诉 <code>CI/check.sh</code> 等脚本去哪里找</td></tr><tr><td><code>DOTNET_ROOT</code></td><td>.NET 10 运行时的目录，导表时优先使用</td></tr><tr><td><code>PROTOC</code></td><td><code>protoc</code> 的路径，默认从 <code>PATH</code> 里找</td></tr><tr><td><code>HEX_ANDROID_*</code>、<code>HEX_APPLE_*</code></td><td>签名信息，见<a href="../Doc/release.html#构建安装包">构建安装包</a></td></tr></tbody></table></div>
+<p>本页列出开发、构建和运行 HexEngine 项目需要的工具和版本。只在编辑器中开发和运行时，安装<a href="#必需工具">必需工具</a>即可；导表、构建和发布所需的工具按任务安装。</p>
+<h2 id="必需工具">必需工具</h2>
+<div class="table"><table><thead><tr><th>工具</th><th>版本</th><th>说明</th></tr></thead><tbody><tr><td>Unity 编辑器</td><td><code>6000.3.31f1</code></td><td>用 <a href="https://unity.com/download">Unity Hub</a> 安装，版本必须完全一致。需要激活许可证，个人版即可</td></tr><tr><td>git</td><td>2.x</td><td>除了克隆仓库，Unity 下载 UniTask、HybridCLR 和 Luban 时也需要</td></tr></tbody></table></div>
+<p>第一次打开工程需要联网，并且能访问 <code>packages.unity.com</code> 和 <code>github.com</code>。依赖下载完成后可以离线开发。</p>
+<h2 id="开发电脑">开发电脑</h2>
+<div class="table"><table><thead><tr><th>项目</th><th>要求</th></tr></thead><tbody><tr><td>Windows</td><td>Windows 10 21H1 以上（x64），或 Windows 11 21H2 以上（Arm64）</td></tr><tr><td>macOS</td><td>macOS 13 以上，支持 Intel 和 Apple 芯片</td></tr><tr><td>Linux</td><td>Ubuntu 22.04 或 24.04</td></tr><tr><td>显卡</td><td>支持 DX11、DX12、Metal 或 Vulkan</td></tr><tr><td>硬盘</td><td>建议预留 50 GB。编辑器和 Android、iOS、Web 平台模块约 27 GB，构建多个平台后工程的 <code>Library</code> 约 13 GB</td></tr></tbody></table></div>
+<p>系统和显卡的要求来自 <a href="https://docs.unity.com/en-us/engine/6000.3/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements">Unity 6.3 官方说明</a>。</p>
+<div class="alert note"><p class="label">说明</p><p>框架目前只在 macOS（Apple 芯片）上完整验证过。Windows 有对应的 <code>.ps1</code> 脚本，但尚未在 Windows 上执行过；<code>CI</code> 和 <code>Tools/Release</code> 中的脚本使用 bash 编写，只在 macOS 上使用过。</p></div>
+<h2 id="可选工具">可选工具</h2>
+<p>缺少以下工具不影响打开工程、编写代码和在编辑器中运行。</p>
+<div class="table"><table><thead><tr><th>任务</th><th>需要的工具</th></tr></thead><tbody><tr><td>修改和导出策划表</td><td><a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 运行时</a>。Luban 在第一次导表时自动下载</td></tr><tr><td>修改网络协议</td><td>官方 <code>protoc</code>，版本不能高于 31.1。macOS 执行 <code>brew install protobuf</code>，再用 <code>protoc --version</code> 确认版本</td></tr><tr><td>运行开发服务器、发布框架、生成文档网页</td><td>Python 3.9 以上。macOS 安装 Xcode 命令行工具后自带</td></tr><tr><td>编辑器打开时从命令行编译和测试</td><td>Unity CLI，命令是 <code>unity</code>。需要 <code>com.unity.pipeline</code> 包，框架仓库的工程已包含</td></tr><tr><td>把热更内容发布到对象存储</td><td><a href="https://rclone.org">rclone</a></td></tr><tr><td>使用 Addressables</td><td><code>com.unity.addressables</code> 的 <code>2.10.3</code> 版本，见<a href="../Doc/modules/assets.html#更换资源框架">更换资源框架</a></td></tr><tr><td>播放广告</td><td><code>com.unity.services.levelplay</code> 9.5.0 以上，见<a href="../Doc/sdk.html#广告">广告</a></td></tr></tbody></table></div>
+<h2 id="各平台的构建要求">各平台的构建要求</h2>
+<p>平台模块在 Unity Hub 中添加：点击编辑器右侧的齿轮，选择「添加模块」。</p>
+<div class="table"><table><thead><tr><th>平台</th><th>构建系统</th><th>Unity 平台模块</th><th>其他要求</th></tr></thead><tbody><tr><td>Android</td><td>任意系统</td><td>Android Build Support，勾选 SDK、NDK 和 OpenJDK</td><td>上传商店需要签名文件</td></tr><tr><td>iOS</td><td>仅 Mac</td><td>iOS Build Support</td><td>Xcode。商店要求的版本见<a href="../Doc/store-checklist.html#app-store">上架检查清单</a></td></tr><tr><td>macOS</td><td>仅 Mac</td><td>Mac Build Support (IL2CPP)</td><td>Xcode。在商店以外发布需要 Developer ID 证书</td></tr><tr><td>Windows</td><td>仅 Windows</td><td>Windows Build Support (IL2CPP)</td><td>Visual Studio 的「使用 C++ 的桌面开发」</td></tr><tr><td>Web</td><td>任意系统</td><td>Web Build Support</td><td>支持 HTTPS 的网站，见<a href="../Doc/release.html#web">构建与发布</a></td></tr></tbody></table></div>
+<div class="alert important"><p class="label">重要</p><p>每台电脑第一次构建安装包之前，需要执行一次菜单 <code>HybridCLR/Installer...</code> 并在窗口中点击安装。只在编辑器中运行时不需要。</p></div>
 <h2 id="检查环境">检查环境</h2>
-<p>在终端里执行，能看到版本号就说明装好了：</p>
+<p>在编辑器中打开菜单 <code>Hex/Hub</code>，「概览」下方列出本机的 Unity、git、.NET 和 HybridCLR，缺少的会说明用途：</p>
+<figure><a href="../Doc/images/hub-environment.webp"><img src="../Doc/images/hub-environment.webp" alt="Hex Hub 概览中的环境检查" loading="lazy"></a><figcaption>Hex Hub 概览中的环境检查</figcaption></figure>
+<p>也可以用命令行检查：</p>
+<ol><li><p>在终端中执行以下命令，能显示版本号说明工具已安装。<code>dotnet</code> 的结果中需要有以 <code>Microsoft.NETCore.App 10.</code> 开头的一行：</p>
 <pre><button class="copy">复制</button><code>git --version
 python3 --version
-dotnet --list-runtimes</code></pre>
-<p><code>dotnet</code> 的结果里要有 <code>Microsoft.NETCore.App 10.</code> 开头的一行。然后在仓库根目录校验一遍策划表，它会用到 .NET 和 Luban：</p>
-<pre><button class="copy">复制</button><code>Tools/Luban/export.sh --check</code></pre>
-<p>最后关闭编辑器，执行全部检查。它会编译工程并跑完测试，全部通过就说明环境完整：</p>
-<pre><button class="copy">复制</button><code>CI/check.sh</code></pre>
+dotnet --list-runtimes</code></pre></li><li><p>在仓库根目录校验策划表，确认 .NET 和 Luban 可用：</p>
+<pre><button class="copy">复制</button><code>Tools/Luban/export.sh --check</code></pre></li><li><p>关闭编辑器，执行全部检查。它会编译工程并运行全部测试，通过后说明环境完整：</p>
+<pre><button class="copy">复制</button><code>CI/check.sh</code></pre></li></ol>
+<h2 id="玩家设备要求">玩家设备要求</h2>
+<div class="table"><table><thead><tr><th>平台</th><th>最低系统</th><th>图形接口</th><th>其他</th></tr></thead><tbody><tr><td>Android</td><td>Android 8.0（API 26）</td><td>Vulkan 或 OpenGL ES 3</td><td>仅支持 64 位（ARM64）</td></tr><tr><td>iOS、iPadOS</td><td>16.0</td><td>Metal</td><td></td></tr><tr><td>macOS</td><td>12.0</td><td>Metal</td><td>支持 Apple 芯片和 Intel</td></tr><tr><td>Windows</td><td>Windows 10 21H1</td><td>DX11 或 DX12</td><td>64 位，需要 Visual C++ 运行库</td></tr><tr><td>Web</td><td>Chrome、Edge 80，Firefox 79，Safari 15.2</td><td>WebGL 2</td><td>网站必须使用 HTTPS</td></tr></tbody></table></div>
+<p>Android 和 iOS 的最低版本在 <code>Project Settings/Player</code> 中设置。调低之前先确认使用的 SDK 支持对应版本。</p>
+<h2 id="依赖版本">依赖版本</h2>
+<p>以下版本固定在 <code>Packages/manifest.json</code> 中，打开工程时自动下载，不需要手动安装。</p>
+<div class="table"><table><thead><tr><th>依赖</th><th>版本</th><th>用途</th></tr></thead><tbody><tr><td>UniTask</td><td>2.5.12</td><td>异步</td></tr><tr><td>Universal Render Pipeline</td><td>17.3.0</td><td>渲染</td></tr><tr><td>uGUI 和 TextMeshPro</td><td>2.0.0</td><td>界面</td></tr><tr><td>Input System</td><td>1.20.2</td><td>输入</td></tr><tr><td>YooAsset</td><td>3.0.7</td><td>资源管理和更新</td></tr><tr><td>HybridCLR</td><td>9.2.1</td><td>代码热更</td></tr><tr><td>Luban</td><td>工具 5.3.0，运行时 1.2.0</td><td>配表</td></tr><tr><td>Google.Protobuf</td><td>3.31.1</td><td>网络协议</td></tr><tr><td>Unity IAP</td><td>5.4.4</td><td>支付</td></tr><tr><td>Mobile Notifications</td><td>2.5.0</td><td>本地通知和推送</td></tr></tbody></table></div>
+<h2 id="编译符号">编译符号</h2>
+<div class="table"><table><thead><tr><th>符号</th><th>作用</th><th>定义条件</th></tr></thead><tbody><tr><td><code>HEX_LOG</code></td><td>保留 <code>Log.Info</code>、<code>Log.Warning</code> 等日志</td><td>工程为 Android、iOS 和桌面平台定义。构建配置没有勾选「Is Debug Enabled」时，从安装包中去掉</td></tr><tr><td><code>HEX_DEBUG</code></td><td>保留调试面板和 GM 命令</td><td>同上</td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">警告</p><p>不要定义 <code>ENABLE_RUNTIME_PIPELINE</code>，它会把编辑器的远程控制功能带进安装包。</p></div>
+<h2 id="环境变量">环境变量</h2>
+<p>以下变量均为可选。</p>
+<div class="table"><table><thead><tr><th>名称</th><th>用途</th></tr></thead><tbody><tr><td><code>UNITY</code></td><td>编辑器的路径。编辑器没有安装在默认位置时，供 <code>CI/check.sh</code> 等脚本使用</td></tr><tr><td><code>DOTNET_ROOT</code></td><td>.NET 10 运行时的目录，导表时优先使用</td></tr><tr><td><code>PROTOC</code></td><td><code>protoc</code> 的路径，默认从 <code>PATH</code> 中查找</td></tr><tr><td><code>HEX_ANDROID_*</code>、<code>HEX_APPLE_*</code></td><td>签名信息，见<a href="../Doc/release.html#构建安装包">构建安装包</a></td></tr></tbody></table></div>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>打开工程时 Package Manager 报错</td><td>没有安装 git，或者连不上 <code>github.com</code>、<code>package.openupm.com</code>。解决后重新打开工程</td></tr><tr><td>编辑器提示工程由其他版本创建</td><td>编辑器版本不一致，在 Unity Hub 里安装 <code>6000.3.31f1</code></td></tr><tr><td>编辑器进入安全模式</td><td>有编译错误，通常是依赖没有下载完整。看控制台的第一条红色错误</td></tr><tr><td>导表提示没有 .NET</td><td>安装的是 .NET 10 以外的版本，或者装在别的位置，设置 <code>DOTNET_ROOT</code></td></tr><tr><td>命令行提示已经有一个 Unity 打开了这个工程</td><td>先关闭编辑器，或者改用 <a href="../CI/README.html#跑测试">Unity CLI</a></td></tr><tr><td>构建时提示 HybridCLR 没有安装</td><td>执行菜单 <code>HybridCLR/Installer...</code>。升级编辑器或 HybridCLR 之后也要重新安装</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>打开工程时 Package Manager 报错</td><td>没有安装 git，或无法访问 <code>github.com</code>、<code>packages.unity.com</code></td><td>解决后重新打开工程</td></tr><tr><td>编辑器提示工程由其他版本创建</td><td>编辑器版本不一致</td><td>在 Unity Hub 中安装 <code>6000.3.31f1</code></td></tr><tr><td>编辑器进入安全模式</td><td>有编译错误，通常是依赖没有下载完整</td><td>查看控制台的第一条红色错误</td></tr><tr><td>导表时提示没有 .NET</td><td>安装的不是 .NET 10，或安装在其他位置</td><td>安装 .NET 10，或设置 <code>DOTNET_ROOT</code></td></tr><tr><td>命令行提示已有 Unity 打开了这个工程</td><td>工程被编辑器占用</td><td>关闭编辑器，或改用 <a href="../CI/README.html#运行测试">Unity CLI</a></td></tr><tr><td>构建时提示 HybridCLR 没有安装</td><td>没有执行安装，或升级编辑器、HybridCLR 后没有重新安装</td><td>执行菜单 <code>HybridCLR/Installer...</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#必须安装">必须安装</a><a class="level3" href="#开发用的电脑">开发用的电脑</a><a class="level2" href="#按需安装">按需安装</a><a class="level2" href="#构建各平台需要的">构建各平台需要的</a><a class="level2" href="#玩家的设备">玩家的设备</a><a class="level2" href="#主要依赖的版本">主要依赖的版本</a><a class="level2" href="#工程里的编译符号">工程里的编译符号</a><a class="level2" href="#环境变量">环境变量</a><a class="level2" href="#检查环境">检查环境</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#必需工具">必需工具</a><a class="level2" href="#开发电脑">开发电脑</a><a class="level2" href="#可选工具">可选工具</a><a class="level2" href="#各平台的构建要求">各平台的构建要求</a><a class="level2" href="#检查环境">检查环境</a><a class="level2" href="#玩家设备要求">玩家设备要求</a><a class="level2" href="#依赖版本">依赖版本</a><a class="level2" href="#编译符号">编译符号</a><a class="level2" href="#环境变量">环境变量</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

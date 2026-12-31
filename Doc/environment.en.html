@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.en.html" class="active">Environment</a>
 <a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/getting-started.en.html">Getting started</a>
-<a href="../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../Doc/server.en.html">Game server protocol</a>
 <a href="../Doc/release.en.html">Build and release</a>
 <a href="../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/assets.en.html">Assets</a>
 <a href="../Doc/modules/update.en.html">Updates</a>
 <a href="../Doc/modules/scene.en.html">Scenes</a>
-<a href="../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../Doc/modules/ui.en.html">UI</a>
 <a href="../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.en.html">HTTP</a>
 <a href="../Doc/modules/network.en.html">Network connection</a>
 <a href="../Doc/modules/clock.en.html">Server time</a>
-<a href="../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../Doc/modules/audio.en.html">Audio</a>
 <a href="../Doc/modules/input.en.html">Input</a>
@@ -119,47 +133,47 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="environment">Environment</h1>
 <p><a href="../Doc/environment.html">中文</a> | English</p>
-<p>What you need to develop, build and run a game. If you only want to see it running, install the two tools in the first table and go straight to <a href="../Doc/getting-started.en.html">Getting started</a>.</p>
-<h2 id="required">Required</h2>
-<div class="table"><table><thead><tr><th>Tool</th><th>Version</th><th>Notes</th></tr></thead><tbody><tr><td>Unity Editor</td><td><code>6000.3.31f1</code></td><td>Install it with <a href="https://unity.com/download">Unity Hub</a>. Use this exact version. A license has to be active; Personal is enough</td></tr><tr><td>git</td><td>2.x</td><td>Besides cloning the repository, Unity needs it to download UniTask, HybridCLR and Luban</td></tr></tbody></table></div>
-<p>The first time you open the project you need a network connection that can reach <code>packages.unity.com</code>, <code>github.com</code> and <code>package.openupm.com</code>. Once the dependencies are downloaded you can work offline.</p>
-<h3 id="your-computer">Your computer</h3>
-<div class="table"><table><thead><tr><th>Item</th><th>Requirement</th></tr></thead><tbody><tr><td>Windows</td><td>Windows 10 21H1 or later (x64), or Windows 11 21H2 or later (Arm64)</td></tr><tr><td>macOS</td><td>macOS 13 or later, Intel or Apple silicon</td></tr><tr><td>Linux</td><td>Ubuntu 22.04 or 24.04</td></tr><tr><td>GPU</td><td>DX11, DX12, Metal or Vulkan</td></tr><tr><td>Disk</td><td>50 GB free is a good target. The Editor with the Android, iOS and Web modules takes about 27 GB, and the project's <code>Library</code> grows to about 13 GB after building for several platforms</td></tr></tbody></table></div>
-<p>The system and GPU requirements come from the <a href="https://docs.unity.com/en-us/engine/6000.3/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements">Unity 6.3 manual</a>.
-So far this framework has only been fully verified on macOS (Apple silicon). There are matching <code>.ps1</code> scripts for Windows, but they have not been run on Windows yet.
-The scripts in <code>CI</code> and <code>Tools/Release</code> are written in bash and have only been used on macOS.</p>
-<h2 id="optional">Optional</h2>
+<p>This page lists the tools and versions you need to develop, build and run a HexEngine project. To develop and run in the Editor only, install the <a href="#required-tools">required tools</a>. Install the tools for exporting tables, building and releasing when you need them.</p>
+<h2 id="required-tools">Required tools</h2>
+<div class="table"><table><thead><tr><th>Tool</th><th>Version</th><th>Notes</th></tr></thead><tbody><tr><td>Unity Editor</td><td><code>6000.3.31f1</code></td><td>Install it with <a href="https://unity.com/download">Unity Hub</a>. The version has to match exactly. A license has to be active; Personal is enough</td></tr><tr><td>git</td><td>2.x</td><td>Besides cloning the repository, Unity needs it to download UniTask, HybridCLR and Luban</td></tr></tbody></table></div>
+<p>The first time you open the project you need a network connection that can reach <code>packages.unity.com</code> and <code>github.com</code>. Once the dependencies are downloaded you can work offline.</p>
+<h2 id="development-computer">Development computer</h2>
+<div class="table"><table><thead><tr><th>Item</th><th>Requirement</th></tr></thead><tbody><tr><td>Windows</td><td>Windows 10 21H1 or later (x64), or Windows 11 21H2 or later (Arm64)</td></tr><tr><td>macOS</td><td>macOS 13 or later, Intel or Apple silicon</td></tr><tr><td>Linux</td><td>Ubuntu 22.04 or 24.04</td></tr><tr><td>GPU</td><td>DX11, DX12, Metal or Vulkan</td></tr><tr><td>Disk</td><td>50 GB free is recommended. The Editor with the Android, iOS and Web modules takes about 27 GB, and the project's <code>Library</code> grows to about 13 GB after building for several platforms</td></tr></tbody></table></div>
+<p>The system and GPU requirements come from the <a href="https://docs.unity.com/en-us/engine/6000.3/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements">Unity 6.3 manual</a>.</p>
+<div class="alert note"><p class="label">Note</p><p>So far the framework has only been fully verified on macOS (Apple silicon). There are matching <code>.ps1</code> scripts for Windows, but they have not been run on Windows yet. The scripts in <code>CI</code> and <code>Tools/Release</code> are written in bash and have only been used on macOS.</p></div>
+<h2 id="optional-tools">Optional tools</h2>
 <p>You can open the project, write code and run it in the Editor without any of these.</p>
-<div class="table"><table><thead><tr><th>To do this</th><th>You need</th></tr></thead><tbody><tr><td>Change and export config tables</td><td>The <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 runtime</a>. Luban is downloaded automatically on the first export</td></tr><tr><td>Change the network protocol</td><td>The official <code>protoc</code>, no newer than 31.1. On macOS run <code>brew install protobuf</code>, then check the version with <code>protoc --version</code></td></tr><tr><td>Create a new project, build the docs site, run the development server</td><td>Python 3.9 or later. On macOS it comes with the Xcode command line tools</td></tr><tr><td>Compile and test from the command line while the Editor is open</td><td>Unity CLI, the <code>unity</code> command. The project already contains the <code>com.unity.pipeline</code> package it needs</td></tr><tr><td>Publish hot updates to object storage</td><td><a href="https://rclone.org">rclone</a></td></tr><tr><td>Use Addressables</td><td><code>com.unity.addressables</code> version <code>2.10.3</code>, see <a href="../Doc/modules/assets.en.html#switching-the-asset-framework">Switching the asset framework</a></td></tr><tr><td>Show ads</td><td><code>com.unity.services.levelplay</code> 9.5.0 or later, see <a href="../Doc/sdk.en.html#ads">Ads</a></td></tr></tbody></table></div>
-<h2 id="building-for-each-platform">Building for each platform</h2>
-<p>Add platform modules to the Editor in Unity Hub: click the gear next to the Editor and choose "Add modules".</p>
-<div class="table"><table><thead><tr><th>Platform</th><th>Build it on</th><th>Unity module</th><th>Also needed</th></tr></thead><tbody><tr><td>Android</td><td>Any system</td><td>Android Build Support, with SDK, NDK and OpenJDK checked</td><td>A keystore to upload to the store</td></tr><tr><td>iOS</td><td>Mac only</td><td>iOS Build Support</td><td>Xcode. For the version the store requires, see the <a href="../Doc/store-checklist.en.html#app-store">store checklist</a></td></tr><tr><td>macOS</td><td>Mac only</td><td>Mac Build Support (IL2CPP)</td><td>Xcode. Releasing outside the store needs a Developer ID certificate</td></tr><tr><td>Windows</td><td>Windows only</td><td>Windows Build Support (IL2CPP)</td><td>"Desktop development with C++" in Visual Studio</td></tr><tr><td>Web</td><td>Any system</td><td>Web Build Support</td><td>A website with HTTPS, see <a href="../Doc/release.en.html#web">Build and release</a></td></tr></tbody></table></div>
-<p>Before the first player build on a computer, run the menu item <code>HybridCLR/Installer...</code> once and click install in its window. Running in the Editor does not need it.</p>
+<div class="table"><table><thead><tr><th>Task</th><th>Tools</th></tr></thead><tbody><tr><td>Change and export config tables</td><td>The <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 runtime</a>. Luban is downloaded automatically on the first export</td></tr><tr><td>Change the network protocol</td><td>The official <code>protoc</code>, no newer than 31.1. On macOS run <code>brew install protobuf</code>, then check the version with <code>protoc --version</code></td></tr><tr><td>Run the development server, release the framework, build the documentation website</td><td>Python 3.9 or later. On macOS it comes with the Xcode command line tools</td></tr><tr><td>Compile and test from the command line while the Editor is open</td><td>Unity CLI, the <code>unity</code> command. It needs the package <code>com.unity.pipeline</code>, which the project in the framework repository already contains</td></tr><tr><td>Publish hot updates to object storage</td><td><a href="https://rclone.org">rclone</a></td></tr><tr><td>Use Addressables</td><td><code>com.unity.addressables</code> version <code>2.10.3</code>, see <a href="../Doc/modules/assets.en.html#switching-the-asset-framework">Switching the asset framework</a></td></tr><tr><td>Show ads</td><td><code>com.unity.services.levelplay</code> 9.5.0 or later, see <a href="../Doc/sdk.en.html#ads">Ads</a></td></tr></tbody></table></div>
+<h2 id="build-requirements-by-platform">Build requirements by platform</h2>
+<p>Add platform modules in Unity Hub: click the gear next to the Editor and choose <code>Add modules</code>.</p>
+<div class="table"><table><thead><tr><th>Platform</th><th>Build system</th><th>Unity module</th><th>Also needed</th></tr></thead><tbody><tr><td>Android</td><td>Any system</td><td>Android Build Support, with SDK, NDK and OpenJDK checked</td><td>A keystore to upload to the store</td></tr><tr><td>iOS</td><td>Mac only</td><td>iOS Build Support</td><td>Xcode. For the version the store requires, see the <a href="../Doc/store-checklist.en.html#app-store">store checklist</a></td></tr><tr><td>macOS</td><td>Mac only</td><td>Mac Build Support (IL2CPP)</td><td>Xcode. Releasing outside the store needs a Developer ID certificate</td></tr><tr><td>Windows</td><td>Windows only</td><td>Windows Build Support (IL2CPP)</td><td><code>Desktop development with C++</code> in Visual Studio</td></tr><tr><td>Web</td><td>Any system</td><td>Web Build Support</td><td>A website with HTTPS, see <a href="../Doc/release.en.html#web">Build and release</a></td></tr></tbody></table></div>
+<div class="alert important"><p class="label">Important</p><p>Before the first player build on a computer, run the menu item <code>HybridCLR/Installer...</code> once and click install in its window. Running in the Editor does not need it.</p></div>
+<h2 id="checking-the-setup">Checking the setup</h2>
+<p>Open the menu item <code>Hex/Hub</code> in the Editor. The bottom of <code>概览</code> (Overview) lists Unity, git, .NET and HybridCLR on this computer, and says what a missing one is for:</p>
+<figure><a href="../Doc/images/hub-environment.webp"><img src="../Doc/images/hub-environment.webp" alt="The environment check in the Hex Hub" loading="lazy"></a><figcaption>The environment check in the Hex Hub</figcaption></figure>
+<p>You can also check on the command line:</p>
+<ol><li><p>Run these commands in a terminal. If they print version numbers, the tools are installed. The output of <code>dotnet</code> has to contain a line that starts with <code>Microsoft.NETCore.App 10.</code>:</p>
+<pre><button class="copy">Copy</button><code>git --version
+python3 --version
+dotnet --list-runtimes</code></pre></li><li><p>Validate the config tables from the repository root to confirm that .NET and Luban work:</p>
+<pre><button class="copy">Copy</button><code>Tools/Luban/export.sh --check</code></pre></li><li><p>Close the Editor and run every check. This compiles the project and runs all tests. If everything passes, the setup is complete:</p>
+<pre><button class="copy">Copy</button><code>CI/check.sh</code></pre></li></ol>
 <h2 id="player-devices">Player devices</h2>
 <div class="table"><table><thead><tr><th>Platform</th><th>Minimum system</th><th>Graphics API</th><th>Notes</th></tr></thead><tbody><tr><td>Android</td><td>Android 8.0 (API 26)</td><td>Vulkan or OpenGL ES 3</td><td>64-bit only (ARM64)</td></tr><tr><td>iOS, iPadOS</td><td>16.0</td><td>Metal</td><td></td></tr><tr><td>macOS</td><td>12.0</td><td>Metal</td><td>Apple silicon and Intel</td></tr><tr><td>Windows</td><td>Windows 10 21H1</td><td>DX11 or DX12</td><td>64-bit, needs the Visual C++ runtime</td></tr><tr><td>Web</td><td>Chrome and Edge 80, Firefox 79, Safari 15.2</td><td>WebGL 2</td><td>The site has to use HTTPS</td></tr></tbody></table></div>
 <p>The minimum versions for Android and iOS are set in <code>Project Settings/Player</code>. Before lowering them, check that the SDKs you use support the older version.</p>
-<h2 id="versions-of-the-main-dependencies">Versions of the main dependencies</h2>
-<p>The versions are pinned in <code>HexClient/Packages/manifest.json</code> and downloaded when you open the project. You do not install them yourself.</p>
+<h2 id="dependency-versions">Dependency versions</h2>
+<p>These versions are pinned in <code>Packages/manifest.json</code> and downloaded when you open the project. You do not install them yourself.</p>
 <div class="table"><table><thead><tr><th>Dependency</th><th>Version</th><th>Used for</th></tr></thead><tbody><tr><td>UniTask</td><td>2.5.12</td><td>Async code</td></tr><tr><td>Universal Render Pipeline</td><td>17.3.0</td><td>Rendering</td></tr><tr><td>uGUI and TextMeshPro</td><td>2.0.0</td><td>UI</td></tr><tr><td>Input System</td><td>1.20.2</td><td>Input</td></tr><tr><td>YooAsset</td><td>3.0.7</td><td>Asset management and updates</td></tr><tr><td>HybridCLR</td><td>9.2.1</td><td>Hot-updating code</td></tr><tr><td>Luban</td><td>Tool 5.3.0, runtime 1.2.0</td><td>Config tables</td></tr><tr><td>Google.Protobuf</td><td>3.31.1</td><td>Network protocol</td></tr><tr><td>Unity IAP</td><td>5.4.4</td><td>Payments</td></tr><tr><td>Mobile Notifications</td><td>2.5.0</td><td>Local notifications and push</td></tr></tbody></table></div>
 <h2 id="scripting-symbols">Scripting symbols</h2>
-<div class="table"><table><thead><tr><th>Symbol</th><th>Effect</th><th>When it is defined</th></tr></thead><tbody><tr><td><code>HEX_LOG</code></td><td>Keeps <code>Log.Info</code>, <code>Log.Warning</code> and the other low levels</td><td>The project defines it for Android, iOS and desktop. It is removed from the player when "Is Debug Enabled" is off in the build profile</td></tr><tr><td><code>HEX_DEBUG</code></td><td>Keeps the debug panel and cheat commands</td><td>Same as above</td></tr></tbody></table></div>
-<p>Do not define <code>ENABLE_RUNTIME_PIPELINE</code>. It would put the Editor's remote control feature into the player.</p>
+<div class="table"><table><thead><tr><th>Symbol</th><th>Effect</th><th>When it is defined</th></tr></thead><tbody><tr><td><code>HEX_LOG</code></td><td>Keeps <code>Log.Info</code>, <code>Log.Warning</code> and the other low levels</td><td>The project defines it for Android, iOS and desktop. It is removed from the player when <code>Is Debug Enabled</code> is off in the build profile</td></tr><tr><td><code>HEX_DEBUG</code></td><td>Keeps the debug panel and cheat commands</td><td>Same as above</td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">Warning</p><p>Do not define <code>ENABLE_RUNTIME_PIPELINE</code>. It would put the Editor's remote control feature into the player.</p></div>
 <h2 id="environment-variables">Environment variables</h2>
 <p>All of them are optional.</p>
-<div class="table"><table><thead><tr><th>Name</th><th>Purpose</th></tr></thead><tbody><tr><td><code>UNITY</code></td><td>Tells <code>CI/check.sh</code> and other scripts where the Editor is when it is not in the default location</td></tr><tr><td><code>DOTNET_ROOT</code></td><td>Folder of the .NET 10 runtime, used first when exporting tables</td></tr><tr><td><code>PROTOC</code></td><td>Path of <code>protoc</code>. By default it is looked up in <code>PATH</code></td></tr><tr><td><code>HEX_ANDROID_*</code>, <code>HEX_APPLE_*</code></td><td>Signing information, see <a href="../Doc/release.en.html#building-a-player">Building a player</a></td></tr></tbody></table></div>
-<h2 id="checking-the-setup">Checking the setup</h2>
-<p>Run these in a terminal. If you see version numbers, the tools are installed:</p>
-<pre><button class="copy">Copy</button><code>git --version
-python3 --version
-dotnet --list-runtimes</code></pre>
-<p>The output of <code>dotnet</code> has to contain a line that starts with <code>Microsoft.NETCore.App 10.</code>. Then validate the config tables from the repository root, which uses .NET and Luban:</p>
-<pre><button class="copy">Copy</button><code>Tools/Luban/export.sh --check</code></pre>
-<p>Finally close the Editor and run every check. This compiles the project and runs all tests; if everything passes, the setup is complete:</p>
-<pre><button class="copy">Copy</button><code>CI/check.sh</code></pre>
+<div class="table"><table><thead><tr><th>Name</th><th>Purpose</th></tr></thead><tbody><tr><td><code>UNITY</code></td><td>Path of the Editor for <code>CI/check.sh</code> and other scripts, when it is not in the default location</td></tr><tr><td><code>DOTNET_ROOT</code></td><td>Folder of the .NET 10 runtime, used first when exporting tables</td></tr><tr><td><code>PROTOC</code></td><td>Path of <code>protoc</code>. By default it is looked up in <code>PATH</code></td></tr><tr><td><code>HEX_ANDROID_*</code>, <code>HEX_APPLE_*</code></td><td>Signing information, see <a href="../Doc/release.en.html#building-a-player">Building a player</a></td></tr></tbody></table></div>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td>The Package Manager reports errors when opening the project</td><td>git is not installed, or <code>github.com</code> or <code>package.openupm.com</code> cannot be reached. Fix that and open the project again</td></tr><tr><td>The Editor says the project was made with another version</td><td>The Editor version differs. Install <code>6000.3.31f1</code> in Unity Hub</td></tr><tr><td>The Editor enters Safe Mode</td><td>There are compile errors, usually because the dependencies are not completely downloaded. Look at the first red error in the Console</td></tr><tr><td>Exporting tables says .NET is missing</td><td>A version other than .NET 10 is installed, or it is in another location. Set <code>DOTNET_ROOT</code></td></tr><tr><td>The command line says another Unity already has this project open</td><td>Close the Editor first, or use the <a href="../CI/README.en.html#running-tests">Unity CLI</a></td></tr><tr><td>The build says HybridCLR is not installed</td><td>Run the menu item <code>HybridCLR/Installer...</code>. Install it again after upgrading the Editor or HybridCLR</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>The Package Manager reports errors when opening the project</td><td>git is not installed, or <code>github.com</code> or <code>packages.unity.com</code> cannot be reached</td><td>Fix that and open the project again</td></tr><tr><td>The Editor says the project was made with another version</td><td>The Editor version differs</td><td>Install <code>6000.3.31f1</code> in Unity Hub</td></tr><tr><td>The Editor enters Safe Mode</td><td>There are compile errors, usually because the dependencies are not completely downloaded</td><td>Look at the first red error in the Console</td></tr><tr><td>Exporting tables says .NET is missing</td><td>The installed version is not .NET 10, or it is in another location</td><td>Install .NET 10 or set <code>DOTNET_ROOT</code></td></tr><tr><td>The command line says another Unity already has this project open</td><td>The Editor is using the project</td><td>Close the Editor, or use the <a href="../CI/README.en.html#running-tests">Unity CLI</a></td></tr><tr><td>The build says HybridCLR is not installed</td><td>It was never installed, or not installed again after upgrading the Editor or HybridCLR</td><td>Run the menu item <code>HybridCLR/Installer...</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#required">Required</a><a class="level3" href="#your-computer">Your computer</a><a class="level2" href="#optional">Optional</a><a class="level2" href="#building-for-each-platform">Building for each platform</a><a class="level2" href="#player-devices">Player devices</a><a class="level2" href="#versions-of-the-main-dependencies">Versions of the main dependencies</a><a class="level2" href="#scripting-symbols">Scripting symbols</a><a class="level2" href="#environment-variables">Environment variables</a><a class="level2" href="#checking-the-setup">Checking the setup</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#required-tools">Required tools</a><a class="level2" href="#development-computer">Development computer</a><a class="level2" href="#optional-tools">Optional tools</a><a class="level2" href="#build-requirements-by-platform">Build requirements by platform</a><a class="level2" href="#checking-the-setup">Checking the setup</a><a class="level2" href="#player-devices">Player devices</a><a class="level2" href="#dependency-versions">Dependency versions</a><a class="level2" href="#scripting-symbols">Scripting symbols</a><a class="level2" href="#environment-variables">Environment variables</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../search.en.js"></script>
 <script>
 const root = "../";

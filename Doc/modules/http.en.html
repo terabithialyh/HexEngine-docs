@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html" class="active">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,22 +133,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="http">HTTP</h1>
 <p><a href="../../Doc/modules/http.html">中文</a> | English</p>
-<p>Send requests to your own server and to third-party APIs.</p>
+<p>The HTTP module sends requests to your game server and to third-party APIs, and handles timeouts, retries and signing in one place. A failed request returns the reason instead of throwing an exception. When the server has to push messages on its own, use the <a href="../../Doc/modules/network.en.html">network connection</a>.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Interface</td><td><code>IHttpService</code></td></tr><tr><td>Registration</td><td><code>HttpInstaller</code> in <code>AppComposition</code>. Already registered in the starter project</td></tr><tr><td>Depends on</td><td>None</td></tr><tr><td>API list</td><td><code>Hex.Modules.Http</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IHttpService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> HttpInstaller())</code></pre>
-<h2 id="sending-requests">Sending requests</h2>
-<p>With the <code>IHttpService</code> from the constructor a request takes one line:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">var</span> result = <span class="keyword">await</span> http.GetAsync(<span class="string">"https://example.com/notice"</span>);
-<span class="keyword">if</span> (result.IsSuccess)
-    ShowNotice(result.Text);
-<span class="keyword">else</span>
-    ShowError(result.Error);</code></pre>
-<pre><button class="copy">Copy</button><code><span class="keyword">var</span> result = <span class="keyword">await</span> http.PostJsonAsync(<span class="string">"https://example.com/login"</span>, json);</code></pre>
-<p>A failed request does not throw an exception. The reason is in <code>result.Error</code>:</p>
-<div class="table"><table><thead><tr><th><code>Error</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>None</code></td><td>Success, the status code is 2xx</td></tr><tr><td><code>Network</code></td><td>The server could not be reached, or the connection broke</td></tr><tr><td><code>Timeout</code></td><td>The server did not answer in time</td></tr><tr><td><code>BadStatus</code></td><td>The server returned another status code, see <code>result.StatusCode</code> and <code>result.Text</code></td></tr></tbody></table></div>
-<p>Every method takes a cancellation token as the last argument. Cancelling it or closing the app throws <code>OperationCanceledException</code>.</p>
-<p>Timeouts, retries, common headers and signing are configured once in <code>AppComposition</code>. All of them are optional:</p>
+<p>Timeouts, retries, common headers and signing are configured once at registration. All of them are optional:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> HttpInstaller(<span class="keyword">new</span> HttpOptions
 {
     Timeout = 10f,
@@ -142,12 +145,31 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
     Headers = { [<span class="string">"X-Version"</span>] = Application.version },
     Sign = request =&gt; request.Headers[<span class="string">"Authorization"</span>] = account.Token
 }))</code></pre>
-<ul><li>GET is retried automatically after network errors, timeouts and the status codes 408, 429 and 5xx, with a delay that doubles each time. POST is not retried, so the server does not process it twice.</li><li><code>Sign</code> runs before every send. A retry is signed again.</li><li>Common headers and <code>Sign</code> apply to every address. When a token may only go to your own server, check <code>request.Url</code> in <code>Sign</code> first.</li><li>The project blocks plain HTTP. <code>http://</code> only works for the local machine.</li><li>The whole response is read into memory. Do not use it to download large files.</li></ul>
-<p>To upload binary content, add headers to one request or allow a POST to be retried, use <code>HttpRequest</code>:</p>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>Timeout</code></td><td>10</td><td>The longest time in seconds to wait for the server. Every retry starts again</td></tr><tr><td><code>RetryCount</code></td><td>2</td><td>The number of retries after a failure. 0 turns retries off</td></tr><tr><td><code>RetryDelay</code></td><td>0.5</td><td>The longest wait in seconds before the first retry. It doubles each time, up to 30 seconds</td></tr><tr><td><code>Headers</code></td><td>Empty</td><td>Common headers, sent with every request</td></tr><tr><td><code>Sign</code></td><td>None</td><td>Runs before every send to add a signature or a login token. A retry is signed again</td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">Warning</p><p><code>Headers</code> and <code>Sign</code> apply to every address, including third-party APIs. When a token may only go to your own server, check <code>request.Url</code> in <code>Sign</code> first.</p></div>
+<h2 id="sending-requests">Sending requests</h2>
+<p>Read content with GET:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">var</span> result = <span class="keyword">await</span> http.GetAsync(<span class="string">"https://example.com/notice"</span>);
+<span class="keyword">if</span> (result.IsSuccess)
+    ShowNotice(result.Text);
+<span class="keyword">else</span>
+    ShowError(result.Error);</code></pre>
+<p>Send JSON with POST:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">var</span> result = <span class="keyword">await</span> http.PostJsonAsync(<span class="string">"https://example.com/login"</span>, json);</code></pre>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>GetAsync(url)</code></td><td>Sends a GET request and retries after a failure</td></tr><tr><td><code>PostJsonAsync(url, json)</code></td><td>Sends JSON with POST and does not retry</td></tr><tr><td><code>SendAsync(request)</code></td><td>Sends a custom request, see <a href="#custom-requests">Custom requests</a></td></tr></tbody></table></div>
+<p>Every method takes a cancellation token as the last argument. Cancelling a request or closing the app throws <code>OperationCanceledException</code>.</p>
+<h2 id="failure-reasons">Failure reasons</h2>
+<p>When a request fails, <code>result.IsSuccess</code> is <code>false</code> and the reason is in <code>result.Error</code>:</p>
+<div class="table"><table><thead><tr><th><code>Error</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>None</code></td><td>Success, the status code is 2xx</td></tr><tr><td><code>Network</code></td><td>The server could not be reached, or the connection broke</td></tr><tr><td><code>Timeout</code></td><td>The server did not answer in time</td></tr><tr><td><code>BadStatus</code></td><td>The server returned another status code, see <code>result.StatusCode</code> and <code>result.Text</code></td></tr></tbody></table></div>
+<h2 id="custom-requests">Custom requests</h2>
+<p>To upload binary content, add headers to a single request or allow a POST to be retried, use <code>HttpRequest</code>:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> request = HttpRequest.Post(<span class="string">"https://example.com/logs"</span>, bytes, <span class="string">"application/octet-stream"</span>);
 request.Headers[<span class="string">"X-Log-Id"</span>] = logId;
 request.CanRetry = <span class="keyword">true</span>;
 <span class="keyword">var</span> result = <span class="keyword">await</span> http.SendAsync(request);</code></pre>
+<div class="alert important"><p class="label">Important</p><p>Turn on <code>CanRetry</code> for a POST only when the server recognizes repeated requests. Otherwise the same order can be processed twice.</p></div>
+<h2 id="rules-and-limits">Rules and limits</h2>
+<ul><li><strong>Automatic retries</strong>: GET is retried after network errors, timeouts and the status codes 408, 429 and 5xx. POST is not retried by default, so the server does not process it twice.</li><li><strong>Plain HTTP</strong>: the project blocks plain HTTP. <code>http://</code> only works for the local machine.</li><li><strong>Response size</strong>: the whole response is read into memory. Do not use it to download large files.</li></ul>
 <h2 id="complete-example">Complete example</h2>
 <p>Read a leaderboard from the server and submit your own score:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
@@ -224,9 +246,9 @@ request.CanRetry = <span class="keyword">true</span>;
     }
 }</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Plain HTTP is blocked by the project.</code></td><td>The address has to start with <code>https://</code>. <code>http://</code> only works for the local machine</td></tr><tr><td><code>Pass a full address starting with https:// or http://</code></td><td>The address has no protocol or no domain</td></tr><tr><td>The same order was processed twice</td><td><code>CanRetry</code> was turned on for a POST. Only do that when the server recognizes repeated requests</td></tr><tr><td>A request fails in the browser but works on other platforms</td><td>The server does not allow cross-origin requests. It has to return <code>Access-Control-Allow-Origin</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>Plain HTTP is blocked by the project.</code></td><td>The address starts with <code>http://</code></td><td>Use <code>https://</code></td></tr><tr><td><code>Pass a full address starting with https:// or http://</code></td><td>The address has no protocol or no domain</td><td>Enter the full address, for example <code>https://example.com</code></td></tr><tr><td>The same order was processed twice</td><td><code>CanRetry</code> was turned on for a POST</td><td>Turn it off when the server does not recognize repeated requests</td></tr><tr><td>A request fails in the browser but works on other platforms</td><td>The server does not allow cross-origin requests</td><td>Return <code>Access-Control-Allow-Origin</code> from the server</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#sending-requests">Sending requests</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#sending-requests">Sending requests</a><a class="level2" href="#failure-reasons">Failure reasons</a><a class="level2" href="#custom-requests">Custom requests</a><a class="level2" href="#rules-and-limits">Rules and limits</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

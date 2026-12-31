@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html" class="active">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,14 +133,15 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="资源">资源</h1>
 <p>中文 | <a href="../../Doc/modules/assets.en.html">English</a></p>
-<p>加载和释放资源。业务只看得到 <code>IAssetService</code>，换成别的资源框架时不用改业务代码。</p>
+<p>资源模块加载和释放预制体、贴图、声音等资源，并检查没有释放的资源。业务代码只依赖 <code>IAssetService</code>，更换资源框架时不需要修改。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>IAssetService</code>（加载和释放）、<code>IDownloadService</code>（下载扩展内容）</td></tr><tr><td>登记</td><td><code>YooAssetInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>无</td></tr><tr><td>接口清单</td><td><code>Hex.Core</code>、<code>Hex.Provider.YooAsset</code></td></tr></tbody></table></div>
+<p>日常开发只需要阅读<a href="#加载与释放">加载与释放</a>。调整资源来源和拆包方式时阅读<a href="#配置">配置</a>，分批下载内容或更换资源框架时阅读<a href="#扩展">扩展</a>。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IAssetService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> YooAssetInstaller(<span class="keyword">new</span> YooAssetOptions(<span class="string">"Main"</span>, YooAssetMode.Offline)))</code></pre>
-<p>资源包的名称、模式和地址来自 <code>AppSettings</code> 和 <code>BuildInfo</code>，见<a href="#运行模式">运行模式</a>。</p>
-<h2 id="加载和释放">加载和释放</h2>
-<p>页面、场景或实体打开时创建一个 <code>AssetScope</code>，从它加载资源，关闭时一次全部释放：</p>
-<pre><button class="copy">复制</button><code><span class="comment">// 打开时，assetService 是从构造函数拿到的 IAssetService</span>
+<div class="table"><table><thead><tr><th>参数</th><th>说明</th></tr></thead><tbody><tr><td><code>packageName</code></td><td>资源包的名称，来自 <code>AppSettings</code> 的「Asset Package Name」</td></tr><tr><td><code>mode</code></td><td>资源从哪里读取，由 <code>AppSettings</code> 和 <code>BuildInfo</code> 决定，见<a href="#运行模式">运行模式</a></td></tr><tr><td><code>remoteUrls</code></td><td>下载地址，只有 <code>Remote</code> 模式需要，来自 <code>AppSettings</code> 中的 CDN 地址。第一个是主地址，其余是备用地址</td></tr><tr><td><code>MaxConcurrentDownloads</code></td><td>同时下载的文件数量，默认 8</td></tr><tr><td><code>DownloadRetryCount</code></td><td>每个文件失败后的重试次数，默认 3</td></tr></tbody></table></div>
+<h2 id="加载与释放">加载与释放</h2>
+<p>页面、场景或实体打开时创建一个 <code>AssetScope</code>，从中加载资源，关闭时一次释放全部：</p>
+<pre><button class="copy">复制</button><code><span class="comment">// 打开时。assetService 是从构造函数传入的 IAssetService</span>
 _assets = <span class="keyword">new</span> AssetScope(assetService, <span class="string">"ShopPage"</span>);
 <span class="keyword">var</span> prefab = <span class="keyword">await</span> _assets.LoadAsync&lt;GameObject&gt;(AssetKeys.Prefabs.LoginUI);
 _view = Object.Instantiate(prefab);
@@ -134,42 +149,53 @@ _view = Object.Instantiate(prefab);
 <span class="comment">// 关闭时</span>
 Object.Destroy(_view);
 _assets.Dispose();</code></pre>
-<p>只在一个方法里用到的资源写成 <code>using var assets = new AssetScope(assetService, "Import");</code>，方法结束时自动释放。</p>
-<ul><li>加载失败时抛出 <code>AssetLoadException</code>。</li><li>加载途中作用域关闭时，等待的地方收到 <code>OperationCanceledException</code>，资源加载完成后自动释放。</li><li>在作用域里重复加载同一个资源不会重复占用。</li></ul>
-<p>资源放进 <code>Assets/ArtRes</code> 就能加载，地址是相对这个目录的路径，不带扩展名，例如 <code>Prefabs/Modules/LoginUI/LoginUI</code>。全部地址自动生成为 <code>AssetKeys</code> 里的常量，新增、移动或删除资源后马上更新，用到旧地址的代码会编译失败。</p>
-<ul><li>最后一次释放 1 秒后自动清理没有引用的资源。</li><li>资源在 <code>LaunchProcedure</code> 里初始化，完成前调用加载方法会抛出异常。</li><li>反复出现和消失的物体用<a href="../../Doc/modules/entity.html">反复出现的物体</a>里的 <code>EntityScope</code>，加载、复用和释放都在里面。普通 C# 对象用 Unity 自带的 <code>ObjectPool&lt;T&gt;</code>。</li></ul>
-<p>需要提前释放某一个资源时，直接用 <code>IAssetService</code>，自己保存句柄：</p>
+<p>只在一个方法中使用的资源，写成 <code>using var assets = new AssetScope(assetService, "Import");</code>，方法结束时自动释放。</p>
+<ul><li><strong>加载失败</strong>：抛出 <code>AssetLoadException</code>。</li><li><strong>加载途中关闭</strong>：等待加载的代码收到 <code>OperationCanceledException</code>，资源加载完成后自动释放。</li><li><strong>重复加载</strong>：在同一个作用域中重复加载同一个资源，不会重复占用。</li></ul>
+<p>反复出现和消失的物体使用<a href="../../Doc/modules/entity.html">实体</a>模块的 <code>EntityScope</code>，它同时负责加载、复用和释放。普通 C# 对象使用 Unity 自带的 <code>ObjectPool&lt;T&gt;</code>。</p>
+<h3 id="资源地址">资源地址</h3>
+<p>资源放入 <code>Assets/ArtRes</code> 后就可以加载。地址是相对这个目录的路径，不带扩展名，例如 <code>Prefabs/Modules/LoginUI/LoginUI</code>。</p>
+<p>全部地址会自动生成为 <code>AssetKeys</code> 中的常量，并在新增、移动或删除资源后更新。使用旧地址的代码会编译失败，因此不要手写地址。</p>
+<h3 id="提前释放单个资源">提前释放单个资源</h3>
+<p>需要提前释放某一个资源时，直接使用 <code>IAssetService</code>，并自己保存句柄：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> handle = <span class="keyword">await</span> assetService.LoadAsync&lt;Texture2D&gt;(<span class="string">"Textures/Poster"</span>);
 Show(handle.Asset);
 assetService.Release(handle);</code></pre>
-<h2 id="检查泄漏">检查泄漏</h2>
-<p>菜单 <code>Hex/Asset Usage</code> 列出运行中还没有释放的资源，以及它的作用域和加载它的代码。退出 Play 时还有没释放的资源，控制台会有一条警告，窗口里保留泄漏的那几条，直到下一次运行。</p>
-<p>这项检查只在编辑器里工作，不影响发布包，也不包括用 <code>LoadSceneAsync</code> 加载的场景。</p>
-<h2 id="运行模式">运行模式</h2>
-<div class="table"><table><thead><tr><th>环境</th><th>模式</th><th>来源</th></tr></thead><tbody><tr><td>编辑器</td><td>由 <code>AppSettings</code> 的编辑器资源模式决定，默认直接读取工程资源</td><td>工程</td></tr><tr><td>Player，关闭远程资源</td><td><code>Offline</code></td><td>安装包</td></tr><tr><td>Player，开启远程资源</td><td><code>Remote</code></td><td>安装包和缓存，缺少时下载</td></tr></tbody></table></div>
-<p>是否开启远程资源由 <code>BuildInfo</code> 决定。Web 平台总是直接使用部署在网站上的资源，重新部署就是更新。</p>
-<h2 id="资源分组">资源分组</h2>
-<p>默认每个目录打一个包，场景单独一个包，不用配置。<code>Assets/ArtRaw</code> 放只被引用、不直接加载的素材，会打进 <code>Assets/ArtRes</code> 中同名目录的包，例如 <code>ArtRaw/Atlas/GameUI</code> 的散图和 <code>ArtRes/Atlas/GameUI</code> 的图集在一起。</p>
-<p>需要特别处理的目录写在 <code>Assets/Settings/Hex/AssetGroupRules.asset</code> 里，可以改拆包方式和下载标签。各资源框架的采集配置都由它生成。</p>
-<h2 id="下载扩展内容">下载扩展内容</h2>
-<p>关卡、语音这类不是一开始就要用的内容，在 <code>AssetGroupRules.asset</code> 里给目录填上标签，例如 <code>chapter2</code>，并把 <code>YooAssetBuildSettings.asset</code> 的 <code>Packaged Content</code> 设为 <code>Base</code>，它们就不进安装包，用到时再下载：</p>
+<h3 id="检查泄漏">检查泄漏</h3>
+<p>菜单 <code>Hex/Asset Usage</code> 列出运行中还没有释放的资源、所属的作用域和加载它的代码。退出 Play 时如果还有没释放的资源，控制台会输出一条警告，窗口保留这些记录直到下一次运行。</p>
+<p>这项检查只在编辑器中工作，不影响发布的安装包，也不包括用 <code>LoadSceneAsync</code> 加载的场景。</p>
+<h2 id="配置">配置</h2>
+<h3 id="运行模式">运行模式</h3>
+<div class="table"><table><thead><tr><th>环境</th><th>模式</th><th>资源来源</th></tr></thead><tbody><tr><td>编辑器</td><td>由 <code>AppSettings</code> 的「Editor Asset Mode」决定，默认 <code>EditorSimulate</code></td><td>默认直接读取工程中的资源，不需要构建资源包</td></tr><tr><td>安装包，关闭远程资源</td><td><code>Offline</code></td><td>安装包</td></tr><tr><td>安装包，开启远程资源</td><td><code>Remote</code></td><td>安装包和缓存，缺少时从服务器下载</td></tr><tr><td>Web</td><td><code>Offline</code></td><td>部署在网站上的资源，重新部署即完成更新</td></tr></tbody></table></div>
+<p>是否开启远程资源保存在 <code>BuildInfo</code> 中，由构建配置的「Is Remote Content Enabled」写入。</p>
+<h3 id="资源分组">资源分组</h3>
+<p>默认每个目录打一个包，每个场景单独打一个包，不需要配置。</p>
+<p><code>Assets/ArtRaw</code> 存放只被引用、不直接加载的素材，它们会打进 <code>Assets/ArtRes</code> 中同名目录的包。例如 <code>ArtRaw/Atlas/GameUI</code> 中的散图和 <code>ArtRes/Atlas/GameUI</code> 中的图集在同一个包里。</p>
+<p>需要改变拆包方式或添加下载标签的目录，在 <code>Assets/Settings/Hex/AssetGroupRules.asset</code> 中单独设置，字段见<a href="../../Doc/modules/build.html#资源分组规则">资源分组规则</a>。各资源框架的采集配置都由这份规则生成。</p>
+<h2 id="扩展">扩展</h2>
+<h3 id="下载扩展内容">下载扩展内容</h3>
+<p>关卡、语音等不需要在一开始使用的内容，可以不放进安装包，使用时再下载。准备工作：</p>
+<ol><li>在 <code>AssetGroupRules.asset</code> 中给目录填写标签，例如 <code>chapter2</code>。</li><li>把 <code>YooAssetBuildSettings.asset</code> 的「Packaged Content」设为 <code>Base</code>，安装包只包含没有标签的内容。</li><li>在构建配置中勾选「Is Remote Content Enabled」。没有开启远程资源时无法下载。</li></ol>
+<p><code>downloads</code> 是从构造函数传入的 <code>IDownloadService</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> size = downloads.GetDownloadSize(<span class="string">"chapter2"</span>); <span class="comment">// 已经下载过时是 0</span>
 <span class="keyword">await</span> downloads.DownloadAsync(<span class="string">"chapter2"</span>, progress =&gt; bar.value = progress.Ratio, cancellationToken);
 <span class="keyword">await</span> downloads.DeleteAsync(<span class="string">"chapter2"</span>);</code></pre>
-<ul><li><code>downloads</code> 是 <code>IDownloadService</code>，从构造函数传入。</li><li>暂停就是取消 <code>cancellationToken</code>，再次调用 <code>DownloadAsync</code> 会接着下。</li><li>启动时的更新只下载没有标签的内容。安装包里至少要有全部没有标签的内容。</li><li>正在使用的内容不要删除。</li></ul>
-<h2 id="更换资源框架">更换资源框架</h2>
-<p>默认使用 YooAsset，换成 Addressables 只改组合根，然后重新构建。业务代码、地址和资源分组都不用动。</p>
-<ol><li>在 Package Manager 里选择 <code>Install package by name</code>，安装 <code>com.unity.addressables</code> 的 <code>2.10.3</code> 版本。
-<code>com.hex.provider.addressables</code> 检测到它以后才参与编译，默认工程不安装。</li><li><p>在 <code>AppComposition</code> 里替换 <code>YooAssetInstaller</code>，删掉只给它准备配置的方法：</p>
-<pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> AddressablesInstaller())</code></pre></li></ol>
-<ol><li>重新构建资源包，后端选 <code>Addressables</code>，命令行加 <code>-builder Addressables</code>。</li><li>删除 <code>Assets/StreamingAssets/yoo</code>，避免旧资源包留在安装包里，然后发布新的安装包。</li></ol>
-<p>Addressables 的分组由 <code>AssetGroupRules</code> 生成，构建和运行前自动更新，名称以 <code>Hex-</code> 开头，不要手动修改。其他名称的分组不受影响。首次使用时会创建 <code>Assets/AddressableAssetsData</code>，切换后要提交到仓库。编辑器默认直接读取工程资源。要测试构建好的资源包，在 Addressables Groups 窗口把 <code>Play Mode Script</code> 改成 <code>Use Existing Build</code>。</p>
-<p>和 YooAsset 的区别：</p>
-<ul><li>只加载随安装包发布的资源，没有远程更新。<code>AppSettings</code> 和 <code>BuildInfo</code> 里的资源模式、下载地址和远程开关不起作用。</li><li>只能为编辑器当前的平台构建。产物在 <code>Library/com.unity.addressables/aa</code>，构建 Player 时自动复制进安装包。</li><li>释放最后一个句柄时立即卸载资源包，不等待 1 秒。</li><li><code>ArtRes</code> 和 <code>ArtRaw</code> 以外的资源（例如渲染管线的着色器）被多个包引用时，每个包各有一份。YooAsset 会自动提取成共享包。</li></ul>
-<p>接入其他资源框架：</p>
-<ol><li>新建 <code>com.hex.provider.&lt;名称&gt;</code>，实现 <code>IAssetService</code> 和对应的 Installer。</li><li>实现 <code>IBundleBuilder</code>，构建窗口和命令行会自动发现它。</li><li>在 <code>Assets/HexApp/Tests/PlayMode</code> 里继承 <code>AssetServiceTests</code>，通过全部测试后再替换。</li></ol>
+<ul><li><strong>暂停和继续</strong>：取消 <code>cancellationToken</code> 即可暂停，再次调用 <code>DownloadAsync</code> 会接着下载。</li><li><strong>启动时的更新</strong>：只下载没有标签的内容，因此安装包必须包含全部没有标签的内容。</li><li><strong>删除</strong>：不要删除正在使用的内容。</li></ul>
+<h3 id="更换资源框架">更换资源框架</h3>
+<p>默认使用 YooAsset。更换资源框架只修改组合根，然后重新构建，业务代码、地址和资源分组都不需要改动。</p>
+<h4 id="切换到-addressables">切换到 Addressables</h4>
+<ol><li>在 Package Manager 中选择「Install package by name」，安装 <code>com.unity.addressables</code> 的 <code>2.10.3</code> 版本。默认工程不安装它，<code>com.hex.provider.addressables</code> 检测到它以后才参与编译。</li><li><p>在 <code>AppComposition</code> 中替换 <code>YooAssetInstaller</code>，并删除只用于准备 YooAsset 配置的方法：</p>
+<pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> AddressablesInstaller())</code></pre></li><li>重新构建资源包，构建后端选择 <code>Addressables</code>，命令行加上 <code>-builder Addressables</code>。</li><li>删除 <code>Assets/StreamingAssets/yoo</code>，避免旧资源包留在安装包中，然后发布新的安装包。</li></ol>
+<div class="alert important"><p class="label">重要</p><p>使用 Addressables 时，资源和热更代码只能随安装包更新，要保持远程资源关闭：构建配置不勾选「Is Remote Content Enabled」，「Editor Asset Mode」不选 <code>Remote</code>，两者默认就是这样。开启后启动时仍会检查更新，连不上服务器或者服务器上有别的版本时，会停在更新失败的提示上。</p></div>
+<p>两种框架的差异：</p>
+<div class="table"><table><thead><tr><th>对比项</th><th>YooAsset</th><th>Addressables</th></tr></thead><tbody><tr><td>远程更新和扩展内容</td><td>支持</td><td>不支持，只加载随安装包发布的资源。资源模式、下载地址和远程开关对资源加载不起作用</td></tr><tr><td>构建平台</td><td>由构建参数指定</td><td>只能是编辑器当前的平台</td></tr><tr><td>构建产物</td><td>输出目录，并复制到 <code>Assets/StreamingAssets/yoo</code></td><td><code>Library/com.unity.addressables/aa</code>，构建安装包时自动复制</td></tr><tr><td>卸载资源包</td><td>最后一次释放 1 秒后</td><td>释放最后一个句柄时立即卸载</td></tr><tr><td><code>ArtRes</code> 和 <code>ArtRaw</code> 以外的共用资源，例如渲染管线的着色器</td><td>自动提取成共享包</td><td>每个引用它的包各有一份</td></tr></tbody></table></div>
+<p>使用 Addressables 时还需要了解：</p>
+<ul><li><strong>分组</strong>：由 <code>AssetGroupRules</code> 生成，构建和运行前自动更新。名称以 <code>Hex-</code> 开头，不要手动修改。其他名称的分组不受影响。</li><li><strong>配置目录</strong>：第一次使用时会创建 <code>Assets/AddressableAssetsData</code>，切换后需要提交到仓库。</li><li><strong>在编辑器中测试资源包</strong>：默认直接读取工程中的资源。要使用构建好的资源包，在 Addressables Groups 窗口中把「Play Mode Script」改成「Use Existing Build」。</li></ul>
+<h4 id="接入其他资源框架">接入其他资源框架</h4>
+<ol><li>新建 <code>com.hex.provider.&lt;名称&gt;</code>，实现 <code>IAssetService</code> 和对应的 Installer。</li><li>实现 <code>IBundleBuilder</code>，构建窗口和命令行会自动发现它，见<a href="../../Doc/modules/build.html#接入资源构建后端">接入资源构建后端</a>。</li><li>在 <code>Assets/HexApp/Tests/PlayMode</code> 中继承 <code>AssetServiceTests</code>，通过全部测试后再替换。</li></ol>
+<h2 id="规则与限制">规则与限制</h2>
+<ul><li><strong>可以加载的时间</strong>：资源在 <code>LaunchProcedure</code> 中初始化，完成之前调用加载方法会抛出异常。</li><li><strong>清理时机</strong>：最后一次释放 1 秒后，自动清理没有引用的资源。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>关卡的背景：需要时加载并创建，离开时销毁并释放。</p>
+<p>关卡的背景。需要时加载并创建，离开时销毁并释放：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Core;
@@ -191,7 +217,7 @@ assetService.Release(handle);</code></pre>
             _assets = <span class="keyword">new</span> AssetScope(assets, <span class="string">"LevelBackground"</span>);
         }
 
-        <span class="comment">/// &lt;summary&gt;显示背景，没有这个资源时只记录错误，不影响玩。&lt;/summary&gt;</span>
+        <span class="comment">/// &lt;summary&gt;显示背景。资源不存在时只记录错误，不影响游戏。&lt;/summary&gt;</span>
         <span class="keyword">public</span> <span class="keyword">async</span> UniTask ShowAsync(<span class="keyword">string</span> key, Transform parent)
         {
             <span class="keyword">try</span>
@@ -213,7 +239,7 @@ assetService.Release(handle);</code></pre>
         }
     }
 }</code></pre>
-<p>进入章节之前下载它的内容，可以取消，再次调用会接着下：</p>
+<p>进入章节之前下载它的内容。下载可以取消，再次调用会接着下载：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
@@ -267,9 +293,9 @@ assetService.Release(handle);</code></pre>
     }
 }</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>AssetLoadException</code></td><td>地址不对，或者资源不在 <code>Assets/ArtRes</code> 里。用 <code>AssetKeys</code> 里的常量，不要手写地址</td></tr><tr><td><code>Assets are not ready.</code></td><td>在 <code>LaunchProcedure</code> 完成之前加载了资源</td></tr><tr><td>退出 Play 时提示有资源没有释放</td><td><code>AssetScope</code> 没有 <code>Dispose</code>，在 <code>Hex/Asset Usage</code> 窗口里看是哪一行代码加载的</td></tr><tr><td>提示“这些资源的地址无法区分”</td><td>同一个目录里有两个资源只有扩展名或大小写不同，改掉其中一个的名字</td></tr><tr><td>安装包启动时报 <code>The app contains no assets.</code></td><td>构建安装包之前没有构建资源包，用<a href="../../Doc/release.html#构建安装包">构建配置</a>构建会自动处理</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>AssetLoadException</code></td><td>地址错误，或资源不在 <code>Assets/ArtRes</code> 中</td><td>使用 <code>AssetKeys</code> 中的常量</td></tr><tr><td><code>Assets are not ready.</code></td><td>在 <code>LaunchProcedure</code> 完成之前加载资源</td><td>等待启动流程完成后再加载</td></tr><tr><td>退出 Play 时提示有资源没有释放</td><td><code>AssetScope</code> 没有调用 <code>Dispose</code></td><td>在 <code>Hex/Asset Usage</code> 窗口中查看是哪一行代码加载的</td></tr><tr><td><code>An item with the same key has already been added.</code></td><td>同一个目录中有两个资源只有扩展名不同，地址相同</td><td>重命名其中一个</td></tr><tr><td><code>这些资源的地址无法区分</code></td><td>两个资源的名称只有符号不同，例如 <code>a-b</code> 和 <code>a_b</code>，生成的常量名相同</td><td>重命名其中一个</td></tr><tr><td>安装包启动时报 <code>The app contains no assets.</code></td><td>构建安装包之前没有构建资源包</td><td>使用<a href="../../Doc/release.html#构建安装包">构建配置</a>构建，会自动构建资源包</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#加载和释放">加载和释放</a><a class="level2" href="#检查泄漏">检查泄漏</a><a class="level2" href="#运行模式">运行模式</a><a class="level2" href="#资源分组">资源分组</a><a class="level2" href="#下载扩展内容">下载扩展内容</a><a class="level2" href="#更换资源框架">更换资源框架</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#加载与释放">加载与释放</a><a class="level3" href="#资源地址">资源地址</a><a class="level3" href="#提前释放单个资源">提前释放单个资源</a><a class="level3" href="#检查泄漏">检查泄漏</a><a class="level2" href="#配置">配置</a><a class="level3" href="#运行模式">运行模式</a><a class="level3" href="#资源分组">资源分组</a><a class="level2" href="#扩展">扩展</a><a class="level3" href="#下载扩展内容">下载扩展内容</a><a class="level3" href="#更换资源框架">更换资源框架</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

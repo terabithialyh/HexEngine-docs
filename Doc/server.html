@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.html">运行环境</a>
 <a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
-<a href="../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../Doc/first-feature.html">制作完整功能</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
+<a href="../Doc/server.html" class="active">游戏服务器协议</a>
 <a href="../Doc/release.html">构建与发布</a>
 <a href="../Doc/store-checklist.html">上架检查清单</a>
 <a href="../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/events.html">事件与定时器</a>
 <a href="../Doc/modules/hotfix.html">热更代码</a>
 <a href="../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../Doc/modules/assets.html">资源</a>
 <a href="../Doc/modules/update.html">更新</a>
 <a href="../Doc/modules/scene.html">场景切换</a>
-<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../Doc/modules/ui.html">界面</a>
 <a href="../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.html">HTTP</a>
 <a href="../Doc/modules/network.html">长连接</a>
 <a href="../Doc/modules/clock.html">服务器时间</a>
-<a href="../Doc/server.html" class="active">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../Doc/modules/audio.html">音频</a>
 <a href="../Doc/modules/input.html">输入</a>
 <a href="../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../Doc/modules/platform.html">平台能力</a>
 <a href="../Doc/modules/logging.html">日志</a>
 <a href="../Doc/modules/debugger.html">调试面板</a>
@@ -119,27 +133,38 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="游戏服务器协议">游戏服务器协议</h1>
 <p>中文 | <a href="../Doc/server.en.html">English</a></p>
-<p>应用通过 <code>IGameServer</code> 访问自己的服务器：核对时间、核对登录、管理账号、核对付款、保存推送编号，另外还有远程配置和崩溃上报。在 <code>AppSettings</code> 的 <code>Server Url</code> 填写地址后使用 <code>HttpGameServer</code>；没有填写时使用 <code>LocalGameServer</code>，账号只保存在本机，也不核对付款，只能用于开发和单机演示。</p>
-<p>用 <code>Tools/Server/server.py</code> 可以在本机跑通全部接口：</p>
-<pre><button class="copy">复制</button><code>python3 Tools/Server/server.py --port 8080</code></pre>
-<p>然后把 <code>Server Url</code> 改成 <code>http://127.0.0.1:8080</code>。它不向 Apple、Google 核对登录和付款，不能放到公网。</p>
-<h2 id="约定">约定</h2>
-<ul><li>内容都是 UTF-8 的 JSON。正式环境必须使用 HTTPS，构建时会检查。</li><li>登录成功后得到 <code>session</code>，之后的请求放在请求头 <code>Authorization: Bearer &lt;session&gt;</code> 里。</li><li>成功返回 200。其他状态码的内容是 <code>{"error": "原因"}</code>，只用来写日志，不显示给玩家。</li><li>登录方式 <code>method</code> 是 <code>guest</code>、<code>apple</code>、<code>google</code>、<code>channel</code> 之一。</li></ul>
-<div class="table"><table><thead><tr><th>状态码</th><th>含义</th><th>客户端怎么处理</th></tr></thead><tbody><tr><td>400</td><td>请求的内容不对</td><td>当作错误</td></tr><tr><td>401</td><td>没有登录或者已经过期</td><td>回到登录</td></tr><tr><td>409</td><td>登录方式已经属于其他账号</td><td>提示玩家</td></tr><tr><td>5xx</td><td>服务器暂时有问题</td><td>提示稍后重试，订单会保留</td></tr></tbody></table></div>
+<p>应用通过 <code>IGameServer</code> 访问自己的服务器，用来校准时间、管理账号、保存进度、核对付款和保存推送编号，远程配置和崩溃上报也使用同一个地址。本页说明服务器要实现的接口，以及上线前必须完成的核对。</p>
+<p><code>AppSettings</code> 的 <code>Server Url</code> 决定使用哪个实现：</p>
+<div class="table"><table><thead><tr><th><code>Server Url</code></th><th>实现</th><th>说明</th></tr></thead><tbody><tr><td>已填写</td><td><code>HttpGameServer</code></td><td>使用本页的协议访问服务器</td></tr><tr><td>没有填写</td><td><code>LocalGameServer</code></td><td>账号只保存在本机，不核对付款，只能用于开发和单机演示</td></tr></tbody></table></div>
+<h2 id="本机服务器">本机服务器</h2>
+<p><code>Tools/Server/server.py</code> 实现了全部接口，可以在本机验证登录、云存档、付款、远程配置和崩溃上报：</p>
+<ol><li><p>启动服务器，数据保存在当前目录的 <code>server.json</code>：</p>
+<pre><button class="copy">复制</button><code>python3 Tools/Server/server.py --port 8080</code></pre></li><li>把 <code>Server Url</code> 改为 <code>http://127.0.0.1:8080</code>，运行应用。</li></ol>
+<p>它只监听本机，其他设备无法访问。</p>
+<div class="alert warning"><p class="label">警告</p><p>不要把本机服务器放到公网。它不向 Apple、Google 核对登录和付款，知道玩家编号的人就能登录他的账号，也可以伪造订单。</p></div>
+<h2 id="通信约定">通信约定</h2>
+<ul><li><strong>格式</strong>：请求和返回的内容都是 UTF-8 的 JSON。</li><li><strong>加密</strong>：正式环境必须使用 HTTPS，构建时会检查。</li><li><strong>登录状态</strong>：登录成功后得到 <code>session</code>，之后的请求放在请求头 <code>Authorization: Bearer &lt;session&gt;</code> 中。</li><li><strong>登录方式</strong>：<code>method</code> 是 <code>guest</code>、<code>apple</code>、<code>google</code>、<code>channel</code> 之一。</li><li><strong>错误内容</strong>：成功返回 200，其他状态码的内容是 <code>{"error": "原因"}</code>。原因只写入日志，不显示给玩家。</li></ul>
+<div class="table"><table><thead><tr><th>状态码</th><th>含义</th><th>客户端的处理</th></tr></thead><tbody><tr><td>400</td><td>请求的内容不正确</td><td>当作错误</td></tr><tr><td>401</td><td>没有登录或登录已过期</td><td>回到登录</td></tr><tr><td>409</td><td>登录方式已经属于其他账号，或者另一台设备保存过新的进度</td><td>提示玩家，或者下次登录时让玩家选择进度</td></tr><tr><td>5xx</td><td>服务器暂时出错</td><td>提示稍后重试，订单会保留。登录时用本机的进度离线继续玩</td></tr></tbody></table></div>
 <h2 id="接口">接口</h2>
-<div class="table"><table><thead><tr><th>接口</th><th>请求</th><th>返回</th></tr></thead><tbody><tr><td><code>POST /time</code></td><td>空</td><td><code>utc</code>，服务器现在的时间，从 1970 年起的毫秒数。不需要登录</td></tr><tr><td><code>POST /account/login</code></td><td><code>method</code>、<code>userId</code>、<code>token</code></td><td><code>accountId</code>、<code>session</code>、<code>methods</code></td></tr><tr><td><code>POST /account/resume</code></td><td>空</td><td>同上，签发新的 <code>session</code></td></tr><tr><td><code>POST /account/bind</code></td><td><code>method</code>、<code>userId</code>、<code>token</code></td><td>空</td></tr><tr><td><code>POST /account/unbind</code></td><td><code>method</code></td><td>空</td></tr><tr><td><code>POST /account/delete</code></td><td>空</td><td>空</td></tr><tr><td><code>POST /account/push</code></td><td><code>token</code>，关闭时为空</td><td>空</td></tr><tr><td><code>POST /payment/deliver</code></td><td><code>orderId</code>、<code>productId</code>、<code>receipt</code>、<code>channel</code></td><td><code>status</code></td></tr><tr><td><code>GET /config?device=&amp;channel=&amp;version=</code></td><td></td><td><code>values</code>，每项是 <code>name</code> 和 <code>value</code>，值都写成文字</td></tr></tbody></table></div>
-<h3 id="崩溃上报">崩溃上报</h3>
-<p><code>POST /crash</code> 不需要登录。请求里有 <code>deviceId</code>、<code>appVersion</code>、<code>contentVersion</code>、<code>channel</code>、<code>platform</code>、<code>device</code>、<code>system</code>
-和 <code>reports</code>。客户端在玩家同意隐私政策以后才发送，返回 200 就会删除本机保存的报告。<code>reports</code> 的每一项是：</p>
-<div class="table"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td><code>time</code></td><td>发生的时间（UTC）</td></tr><tr><td><code>kind</code></td><td><code>exception</code> 没有处理的异常，<code>error</code> 错误日志，<code>handled</code> 业务主动上报，<code>crash</code> 原生代码崩溃，<code>anr</code> 无响应，<code>memory</code> 内存不足</td></tr><tr><td><code>message</code>、<code>stack</code></td><td>原因和堆栈，个人信息已经隐去</td></tr><tr><td><code>info</code></td><td>业务补充的信息，每项是 <code>name</code> 和 <code>value</code>，例如当前账号</td></tr></tbody></table></div>
-<p>C# 和热更代码的堆栈里直接有方法名。原生代码的堆栈是地址，用 <code>contentVersion</code> 和 <code>appVersion</code> 找到那次构建的符号表还原，做法见<a href="../Doc/release.html#还原崩溃的堆栈">构建与发布</a>。</p>
-<h2 id="正式服务器要做的事">正式服务器要做的事</h2>
-<p>示例服务器省略了下面这些核对，正式环境缺一不可：</p>
-<ol><li><strong>登录</strong>：用 Apple、Google 公布的公钥核对 <code>token</code> 的签名、有效期和 <code>aud</code>，玩家编号取自 <code>token</code>，不能相信请求里的
-<code>userId</code>。游客只有编号，换设备就找不回来，所以应用会引导玩家绑定。游客的 <code>userId</code> 等于密码：只保存散列值，不写进日志，<code>accountId</code> 另外生成，不能和它相同，因为 <code>accountId</code> 会显示给玩家。</li><li><strong>付款</strong>：App Store 的 <code>receipt</code> 是一段 JWS，用苹果的根证书核对签名；Google Play 的 <code>receipt</code> 里有 <code>purchaseToken</code>，调用 Google Play Developer API 查询。核对商品编号、应用包名、是否已经退款，以及订单是不是属于这个玩家。</li><li><strong>去重</strong>：同一个 <code>orderId</code> 只发一次货，再次收到时仍然返回 <code>delivered</code>，客户端才会向商店确认。</li><li><strong>退款</strong>：接收 App Store Server Notifications 和 Google Play 的实时通知，收回已经发出的商品。</li><li><strong>注销</strong>：删除账号和个人数据；Apple 登录的玩家还要调用苹果的接口撤销授权。</li><li><strong>登录状态</strong>：<code>session</code> 用安全的随机数生成，设置有效期，保存散列值；账号被盗或者注销时全部作废。</li><li><strong>限制请求</strong>：限制登录、付款、崩溃上报的频率和内容大小，这些接口不登录也能访问，或者会消耗较多资源。</li><li><strong>远程配置分组</strong>：按 <code>device</code> 计算分组，同一台设备始终在同一组，AB 实验的结果才可信。</li></ol>
-<p><code>status</code> 的含义：<code>delivered</code> 已经发货，客户端确认订单；<code>rejected</code> 核对没有通过，订单不再重试；其他值表示暂时不能处理，订单保留到下次登录再试。</p>
+<div class="table"><table><thead><tr><th>接口</th><th>用途</th><th>需要登录</th><th>请求</th><th>返回</th></tr></thead><tbody><tr><td><code>POST /time</code></td><td>校准时间</td><td>否</td><td>空</td><td><code>utc</code>，服务器现在的时间，从 1970 年起的毫秒数</td></tr><tr><td><code>POST /account/login</code></td><td>核对凭证并登录，第一次登录时创建账号</td><td>否</td><td><code>method</code>、<code>userId</code>、<code>token</code></td><td><code>accountId</code>、<code>session</code>、<code>methods</code></td></tr><tr><td><code>GET /config?device=&amp;channel=&amp;version=</code></td><td>读取远程配置</td><td>否</td><td>空</td><td><code>values</code>，每项是 <code>name</code> 和 <code>value</code>，值都写成文字</td></tr><tr><td><code>POST /crash</code></td><td>上报崩溃</td><td>否</td><td>见<a href="#崩溃上报内容">崩溃上报内容</a></td><td>空</td></tr><tr><td><code>POST /account/resume</code></td><td>继续上一次的登录</td><td>是</td><td>空</td><td>与登录相同，签发新的 <code>session</code></td></tr><tr><td><code>POST /account/bind</code></td><td>增加一种登录方式</td><td>是</td><td><code>method</code>、<code>userId</code>、<code>token</code></td><td>空</td></tr><tr><td><code>POST /account/unbind</code></td><td>去掉一种登录方式</td><td>是</td><td><code>method</code></td><td>空</td></tr><tr><td><code>POST /account/delete</code></td><td>注销账号</td><td>是</td><td>空</td><td>空</td></tr><tr><td><code>POST /account/push</code></td><td>保存推送编号</td><td>是</td><td><code>token</code>，关闭推送时为空</td><td>空</td></tr><tr><td><code>POST /save/load</code></td><td>读取进度</td><td>是</td><td>空</td><td><code>version</code>、<code>utc</code>、<code>data</code>，没有保存过时 <code>version</code> 为 0</td></tr><tr><td><code>POST /save/store</code></td><td>保存进度</td><td>是</td><td><code>version</code>、<code>data</code>，见<a href="#保存进度">保存进度</a></td><td><code>version</code>，新的版本</td></tr><tr><td><code>POST /payment/deliver</code></td><td>核对付款</td><td>是</td><td><code>orderId</code>、<code>productId</code>、<code>receipt</code>、<code>channel</code></td><td><code>status</code>，见<a href="#订单状态">订单状态</a></td></tr></tbody></table></div>
+<h3 id="保存进度">保存进度</h3>
+<p><code>data</code> 是客户端导出的一段文字，服务器原样保存和返回，不需要理解内容。<code>version</code> 从 1 开始，每次保存加一。</p>
+<p><code>POST /save/store</code> 中的 <code>version</code> 表示客户端是在哪个版本上修改的。与服务器上的版本相同时保存，不同时返回 409，不能保存：这说明另一台设备保存过，直接覆盖会丢掉它的进度。比较和保存必须在同一个事务中完成。</p>
+<h3 id="订单状态">订单状态</h3>
+<p><code>POST /payment/deliver</code> 返回的 <code>status</code> 决定客户端如何处理订单：</p>
+<div class="table"><table><thead><tr><th><code>status</code></th><th>含义</th><th>客户端的处理</th></tr></thead><tbody><tr><td><code>delivered</code></td><td>已经发货，包括以前发过的</td><td>向商店确认订单</td></tr><tr><td><code>rejected</code></td><td>核对没有通过</td><td>不再重试</td></tr><tr><td>其他值</td><td>暂时不能处理</td><td>保留订单，下次登录时再试</td></tr></tbody></table></div>
+<h2 id="崩溃上报内容">崩溃上报内容</h2>
+<p><code>POST /crash</code> 的请求包含 <code>deviceId</code>、<code>appVersion</code>、<code>contentVersion</code>、<code>channel</code>、<code>platform</code>、<code>device</code>、<code>system</code> 和 <code>reports</code>。客户端在玩家同意隐私政策后才发送，返回 200 后删除本机保存的报告。<code>reports</code> 的每一项包含：</p>
+<div class="table"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td><code>time</code></td><td>发生的时间（UTC）</td></tr><tr><td><code>kind</code></td><td>种类，见下表</td></tr><tr><td><code>message</code>、<code>stack</code></td><td>原因和堆栈，个人信息已经隐去</td></tr><tr><td><code>info</code></td><td>业务补充的信息，每项是 <code>name</code> 和 <code>value</code>，例如当前账号</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th><code>kind</code></th><th>含义</th><th>平台</th></tr></thead><tbody><tr><td><code>exception</code></td><td>没有处理的异常</td><td>全部</td></tr><tr><td><code>error</code></td><td>错误日志</td><td>全部</td></tr><tr><td><code>handled</code></td><td>业务主动上报的异常</td><td>全部</td></tr><tr><td><code>crash</code></td><td>原生代码崩溃</td><td>iOS、Android 11 以上</td></tr><tr><td><code>anr</code></td><td>无响应</td><td>Android 11 以上</td></tr><tr><td><code>memory</code></td><td>内存不足</td><td>Android 11 以上</td></tr></tbody></table></div>
+<p>C# 和热更代码的堆栈直接包含方法名。原生代码的堆栈是地址，用 <code>appVersion</code> 和 <code>contentVersion</code> 找到对应的构建，再用它的符号表<a href="../Doc/release.html#还原崩溃堆栈">还原崩溃堆栈</a>。</p>
+<h2 id="正式环境要求">正式环境要求</h2>
+<div class="alert important"><p class="label">重要</p><p>本机服务器省略了以下内容，正式环境必须全部完成。缺少登录和付款的核对时，账号可以被冒用，商品可以不付款取得。</p></div>
+<ol><li><p><strong>登录</strong>：核对玩家的身份，不能相信请求中的 <code>userId</code>。</p>
+<ul><li>Apple 和 Google 登录用它们公布的公钥核对 <code>token</code> 的签名、有效期和 <code>aud</code>，玩家编号从 <code>token</code> 中取得。</li><li>游客只有编号，更换设备后无法找回账号，因此应用会引导玩家绑定其他登录方式。</li><li>游客的 <code>userId</code> 相当于密码，只保存散列值，不写入日志。</li><li><code>accountId</code> 会显示给玩家，必须另外生成，不能与 <code>userId</code> 相同。</li></ul></li><li><p><strong>付款</strong>：向商店核对订单，确认商品编号、应用包名、是否已经退款，以及订单是否属于这个玩家。</p>
+<ul><li>App Store 的 <code>receipt</code> 是一段 JWS，用 Apple 的根证书核对签名。</li><li>Google Play 的 <code>receipt</code> 中有 <code>purchaseToken</code>，用它调用 Google Play Developer API 查询。</li></ul></li><li><strong>去重</strong>：同一个 <code>orderId</code> 只发货一次。再次收到时仍然返回 <code>delivered</code>，客户端才会向商店确认。</li><li><strong>退款</strong>：接收 App Store Server Notifications 和 Google Play 的实时通知，收回已经发出的商品。</li><li><strong>进度</strong>：限制 <code>data</code> 的大小。它由客户端生成，不能用来判断玩家拥有什么，付费商品以订单为准。</li><li><strong>注销</strong>：删除账号、进度和个人数据。使用 Apple 登录的玩家，还要调用 Apple 的接口撤销授权。</li><li><strong>登录状态</strong>：<code>session</code> 用安全的随机数生成，设置有效期，只保存散列值。账号被盗或注销时，让它的全部 <code>session</code> 失效。</li><li><strong>限制请求</strong>：限制登录、付款和崩溃上报的频率和内容大小。这些接口不登录也能访问，或者会消耗较多资源。</li><li><strong>远程配置分组</strong>：按 <code>device</code> 计算分组，同一台设备始终在同一组，否则 AB 实验的结果没有意义。</li></ol>
 </article></main>
-<aside><a class="level2" href="#约定">约定</a><a class="level2" href="#接口">接口</a><a class="level3" href="#崩溃上报">崩溃上报</a><a class="level2" href="#正式服务器要做的事">正式服务器要做的事</a></aside>
+<aside><a class="level2" href="#本机服务器">本机服务器</a><a class="level2" href="#通信约定">通信约定</a><a class="level2" href="#接口">接口</a><a class="level3" href="#保存进度">保存进度</a><a class="level3" href="#订单状态">订单状态</a><a class="level2" href="#崩溃上报内容">崩溃上报内容</a><a class="level2" href="#正式环境要求">正式环境要求</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

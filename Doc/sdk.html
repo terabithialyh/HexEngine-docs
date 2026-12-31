@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.html">运行环境</a>
 <a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
-<a href="../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../Doc/first-feature.html">制作完整功能</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html" class="active">SDK 与渠道</a>
+<a href="../Doc/server.html">游戏服务器协议</a>
 <a href="../Doc/release.html">构建与发布</a>
 <a href="../Doc/store-checklist.html">上架检查清单</a>
 <a href="../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/events.html">事件与定时器</a>
 <a href="../Doc/modules/hotfix.html">热更代码</a>
 <a href="../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../Doc/modules/assets.html">资源</a>
 <a href="../Doc/modules/update.html">更新</a>
 <a href="../Doc/modules/scene.html">场景切换</a>
-<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../Doc/modules/ui.html">界面</a>
 <a href="../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.html">HTTP</a>
 <a href="../Doc/modules/network.html">长连接</a>
 <a href="../Doc/modules/clock.html">服务器时间</a>
-<a href="../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../Doc/modules/audio.html">音频</a>
 <a href="../Doc/modules/input.html">输入</a>
 <a href="../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../Doc/modules/platform.html">平台能力</a>
 <a href="../Doc/modules/logging.html">日志</a>
 <a href="../Doc/modules/debugger.html">调试面板</a>
@@ -119,22 +133,23 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="sdk-与渠道">SDK 与渠道</h1>
 <p>中文 | <a href="../Doc/sdk.en.html">English</a></p>
-<p>登录、支付、广告、统计、推送等第三方能力都通过 <code>Hex.Sdk</code> 里的接口使用，业务代码不接触任何一家 SDK 的类型。用哪家由渠道配置决定，换一家不用改代码。</p>
-<div class="table"><table><thead><tr><th>接口</th><th>能力</th><th>现有实现</th></tr></thead><tbody><tr><td><code>IConsentService</code></td><td>隐私同意、撤回、跟踪权限</td><td>内置</td></tr><tr><td><code>IAccountProvider</code></td><td>第三方登录</td><td>Apple（iOS）、Google（Android）</td></tr><tr><td><code>IPaymentService</code></td><td>购买、补单、恢复</td><td>Unity IAP（App Store、Google Play）</td></tr><tr><td><code>IAdService</code></td><td>激励、插屏、横幅</td><td>LevelPlay，<a href="#广告">需要另外安装</a></td></tr><tr><td><code>IAnalyticsService</code></td><td>统计事件</td><td>模拟 SDK 写日志，正式后台没有选定</td></tr><tr><td><code>ICrashService</code></td><td>错误和闪退</td><td>上报到自己的服务器</td></tr><tr><td><code>IPushService</code></td><td>服务器推送</td><td>Apple 推送。Android 需要 Firebase，还没有接入</td></tr><tr><td><code>IRemoteConfigService</code></td><td>开关、AB 实验</td><td>自己的服务器</td></tr><tr><td><code>IAttributionService</code></td><td>安装来源</td><td>没有选定供应商</td></tr></tbody></table></div>
-<p>没有配置的能力也能正常调用，只是得到失败的结果，相应的按钮不显示，不需要到处判断。</p>
+<p>登录、支付、广告、统计、推送等第三方能力都通过 <code>Hex.Sdk</code> 中的接口使用，业务代码不接触任何厂商的类型。使用哪家 SDK 由渠道配置决定，更换时不需要修改业务代码。</p>
+<div class="table"><table><thead><tr><th>接口</th><th>能力</th><th>现有实现</th></tr></thead><tbody><tr><td><code>IConsentService</code></td><td><a href="#隐私同意">隐私同意</a>、撤回和跟踪权限</td><td>内置</td></tr><tr><td><code>IAccountProvider</code></td><td>第三方<a href="#登录">登录</a></td><td>Apple（iOS）、Google（Android）</td></tr><tr><td><code>IPaymentService</code></td><td><a href="#支付">支付</a>、补单和恢复购买</td><td>Unity IAP（App Store、Google Play）</td></tr><tr><td><code>IAdService</code></td><td>激励、插屏和横幅<a href="#广告">广告</a></td><td>LevelPlay，需要另外安装</td></tr><tr><td><code>IAnalyticsService</code></td><td><a href="#统计">统计</a>事件</td><td>模拟 SDK 写日志，正式后台没有选定</td></tr><tr><td><code>ICrashService</code></td><td><a href="#崩溃上报">崩溃上报</a></td><td>上报到自己的服务器</td></tr><tr><td><code>IPushService</code></td><td>服务器<a href="#推送和跳转">推送</a></td><td>Apple 推送。Android 需要 Firebase，还没有接入</td></tr><tr><td><code>IRemoteConfigService</code></td><td><a href="#远程配置">远程配置</a>和 AB 实验</td><td>自己的服务器</td></tr><tr><td><code>IAttributionService</code></td><td><a href="#安装来源">安装来源</a></td><td>没有选定供应商</td></tr></tbody></table></div>
+<p>没有配置的能力也可以正常调用，只会得到失败的结果，相应的按钮不显示，业务代码不需要到处判断。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿上面的接口：</p>
+<p>在 <code>AppComposition</code> 中登记，起步项目已登记。业务从构造函数取得上面的接口：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> SdkInstaller(options)) <span class="comment">// options 由当前渠道的 SDK 资产填写</span></code></pre>
-<p>编辑器默认使用模拟 SDK，装好工程就能调用下面的全部例子，见<a href="#模拟-sdk">模拟 SDK</a>。</p>
+<p>编辑器默认使用<a href="#模拟-sdk">模拟 SDK</a>，打开工程就可以运行登录、支付、广告、统计和推送的例子。</p>
 <h2 id="渠道">渠道</h2>
-<p>一个渠道是一个 <code>ChannelProfile</code> 资产，放在 <code>Assets/HexApp/Settings/Channels</code>：</p>
-<div class="table"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>Id</td><td>给服务器和统计使用的名称，发布以后不要修改</td></tr><tr><td>Sdks</td><td>启用哪些 SDK。每家 SDK 是一个资产，放在 <code>Assets/HexApp/Settings/Sdks</code>，参数填在里面</td></tr><tr><td>Overrides</td><td>这个渠道和基础值不同的配置</td></tr></tbody></table></div>
-<p>构建配置里选择渠道。编辑器用 <code>BuildInfo</code> 里的渠道，默认是 <code>Development</code>，全部能力由模拟 SDK 提供。</p>
-<p>资产里只填客户端参数，例如广告位编号。服务端密钥只放在服务器和构建机的密钥库里。</p>
-<h3 id="新增一个渠道">新增一个渠道</h3>
-<ol><li>在 <code>Channels</code> 目录右键选择 <code>Create &gt; Hex &gt; Channel Profile</code>，填写 Id，把需要的 SDK 资产拖进 Sdks。</li><li>在构建配置里新增一个配置，选择这个渠道。</li></ol>
-<h3 id="接入一家新的-sdk">接入一家新的 SDK</h3>
-<p>新建 <code>com.hex.sdk.&lt;厂商&gt;</code> 包，只引用 <code>Hex.Core</code> 和 <code>Hex.Sdk</code>。实现对应的接口，再写一个 <code>SdkModule</code>：</p>
+<p>渠道决定一个安装包使用哪些 SDK 和服务器地址。每个渠道是一个 <code>ChannelProfile</code> 资产，保存在 <code>Assets/HexApp/Settings/Channels</code>，由<a href="../Doc/release.html#构建配置">构建配置</a>选择：</p>
+<div class="table"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>Id</td><td>给服务器和统计使用的名称，发布后不能修改</td></tr><tr><td>Sdks</td><td>启用的 SDK。每家 SDK 是一个资产，保存在 <code>Assets/HexApp/Settings/Sdks</code>，参数填写在其中</td></tr><tr><td>Overrides</td><td>这个渠道和基础值不同的配置</td></tr></tbody></table></div>
+<p>编辑器使用 <code>BuildInfo</code> 中的渠道，默认是使用模拟 SDK 的 <code>Development</code>。</p>
+<div class="alert warning"><p class="label">警告</p><p>SDK 资产会打进安装包，只能填写广告位编号这样的客户端参数。服务端密钥只能放在服务器和构建机的密钥库中。</p></div>
+<h3 id="新增渠道">新增渠道</h3>
+<ol><li>在 <code>Channels</code> 目录中右键选择 <code>Create &gt; Hex &gt; Channel Profile</code>，填写 Id。</li><li>把需要的 SDK 资产拖入 Sdks。创建项目时没有安装的 SDK，先在 <code>Hex/Hub</code> 的「模块与库」中加入，再右键选择 <code>Create &gt; Hex &gt; SDK</code> 创建它的资产。</li><li>新增一份构建配置，选择这个渠道。</li></ol>
+<h3 id="接入新的-sdk">接入新的 SDK</h3>
+<ol><li>新建 <code>com.hex.sdk.&lt;厂商&gt;</code> 包，只引用 <code>Hex.Core</code> 和 <code>Hex.Sdk</code>。</li><li>实现对应能力的接口。需要初始化时同时实现 <code>ISdkStartable</code>，它在玩家同意隐私政策后才执行。</li><li>编写一个 <code>SdkModule</code>，在 <code>Configure</code> 中选择刚才的实现，写法见下面的例子。</li><li>SDK 需要修改 Xcode 或 Gradle 工程时，参照 <code>AppleBuildStep</code> 或 <code>GoogleGradleStep</code> 编写构建步骤，只在当前渠道启用了它时修改。</li><li>用菜单 <code>Create &gt; Hex &gt; SDK</code> 创建资产，填写参数，加入渠道的 Sdks。</li></ol>
+<p><code>SdkModule</code> 同时是保存参数的资产：</p>
 <pre><button class="copy">复制</button><code>[CreateAssetMenu(menuName = <span class="string">"Hex/SDK/Example"</span>)]
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ExampleSdk : SdkModule
 {
@@ -145,30 +160,30 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         options.Ads = _ =&gt; <span class="keyword">new</span> ExampleAdService(_appId);
     }
 }</code></pre>
-<p>需要初始化的实现 <code>ISdkStartable</code>。它在玩家同意隐私政策以后才执行，单个 SDK 失败或超时不影响其他 SDK，也不影响进入游戏。
-SDK 需要修改 Xcode 或 Gradle 工程时，照 <code>AppleBuildStep</code> 或 <code>GoogleGradleStep</code> 写，只在当前渠道启用了它时才修改。</p>
+<p>单个 SDK 初始化失败或超时，不影响其他 SDK，也不影响进入游戏。</p>
 <h2 id="隐私同意">隐私同意</h2>
-<p>第一次启动时先显示隐私界面，同意之前不初始化任何 SDK，也不采集数据：</p>
+<p><code>IConsentService</code> 记录玩家是否同意隐私政策。同意之前不初始化任何 SDK，也不采集数据：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">if</span> (!consent.IsAccepted)
 {
     <span class="comment">// 显示隐私政策，玩家点了同意以后：</span>
     <span class="keyword">await</span> consent.AcceptAsync();
 }</code></pre>
-<p><code>AcceptAsync</code> 记下选择，在 iOS 上弹出跟踪权限，然后按固定顺序初始化：崩溃、归因、统计、登录、支付、广告、推送、远程配置。以后启动时自动初始化。</p>
-<ul><li>隐私政策有重要变化时，把 <code>AppSettings</code> 的 Privacy Version 加一，玩家需要重新同意。</li><li><code>consent.Withdraw()</code> 撤回同意，设置界面里有这个入口。已经启动的 SDK 从下次启动开始不再初始化。</li><li>Unity 自带的统计和诊断不等玩家同意就开始，已经在工程设置里关闭，<code>ProjectRulesTests</code> 会检查它们没有被重新打开。</li><li>游戏在欧洲经济区、英国和瑞士投放 Google 的个性化广告时，要使用 Google 认证的同意管理平台，例如 UMP。还没有接入。</li></ul>
+<ul><li><strong>初始化顺序</strong>：<code>AcceptAsync</code> 保存选择，在 iOS 上请求跟踪权限，然后依次初始化崩溃、归因、统计、登录、支付、广告、推送和远程配置。以后启动时自动初始化。</li><li><strong>重新征求同意</strong>：隐私政策有重要变化时，把 <code>AppSettings</code> 的 <code>Privacy Version</code> 加一，玩家需要重新同意。</li><li><strong>撤回同意</strong>：调用 <code>consent.Withdraw()</code>，起步项目的入口在账号界面，撤回后退出应用。已经启动的 SDK 从下次启动开始不再初始化。</li><li><strong>Unity 自带的统计和诊断</strong>：它们不等玩家同意就开始，因此已经在工程设置中关闭，<code>ProjectRulesTests</code> 检查它们没有被重新打开。</li><li><strong>后台准备</strong>：把隐私政策的网址填写到 <code>AppSettings</code> 的 <code>Privacy Url</code>。在欧洲经济区、英国和瑞士投放 Google 的个性化广告时，还需要使用 Google 认证的同意管理平台，例如 UMP，目前没有接入。</li></ul>
 <h2 id="登录">登录</h2>
-<p><code>IAccountProvider</code> 只负责打开登录界面、取得凭证，账号由自己的服务器管理，协议见<a href="../Doc/server.html">游戏服务器协议</a>。应用里直接使用 <code>AccountService</code>：</p>
+<figure><a href="../Doc/images/login.svg"><img src="../Doc/images/login.svg" alt="从隐私政策到主界面" loading="lazy"></a><figcaption>从隐私政策到主界面</figcaption></figure>
+<p><code>IAccountProvider</code> 只负责打开登录界面并取得凭证，账号由自己的服务器管理，协议见<a href="../Doc/server.html">游戏服务器协议</a>。业务直接使用起步项目的 <code>AccountService</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> account.LoginAsync(cancellationToken);                       <span class="comment">// 继续上次的账号，第一次使用时是游客</span>
 <span class="keyword">if</span> (<span class="keyword">await</span> account.LoginAsync(LoginMethod.Apple, cancellationToken)) <span class="comment">// 换成 Apple 账号，玩家取消时返回 false</span>
     EnterGame();
 
-<span class="keyword">var</span> result = <span class="keyword">await</span> account.BindAsync(LoginMethod.Google);           <span class="comment">// 游客绑定以后，换手机也能找回</span>
+<span class="keyword">var</span> result = <span class="keyword">await</span> account.BindAsync(LoginMethod.Google);           <span class="comment">// 游客绑定以后，换手机也能找回账号和进度</span>
 account.Logout();
 <span class="keyword">await</span> account.DeleteAsync();                                        <span class="comment">// 注销，商店要求有这个入口</span></code></pre>
-<p>只显示这台设备能用的登录方式：<code>account.AvailableMethods</code>。</p>
-<div class="table"><table><thead><tr><th>登录方式</th><th>要准备的</th></tr></thead><tbody><tr><td>Apple</td><td>开发者后台给应用编号打开 Sign in with Apple。构建时自动加上权限</td></tr><tr><td>Google</td><td>在 Google Cloud 创建 Android 和网页两个客户端编号，网页的那个填进 <code>GoogleSdk</code> 资产的 Web Client Id</td></tr></tbody></table></div>
+<ul><li><strong>登录方式</strong>：只显示这台设备可以使用的方式，列表在 <code>account.AvailableMethods</code>。</li><li><strong>绑定</strong>：<code>BindAsync</code> 返回 <code>UsedByAnother</code> 时，这个登录方式已经属于另一个账号，登出后用它登录才能使用那个账号。</li><li><strong>进度</strong>：登录后玩家数据自动与服务器同步，见<a href="../Doc/modules/save.html#云存档">云存档</a>。</li><li><strong>没有网络</strong>：<code>LoginAsync(cancellationToken)</code> 用上次的账号离线继续玩，这时 <code>account.IsOffline</code> 为真。</li><li><strong>注销</strong>：商店要求应用内有注销账号的入口。</li><li><strong>后台准备</strong>：按下表配置。</li></ul>
+<div class="table"><table><thead><tr><th>登录方式</th><th>后台准备</th></tr></thead><tbody><tr><td>Apple</td><td>在开发者后台为应用编号打开 Sign in with Apple。构建时自动加上权限</td></tr><tr><td>Google</td><td>在 Google Cloud 创建 Android 和网页两个客户端编号，把网页的编号填写到 <code>GoogleSdk</code> 资产的 <code>Web Client Id</code></td></tr></tbody></table></div>
 <h2 id="支付">支付</h2>
-<p>参考游戏的 <code>ShopService</code> 是一个完整的商店，用 <code>--sample</code> 创建的项目里才有。商品写在 <code>Config/Data/Sample/Product.xlsx</code>，编号和种类要和商店后台一致：</p>
+<figure><a href="../Doc/images/payment.svg"><img src="../Doc/images/payment.svg" alt="付款、发货、确认和补单" loading="lazy"></a><figcaption>付款、发货、确认和补单</figcaption></figure>
+<p><code>IPaymentService</code> 负责向商店付款，发货由业务实现。参考游戏的 <code>ShopService</code> 是一个完整的商店：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> shop.RefreshAsync();                      <span class="comment">// 读取当地价格，并补发上次没有发货的订单</span>
 <span class="keyword">foreach</span> (<span class="keyword">var</span> product <span class="keyword">in</span> shop.Products)
     Show(product.Title, product.Price);         <span class="comment">// 价格带货币符号，直接显示</span>
@@ -179,8 +194,9 @@ account.Logout();
     <span class="keyword">case</span> PaymentResult.Pending: ShowLater(); <span class="keyword">break</span>;     <span class="comment">// 付了钱，稍后到账</span>
     <span class="keyword">case</span> PaymentResult.Failed: ShowFailed(); <span class="keyword">break</span>;
 }</code></pre>
-<ul><li>付款后由服务器向商店核对，确认了才发货。发货的代码只有 <code>ShopService</code> 里的一处，正常购买和补单都走它。</li><li>断网、闪退时订单会保留，下次登录或打开商店时自动补发。同一个订单只发一次。</li><li>参考游戏只有消耗型和永久商品。订阅的有效期由服务器判断，客户端不要自己计算。</li></ul>
-<p>自己写商店时直接使用 <code>IPaymentService</code>。发货只写在 <code>DeliverAsync</code> 一处：</p>
+<div class="alert warning"><p class="label">警告</p><p>正式的游戏必须由服务器向商店核对订单，确认后才能发货，否则伪造的订单也会发货。参考游戏没有服务器，付款后直接发货，自己的商店要先调用 <code>IGameServer.DeliverAsync</code>。</p></div>
+<ul><li><strong>发货位置</strong>：发货代码只写在 <code>DeliverAsync</code> 一处，正常购买和补单都经过它。先保存玩家数据，再返回 <code>Delivered</code>。</li><li><strong>补单</strong>：断网或闪退时订单会保留，下次登录或打开商店时自动补发。同一个订单只发货一次。</li><li><strong>订阅</strong>：参考游戏只有消耗型和永久商品。订阅的有效期由服务器判断，客户端不要自己计算。</li><li><strong>恢复购买</strong>：调用 <code>RestoreAsync</code> 找回永久商品和订阅，App Store 要求应用内有这个入口。</li><li><strong>后台准备</strong>：在商店后台创建商品，编号和种类与配表一致。参考游戏的商品写在 <code>Config~/Data/Product.xlsx</code>。</li></ul>
+<p>自己编写商店时，直接使用 <code>IPaymentService</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Collections.Generic;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
@@ -248,30 +264,31 @@ account.Logout();
     }
 }</code></pre>
 <h2 id="广告">广告</h2>
+<p><code>IAdService</code> 播放激励、插屏和横幅广告，加载和失败重试自动进行：</p>
 <pre><button class="copy">复制</button><code>UI.DoubleButton.gameObject.SetActive(ads.IsReady(AdKind.Rewarded));     <span class="comment">// 没有准备好时不显示按钮</span>
 
 <span class="keyword">if</span> (<span class="keyword">await</span> ads.ShowAsync(AdKind.Rewarded, <span class="string">"double_gold"</span>) == AdResult.Completed)
     AddGold();                                                          <span class="comment">// 只有完整看完才发奖</span>
 
 ads.SetBannerVisible(<span class="keyword">true</span>);</code></pre>
-<p>加载和失败重试是自动的。第二个参数是播放的位置，用来统计每个位置的收入。</p>
-<p>LevelPlay 会带进多家广告的原生库，所以默认没有安装。需要时：</p>
-<ol><li>在 Package Manager 里安装 Ads Mediation（<code>com.unity.services.levelplay</code>，9.5.0 以上）。安装后 <code>Hex.Sdk.LevelPlay</code> 才参与编译。</li><li>按提示安装依赖管理器，切换到 Android 和 iOS 平台各执行一次依赖解析。</li><li>右键 <code>Create &gt; Hex &gt; SDK &gt; LevelPlay</code> 创建资产，填写两个平台的 App Key 和广告位编号，放进渠道的 Sdks。</li><li>iOS 在 <code>AppleSdk</code> 资产里填写跟踪权限的用途说明。Android 在应用的清单里加上 <code>com.google.android.gms.permission.AD_ID</code> 权限。</li></ol>
+<ul><li><strong>播放位置</strong>：<code>ShowAsync</code> 的第二个参数是广告的播放位置，用来统计每个位置的收入。</li><li><strong>发放奖励</strong>：只有返回 <code>Completed</code> 时才发放，中途关闭时返回 <code>Skipped</code>。</li><li><strong>后台准备</strong>：在 LevelPlay 后台创建两个平台的应用和广告位，再按下面的步骤安装。</li></ul>
+<h3 id="安装-levelplay">安装 LevelPlay</h3>
+<p>LevelPlay 包含多家广告的原生库，因此默认没有安装：</p>
+<ol><li>在 Package Manager 中安装 Ads Mediation（<code>com.unity.services.levelplay</code>，9.5.0 以上）。安装后 <code>Hex.Sdk.LevelPlay</code> 才参与编译。</li><li>按提示安装依赖管理器，切换到 Android 和 iOS 平台，各执行一次依赖解析。</li><li>右键选择 <code>Create &gt; Hex &gt; SDK &gt; LevelPlay</code> 创建资产，填写两个平台的 App Key 和广告位编号，加入渠道的 Sdks。</li><li>iOS 在 <code>AppleSdk</code> 资产中填写跟踪权限的用途说明，Android 在应用的清单中加入 <code>com.google.android.gms.permission.AD_ID</code> 权限。</li></ol>
 <h2 id="统计">统计</h2>
-<p>事件写在 <code>Config/Data/Event</code> 目录的表格里，执行菜单 <code>Hex/Generate Game Events</code> 生成方法，事件名和参数不会写错：</p>
+<p><code>IAnalyticsService</code> 把事件发送给渠道中配置的全部统计后台。事件定义在 <code>Config/Data/Event</code> 目录的表格中，执行菜单 <code>Hex/Generate Game Events</code> 生成 <code>TrackXxx</code> 方法，避免写错事件名和参数：</p>
 <pre><button class="copy">复制</button><code>analytics.TrackBattleStart();</code></pre>
-<p><code>TrackXxx</code> 会发给渠道里配置的全部统计后台。不在表里的临时事件直接发送，登录后设置一次账号：</p>
+<p>不在表格中的临时事件直接发送。登录后设置一次账号：</p>
 <pre><button class="copy">复制</button><code>analytics.SetUserId(accountId);
 analytics.Track(<span class="string">"level_up"</span>, (<span class="string">"level"</span>, 5), (<span class="string">"seconds"</span>, 42.5f));</code></pre>
-<p>接入新的后台时实现 <code>IAnalyticsBackend</code>，在 <code>Configure</code> 里 <code>options.Analytics.Add(...)</code>。</p>
-<h2 id="错误和闪退">错误和闪退</h2>
-<p>在 <code>AppSettings</code> 填写 Server Url 以后自动上报，业务只需要补充信息：</p>
+<ul><li><strong>接入新的后台</strong>：实现 <code>IAnalyticsBackend</code>，在 <code>Configure</code> 中调用 <code>options.Analytics.Add(...)</code>。</li><li><strong>后台准备</strong>：正式后台没有选定，模拟 SDK 只把事件写入日志。</li></ul>
+<h2 id="崩溃上报">崩溃上报</h2>
+<p><code>ICrashService</code> 自动上报没有处理的异常、错误日志，以及以前运行时发生的原生崩溃。业务只需要补充信息：</p>
 <pre><button class="copy">复制</button><code>crashes.SetInfo(<span class="string">"level"</span>, <span class="string">"3"</span>);   <span class="comment">// 附在之后的报告里</span>
 crashes.Report(exception);       <span class="comment">// 已经处理了，但是想知道的异常</span></code></pre>
-<ul><li>自动上报没有处理的异常、错误日志，以及上一次运行时的原生崩溃、无响应和内存不足。后面三种由系统记录，iOS 和 Android 11 以上支持。</li><li>先保存在本机，同意隐私政策以后才发送，发送失败的下次启动再发。</li><li>同样的错误每次启动只报一次，一次启动最多 20 个。密码、令牌、邮箱和手机号会隐去。</li><li>还原原生代码的堆栈见<a href="../Doc/release.html#还原崩溃的堆栈">构建与发布</a>。</li></ul>
-<p>使用其他崩溃平台时，在它的 <code>Configure</code> 里设置 <code>options.Crash</code>，会替换掉这个。</p>
+<ul><li><strong>原生崩溃</strong>：由系统记录，下次启动时读取。iOS 只有崩溃，Android 11 以上还包括无响应和内存不足，其他平台没有。</li><li><strong>发送时机</strong>：先保存在本机，同意隐私政策后才发送。发送失败时，下次启动重新发送。</li><li><strong>数量限制</strong>：同样的错误每次启动只报告一次，每次启动最多 20 个。</li><li><strong>隐去的内容</strong>：密码、令牌、邮箱和手机号。</li><li><strong>还原堆栈</strong>：原生代码的堆栈见<a href="../Doc/release.html#还原崩溃堆栈">还原崩溃堆栈</a>。</li><li><strong>更换平台</strong>：在崩溃平台的 <code>Configure</code> 中设置 <code>options.Crash</code>，替换内置的实现。</li><li><strong>后台准备</strong>：在 <code>AppSettings</code> 中填写 <code>Server Url</code>，服务器实现<a href="../Doc/server.html#崩溃上报内容">崩溃上报接口</a>。没有填写时不上报。</li></ul>
 <h2 id="推送和跳转">推送和跳转</h2>
-<p>先请求通知权限，再开启推送，把得到的编号交给自己的服务器：</p>
+<p><code>IPushService</code> 接收服务器发送的推送。先请求通知权限，再开启推送，把取得的编号交给自己的服务器：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">if</span> (<span class="keyword">await</span> notifications.RequestPermissionAsync())
 {
     <span class="keyword">var</span> token = <span class="keyword">await</span> push.EnableAsync(); <span class="comment">// 这台设备的推送编号，没有得到时是 null</span>
@@ -281,28 +298,29 @@ crashes.Report(exception);       <span class="comment">// 已经处理了，但�
 
 push.Disable();                                    <span class="comment">// 玩家关闭了提醒</span>
 _subscription = push.SubscribeOpened(OpenLink);    <span class="comment">// 点击推送进入游戏时执行，参数是推送里带的链接</span></code></pre>
-<p>起步项目里这些已经写好，开关在 <code>ReminderService</code>，跳转在 <code>LinkService</code>。</p>
-<p>设置界面的“提醒”开关打开后请求通知权限，并把这台设备的推送编号交给服务器。推送和网址使用同样的链接：</p>
-<div class="table"><table><thead><tr><th>链接</th><th>打开</th></tr></thead><tbody><tr><td><code>hexengine://upgrade</code></td><td>升级</td></tr><tr><td><code>hexengine://daily</code></td><td>每日签到</td></tr><tr><td><code>hexengine://shop</code></td><td>商店</td></tr><tr><td><code>hexengine://records</code></td><td>战绩</td></tr><tr><td><code>hexengine://settings</code></td><td>设置</td></tr></tbody></table></div>
-<p>服务器发送 Apple 推送时，把链接放在内容的 <code>link</code> 字段里。新增一个可以跳转的界面，在 <code>HomePage.OpenPage</code> 里加一行。玩家还没有登录时，会等到进入主界面再打开。</p>
-<p>本地通知默认在晚上 10 点到早上 8 点之间不打扰，推迟到早上 8 点。时间在 <code>NotificationOptions</code> 里修改。</p>
+<p>起步项目已经实现了以上内容：设置界面的“提醒”开关在 <code>ReminderService</code>，点击推送或网址后的跳转在 <code>LinkService</code>。</p>
+<p>推送和网址使用同样的链接。起步项目支持 <code>hexengine://settings</code>，打开设置界面。新增可以跳转的界面时，在 <code>HomePage.OpenPage</code> 中增加一个分支，例如用 <code>shop</code> 打开商店，对应的链接是 <code>hexengine://shop</code>。</p>
+<ul><li><strong>协议名</strong>：由构建配置的 <code>Url Scheme</code> 决定。起步项目只在测试用的配置中填写了，正式发布的配置需要自己填写。</li><li><strong>推送内容</strong>：服务器发送 Apple 推送时，把链接放在内容的 <code>link</code> 字段中。</li><li><strong>跳转时机</strong>：玩家没有登录时，进入主界面后再打开。</li><li><strong>免打扰</strong>：<a href="../Doc/modules/platform.html#本地通知">本地通知</a>默认在晚上 10 点到早上 8 点之间不发送，推迟到早上 8 点。时间在 <code>NotificationOptions</code> 中修改。</li><li><strong>后台准备</strong>：在 Apple 开发者后台为应用编号打开 Push Notifications，并勾选 <code>AppleSdk</code> 资产的 <code>Is Push Enabled</code>。Android 需要 Firebase，还没有接入。</li></ul>
 <h2 id="远程配置">远程配置</h2>
+<p><code>IRemoteConfigService</code> 从服务器读取开关和数值，不发布热更也可以调整。按默认值的类型读取，支持 <code>bool</code>、<code>int</code>、<code>float</code> 和文字：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> interval = remoteConfig.Get(<span class="string">"ads.interstitial_interval"</span>, 0);</code></pre>
-<p>启动时从 <code>{Server Url}/config</code> 读取，没有网络时使用上次的值，从来没有得到过时使用默认值。服务器按设备编号给不同的玩家返回不同的值，就是 AB 实验。支持 <code>bool</code>、<code>int</code>、<code>float</code> 和文字，按默认值的类型读取：</p>
+<p>启动时自动读取一次。需要立即得到新的值时主动刷新：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> remoteConfig.RefreshAsync();                          <span class="comment">// 想马上得到新的值时调用，启动时会自动执行</span>
 <span class="keyword">if</span> (remoteConfig.Get(<span class="string">"shop.show_sale"</span>, <span class="keyword">false</span>))
     ShowSale(remoteConfig.Get(<span class="string">"shop.sale_text"</span>, <span class="string">"限时折扣"</span>));</code></pre>
+<ul><li><strong>没有网络时</strong>：使用上次读取的值，从来没有读取成功时使用默认值。</li><li><strong>AB 实验</strong>：服务器按设备编号给不同的玩家返回不同的值。</li><li><strong>后台准备</strong>：在 <code>AppSettings</code> 中填写 <code>Server Url</code>，服务器实现 <code>/config</code> 接口，见<a href="../Doc/server.html">游戏服务器协议</a>。</li></ul>
 <h2 id="安装来源">安装来源</h2>
-<p>玩家从哪个广告来的，用来显示不同的新手礼包。自然安装和查不到时 <code>Channel</code> 为空：</p>
+<p><code>IAttributionService</code> 查询玩家从哪个广告安装了应用，例如用来显示不同的新手礼包：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> source = <span class="keyword">await</span> attribution.GetSourceAsync();
 <span class="keyword">if</span> (!<span class="keyword">string</span>.IsNullOrEmpty(source.Channel))
     analytics.Track(<span class="string">"install_source"</span>, (<span class="string">"channel"</span>, source.Channel), (<span class="string">"campaign"</span>, source.Campaign));</code></pre>
-<p>还没有选定归因的供应商，现在只有模拟 SDK 会返回内容。</p>
+<ul><li><strong>没有来源时</strong>：自然安装和查询不到时，<code>Channel</code> 为空。</li><li><strong>后台准备</strong>：归因供应商没有选定，目前始终返回空的来源。</li></ul>
 <h2 id="模拟-sdk">模拟 SDK</h2>
-<p>编辑器和 <code>Development</code> 渠道使用模拟 SDK，不需要账号就能走通全部流程。在调试面板的“SDK”页选择接下来的结果：成功、取消、失败、超时，以及付了钱但没有发货。测试代码里也能修改：</p>
+<p>编辑器和 <code>Development</code> 渠道使用模拟 SDK，不需要账号就可以走通登录、支付、广告、统计和推送的流程。渠道中有模拟 SDK 时，不能构建正式环境的安装包。</p>
+<p>在调试面板的“SDK”页选择接下来的结果：成功、取消、失败、超时，或者付款后没有发货。测试代码也可以修改：</p>
 <pre><button class="copy">复制</button><code>mock.Settings.Outcome = MockOutcome.LostOrder;</code></pre>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#渠道">渠道</a><a class="level3" href="#新增一个渠道">新增一个渠道</a><a class="level3" href="#接入一家新的-sdk">接入一家新的 SDK</a><a class="level2" href="#隐私同意">隐私同意</a><a class="level2" href="#登录">登录</a><a class="level2" href="#支付">支付</a><a class="level2" href="#广告">广告</a><a class="level2" href="#统计">统计</a><a class="level2" href="#错误和闪退">错误和闪退</a><a class="level2" href="#推送和跳转">推送和跳转</a><a class="level2" href="#远程配置">远程配置</a><a class="level2" href="#安装来源">安装来源</a><a class="level2" href="#模拟-sdk">模拟 SDK</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#渠道">渠道</a><a class="level3" href="#新增渠道">新增渠道</a><a class="level3" href="#接入新的-sdk">接入新的 SDK</a><a class="level2" href="#隐私同意">隐私同意</a><a class="level2" href="#登录">登录</a><a class="level2" href="#支付">支付</a><a class="level2" href="#广告">广告</a><a class="level3" href="#安装-levelplay">安装 LevelPlay</a><a class="level2" href="#统计">统计</a><a class="level2" href="#崩溃上报">崩溃上报</a><a class="level2" href="#推送和跳转">推送和跳转</a><a class="level2" href="#远程配置">远程配置</a><a class="level2" href="#安装来源">安装来源</a><a class="level2" href="#模拟-sdk">模拟 SDK</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

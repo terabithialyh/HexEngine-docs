@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html" class="active">Input</a>
@@ -119,23 +133,37 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="input">Input</h1>
 <p><a href="../../Doc/modules/input.html">中文</a> | English</p>
-<p>Keyboard, gamepad and touch share the same action names, and players can change the keys.</p>
+<p>With the input module keyboard, gamepad and touch share the same action names, so gameplay code does not care about the device. The module also changes and saves key bindings and tells the UI when the player switches to another device.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Interface</td><td><code>IInputService</code></td></tr><tr><td>Registration</td><td><code>InputInstaller</code> in <code>AppComposition</code>. Already registered in the starter project</td></tr><tr><td>Depends on</td><td>Assets (<code>IAssetService</code>), settings (<code>ISettingService</code>)</td></tr><tr><td>API list</td><td><code>Hex.Modules.Input</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IInputService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> InputInstaller())</code></pre>
-<p><code>PreloadProcedure</code> loads the action asset once. It can be used after that:</p>
+<p>The action asset is loaded once at launch, and actions can be read after that. The starter project loads it in <code>PreloadProcedure</code>:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">await</span> input.LoadAsync(AssetKeys.Input.GameInput);</code></pre>
+<h2 id="configuring-actions">Configuring actions</h2>
+<p>Double-click <code>Assets/ArtRes/Input/GameInput.inputactions</code> to edit the actions and their keys. Code only uses the names of the actions, written as <code>group/action</code>, such as <code>Battle/Steer</code>.</p>
+<p>Clicks on the UI are handled by the <code>EventSystem</code> and do not need actions here.</p>
 <h2 id="reading-actions">Reading actions</h2>
-<p>Which actions exist and which keys they use is edited by double-clicking <code>Assets/ArtRes/Input/GameInput.inputactions</code>. Code only cares about the names:</p>
 <pre><button class="copy">Copy</button><code>input.SetGroupEnabled(<span class="string">"Battle"</span>, <span class="keyword">true</span>);   <span class="comment">// Turn it on when the battle starts and off when it ends</span>
 <span class="keyword">var</span> steer = input.GetAction(<span class="string">"Battle/Steer"</span>).ReadValue&lt;Vector2&gt;();
 <span class="keyword">if</span> (input.GetAction(<span class="string">"Battle/Boost"</span>).WasPressedThisFrame() &amp;&amp; !input.IsPointerOverUI) { }</code></pre>
-<p>Changing keys on a settings page:</p>
+<div class="alert important"><p class="label">Important</p><p>All groups are off by default. Actions only react after you turn on their group with <code>SetGroupEnabled</code>.</p></div>
+<p>A click on the UI should not trigger gameplay, so check <code>IsPointerOverUI</code> before you read an action.</p>
+<h2 id="changing-keys">Changing keys</h2>
+<p>Show and change keys on a settings page. For keys that belong together, such as the four directions, the direction is part of the name:</p>
 <pre><button class="copy">Copy</button><code>UI.KeyText.text = input.GetBindingText(<span class="string">"Battle/Steer/left"</span>);
 <span class="keyword">if</span> (<span class="keyword">await</span> input.RebindAsync(<span class="string">"Battle/Steer/left"</span>)) { }   <span class="comment">// Returns false when the player presses Esc to give up</span></code></pre>
-<ul><li>Changed keys are saved automatically. When the new key is already used by another action in the same group, the two actions swap keys.</li><li><code>DeviceKind</code> is the device the player used last. Use <code>SubscribeDeviceKind</code> to update key hints when the player switches to a gamepad.</li><li>For a joystick and buttons on the screen of a phone use <code>On-Screen Stick</code> and <code>On-Screen Button</code> of the Input System. They act as a gamepad, so the code that reads the actions stays the same. For a joystick that follows the finger see <code>Joystick</code> in the reference game.</li><li>Clicks on the UI are handled by the <code>EventSystem</code> and do not need actions here.</li></ul>
+<ul><li><strong>What changes</strong>: the key of the device the player is using. It is saved automatically.</li><li><strong>Duplicate keys</strong>: when the new key is already used by another action in the same group, the two actions swap keys.</li><li><strong>Restoring defaults</strong>: call <code>ResetBindings()</code> to restore all default keys.</li></ul>
+<h2 id="showing-key-hints">Showing key hints</h2>
+<p><code>DeviceKind</code> is the device the player used last: <code>KeyboardMouse</code>, <code>Gamepad</code> or <code>Touch</code>. Observe it with <code>SubscribeDeviceKind</code> and update the key hints on the page. The subscription ends when the page closes:</p>
+<pre><button class="copy">Copy</button><code>DisposeOnClose(input.SubscribeDeviceKind(kind =&gt;
+    UI.HintText.text = kind == InputDeviceKind.Touch ? <span class="string">""</span> : input.GetBindingText(<span class="string">"Battle/Steer/left"</span>)));</code></pre>
+<h2 id="on-screen-sticks-and-buttons">On-screen sticks and buttons</h2>
+<p>On phones use the components <code>On-Screen Stick</code> and <code>On-Screen Button</code> of the Input System. They act as a gamepad, so the code that reads the actions stays the same.</p>
+<p>For a stick that follows the finger, use the <code>Joystick</code> component of the framework. The stick moves to where the finger lands, and its base follows when the finger goes too far.</p>
+<ol><li>Put a transparent <code>Image</code> on the page, as large as the area the finger may touch, and add <code>Joystick</code>.</li><li>Put the base below it and the knob below the base, and enter them in <code>Base</code> and <code>Knob</code>. Turn off <code>Raycast Target</code> on both images.</li></ol>
+<p>It acts as the left stick of a gamepad, so bind <code>&lt;Gamepad&gt;/leftStick</code> to the move action. For a finished one, see <code>BattleUI</code> in the <a href="../../Doc/reference-game.en.html">reference game</a>.</p>
 <h2 id="complete-example">Complete example</h2>
-<p>Move an object. After you implement <code>IUpdatable</code> and register the class, <code>Update</code> runs automatically:</p>
+<p>Move an object. After the class implements <code>IUpdatable</code> and is <a href="../../Doc/modules/host.en.html#automatic-registration">registered</a>, <code>Update</code> runs every frame:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Core;
 <span class="keyword">using</span> Hex.Modules.Input;
 <span class="keyword">using</span> UnityEngine;
@@ -182,13 +210,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         }
     }
 }</code></pre>
-<p>Key hints that follow the device and stop when the page closes:</p>
-<pre><button class="copy">Copy</button><code>DisposeOnClose(input.SubscribeDeviceKind(kind =&gt;
-    UI.HintText.text = kind == InputDeviceKind.Touch ? <span class="string">""</span> : input.GetBindingText(<span class="string">"Battle/Steer/left"</span>)));</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Input actions are not loaded.</code></td><td>An action was read before <code>PreloadProcedure</code> finished</td></tr><tr><td><code>'GameInput' has no action 'Fire'.</code></td><td>The name has to include the group, such as <code>Battle/Fire</code></td></tr><tr><td>An action does not react</td><td>Its group was not turned on with <code>SetGroupEnabled</code></td></tr><tr><td>Clicking a button also moves the character</td><td>Check <code>IsPointerOverUI</code> before reading the action</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>Input actions are not loaded.</code></td><td>An action was read before <code>PreloadProcedure</code> finished</td><td>Read it after loading has finished</td></tr><tr><td><code>'GameInput' has no action 'Fire'.</code></td><td>The action does not exist, or its name does not include the group</td><td>Write <code>Battle/Fire</code>, and check the name in the action asset</td></tr><tr><td>An action does not react</td><td>Its group is off</td><td>Call <code>SetGroupEnabled</code></td></tr><tr><td>Clicking a button also moves the character</td><td>Clicks on the UI were not excluded</td><td>Check <code>IsPointerOverUI</code> first</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#reading-actions">Reading actions</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#configuring-actions">Configuring actions</a><a class="level2" href="#reading-actions">Reading actions</a><a class="level2" href="#changing-keys">Changing keys</a><a class="level2" href="#showing-key-hints">Showing key hints</a><a class="level2" href="#on-screen-sticks-and-buttons">On-screen sticks and buttons</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

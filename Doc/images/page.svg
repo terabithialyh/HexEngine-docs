@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 412" width="820" height="412">
+<style>
+svg { --back: #f6f8fa; --area: #ffffff; --line: #8a97a5; --text: #1f2933; --muted: #5b6875;
+      --plain: #ffffff; --main: #dcebfb; --game: #dff3e4; --bad: #fde8e4; --edge: #c3ccd5; }
+@media (prefers-color-scheme: dark) {
+  svg { --back: #1a2027; --area: #14191f; --line: #8191a1; --text: #dfe5ec; --muted: #97a3b0;
+        --plain: #232c36; --main: #1c3a5a; --game: #1d4330; --bad: #55302b; --edge: #3b4753; }
+}
+text { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; fill: var(--text); }
+.title { font-size: 15px; font-weight: 600; }
+.note, .label { font-size: 12.5px; fill: var(--muted); }
+.label { paint-order: stroke; stroke: var(--back); stroke-width: 5px; }
+.area { fill: var(--area); stroke: var(--edge); stroke-dasharray: 5 4; }
+.box { stroke: var(--edge); }
+.arrow { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.dashed { stroke-dasharray: 5 4; }
+</style>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--line)"/></marker></defs>
+<rect width="820" height="412" rx="12" style="fill: var(--back)"/>
+<rect class="area" x="20" y="16" width="780" height="132" rx="10"/>
+<text class="note" x="34" y="38" text-anchor="start">打开</text>
+<rect class="box" x="32" y="50" width="140" height="84" rx="8" style="fill: var(--main)"/>
+<text class="title" x="102.0" y="80.0" text-anchor="middle">OpenAsync&lt;T&gt;</text>
+<text class="note" x="102.0" y="98.0" text-anchor="middle">调用后界面</text>
+<text class="note" x="102.0" y="115.0" text-anchor="middle">暂时不能点击</text>
+<rect class="box" x="186" y="50" width="140" height="84" rx="8" style="fill: var(--main)"/>
+<text class="title" x="256.0" y="80.0" text-anchor="middle">构造函数</text>
+<text class="note" x="256.0" y="98.0" text-anchor="middle">自动传入</text>
+<text class="note" x="256.0" y="115.0" text-anchor="middle">需要的服务</text>
+<path class="arrow" d="M172 92 L186 92" marker-end="url(#head)"/>
+<rect class="box" x="340" y="50" width="140" height="84" rx="8" style="fill: var(--main)"/>
+<text class="title" x="410.0" y="88.5" text-anchor="middle">setup</text>
+<text class="note" x="410.0" y="106.5" text-anchor="middle">传入打开的参数</text>
+<path class="arrow" d="M326 92 L340 92" marker-end="url(#head)"/>
+<rect class="box" x="494" y="50" width="140" height="84" rx="8" style="fill: var(--main)"/>
+<text class="title" x="564.0" y="80.0" text-anchor="middle">加载预制体</text>
+<text class="note" x="564.0" y="98.0" text-anchor="middle">创建界面</text>
+<text class="note" x="564.0" y="115.0" text-anchor="middle">先不显示</text>
+<path class="arrow" d="M480 92 L494 92" marker-end="url(#head)"/>
+<rect class="box" x="648" y="50" width="140" height="84" rx="8" style="fill: var(--main)"/>
+<text class="title" x="718.0" y="80.0" text-anchor="middle">OnOpenAsync</text>
+<text class="note" x="718.0" y="98.0" text-anchor="middle">填写内容</text>
+<text class="note" x="718.0" y="115.0" text-anchor="middle">监听按钮</text>
+<path class="arrow" d="M634 92 L648 92" marker-end="url(#head)"/>
+<rect class="area" x="20" y="244" width="780" height="132" rx="10"/>
+<text class="note" x="34" y="266" text-anchor="start">关闭</text>
+<rect class="box" x="32" y="278" width="140" height="84" rx="8" style="fill: var(--bad)"/>
+<text class="title" x="102.0" y="308.0" text-anchor="middle">Close</text>
+<text class="note" x="102.0" y="326.0" text-anchor="middle">按钮、返回键</text>
+<text class="note" x="102.0" y="343.0" text-anchor="middle">或切换流程</text>
+<rect class="box" x="186" y="278" width="140" height="84" rx="8" style="fill: var(--bad)"/>
+<text class="title" x="256.0" y="316.5" text-anchor="middle">OnClose</text>
+<text class="note" x="256.0" y="334.5" text-anchor="middle">自己的清理</text>
+<path class="arrow" d="M172 320 L186 320" marker-end="url(#head)"/>
+<rect class="box" x="340" y="278" width="140" height="84" rx="8" style="fill: var(--bad)"/>
+<text class="title" x="410.0" y="308.0" text-anchor="middle">CloseToken</text>
+<text class="note" x="410.0" y="326.0" text-anchor="middle">取消没做完</text>
+<text class="note" x="410.0" y="343.0" text-anchor="middle">的异步操作</text>
+<path class="arrow" d="M326 320 L340 320" marker-end="url(#head)"/>
+<rect class="box" x="494" y="278" width="140" height="84" rx="8" style="fill: var(--bad)"/>
+<text class="title" x="564.0" y="308.0" text-anchor="middle">DisposeOnClose</text>
+<text class="note" x="564.0" y="326.0" text-anchor="middle">取消对数据</text>
+<text class="note" x="564.0" y="343.0" text-anchor="middle">的监听</text>
+<path class="arrow" d="M480 320 L494 320" marker-end="url(#head)"/>
+<rect class="box" x="648" y="278" width="140" height="84" rx="8" style="fill: var(--bad)"/>
+<text class="title" x="718.0" y="308.0" text-anchor="middle">关闭动画</text>
+<text class="note" x="718.0" y="326.0" text-anchor="middle">播完后销毁</text>
+<text class="note" x="718.0" y="343.0" text-anchor="middle">并释放资源</text>
+<path class="arrow" d="M634 320 L648 320" marker-end="url(#head)"/>
+<rect class="box" x="300" y="172" width="380" height="48" rx="8" style="fill: var(--game)"/>
+<text class="title" x="490.0" y="192.5" text-anchor="middle">页面显示，玩家操作</text>
+<text class="note" x="490.0" y="210.5" text-anchor="middle">OpenAsync 在这时返回</text>
+<path class="arrow" d="M718 134 L718 196 L680 196" marker-end="url(#head)"/>
+<path class="arrow" d="M300 196 L102 196 L102 278" marker-end="url(#head)"/>
+<text class="note" x="794" y="398" text-anchor="end">WaitForCloseAsync 不等关闭动画，监听取消后就返回</text>
+</svg>

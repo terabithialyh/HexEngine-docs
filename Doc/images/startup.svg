@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 450" width="820" height="450">
+<style>
+svg { --back: #f6f8fa; --area: #ffffff; --line: #8a97a5; --text: #1f2933; --muted: #5b6875;
+      --plain: #ffffff; --main: #dcebfb; --game: #dff3e4; --bad: #fde8e4; --edge: #c3ccd5; }
+@media (prefers-color-scheme: dark) {
+  svg { --back: #1a2027; --area: #14191f; --line: #8191a1; --text: #dfe5ec; --muted: #97a3b0;
+        --plain: #232c36; --main: #1c3a5a; --game: #1d4330; --bad: #55302b; --edge: #3b4753; }
+}
+text { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; fill: var(--text); }
+.title { font-size: 15px; font-weight: 600; }
+.note, .label { font-size: 12.5px; fill: var(--muted); }
+.label { paint-order: stroke; stroke: var(--back); stroke-width: 5px; }
+.area { fill: var(--area); stroke: var(--edge); stroke-dasharray: 5 4; }
+.box { stroke: var(--edge); }
+.arrow { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.dashed { stroke-dasharray: 5 4; }
+</style>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--line)"/></marker></defs>
+<rect width="820" height="450" rx="12" style="fill: var(--back)"/>
+<rect class="area" x="20" y="16" width="780" height="142" rx="10"/>
+<text class="note" x="34" y="38" text-anchor="start">安装包中的代码</text>
+<rect class="area" x="20" y="178" width="780" height="256" rx="10"/>
+<text class="note" x="34" y="200" text-anchor="start">热更代码 HexApp.Hotfix</text>
+<rect class="box" x="36" y="50" width="166" height="88" rx="8" style="fill: var(--main)"/>
+<text class="title" x="119.0" y="82.0" text-anchor="middle">AppEntry</text>
+<text class="note" x="119.0" y="100.0" text-anchor="middle">创建宿主</text>
+<text class="note" x="119.0" y="117.0" text-anchor="middle">启动全部服务</text>
+<rect class="box" x="230" y="50" width="166" height="88" rx="8" style="fill: var(--main)"/>
+<text class="title" x="313.0" y="82.0" text-anchor="middle">LaunchProcedure</text>
+<text class="note" x="313.0" y="100.0" text-anchor="middle">准备本机的资源</text>
+<text class="note" x="313.0" y="117.0" text-anchor="middle">不需要网络</text>
+<path class="arrow" d="M202 94 L230 94" marker-end="url(#head)"/>
+<rect class="box" x="424" y="50" width="166" height="88" rx="8" style="fill: var(--main)"/>
+<text class="title" x="507.0" y="90.5" text-anchor="middle">UpdateProcedure</text>
+<text class="note" x="507.0" y="108.5" text-anchor="middle">检查并下载新版本</text>
+<path class="arrow" d="M396 94 L424 94" marker-end="url(#head)"/>
+<rect class="box" x="618" y="50" width="166" height="88" rx="8" style="fill: var(--main)"/>
+<text class="title" x="701.0" y="82.0" text-anchor="middle">HotfixProcedure</text>
+<text class="note" x="701.0" y="100.0" text-anchor="middle">校验并加载</text>
+<text class="note" x="701.0" y="117.0" text-anchor="middle">热更代码</text>
+<path class="arrow" d="M590 94 L618 94" marker-end="url(#head)"/>
+<rect class="box" x="36" y="236" width="166" height="88" rx="8" style="fill: var(--game)"/>
+<text class="title" x="119.0" y="268.0" text-anchor="middle">PreloadProcedure</text>
+<text class="note" x="119.0" y="286.0" text-anchor="middle">读入配表、文字</text>
+<text class="note" x="119.0" y="303.0" text-anchor="middle">字体和操作配置</text>
+<rect class="box" x="230" y="236" width="166" height="88" rx="8" style="fill: var(--game)"/>
+<text class="title" x="313.0" y="268.0" text-anchor="middle">LoginProcedure</text>
+<text class="note" x="313.0" y="286.0" text-anchor="middle">隐私政策、登录</text>
+<text class="note" x="313.0" y="303.0" text-anchor="middle">收起启动画面</text>
+<path class="arrow" d="M202 268 L230 268" marker-end="url(#head)"/>
+<rect class="box" x="424" y="236" width="166" height="88" rx="8" style="fill: var(--game)"/>
+<text class="title" x="507.0" y="276.5" text-anchor="middle">HomeProcedure</text>
+<text class="note" x="507.0" y="294.5" text-anchor="middle">主界面</text>
+<path class="arrow" d="M396 268 L424 268" marker-end="url(#head)"/>
+<rect class="box" x="618" y="236" width="166" height="88" rx="8" style="fill: var(--game)"/>
+<text class="title" x="701.0" y="268.0" text-anchor="middle">BattleProcedure</text>
+<text class="note" x="701.0" y="286.0" text-anchor="middle">玩法场景</text>
+<text class="note" x="701.0" y="303.0" text-anchor="middle">从这里开始写</text>
+<path class="arrow" d="M590 268 L618 268" marker-end="url(#head)"/>
+<path class="arrow" d="M701 138 L701 168 L190 168 L190 236" marker-end="url(#head)"/>
+<path class="arrow" d="M618 296 L590 296" marker-end="url(#head)"/>
+<path class="arrow" d="M507 236 L507 216 L313 216 L313 236" marker-end="url(#head)"/>
+<text class="label" x="410" y="211" text-anchor="middle">登出</text>
+<rect class="box" x="230" y="366" width="360" height="50" rx="8" style="fill: var(--bad)"/>
+<text class="title" x="410.0" y="387.5" text-anchor="middle">RecoverProcedure</text>
+<text class="note" x="410.0" y="405.5" text-anchor="middle">任何一步出错都到这里，由玩家点重试</text>
+<path class="arrow dashed" d="M410 340 L410 366" marker-end="url(#head)"/>
+<path class="arrow" d="M230 391 L119 391 L119 324" marker-end="url(#head)"/>
+<text class="label" x="174" y="384" text-anchor="middle">重试</text>
+</svg>

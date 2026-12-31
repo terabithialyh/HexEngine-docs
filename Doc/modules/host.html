@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,9 +133,12 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="宿主与服务">宿主与服务</h1>
 <p>中文 | <a href="../../Doc/modules/host.en.html">English</a></p>
-<p>管理全部服务的创建、更新和清理。写新模块之前先看这一页。</p>
+<p>宿主 <code>AppHost</code> 创建应用的全部服务，分发逐帧更新和应用事件，并在关闭时清理。业务代码和框架模块都以服务的形式接入，编写新模块之前先阅读本页。</p>
+<p>服务是普通的 C# 类，不需要继承基类，依赖从构造函数传入。登记服务有三种方式：</p>
+<div class="table"><table><thead><tr><th>登记方式</th><th>适用内容</th><th>写法</th></tr></thead><tbody><tr><td><a href="#自动登记">自动登记</a></td><td>热更层的服务、页面和流程</td><td>服务加 <code>[Service]</code>，页面加 <code>[Page]</code>，流程继承 <code>Procedure</code></td></tr><tr><td><a href="#手动登记">手动登记</a></td><td>热更层中需要传入配置，或在几个实现中选择一个的服务</td><td>在 <code>HotfixEntry.Install</code> 中登记</td></tr><tr><td><a href="#新增模块">模块安装器</a></td><td>跟随安装包的模块</td><td>在 <code>AppComposition</code> 中加一行 <code>.Use(...)</code></td></tr></tbody></table></div>
+<p>完整接口见 <code>Hex.Core</code>。</p>
 <h2 id="启用">启用</h2>
-<p>业务服务在类上加 <code>[Service]</code>，需要什么就写在构造函数的参数里，其他都不用做：</p>
+<p>宿主由 <code>AppHostBuilder</code> 在 <code>AppComposition</code> 中创建，起步项目已经接好。编写业务服务时，在类上加 <code>[Service]</code>，把需要的服务写成构造函数的参数：</p>
 <pre><button class="copy">复制</button><code>[Service]
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ShopTimer
 {
@@ -132,22 +149,24 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         _clock = clock;
     }
 }</code></pre>
-<p>别的类在构造函数里写 <code>ShopTimer timer</code> 就能拿到它。要用接口取时写成 <code>[Service(typeof(IRankService))]</code>。</p>
-<p>跟随安装包的模块写在 <code>AppComposition</code> 里，由 <code>AppHostBuilder</code> 登记，一个应用只创建一次。</p>
-<h3 id="自动登记">自动登记</h3>
-<p>程序集里写了 <code>[assembly: AutoRegister]</code> 时，编译时会生成一个 <code>Registrations</code> 类，和手写的登记代码一样，不用反射。热更层已经加好，在 <code>HotfixEntry</code> 里调用：</p>
-<div class="table"><table><thead><tr><th>方法</th><th>登记什么</th></tr></thead><tbody><tr><td><code>Registrations.AddServices(registry)</code></td><td>带有 <code>[Service]</code> 的类</td></tr><tr><td><code>Registrations.AddPages(ui, services)</code></td><td>带有 <code>[Page]</code> 的页面</td></tr><tr><td><code>Registrations.AddProcedures(procedures, services)</code></td><td>全部 <code>Procedure</code></td></tr></tbody></table></div>
-<ul><li>类要有且只有一个公开的构造函数，参数都是服务。也可以要 <code>IServiceResolver</code>，自己再取别的服务。</li><li>参数里有数字、文字这类不是服务的内容时，编译会报错。页面和流程改成属性，打开或切换时传入；服务改为手动登记。</li><li>抽象类、泛型类和私有的嵌套类不会登记。</li></ul>
-<h3 id="手动登记">手动登记</h3>
-<p>要传入配置，或者要在几个实现里选一个时，去掉 <code>[Service]</code>，在 <code>HotfixEntry.Install</code> 里写：</p>
+<p>其他类用同样的方式取得它：在构造函数中声明参数 <code>ShopTimer timer</code>。需要通过接口取得时，写成 <code>[Service(typeof(IRankService))]</code>。每个服务在一个应用中只创建一次，各处取得的是同一个实例。</p>
+<h2 id="自动登记">自动登记</h2>
+<p>程序集标记 <code>[assembly: AutoRegister]</code> 后，编译时会生成 <code>Registrations</code> 类，内容和手写的登记代码相同，不使用反射。热更层已经标记，由 <code>HotfixEntry</code> 调用：</p>
+<div class="table"><table><thead><tr><th>方法</th><th>登记的内容</th></tr></thead><tbody><tr><td><code>Registrations.AddServices(registry)</code></td><td>带有 <code>[Service]</code> 的类</td></tr><tr><td><code>Registrations.AddPages(ui, services)</code></td><td>带有 <code>[Page]</code> 的页面</td></tr><tr><td><code>Registrations.AddProcedures(procedures, services)</code></td><td>全部 <code>Procedure</code></td></tr></tbody></table></div>
+<p>自动登记的类需要满足以下条件：</p>
+<ul><li><strong>构造函数</strong>：有且只有一个公开的构造函数。</li><li><strong>参数</strong>：全部是服务。也可以声明 <code>IServiceResolver</code>，再自行取得其他服务。</li><li><strong>类的种类</strong>：抽象类、泛型类和私有的嵌套类不会登记。</li></ul>
+<p>参数中有数字、文字等不是服务的内容时，编译会报错。页面和流程把它改成属性，在打开或切换时传入；服务改为手动登记。</p>
+<h2 id="手动登记">手动登记</h2>
+<p>需要传入配置，或在几个实现中选择一个时，去掉 <code>[Service]</code>，在 <code>HotfixEntry.Install</code> 中登记：</p>
 <pre><button class="copy">复制</button><code>registry.Add&lt;IRankService&gt;(services =&gt; <span class="keyword">new</span> RankService(services.Get&lt;ISaveService&gt;())); <span class="comment">// 用接口登记</span>
 registry.Add(services =&gt; <span class="keyword">new</span> ShopTimer(services.Get&lt;IClockService&gt;()));                <span class="comment">// 直接用类登记</span></code></pre>
-<h2 id="服务的生命周期">服务的生命周期</h2>
-<p>服务是普通 C# 类，由 <code>AppHostBuilder</code> 按契约登记，<code>AppHost</code> 负责创建、更新和清理。</p>
-<div class="table"><table><thead><tr><th>接口</th><th>什么时候实现</th></tr></thead><tbody><tr><td><code>IInitializable</code></td><td>启动时有同步初始化</td></tr><tr><td><code>IUpdatable</code></td><td>需要逐帧更新</td></tr><tr><td><code>ILateUpdatable</code></td><td>需要在全部 <code>IUpdatable</code> 之后逐帧更新</td></tr><tr><td><code>IFixedUpdatable</code></td><td>需要按固定时间步长更新</td></tr><tr><td><code>IAppLifecycle</code></td><td>需要响应暂停、焦点、退出或低内存，只写用到的方法</td></tr><tr><td><code>IDisposable</code></td><td>持有需要清理的资源或订阅</td></tr></tbody></table></div>
-<p>行为约定：</p>
-<ul><li>启动顺序由依赖推导，被依赖的服务先完成初始化。循环依赖会报错并列出完整链路。</li><li>同一契约登记两次会报错。</li><li>启动中途失败时，已启动的服务按相反顺序清理，然后抛出原异常。</li><li>更新和应用事件按启动顺序分发。单个服务在分发或清理时抛出异常，只记录日志，不影响其他服务。</li><li>分发途中可以关闭宿主，还没轮到的服务不再收到这次调用。</li><li>移动端切到后台后可能直接被系统结束，不保证触发退出事件，需要落盘的数据在 <code>OnPause</code> 里保存。</li><li><code>IAppLifecycle</code> 的方法要写成 <code>public</code>，签名与接口一致，否则不会被调用，编译器也不会提示。</li><li>编辑器关闭域重载后也能反复进入 Play。新增静态状态时，要在 <code>SubsystemRegistration</code> 阶段重置，写法参考 <code>Log</code>。</li></ul>
-<p>登记后不需要再做别的，宿主会自动调用实现了的接口：</p>
+<p>登记时使用的类型称为契约，其他服务用同一个类型取得它。同一个契约只能登记一次。</p>
+<h2 id="生命周期接口">生命周期接口</h2>
+<p>服务按需要实现以下接口，登记后由宿主自动调用：</p>
+<div class="table"><table><thead><tr><th>接口</th><th>方法</th><th>用途</th></tr></thead><tbody><tr><td><code>IInitializable</code></td><td><code>Initialize</code></td><td>启动时执行同步初始化。异步的步骤写成<a href="../../Doc/modules/procedure.html#流程">流程</a></td></tr><tr><td><code>IUpdatable</code></td><td><code>Update</code></td><td>逐帧更新</td></tr><tr><td><code>ILateUpdatable</code></td><td><code>LateUpdate</code></td><td>在全部 <code>IUpdatable</code> 之后逐帧更新</td></tr><tr><td><code>IFixedUpdatable</code></td><td><code>FixedUpdate</code></td><td>按固定时间步长更新</td></tr><tr><td><code>IAppLifecycle</code></td><td><code>OnPause</code>、<code>OnFocus</code>、<code>OnQuit</code>、<code>OnLowMemory</code></td><td>响应暂停、焦点、退出和低内存，只写用到的方法</td></tr><tr><td><code>IDisposable</code></td><td><code>Dispose</code></td><td>清理持有的资源和订阅</td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">警告</p><p>移动端切到后台后可能直接被系统结束，不保证触发退出事件。需要写入磁盘的数据在 <code>OnPause</code> 中保存。</p></div>
+<div class="alert important"><p class="label">重要</p><p><code>IAppLifecycle</code> 的方法必须声明为 <code>public</code>，签名与接口一致。否则不会被调用，编译器也不会提示。</p></div>
+<p>下面的例子分别是相机跟随、持续施加的风力和切到后台时静音：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> CameraFollow : ILateUpdatable
 {
     <span class="keyword">private</span> <span class="keyword">readonly</span> Transform _camera;
@@ -187,8 +206,11 @@ registry.Add(services =&gt; <span class="keyword">new</span> ShopTimer(services.
         AudioListener.pause = isPaused;
     }
 }</code></pre>
-<h2 id="新增一个模块">新增一个模块</h2>
-<p>以排行榜为例。通用能力放在 <code>Packages/com.hex.modules/&lt;能力&gt;/Runtime</code>，只有本项目用到的放在 <code>Assets/HexApp/Runtime</code>。</p>
+<h2 id="规则与限制">规则与限制</h2>
+<ul><li><strong>启动顺序</strong>：登记的服务在启动时全部创建，顺序由依赖推导，被依赖的服务先完成初始化。</li><li><strong>启动失败</strong>：启动中途失败时，已启动的服务按相反顺序清理，然后抛出原来的异常。</li><li><strong>分发顺序</strong>：更新和应用事件按启动顺序分发。</li><li><strong>异常隔离</strong>：单个服务在分发或清理时抛出异常，只记录日志，不影响其他服务。</li><li><strong>关闭宿主</strong>：可以在分发途中关闭宿主，尚未轮到的服务不再收到这次调用。</li><li><strong>静态状态</strong>：编辑器关闭域重载后也能反复进入 Play。新增静态状态时，在 <code>SubsystemRegistration</code> 阶段重置，写法参考 <code>Log</code>。</li></ul>
+<h2 id="新增模块">新增模块</h2>
+<p>以排行榜为例。只在热更层使用的服务加 <code>[Service]</code> 即可，不需要写成模块。</p>
+<ol><li>选择目录。多个项目通用的能力放在 <code>Packages/com.hex.modules/&lt;能力&gt;/Runtime</code>，只有本项目使用的放在 <code>Assets/HexApp/Runtime</code>。框架模块之间不能互相引用，这个例子依赖存档，因此放在应用侧。</li><li><p>编写接口、实现和安装器：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">public</span> <span class="keyword">interface</span> IRankService
 {
     <span class="keyword">void</span> Submit(<span class="keyword">int</span> score);
@@ -218,13 +240,12 @@ registry.Add(services =&gt; <span class="keyword">new</span> ShopTimer(services.
     {
         registry.Add&lt;IRankService&gt;(services =&gt; <span class="keyword">new</span> RankService(services.Get&lt;ISaveService&gt;()));
     }
-}</code></pre>
-<p>然后在 <code>AppComposition</code> 里加一行 <code>.Use(new RankInstaller())</code>。不需要这个模块时删掉这一行。</p>
-<p>这个例子依赖存档，而框架模块之间不能互相引用，所以它要放在应用侧。</p>
+}</code></pre></li><li>在 <code>AppComposition</code> 中加一行 <code>.Use(new RankInstaller())</code>。不需要这个模块时删掉这一行。</li></ol>
+<p>完成后，其他服务在构造函数中声明 <code>IRankService</code> 即可使用。目录和程序集的命名规则见<a href="../../AGENTS.html">协作规范</a>。</p>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>Service 'IRankService' is not registered.</code></td><td>类上没有加 <code>[Service]</code>，也没有在 <code>AppComposition</code> 或 <code>HotfixEntry</code> 里登记，或者登记时写的类型和取的时候不一样</td></tr><tr><td><code>Service 'IRankService' is already registered.</code></td><td>同一个契约登记了两次，留下一个</td></tr><tr><td>编译错误 <code>HEX001</code></td><td>自动登记的类没有公开的构造函数，或者有几个。只留一个</td></tr><tr><td>编译错误 <code>HEX002</code></td><td>构造函数里有参数不是服务，按提示改</td></tr><tr><td><code>Circular service dependency: A -&gt; B -&gt; A.</code></td><td>两个服务互相依赖。把共用的部分拆成第三个服务，或者改用<a href="../../Doc/modules/events.html">事件</a>通知</td></tr><tr><td><code>'RankService' OnPause failed.</code> 这类日志</td><td>服务自己抛出了异常，其他服务照常运行，看日志里的调用栈</td></tr><tr><td><code>OnPause</code> 等方法没有被调用</td><td>方法不是 <code>public</code>，或者参数和接口不一致</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>Service 'IRankService' is not registered.</code></td><td>没有加 <code>[Service]</code>，也没有在 <code>AppComposition</code> 或 <code>HotfixEntry</code> 中登记；或者登记的契约与取得时的类型不同</td><td>补上登记，并核对类型</td></tr><tr><td><code>Service 'IRankService' is already registered.</code></td><td>同一个契约登记了两次</td><td>只保留一处</td></tr><tr><td>编译错误 <code>HEX001</code></td><td>自动登记的类没有公开的构造函数，或有多个</td><td>只保留一个公开的构造函数</td></tr><tr><td>编译错误 <code>HEX002</code></td><td>构造函数的参数不是服务</td><td>按错误信息修改，见<a href="#自动登记">自动登记</a></td></tr><tr><td><code>Circular service dependency: A -&gt; B -&gt; A.</code></td><td>服务互相依赖，错误信息列出完整链路</td><td>把共用的部分拆成第三个服务，或改用<a href="../../Doc/modules/events.html">事件</a>通知</td></tr><tr><td><code>'RankService' pause failed.</code> 等日志</td><td>服务在分发时抛出了异常，其他服务照常运行</td><td>查看日志中的调用栈</td></tr><tr><td><code>OnPause</code> 等方法没有被调用</td><td>方法不是 <code>public</code>，或参数与接口不一致</td><td>按接口修改声明</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level3" href="#自动登记">自动登记</a><a class="level3" href="#手动登记">手动登记</a><a class="level2" href="#服务的生命周期">服务的生命周期</a><a class="level2" href="#新增一个模块">新增一个模块</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#自动登记">自动登记</a><a class="level2" href="#手动登记">手动登记</a><a class="level2" href="#生命周期接口">生命周期接口</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#新增模块">新增模块</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

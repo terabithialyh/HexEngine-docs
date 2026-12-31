@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 490" width="820" height="490">
+<style>
+svg { --back: #f6f8fa; --area: #ffffff; --line: #8a97a5; --text: #1f2933; --muted: #5b6875;
+      --plain: #ffffff; --main: #dcebfb; --game: #dff3e4; --bad: #fde8e4; --edge: #c3ccd5; }
+@media (prefers-color-scheme: dark) {
+  svg { --back: #1a2027; --area: #14191f; --line: #8191a1; --text: #dfe5ec; --muted: #97a3b0;
+        --plain: #232c36; --main: #1c3a5a; --game: #1d4330; --bad: #55302b; --edge: #3b4753; }
+}
+text { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; fill: var(--text); }
+.title { font-size: 15px; font-weight: 600; }
+.note, .label { font-size: 12.5px; fill: var(--muted); }
+.label { paint-order: stroke; stroke: var(--back); stroke-width: 5px; }
+.area { fill: var(--area); stroke: var(--edge); stroke-dasharray: 5 4; }
+.box { stroke: var(--edge); }
+.arrow { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.dashed { stroke-dasharray: 5 4; }
+</style>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--line)"/></marker></defs>
+<rect width="820" height="490" rx="12" style="fill: var(--back)"/>
+<rect class="box" x="104" y="24" width="300" height="58" rx="8" style="fill: var(--main)"/>
+<text class="title" x="254.0" y="49.5" text-anchor="middle">RestoreAsync</text>
+<text class="note" x="254.0" y="67.5" text-anchor="middle">换成上次更新到的版本，不需要网络</text>
+<rect class="box" x="104" y="120" width="300" height="58" rx="8" style="fill: var(--main)"/>
+<text class="title" x="254.0" y="145.5" text-anchor="middle">CheckAsync</text>
+<text class="note" x="254.0" y="163.5" text-anchor="middle">读取 release.txt，核对签名</text>
+<path class="arrow" d="M254 82 L254 120" marker-end="url(#head)"/>
+<rect class="box" x="104" y="216" width="300" height="58" rx="8" style="fill: var(--main)"/>
+<text class="title" x="254.0" y="241.5" text-anchor="middle">ApplyAsync</text>
+<text class="note" x="254.0" y="259.5" text-anchor="middle">下载缺少的文件，齐全后一次切换</text>
+<path class="arrow" d="M254 178 L254 216" marker-end="url(#head)"/>
+<rect class="box" x="104" y="312" width="300" height="58" rx="8" style="fill: var(--main)"/>
+<text class="title" x="254.0" y="337.5" text-anchor="middle">HotfixProcedure</text>
+<text class="note" x="254.0" y="355.5" text-anchor="middle">核对并加载热更代码</text>
+<path class="arrow" d="M254 274 L254 312" marker-end="url(#head)"/>
+<rect class="box" x="104" y="408" width="300" height="58" rx="8" style="fill: var(--game)"/>
+<text class="title" x="254.0" y="433.5" text-anchor="middle">Confirm</text>
+<text class="note" x="254.0" y="451.5" text-anchor="middle">进入登录：新版本可以正常使用</text>
+<path class="arrow" d="M254 370 L254 408" marker-end="url(#head)"/>
+<text class="label" x="264" y="202" text-anchor="start">有新版本</text>
+<path class="arrow" d="M104 149 L84 149 L84 341 L104 341" marker-end="url(#head)"/>
+<text class="label" x="76" y="249" text-anchor="end">已是最新</text>
+<rect class="box" x="524" y="24" width="276" height="58" rx="8" style="fill: var(--bad)"/>
+<text class="title" x="662.0" y="49.5" text-anchor="middle">换回之前的版本</text>
+<text class="note" x="662.0" y="67.5" text-anchor="middle">这个新版本以后不再使用</text>
+<rect class="box" x="524" y="120" width="276" height="58" rx="8" style="fill: var(--plain)"/>
+<text class="title" x="662.0" y="145.5" text-anchor="middle">显示公告</text>
+<text class="note" x="662.0" y="163.5" text-anchor="middle">服务器维护，或者应用太旧需要去商店更新</text>
+<rect class="box" x="524" y="216" width="276" height="58" rx="8" style="fill: var(--plain)"/>
+<text class="title" x="662.0" y="241.5" text-anchor="middle">提示重试</text>
+<text class="note" x="662.0" y="259.5" text-anchor="middle">原来的版本不受影响，重试时接着下载</text>
+<rect class="box" x="524" y="312" width="276" height="58" rx="8" style="fill: var(--bad)"/>
+<text class="title" x="662.0" y="337.5" text-anchor="middle">提示重新打开</text>
+<text class="note" x="662.0" y="355.5" text-anchor="middle">代码不能卸载，所以下次启动才换回</text>
+<rect class="box" x="524" y="408" width="276" height="58" rx="8" style="fill: var(--game)"/>
+<text class="title" x="662.0" y="433.5" text-anchor="middle">以后不再退回</text>
+<text class="note" x="662.0" y="451.5" text-anchor="middle">并删除旧版本的文件</text>
+<path class="arrow dashed" d="M404 53 L524 53" marker-end="url(#head)"/>
+<text class="label" x="464.0" y="46.0" text-anchor="middle">3 次没到确认</text>
+<path class="arrow dashed" d="M404 149 L524 149" marker-end="url(#head)"/>
+<text class="label" x="464.0" y="142.0" text-anchor="middle">维护、过旧</text>
+<path class="arrow dashed" d="M404 245 L524 245" marker-end="url(#head)"/>
+<text class="label" x="464.0" y="238.0" text-anchor="middle">下载失败</text>
+<path class="arrow dashed" d="M404 341 L524 341" marker-end="url(#head)"/>
+<text class="label" x="464.0" y="334.0" text-anchor="middle">加载失败</text>
+<path class="arrow" d="M404 437 L524 437" marker-end="url(#head)"/>
+</svg>

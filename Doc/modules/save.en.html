@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,12 +133,54 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="saves-and-player-data">Saves and player data</h1>
 <p><a href="../../Doc/modules/save.html">中文</a> | English</p>
-<p>Save the progress of the player. Use player data for everything that belongs to an account, and saves when you decide yourself when to write.</p>
+<p>The save module stores the progress of the player on the device and has two interfaces. Use player data in most cases, and saves only when you have to decide yourself when to write.</p>
+<div class="table"><table><thead><tr><th>Aspect</th><th>Player data <code>IPlayerDataService</code></th><th>Saves <code>ISaveService</code></th></tr></thead><tbody><tr><td>Use it for</td><td>Data that belongs to an account, such as gold, the bag and quest progress</td><td>Content that is not tied to an account or has to be saved at a certain moment</td></tr><tr><td>When it saves</td><td>Automatically after a change</td><td>When you call <code>SaveAsync</code></td></tr><tr><td>Change notifications</td><td>Yes, pages can refresh themselves</td><td>No</td></tr><tr><td>Switching accounts</td><td>Keeps the data of each account apart</td><td>Your code separates accounts with keys</td></tr></tbody></table></div>
+<p>Both verify the file and keep the previous version, so an interrupted write does not damage existing data. For the full API see <code>Hex.Modules.Save</code>.</p>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>ISaveService</code> or <code>IPlayerDataService</code> in the constructor:</p>
+<p>Register it in <code>AppComposition</code>. The starter project already does:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> SaveInstaller())</code></pre>
+<h2 id="player-data">Player data</h2>
+<p>Each kind of data is one class marked with <code>[Serializable]</code>. It needs no registration:</p>
+<pre><button class="copy">Copy</button><code>[Serializable]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> Wallet
+{
+    <span class="keyword">public</span> <span class="keyword">int</span> Gold = 100; <span class="comment">// The initial value for a new account</span>
+}</code></pre>
+<p>Load it once after login. After that you can read and change it anywhere:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">await</span> players.LoadAsync(<span class="string">"user-1001"</span>);
+
+<span class="keyword">var</span> gold = players.Get&lt;Wallet&gt;().Gold;
+players.Change&lt;Wallet&gt;(wallet =&gt; wallet.Gold += 100);</code></pre>
+<div class="alert important"><p class="label">Important</p><p>Always change data with <code>Change</code>. Editing the object returned by <code>Get</code> neither saves it nor refreshes the pages.</p></div>
+<p>Observe changes, and dispose the returned value when you no longer need them:</p>
+<pre><button class="copy">Copy</button><code><span class="comment">// When the page opens</span>
+_subscription = players.Subscribe&lt;Wallet&gt;(wallet =&gt; ShowGold(wallet.Gold));
+
+<span class="comment">// When the page closes</span>
+_subscription.Dispose();</code></pre>
+<h3 id="when-data-is-saved">When data is saved</h3>
+<ul><li><strong>Timing</strong>: changes are saved within 3 seconds, and at once when the app goes to the background, the account changes or the app closes. A crash can lose the last 3 seconds.</li><li><strong>Consistency</strong>: all data of an account is in one save. Taking gold and adding an item in the same frame are saved together, never only one of them.</li><li><strong>Switching accounts</strong>: call <code>LoadAsync</code> again with another account. Observers receive the data of the new account.</li></ul>
+<h3 id="handling-damaged-data">Handling damaged data</h3>
+<p><code>LoadAsync</code> throws <code>SaveException</code> when the data cannot be read. For the reasons see <a href="#when-reading-fails">When reading fails</a>. When the data is damaged, you can let the player start over:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">try</span>
+{
+    <span class="keyword">await</span> players.LoadAsync(accountId);
+}
+<span class="keyword">catch</span> (SaveException exception) <span class="keyword">when</span> (exception.Error == SaveError.Damaged)
+{
+    <span class="comment">// Ask the player first</span>
+    <span class="keyword">await</span> players.DeleteAsync(accountId);
+    <span class="keyword">await</span> players.LoadAsync(accountId);
+}</code></pre>
+<p>When only one kind of data was written by a newer version of the app, the <code>Get</code> or <code>Change</code> that reads it throws, and the other data is not affected.</p>
+<h2 id="cloud-save">Cloud save</h2>
+<p>After login the starter project keeps the player data on your own server, so a player who logs in to the same account on another device can go on playing. <code>CloudSaveService</code> in <code>HexApp</code> does this. Your code only changes the player data and never calls anything for it.</p>
+<div class="table"><table><thead><tr><th>When</th><th>What happens</th></tr></thead><tbody><tr><td>Login</td><td>When only one side has new progress, it is used. When both have, the player chooses</td></tr><tr><td>After a change</td><td>Uploads every 30 seconds, and at once when the app goes to the background or the player logs out</td></tr><tr><td>The server cannot be reached</td><td>The last account and the progress on the device are used, and uploaded once the server is back. The first login, and a login after logging out, need a network</td></tr></tbody></table></div>
+<figure><a href="../../Doc/images/cloud-save.webp"><img src="../../Doc/images/cloud-save.webp" alt="The player chooses when two devices have new progress" loading="lazy"></a><figcaption>The player chooses when two devices have new progress</figcaption></figure>
+<ul><li><strong>Nothing is overwritten silently</strong>: the server counts versions and refuses an upload when another device has saved in between. The player is not interrupted while playing, and chooses at the next login.</li><li><strong>Enabling it</strong>: set <code>Server Url</code> in <code>AppSettings</code> and implement the <a href="../../Doc/server.en.html#endpoints">endpoints for the progress</a> on the server. Without it the progress only exists on the device.</li><li><strong>Changing the page</strong>: the page to choose the progress is <code>CloudSavePage</code>.</li><li><strong>No replacement for checks</strong>: the upload comes from the client and can be changed. Let the server calculate and store data such as paid products and leaderboards.</li></ul>
+<p>To synchronize the data yourself, use these members of the player data:</p>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>Export()</code></td><td>Exports all data of the current account as a text</td></tr><tr><td><code>Import(data)</code></td><td>Replaces the data with another export, notifies the listeners and saves</td></tr><tr><td><code>LastChangedTime</code></td><td>The time of the last change, to find out whether there is something to upload. Empty when nothing was ever changed</td></tr></tbody></table></div>
 <h2 id="saves">Saves</h2>
-<p>Use <code>ISaveService</code> from the constructor for content you save at a moment of your choice. For data that belongs to an account, <a href="#player-data">Player data</a> is less work.</p>
 <p>A save type needs <code>[Serializable]</code>, and the content to save has to be public fields:</p>
 <pre><button class="copy">Copy</button><code>[Serializable]
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> PlayerProgress
@@ -134,11 +190,13 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <pre><button class="copy">Copy</button><code><span class="keyword">await</span> saves.SaveAsync(<span class="string">"progress"</span>, <span class="keyword">new</span> PlayerProgress { Level = 3 });
 <span class="keyword">var</span> (exists, progress) = <span class="keyword">await</span> saves.TryLoadAsync&lt;PlayerProgress&gt;(<span class="string">"progress"</span>); <span class="comment">// exists is false when there is no save</span>
 <span class="keyword">await</span> saves.DeleteAsync(<span class="string">"progress"</span>); <span class="comment">// Does nothing when there is no save</span></code></pre>
-<ul><li>Every key is one file in the <code>Save</code> folder, and the previous version stays in <code>Save/Backup</code>. Keys are case-sensitive and can contain any character.</li><li>An interrupted write does not affect the previous save. A cut off or modified file is detected; the previous version is used instead and an error is logged.</li><li><code>JsonUtility</code> does the conversion, so dictionaries and properties are not saved.</li></ul>
-<p>A save that cannot be read throws <code>SaveException</code> and the file stays unchanged. The reason is in <code>Error</code>:</p>
-<div class="table"><table><thead><tr><th><code>Error</code></th><th>Meaning</th><th>What to do</th></tr></thead><tbody><tr><td><code>Damaged</code></td><td>The save is damaged and there is no intact previous version</td><td>Tell the player, then delete it or save again after confirmation</td></tr><tr><td><code>NewerVersion</code></td><td>The save was written by a newer version of the app. <code>SaveAsync</code> also refuses to overwrite it</td><td>Ask the player to update the app</td></tr><tr><td><code>WrongEncryptionKey</code></td><td>The save is encrypted and the key is missing or different</td><td>Use the original key again</td></tr></tbody></table></div>
-<h3 id="changing-the-structure-of-a-save">Changing the structure of a save</h3>
-<p>New fields need no work. Fields missing in an old save keep their default. To rename or convert something, implement <code>IVersionedSave</code>, and old saves are upgraded when they are read:</p>
+<p>Every key is one file in the <code>Save</code> folder, and the previous version stays in <code>Save/Backup</code>. Keys are case-sensitive and can contain any character.</p>
+<h3 id="when-reading-fails">When reading fails</h3>
+<p>When a file is cut off or modified, the previous version is used and an error is logged. When neither can be used, <code>SaveException</code> is thrown and the file stays unchanged. The reason is in <code>Error</code>:</p>
+<div class="table"><table><thead><tr><th><code>Error</code></th><th>Meaning</th><th>Fix</th></tr></thead><tbody><tr><td><code>Damaged</code></td><td>The save is damaged and there is no intact previous version</td><td>Tell the player, then delete it or save again after confirmation</td></tr><tr><td><code>NewerVersion</code></td><td>The save was written by a newer version of the app. <code>SaveAsync</code> also refuses to overwrite it</td><td>Ask the player to update the app</td></tr><tr><td><code>WrongEncryptionKey</code></td><td>The save is encrypted and the key is missing or different</td><td>Restore the original key</td></tr></tbody></table></div>
+<h2 id="changing-the-structure">Changing the structure</h2>
+<p>These rules apply to player data and to saves:</p>
+<div class="table"><table><thead><tr><th>Change</th><th>What to do</th></tr></thead><tbody><tr><td>Add a field</td><td>Nothing. A field missing in an old save keeps its default</td></tr><tr><td>Rename or convert a field</td><td>Implement <code>IVersionedSave</code>. Old saves are upgraded when they are read</td></tr><tr><td>Change the type of an existing field</td><td>Not allowed. Add a field and convert it from the old one</td></tr></tbody></table></div>
 <pre><button class="copy">Copy</button><code>[Serializable]
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> PlayerProgress : IVersionedSave
 {
@@ -153,46 +211,16 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
             Gold = Coin;
     }
 }</code></pre>
-<p>Without <code>IVersionedSave</code> everything is saved as version 1, so the first change starts at 2. Keep the old fields and never change the type of an existing field.</p>
-<h3 id="encryption">Encryption</h3>
+<p>A type without <code>IVersionedSave</code> is saved as version 1, so the first change starts at 2. Keep the old fields that the upgrade reads.</p>
+<h2 id="encryption">Encryption</h2>
 <p>Saves are not encrypted by default. Set a key in <code>AppComposition</code> when you need it. Existing plain saves can still be read and are encrypted the next time they are saved:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> SaveInstaller(<span class="keyword">new</span> SaveOptions { EncryptionKey = <span class="string">"any text"</span> }))</code></pre>
-<p>The key is inside the player. It only stops casual edits, not a determined attacker, so important data has to be checked by the server.
-Do not change or remove the key after release. Existing encrypted saves could no longer be read.</p>
-<h2 id="player-data">Player data</h2>
-<p>Use <code>IPlayerDataService</code> from the constructor for data that belongs to an account, such as gold, the bag and quest progress. Each kind of data is one class, without registration:</p>
-<pre><button class="copy">Copy</button><code>[Serializable]
-<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> Wallet
-{
-    <span class="keyword">public</span> <span class="keyword">int</span> Gold = 100; <span class="comment">// The initial value for a new account</span>
-}</code></pre>
-<p>Load it once after login. After that you can read, change and observe it anywhere, and changes are saved automatically:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">await</span> players.LoadAsync(<span class="string">"user-1001"</span>);
-
-<span class="keyword">var</span> gold = players.Get&lt;Wallet&gt;().Gold;
-players.Change&lt;Wallet&gt;(wallet =&gt; wallet.Gold += 100);</code></pre>
-<pre><button class="copy">Copy</button><code><span class="comment">// When the page opens</span>
-_subscription = players.Subscribe&lt;Wallet&gt;(wallet =&gt; ShowGold(wallet.Gold));
-
-<span class="comment">// When the page closes</span>
-_subscription.Dispose();</code></pre>
-<ul><li>Always change data with <code>Change</code>. Editing the object returned by <code>Get</code> neither notifies observers nor saves.</li><li>Changes are saved within 3 seconds, and at once when the app goes to the background, the account changes or the app closes. A crash can lose the last 3 seconds.</li><li>To change the account, call <code>LoadAsync</code> again with another one. Accounts do not affect each other, and observers receive the data of the new account.</li><li>All data of an account is in one save. Taking gold and adding an item in the same frame are saved together, never only one of them.</li><li>Data is saved by class name. Do not rename a class after release, and do not use the same name for two classes. For structural changes implement <code>IVersionedSave</code> as above.</li></ul>
-<p>When the save cannot be read, <code>LoadAsync</code> throws <code>SaveException</code> with the same reasons as for saves. When a single kind of data was written by a newer version of the app,
-the <code>Get</code> or <code>Change</code> that reads it throws, and the other data works as usual.</p>
-<p>When the save is damaged, you can let the player start over:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">try</span>
-{
-    <span class="keyword">await</span> players.LoadAsync(accountId);
-}
-<span class="keyword">catch</span> (SaveException exception) <span class="keyword">when</span> (exception.Error == SaveError.Damaged)
-{
-    <span class="comment">// Ask the player first</span>
-    <span class="keyword">await</span> players.DeleteAsync(accountId);
-    <span class="keyword">await</span> players.LoadAsync(accountId);
-}</code></pre>
-<p>Save keys that start with <code>player:</code> belong to player data. Do not use them for your own saves.</p>
+<div class="alert warning"><p class="label">Warning</p><p>Do not change or remove the key after release. Existing encrypted saves could no longer be read.</p></div>
+<p>The key is inside the player. It only stops casual edits, not a determined attacker. Important data has to be checked by the server.</p>
+<h2 id="rules-and-limits">Rules and limits</h2>
+<ul><li><strong>What can be saved</strong>: <code>JsonUtility</code> does the conversion and only saves public fields. Dictionaries and properties are not saved. Use a list instead of a dictionary.</li><li><strong>Class names</strong>: player data is saved by class name. Do not rename a class after release, and do not use the same name for two classes.</li><li><strong>Reserved keys</strong>: keys that start with <code>player:</code> belong to player data. Do not use them for your own saves.</li></ul>
 <h2 id="complete-example">Complete example</h2>
-<p>A bag: the data is a class and the rules are a service. Changes are saved automatically and the page refreshes itself:</p>
+<p>This example is a bag. The data is a class and the rules are a service. Changes are saved automatically and the page refreshes itself.</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Collections.Generic;
 
@@ -271,9 +299,9 @@ the <code>Get</code> or <code>Change</code> that reads it throws, and the other 
 <pre><button class="copy">Copy</button><code>UI.GoldText.text = players.Get&lt;Bag&gt;().Gold.ToString();
 DisposeOnClose(players.Subscribe&lt;Bag&gt;(bag =&gt; UI.GoldText.text = bag.Gold.ToString()));</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>'X' cannot be saved. Mark it with [Serializable].</code></td><td>The save type is not marked with <code>[Serializable]</code></td></tr><tr><td>Some content is not saved</td><td>It is a property, a dictionary or a private field. Use public fields, and a list instead of a dictionary</td></tr><tr><td>Data changed, but the page does not refresh and nothing is saved</td><td>You edited the object returned by <code>Get</code>. Use <code>Change</code></td></tr><tr><td><code>No player data is loaded.</code></td><td><code>LoadAsync</code> was not called after login</td></tr><tr><td><code>Save 'x' has version 3, but this app only supports version 2.</code></td><td>The player installed an older version again. Ask for an update</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>'X' cannot be saved. Mark it with [Serializable].</code></td><td>The type is not marked with <code>[Serializable]</code></td><td>Add the attribute</td></tr><tr><td>Some content is not saved</td><td>It is a property, a dictionary or a private field</td><td>Use public fields, and a list instead of a dictionary</td></tr><tr><td>Data changed, but the page does not refresh and nothing is saved</td><td>The object returned by <code>Get</code> was edited</td><td>Use <code>Change</code></td></tr><tr><td><code>No player data is loaded.</code></td><td><code>LoadAsync</code> was not called after login</td><td>Load the data after a successful login</td></tr><tr><td><code>Save 'x' has version 3, but this app only supports version 2.</code></td><td>The player installed an older version of the app</td><td>Ask the player to update the app</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#saves">Saves</a><a class="level3" href="#changing-the-structure-of-a-save">Changing the structure of a save</a><a class="level3" href="#encryption">Encryption</a><a class="level2" href="#player-data">Player data</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#player-data">Player data</a><a class="level3" href="#when-data-is-saved">When data is saved</a><a class="level3" href="#handling-damaged-data">Handling damaged data</a><a class="level2" href="#cloud-save">Cloud save</a><a class="level2" href="#saves">Saves</a><a class="level3" href="#when-reading-fails">When reading fails</a><a class="level2" href="#changing-the-structure">Changing the structure</a><a class="level2" href="#encryption">Encryption</a><a class="level2" href="#rules-and-limits">Rules and limits</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

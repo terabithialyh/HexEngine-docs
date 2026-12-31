@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.html">运行环境</a>
 <a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
-<a href="../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../Doc/first-feature.html">制作完整功能</a>
 <a href="../Doc/reference-game.html" class="active">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
+<a href="../Doc/server.html">游戏服务器协议</a>
 <a href="../Doc/release.html">构建与发布</a>
 <a href="../Doc/store-checklist.html">上架检查清单</a>
 <a href="../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/events.html">事件与定时器</a>
 <a href="../Doc/modules/hotfix.html">热更代码</a>
 <a href="../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../Doc/modules/assets.html">资源</a>
 <a href="../Doc/modules/update.html">更新</a>
 <a href="../Doc/modules/scene.html">场景切换</a>
-<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../Doc/modules/ui.html">界面</a>
 <a href="../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.html">HTTP</a>
 <a href="../Doc/modules/network.html">长连接</a>
 <a href="../Doc/modules/clock.html">服务器时间</a>
-<a href="../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../Doc/modules/audio.html">音频</a>
 <a href="../Doc/modules/input.html">输入</a>
 <a href="../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../Doc/modules/platform.html">平台能力</a>
 <a href="../Doc/modules/logging.html">日志</a>
 <a href="../Doc/modules/debugger.html">调试面板</a>
@@ -119,34 +133,47 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="参考游戏花园小蛇">参考游戏“花园小蛇”</h1>
 <p>中文 | <a href="../Doc/reference-game.en.html">English</a></p>
-<p>框架仓库里运行的就是这个小游戏。它用到了框架的主要模块，新游戏可以照着它的写法做，也可以在它上面改。</p>
-<p><a href="../Doc/new-project.html">创建新项目</a>时加上 <code>--sample</code> 才会带上它。它的代码、资源、配表和测试都在名叫 <code>Sample</code> 的目录或文件里，主界面 <code>HomePage</code> 和玩法场景 <code>Battle.unity</code> 除外，它们在起步项目里换成了空的版本。</p>
+<p>花园小蛇是一个完成的小游戏，用到了框架的主要模块。本页说明它的玩法配置、代码结构、模块用法和美术规范，新游戏可以参照它的写法。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>位置</td><td><code>Assets/HexSample</code>。本页的代码和配表路径都从这里算起</td></tr><tr><td>运行</td><td>执行菜单 <code>Hex/Play/Switch Entry Scene</code> 切换到 <code>HexSample.unity</code>，再点击运行</td></tr><tr><td>与应用的关系</td><td>有独立的入口、热更程序集、资源和配表，与 <code>HexApp</code> 互不引用，设置和存档分开存放</td></tr></tbody></table></div>
+<div class="alert note"><p class="label">说明</p><p>为了突出玩法，示例没有登录，打开后直接进入主界面；也没有服务器，付款后直接发货。正式的应用需要实现这两部分，参考 <code>HexApp</code> 中的 <code>AccountService</code> 和 <code>IGameServer</code>。</p></div>
 <h2 id="玩法">玩法</h2>
-<p>一条小蛇在花园里吃水果，越吃越长。时间到了，或者撞上围栏和别的蛇，这一局就结束，按得分结算金币。</p>
-<ul><li>左边拖动摇杆转向，右边按住加速。键盘用 WASD 或者方向键，空格加速；手柄用左摇杆和下面的按键。加速会消耗身长，太短时不能加速。</li><li>场上有五条电脑控制的蛇，会找食物、躲开障碍，胆子大的还会抢到你前面拦路。它们撞到你就会散成一串果冻，谁都可以吃。</li><li>磁铁能吸住周围的食物，护盾能挡住一次撞击。开局有几秒护盾。</li><li>切到后台自动暂停，恢复后由玩家点“继续”。</li><li>金币用来升级转向、加速和开局的身长，每天签到也能领金币。</li></ul>
-<div class="table"><table><thead><tr><th>要改的内容</th><th>改哪里</th></tr></thead><tbody><tr><td>一局多久、移动快慢、花园大小和金币</td><td><code>Config/Data/Sample/Battle.xlsx</code></td></tr><tr><td>有哪些食物、多常见、吃到有什么用</td><td><code>Config/Data/Sample/Food.xlsx</code>，加一种食物只要加一行和一个预制体</td></tr><tr><td>有哪些对手、多长、多大胆</td><td><code>Config/Data/Sample/Rival.xlsx</code>，加一条蛇只要加一行和一个预制体</td></tr><tr><td>升级的效果和价格</td><td><code>Config/Data/Sample/Upgrade.xlsx</code></td></tr><tr><td>每天签到的金币</td><td><code>Config/Data/Sample/DailyReward.xlsx</code></td></tr><tr><td>吃到和撞上时的特效、飘字和音效</td><td><code>Hotfix/Sample/Battle/BattleEffects.cs</code></td></tr></tbody></table></div>
-<p>签到按服务器时间算，改手机时间不能多领。没有服务器时用本机时间。</p>
-<h2 id="代码怎么分">代码怎么分</h2>
-<p>代码在 <code>Hotfix/Sample/Battle</code>，规则和显示分开：</p>
-<div class="table"><table><thead><tr><th>目录</th><th>内容</th></tr></thead><tbody><tr><td><code>Rules</code></td><td>规则：蛇怎么移动、吃到什么、撞上什么、电脑怎么走。不关心模型、界面和声音，可以直接写 EditMode 测试</td></tr><tr><td><code>Views</code></td><td>显示：把规则里的蛇和食物显示成模型，相机跟着玩家</td></tr><tr><td><code>BattleGame.cs</code></td><td>把操作、规则、显示和一局的开始结束接在一起</td></tr></tbody></table></div>
-<p>换成别的玩法时，保留 <code>BattleProcedure</code> 和 <code>BattleGame</code> 的开始、暂停、结束，其余换成自己的。</p>
-<h2 id="用到的模块">用到的模块</h2>
-<div class="table"><table><thead><tr><th>功能</th><th>模块和做法</th></tr></thead><tbody><tr><td>蛇、食物、特效</td><td><code>EntityScope</code>，对象池复用，离开场景时一起回收</td></tr><tr><td>操作</td><td>输入动作 <code>Battle/Steer</code> 和 <code>Battle/Boost</code>。屏幕上的摇杆 <code>Joystick</code> 相当于手柄的摇杆，玩法不用区分是哪种设备</td></tr><tr><td>横屏和竖屏</td><td>相机按屏幕比例调整距离；界面上的 <code>WideLayout</code> 在横屏时换一个位置</td></tr><tr><td>低端手机</td><td><code>IGraphicsService</code> 选画质，最低画质不显示草叶、没有实时阴影，只留脚下的圆形影子</td></tr><tr><td>升级和签到</td><td><code>IPlayerDataService</code> 保存，<code>IRedDotService</code> 在能升级、能签到时显示红点</td></tr><tr><td>弹窗、暂停、结算</td><td><code>IUIService</code> 的页面，暂停盖在玩法上面</td></tr><tr><td>新手引导</td><td><code>IGuideService</code>，第一次进主界面时出现</td></tr><tr><td>看广告翻倍、商店</td><td><code>IAdService</code>、<code>IPaymentService</code>，编辑器里用模拟实现</td></tr><tr><td>事件统计</td><td><code>GameEvents</code>，由配表生成</td></tr></tbody></table></div>
-<p>长连接 <code>Hex.Modules.Network</code> 这个游戏用不到，写法见<a href="../Doc/modules/network.html">长连接</a>。</p>
-<h2 id="画面怎么做">画面怎么做</h2>
-<p>风格是柔光立体：圆润的模型、柔和的明暗过渡、有光泽的鳞片，像动画电影。着色器在 <code>Assets/ArtRaw/Sample/Shaders</code>：</p>
-<div class="table"><table><thead><tr><th>着色器</th><th>用在哪里</th></tr></thead><tbody><tr><td><code>Soft Model</code></td><td>水果、蛇头、围栏和花草。暗部偏冷、边缘有一圈亮光，参数在材质上调</td></tr><tr><td><code>Snake Body</code></td><td>蛇的身体。所有蛇共用一段直的管子，由显卡按走过的路弯曲，多长都是一次绘制</td></tr><tr><td><code>Snake Shadow</code>、<code>Blob Shadow</code></td><td>蛇和食物贴着地面的影子，最低画质也有</td></tr><tr><td><code>Ground</code>、<code>Grass</code></td><td>草地和草叶，颜色取自同一张图，所以接得上</td></tr><tr><td><code>Bubble</code></td><td>护盾</td></tr></tbody></table></div>
-<p>加了新的着色器或材质以后，把各个画质都玩一遍，再执行菜单 <code>Hex/Collect Shader Variants</code>，第一次出现时就不会卡顿。</p>
-<p>加一种食物：模型不超过 1500 个三角形，贴图 512，材质用 <code>Soft Model</code> 并打开 GPU Instancing。预制体的根节点挂 <code>FoodView</code>，模型底部贴着地面，大小在 0.6 米左右。</p>
+<figure><a href="../Doc/images/sample.webp"><img src="../Doc/images/sample.webp" alt="吃水果变长，避开别的蛇" loading="lazy"></a><figcaption>吃水果变长，避开别的蛇</figcaption></figure>
+<p>玩家控制一条蛇在花园中吃水果，越吃越长。时间结束，或者撞上围栏和其他蛇时，这一局结束，按得分结算金币。</p>
+<ul><li><strong>操作</strong>：左侧拖动摇杆转向，右侧按住加速。键盘使用 WASD 或方向键转向，空格加速；手柄使用左摇杆和下方按键。加速会消耗身长，太短时不能加速。</li><li><strong>对手</strong>：场上有五条由电脑控制的蛇，会寻找食物、躲避障碍，大胆的会抢到玩家前方拦路。撞到玩家后散成一串果冻，任何蛇都可以吃。</li><li><strong>道具</strong>：磁铁吸引周围的食物，护盾抵挡一次撞击。开局有几秒护盾。</li><li><strong>暂停</strong>：切到后台时自动暂停，恢复后由玩家点击「继续」。</li><li><strong>成长</strong>：金币用于升级转向、加速和开局身长，每日签到也可以获得金币。</li></ul>
+<h3 id="调整数值">调整数值</h3>
+<div class="table"><table><thead><tr><th>内容</th><th>位置</th></tr></thead><tbody><tr><td>一局时长、移动速度、花园大小和金币</td><td><code>Config~/Data/Battle.xlsx</code></td></tr><tr><td>食物的种类、出现概率和效果</td><td><code>Config~/Data/Food.xlsx</code>。新增一种食物只需要一行数据和一个预制体</td></tr><tr><td>对手的数量、长度和大胆程度</td><td><code>Config~/Data/Rival.xlsx</code>。新增一条蛇只需要一行数据和一个预制体</td></tr><tr><td>升级的效果和价格</td><td><code>Config~/Data/Upgrade.xlsx</code></td></tr><tr><td>每日签到的金币</td><td><code>Config~/Data/DailyReward.xlsx</code></td></tr><tr><td>进食和撞击时的特效、飘字和音效</td><td><code>Hotfix/Battle/BattleEffects.cs</code></td></tr></tbody></table></div>
+<p>签到使用本机时间：往回调不能重复领取，往前调可以提前领取。正式的游戏在登录时用服务器时间校准 <code>IClockService</code>，可以避免这个问题。</p>
+<h2 id="代码结构">代码结构</h2>
+<p>玩法代码在 <code>Hotfix/Battle</code>，规则和显示分开：</p>
+<div class="table"><table><thead><tr><th>位置</th><th>职责</th></tr></thead><tbody><tr><td><code>Rules</code></td><td>规则：蛇的移动、进食、碰撞和电脑的行为。不涉及模型、界面和声音，可以直接编写 EditMode 测试</td></tr><tr><td><code>Views</code></td><td>显示：把规则中的蛇和食物显示为模型，相机跟随玩家</td></tr><tr><td><code>BattleGame.cs</code></td><td>连接操作、规则、显示，以及一局的开始和结束</td></tr></tbody></table></div>
+<p>更换玩法时，保留 <code>BattleProcedure</code> 和 <code>BattleGame</code> 中的开始、暂停、结束，替换其余部分。</p>
+<h3 id="大厅">大厅</h3>
+<p>大厅 <code>HomePage</code> 底部是标签栏，左侧是商店，中间是战斗，右侧是升级。点击标签或左右拖动时整页滑动，顶部的玩家信息、金币和设置保持不动。</p>
+<ul><li><strong>分页</strong>：商店 <code>ShopPage</code> 和升级 <code>UpgradePage</code> 是独立的页面，由 <code>HomePage</code> 用<a href="../Doc/modules/ui.html#嵌套页面">嵌套页面</a>放进标签页，代码互不影响。</li><li><strong>标签</strong>：滑动和标签变化由界面模块的 <a href="../Doc/modules/ui.html#左右滑动的标签页"><code>TabView</code></a> 完成。增加标签时，在预制体中添加一页和一个标签，并填进它们的列表。</li><li><strong>弹窗</strong>：签到、战绩和设置以弹窗显示。</li></ul>
+<h2 id="使用的模块">使用的模块</h2>
+<div class="table"><table><thead><tr><th>功能</th><th>模块和做法</th></tr></thead><tbody><tr><td>蛇、食物、特效</td><td><code>EntityScope</code>，用对象池复用，离开场景时统一回收。特效和飘字<a href="../Doc/modules/entity.html#自动回收">自动回收</a></td></tr><tr><td>操作</td><td>输入动作 <code>Battle/Steer</code> 和 <code>Battle/Boost</code>。<a href="../Doc/modules/input.html#屏幕摇杆和按钮">屏幕摇杆</a> <code>Joystick</code> 等同于手柄摇杆，玩法不区分设备</td></tr><tr><td>横屏和竖屏</td><td>相机按屏幕比例调整距离，界面的 <code>WideLayout</code> 在横屏时使用另一套位置</td></tr><tr><td>低端手机</td><td><code>IGraphicsService</code> 选择画质。最低画质不显示草叶，没有实时阴影，只保留脚下的圆形影子</td></tr><tr><td>升级和签到</td><td><code>IPlayerDataService</code> 保存数据，<code>IRedDotService</code> 在可以升级或签到时显示红点</td></tr><tr><td>弹窗、暂停、结算</td><td><code>IUIService</code> 的页面，暂停界面盖在玩法上方</td></tr><tr><td>新手引导</td><td><code>IGuideService</code>，第一次进入主界面时出现，三种<a href="../Doc/modules/guide.html#配置步骤">步骤</a>都用到了</td></tr><tr><td>加速的风声</td><td><code>IAudioService.PlayLoop</code>，跟着每条蛇移动</td></tr><tr><td>广告翻倍、商店</td><td><code>IAdService</code>、<code>IPaymentService</code>，编辑器中使用模拟实现</td></tr><tr><td>事件统计</td><td><code>GameEvents</code>，由配表生成</td></tr></tbody></table></div>
+<p>示例没有使用长连接 <code>Hex.Modules.Network</code>，用法见<a href="../Doc/modules/network.html">长连接</a>。</p>
+<h2 id="画面">画面</h2>
+<p>画面风格是柔光立体：圆润的模型、柔和的明暗过渡和有光泽的鳞片，接近动画电影。着色器在 <code>ArtRaw/Shaders</code>：</p>
+<div class="table"><table><thead><tr><th>着色器</th><th>用途</th></tr></thead><tbody><tr><td><code>Soft Model</code></td><td>水果、蛇头、围栏和花草。暗部偏冷，边缘有亮光，参数在材质上调整</td></tr><tr><td><code>Snake Body</code></td><td>蛇的身体。所有蛇共用一段直的管子，由显卡按经过的路径弯曲，任意长度都只需一次绘制</td></tr><tr><td><code>Snake Shadow</code>、<code>Blob Shadow</code></td><td>蛇和食物贴近地面的影子，最低画质也会显示</td></tr><tr><td><code>Ground</code>、<code>Grass</code></td><td>草地和草叶。颜色取自同一张图，因此可以衔接</td></tr><tr><td><code>Bubble</code></td><td>护盾</td></tr></tbody></table></div>
+<p>新增着色器或材质后，在每一档画质下各运行一次游戏，再执行菜单 <code>Hex/Collect Shader Variants</code>，避免第一次出现时卡顿。</p>
+<p>新增食物的美术要求：</p>
+<div class="table"><table><thead><tr><th>项目</th><th>要求</th></tr></thead><tbody><tr><td>模型</td><td>不超过 1500 个三角形，底部贴地，大小约 0.6 米</td></tr><tr><td>贴图</td><td>512</td></tr><tr><td>材质</td><td>使用 <code>Soft Model</code>，打开 GPU Instancing</td></tr><tr><td>预制体</td><td>根节点挂 <code>FoodView</code></td></tr></tbody></table></div>
 <h2 id="界面规范">界面规范</h2>
-<p>界面和画面是同一种质感：木框、奶油色的底、果冻一样的按钮。新加的界面按下面的规则做，放在一起才像同一个游戏。</p>
-<div class="table"><table><thead><tr><th>用途</th><th>图片或颜色</th></tr></thead><tbody><tr><td>主要按钮，一个界面最多一个</td><td><code>GameUI/ButtonOrange</code></td></tr><tr><td>次要按钮</td><td><code>GameUI/ButtonGreen</code></td></tr><tr><td>关闭、返回、取消</td><td><code>GameUI/ButtonBlue</code></td></tr><tr><td>看广告</td><td><code>GameUI/ButtonYellow</code></td></tr><tr><td>删除</td><td><code>GameUI/ButtonRed</code></td></tr><tr><td>不显眼的按钮、数值的底</td><td><code>GameUI/ButtonCream</code></td></tr><tr><td>弹窗</td><td><code>GameUI/Panel</code></td></tr><tr><td>列表行、格子</td><td><code>GameUI/Flat</code>，颜色 <code>#F0CB90</code></td></tr><tr><td>浅色底上的文字</td><td><code>#5C3317</code></td></tr><tr><td>彩色按钮上的文字</td><td>白色，黄色和奶油色按钮用 <code>#5C3317</code></td></tr></tbody></table></div>
-<ul><li>按钮、弹窗和列表行都是九宫格，可以拉伸。换颜色时换图片，不要在 <code>Image</code> 上染色。</li><li>按钮加 <code>ButtonFeedback</code>，按下时缩小并播放音效；弹窗的面板加 <code>PopIn</code>，打开时弹出。</li><li>标题和按钮用粗体，一行放不下时自动缩小，不换行。译文通常比中文长，做完界面要切到英文看一遍。</li><li>文字直接放在画面上时，下面垫一块半透明的深色底，否则会和花草混在一起。</li><li>可以点的地方不小于 88×88，同一屏最小的文字不小于 24。</li><li>时钟等玩法图片放在 <code>Battle</code> 图集，每个界面都会用到的放在 <code>GameUI</code> 图集，一起显示的放在同一个图集。</li></ul>
-<p>图片和模型是用生成工具为这个项目做的，音效是合成的。拿去发布之前，先确认你使用的生成工具允许商用。字体是开源的思源黑体和 Liberation Sans，许可证和字体放在一起。</p>
-<h2 id="做的过程中补上的框架能力">做的过程中补上的框架能力</h2>
-<div class="table"><table><thead><tr><th>缺口</th><th>处理</th></tr></thead><tbody><tr><td>连续吃到时音效不能越来越高</td><td><code>PlaySound</code> 增加 <code>pitch</code></td></tr><tr><td>没有办法拿到服务器时间，改手机时间可以多领签到</td><td><code>IGameServer.GetTimeAsync</code>，登录时校准 <code>IClockService</code></td></tr><tr><td>看广告时离开玩法，广告结束后结算界面又打开</td><td><code>BattleProcedure</code> 离开后不再处理广告结果</td></tr><tr><td>译文比中文长时按钮文字换行、溢出</td><td>界面文字统一自动缩小，规则写在界面规范里</td></tr></tbody></table></div>
+<p>界面是粗描边的卡通风格：大块纯色，统一的藏青色描边，每个形状只有一层高光和一层底边。不使用花纹、碎光点、渐变和材质纹理。新增界面必须遵守以下规范，保持整体一致。</p>
+<h3 id="图片和颜色">图片和颜色</h3>
+<div class="table"><table><thead><tr><th>用途</th><th>图片或颜色</th></tr></thead><tbody><tr><td>主要按钮，一个界面最多一个</td><td><code>GameUI/ButtonOrange</code></td></tr><tr><td>确定、购买、再来一局</td><td><code>GameUI/ButtonGreen</code></td></tr><tr><td>次要按钮</td><td><code>GameUI/ButtonBlue</code></td></tr><tr><td>观看广告</td><td><code>GameUI/ButtonPurple</code></td></tr><tr><td>删除、退出</td><td><code>GameUI/ButtonRed</code></td></tr><tr><td>圆形图标按钮，关闭使用红色</td><td><code>GameUI/RoundBlue</code>、<code>RoundGreen</code>、<code>RoundRed</code></td></tr><tr><td>弹窗的底板和标题</td><td><code>GameUI/Panel</code>、<code>GameUI/Ribbon</code></td></tr><tr><td>弹窗中的卡片、设置中的一行</td><td><code>GameUI/Card</code>、<code>GameUI/Row</code></td></tr><tr><td>金币、分数等数值</td><td><code>GameUI/Capsule</code></td></tr><tr><td>描边</td><td><code>#14244F</code></td></tr><tr><td>文字</td><td>白色，强调用黄色 <code>#FFDD3C</code>。描边包含在字体材质中，不需要另外添加</td></tr></tbody></table></div>
+<h3 id="布局">布局</h3>
+<ul><li><strong>拉伸</strong>：按钮、弹窗和卡片都是九宫格，可以拉伸。更换颜色时换图片，不要在 <code>Image</code> 上染色。</li><li><strong>文字</strong>：标题和按钮放不下时自动缩小，不换行。译文通常比中文长，完成后需要切换到英文检查。</li><li><strong>尺寸</strong>：可以点击的区域不小于 88×88，同一屏最小的文字不小于 24。</li><li><strong>图集</strong>：玩法专用的图片放在 <code>Battle</code> 图集，共用的放在 <code>GameUI</code> 图集。同时显示的图片放在同一个图集。</li></ul>
+<h3 id="界面动效">界面动效</h3>
+<p>动效都是挂在节点上的组件，不需要编写代码。大部分由<a href="../Doc/modules/ui.html#动效">界面模块</a>提供，示例在 <code>Hotfix/Effects</code> 中增加了 <code>CoinBurst</code>（金币飞向金币栏）和 <code>Confetti</code>（彩纸），由页面的代码播放。</p>
+<h2 id="素材授权">素材授权</h2>
+<div class="alert warning"><p class="label">警告</p><p>图片和模型由生成工具制作，音效由合成得到。用于发布之前，必须确认所用的生成工具允许商用。</p></div>
+<p>字体是开源的资源圆体，启动界面使用思源黑体，许可证与字体放在同一目录。</p>
+<h2 id="制作中补充的框架能力">制作中补充的框架能力</h2>
+<div class="table"><table><thead><tr><th>问题</th><th>解决方式</th></tr></thead><tbody><tr><td>连续进食时音效不能逐渐升高</td><td><code>PlaySound</code> 增加 <code>pitch</code></td></tr><tr><td>无法取得服务器时间，修改手机时间可以多领签到</td><td>增加 <code>IGameServer.GetTimeAsync</code>，登录时校准 <code>IClockService</code></td></tr><tr><td>观看广告时离开玩法，广告结束后仍会打开结算界面</td><td><code>BattleProcedure</code> 离开后不再处理广告结果</td></tr><tr><td>译文比中文长时，按钮文字换行或溢出</td><td>界面文字统一自动缩小，规则写入界面规范</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#玩法">玩法</a><a class="level2" href="#代码怎么分">代码怎么分</a><a class="level2" href="#用到的模块">用到的模块</a><a class="level2" href="#画面怎么做">画面怎么做</a><a class="level2" href="#界面规范">界面规范</a><a class="level2" href="#做的过程中补上的框架能力">做的过程中补上的框架能力</a></aside>
+<aside><a class="level2" href="#玩法">玩法</a><a class="level3" href="#调整数值">调整数值</a><a class="level2" href="#代码结构">代码结构</a><a class="level3" href="#大厅">大厅</a><a class="level2" href="#使用的模块">使用的模块</a><a class="level2" href="#画面">画面</a><a class="level2" href="#界面规范">界面规范</a><a class="level3" href="#图片和颜色">图片和颜色</a><a class="level3" href="#布局">布局</a><a class="level3" href="#界面动效">界面动效</a><a class="level2" href="#素材授权">素材授权</a><a class="level2" href="#制作中补充的框架能力">制作中补充的框架能力</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

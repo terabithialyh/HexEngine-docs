@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,12 +133,12 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="platform-features">Platform features</h1>
 <p><a href="../../Doc/modules/platform.html">中文</a> | English</p>
-<p>Network state, disk space, sharing, vibration, opening links and local notifications.</p>
+<p>The platform module queries the state of the device and calls system features through one interface, and reminds players with local notifications after the app is closed. Your code never checks the current platform itself.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Interface</td><td><code>IPlatformService</code>, <code>INotificationService</code> (local notifications)</td></tr><tr><td>Registration</td><td><code>PlatformInstaller</code> and <code>NotificationInstaller</code> in <code>AppComposition</code>. Already registered in the starter project</td></tr><tr><td>Depends on</td><td>None</td></tr><tr><td>API list</td><td><code>Hex.Platform</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IPlatformService</code> and <code>INotificationService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> PlatformInstaller(<span class="keyword">new</span> PlatformOptions
 {
-    TargetFrameRate = 60,
+    TargetFrameRate = 60,      <span class="comment">// Phones only</span>
     IsScreenAlwaysOn = <span class="keyword">true</span>,
     IsRunInBackground = <span class="keyword">false</span>,
     AppStoreId = <span class="string">"1234567890"</span>, <span class="comment">// Used on iOS to open the store page</span>
@@ -135,38 +149,46 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
     QuietStartHour = 22,
     QuietEndHour = 8,
 }))</code></pre>
-<p>In the starter project these values are in <code>AppSettings</code>.</p>
-<h2 id="using-platform-features">Using platform features</h2>
-<p>Your code asks for <code>IPlatformService</code> in the constructor and never checks the platform itself:</p>
+<p>All options are optional. The starter project takes the values of <code>PlatformOptions</code> from <code>AppSettings</code> and applies them at launch. Its local notifications use the defaults.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>TargetFrameRate</code></td><td>60</td><td>The target frame rate on phones. Desktop and Web follow the refresh rate of the display</td></tr><tr><td><code>IsScreenAlwaysOn</code></td><td><code>true</code></td><td>Whether to keep the screen on</td></tr><tr><td><code>IsRunInBackground</code></td><td><code>true</code></td><td>Whether the app keeps running in the background. Phones always pause it</td></tr><tr><td><code>AppStoreId</code></td><td>Empty</td><td>The app id in the App Store, digits only. Without it iOS cannot open the store page</td></tr><tr><td><code>ChannelName</code></td><td><code>Reminders</code></td><td>The name of the local notifications in the Android system settings</td></tr><tr><td><code>QuietStartHour</code>, <code>QuietEndHour</code></td><td>22, 8</td><td>The quiet period, see <a href="#local-notifications">Local notifications</a></td></tr></tbody></table></div>
+<div class="alert important"><p class="label">Important</p><p>Keep <code>VSync Count</code> of every level in <code>Project Settings/Quality</code> at <code>Every V Blank</code>. When it is off, only <code>TargetFrameRate</code> limits the frame rate on desktop and Web. Frames are then shown at uneven times, and the game looks jerky even at a high frame rate.</p></div>
+<h2 id="platform-support">Platform support</h2>
+<div class="table"><table><thead><tr><th>Feature</th><th>Android</th><th>iOS</th><th>Windows, macOS</th><th>Linux</th><th>Web</th><th>Editor</th></tr></thead><tbody><tr><td>Free disk space</td><td>Yes</td><td>Yes</td><td>Yes</td><td><code>null</code></td><td><code>null</code></td><td>Windows and macOS</td></tr><tr><td>Open the store page</td><td>Yes</td><td>Needs the app id</td><td>No</td><td>No</td><td>No</td><td>Same as the build target</td></tr><tr><td>Quit the app</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Share</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>Depends on the browser</td><td>No</td></tr><tr><td>Vibrate</td><td>Yes</td><td>Yes</td><td>No effect</td><td>No effect</td><td>Depends on the browser</td><td>No effect</td></tr><tr><td>Open by link</td><td>Yes</td><td>Yes</td><td>macOS only</td><td>No</td><td>Gets the page address</td><td>No</td></tr><tr><td>Local notifications</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>Only logged</td></tr></tbody></table></div>
+<p>Calling an unsupported feature does not throw an exception. Opening the store page, quitting and sharing log a warning, so check <code>CanOpenStorePage</code>, <code>CanQuit</code> and <code>CanShare</code> first to decide whether to show the button.</p>
+<h2 id="network-and-disk-space">Network and disk space</h2>
+<p>Check the kind of network and the free space before a download:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">if</span> (platform.Network == NetworkType.Mobile)
     ShowTrafficTip();
 
 <span class="keyword">if</span> (platform.GetFreeDiskBytes() &lt; downloadBytes) <span class="comment">// null when unknown, so the condition is false</span>
-    ShowDiskFullTip();
-
-platform.OpenUrl(<span class="string">"https://example.com/privacy"</span>);</code></pre>
-<p>Some platforms cannot quit the app or open a store page. Use the matching <code>Can</code> property to decide whether to show the button:</p>
-<pre><button class="copy">Copy</button><code>quitButton.SetActive(platform.CanQuit);
-storeButton.SetActive(platform.CanOpenStorePage);</code></pre>
-<pre><button class="copy">Copy</button><code>platform.Quit();
-platform.OpenStorePage();</code></pre>
-<p>Sharing, vibration and the clipboard are called directly:</p>
+    ShowDiskFullTip();</code></pre>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>Network</code></td><td>The kind of network the device is on: <code>None</code>, <code>Mobile</code> or <code>WifiOrWired</code>. Only the result of a request shows whether the server can be reached</td></tr><tr><td><code>GetFreeDiskBytes()</code></td><td>The free disk space in bytes, or <code>null</code> when it is unknown</td></tr><tr><td><code>Name</code></td><td>The name of the current platform, also the folder name on the content server. In the Editor it is the current build target</td></tr></tbody></table></div>
+<h2 id="opening-links-and-the-store-page">Opening links and the store page</h2>
+<p><code>OpenUrl</code> opens a link in the system browser or in the matching app. The link must include a protocol such as <code>https://</code>:</p>
+<pre><button class="copy">Copy</button><code>platform.OpenUrl(<span class="string">"https://example.com/privacy"</span>);</code></pre>
+<p>Decide whether to show the store button when the page opens, and open the store page of this app after a tap:</p>
+<pre><button class="copy">Copy</button><code>storeButton.SetActive(platform.CanOpenStorePage);</code></pre>
+<pre><button class="copy">Copy</button><code>platform.OpenStorePage();</code></pre>
+<h2 id="quitting-the-app">Quitting the app</h2>
+<p>An app cannot quit itself on iOS, on the Web and in the Editor. Hide the quit button there with <code>CanQuit</code>:</p>
+<pre><button class="copy">Copy</button><code>quitButton.SetActive(platform.CanQuit);</code></pre>
+<pre><button class="copy">Copy</button><code>platform.Quit();</code></pre>
+<h2 id="sharing-vibration-and-the-clipboard">Sharing, vibration and the clipboard</h2>
 <pre><button class="copy">Copy</button><code>shareButton.gameObject.SetActive(platform.CanShare);
 
 platform.Share(<span class="string">"Come and play with me"</span>, <span class="string">"https://example.com"</span>);
 platform.CopyText(inviteCode);
 platform.Vibrate();                          <span class="comment">// Feedback for a button</span>
 platform.Vibrate(VibrationStrength.Heavy);   <span class="comment">// A heavy hit</span></code></pre>
-<p>Support by platform:</p>
-<div class="table"><table><thead><tr><th>Feature</th><th>Android</th><th>iOS</th><th>Windows, macOS</th><th>Linux</th><th>Web</th><th>Editor</th></tr></thead><tbody><tr><td>Free disk space</td><td>Yes</td><td>Yes</td><td>Yes</td><td>null</td><td>null</td><td>Windows and macOS</td></tr><tr><td>Open the store page</td><td>Yes</td><td>Needs the app id</td><td>No</td><td>No</td><td>No</td><td>Same as the build target</td></tr><tr><td>Quit the app</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Share</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>Depends on the browser</td><td>No</td></tr><tr><td>Vibrate</td><td>Yes</td><td>Yes</td><td>No effect</td><td>No effect</td><td>Depends on the browser</td><td>No effect</td></tr><tr><td>Open by link</td><td>Yes</td><td>Yes</td><td>macOS only</td><td>No</td><td>Gets the page address</td><td>No</td></tr><tr><td>Local notifications</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>Only logged</td></tr></tbody></table></div>
-<ul><li>Calling an unsupported feature does not throw. It only logs a warning.</li><li><code>Network</code> only says which kind of network the device is on. Whether the server can be reached is shown by the result of a request.</li><li><code>Name</code> is the name of the current platform and also the folder name on the content server. In the Editor it is the current build target.</li><li>Running in the background, keeping the screen on, the frame rate and the App Store app id are set in <code>AppSettings</code> and applied at launch.</li></ul>
+<ul><li><strong>Sharing</strong>: opens the share sheet of the system. The system does not report whether the player really shared, so do not give rewards for it.</li><li><strong>Vibration strength</strong>: <code>Light</code>, <code>Medium</code> or <code>Heavy</code>, with <code>Light</code> as the default. Devices without support do nothing.</li></ul>
 <h2 id="opening-the-app-with-a-link">Opening the app with a link</h2>
-<p>Enter a scheme in the build profile, such as <code>hexgame</code>. Then a click on <code>hexgame://invite?id=1</code> opens the app:</p>
+<ol><li>Enter a scheme in <code>Url Scheme</code> of the build profile, for example <code>hexgame</code>.</li><li>Build and install the app. A click on <code>hexgame://invite?id=1</code> then opens it.</li><li>Handle the link in your code. A link that started the app and a link received while it runs come from two different members:</li></ol>
 <pre><button class="copy">Copy</button><code>HandleUrl(platform.OpenedUrl);                             <span class="comment">// The link started the app</span>
 _subscription = platform.SubscribeOpenedUrl(HandleUrl);    <span class="comment">// The app was already running</span></code></pre>
-<p>Anyone can write such a link. Treat it like input from a player and never use it directly to give rewards or take items.</p>
+<div class="alert warning"><p class="label">Warning</p><p>Anyone can create such a link. Check the content like input from a player, and never use it directly to give rewards or take items.</p></div>
+<p>The starter project already opens pages by link, see <a href="../../Doc/sdk.en.html#push-and-links">Push and links</a>.</p>
 <h2 id="local-notifications">Local notifications</h2>
-<p>The system reminds the player while the app is closed:</p>
+<p>The system shows a local notification at the given time, so it reaches the player even after the app is closed:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">if</span> (<span class="keyword">await</span> notifications.RequestPermissionAsync())
 {
     notifications.Schedule(<span class="keyword">new</span> LocalNotification
@@ -176,9 +198,11 @@ _subscription = platform.SubscribeOpenedUrl(HandleUrl);    <span class="comment"
 }
 
 notifications.Cancel(<span class="string">"energy_full"</span>); <span class="comment">// The energy was used before that</span></code></pre>
-<ul><li>The permission dialog appears only once. Explain the purpose in the game first and ask after the player agreed.</li><li>Scheduling the same <code>Id</code> again replaces the previous one. You do not have to cancel it first.</li><li>When the player opened the game by tapping a notification, <code>await notifications.GetOpenedIdAsync()</code> returns its <code>Id</code>.</li><li>By default players are not disturbed between 10 pm and 8 am. Notifications in that period are moved to 8 am. Change it in <code>NotificationOptions</code>.</li></ul>
+<div class="alert important"><p class="label">Important</p><p>The system shows the permission dialog only once. Explain the purpose in the game first, and call <code>RequestPermissionAsync</code> after the player agreed.</p></div>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>IsSupported</code></td><td>Whether this platform supports local notifications</td></tr><tr><td><code>RequestPermissionAsync()</code></td><td>Asks for permission and returns whether the player agreed</td></tr><tr><td><code>Schedule(notification)</code></td><td>Schedules a notification. It replaces one with the same <code>Id</code>, so you do not have to cancel first</td></tr><tr><td><code>Cancel(id)</code></td><td>Cancels a notification that has not been shown yet</td></tr><tr><td><code>CancelAll()</code></td><td>Cancels all notifications and clears the ones already shown</td></tr><tr><td><code>GetOpenedIdAsync()</code></td><td>Returns the <code>Id</code> of the notification the player tapped to open the game, or <code>null</code></td></tr></tbody></table></div>
+<p>By default players are not disturbed between 10 pm and 8 am in the time of the phone. Notifications in that period are moved to 8 am. Change the period in <code>NotificationOptions</code>.</p>
 <h2 id="complete-example">Complete example</h2>
-<p>Inviting a friend. It opens the share sheet of the system when possible and copies the link otherwise:</p>
+<p>Inviting a friend. It opens the share sheet of the system when sharing is supported and copies the link otherwise:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Hex.Platform;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
@@ -212,7 +236,7 @@ notifications.Cancel(<span class="string">"energy_full"</span>); <span class="co
         }
     }
 }</code></pre>
-<p>An energy reminder. It is scheduled when the app goes to the background and cancelled when it returns, so only players who really left receive it:</p>
+<p>An energy reminder. It is scheduled when the app goes to the background and cancelled when it returns, so only players who left the game receive it:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> Hex.Core;
 <span class="keyword">using</span> Hex.Platform;
@@ -250,9 +274,9 @@ notifications.Cancel(<span class="string">"energy_full"</span>); <span class="co
     }
 }</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>'x' is not a complete URL.</code></td><td>The address has to include <code>https://</code></td></tr><tr><td>Sharing, quitting or opening the store does nothing</td><td>This platform does not support it. Check the matching <code>Can</code> property before showing the button</td></tr><tr><td>A notification does not appear</td><td>The player did not give permission, the time is in the quiet period, or the game runs in the Editor or on desktop</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>'x' is not a complete URL.</code></td><td>The link has no protocol</td><td>Add <code>https://</code></td></tr><tr><td>Sharing, quitting or opening the store page does nothing</td><td>This platform does not support it</td><td>Use the matching <code>Can</code> property to decide whether to show the button</td></tr><tr><td>A notification does not appear</td><td>The player did not give permission, or the time is in the quiet period</td><td>Check the permission in the system settings and <code>NotificationOptions</code></td></tr><tr><td>No notification in the Editor or on desktop</td><td>These platforms have no local notifications and only write a log entry</td><td>Test on a phone</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#using-platform-features">Using platform features</a><a class="level2" href="#opening-the-app-with-a-link">Opening the app with a link</a><a class="level2" href="#local-notifications">Local notifications</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#platform-support">Platform support</a><a class="level2" href="#network-and-disk-space">Network and disk space</a><a class="level2" href="#opening-links-and-the-store-page">Opening links and the store page</a><a class="level2" href="#quitting-the-app">Quitting the app</a><a class="level2" href="#sharing-vibration-and-the-clipboard">Sharing, vibration and the clipboard</a><a class="level2" href="#opening-the-app-with-a-link">Opening the app with a link</a><a class="level2" href="#local-notifications">Local notifications</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

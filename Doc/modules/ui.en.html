@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html" class="active">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,14 +133,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="ui">UI</h1>
 <p><a href="../../Doc/modules/ui.html">中文</a> | English</p>
-<p>Open and close pages, bind controls, show long lists and adapt to screens. For your first page, follow <a href="../../Doc/first-feature.en.html">Add a feature with UI</a>.</p>
+<p>The UI module opens, closes and layers pages, and turns the controls of a prefab into properties you use in code. Full-screen views, popups, tabs, toasts and the loading page are all pages. For your first page, work through <a href="../../Doc/first-feature.en.html">Build a complete feature</a>.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Interface</td><td><code>IUIService</code>. Pages derive from <code>Page&lt;TUI&gt;</code></td></tr><tr><td>Registration</td><td><code>UIInstaller</code> in <code>AppComposition</code>. Already registered in the starter project</td></tr><tr><td>Depends on</td><td>Assets (<code>IAssetService</code>)</td></tr><tr><td>API list</td><td><code>Hex.Modules.UI</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IUIService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> UIInstaller())</code></pre>
-<h2 id="making-a-page">Making a page</h2>
-<p>A page has two parts: a prefab, and a class with <code>[Page]</code>.</p>
-<ol><li>Run the menu item <code>Hex/New Page</code>, enter the name <code>Shop</code> and choose a template. It creates the prefab <code>ShopUI</code> and the page class <code>ShopPage</code>, which can already be opened.</li><li>Open the prefab and place the controls. Names of nodes that code controls start with <code>@</code>, such as <code>@BuyButton</code>. After you save and leave the prefab,
-the page class can use <code>UI.BuyButton</code>.</li><li>Write the page. The services it needs go into the constructor. Its arguments and its result are its properties:</li></ol>
+<p>The scene needs an <code>EventSystem</code>, otherwise the UI cannot be clicked. The entry scene of the starter project already has one.</p>
+<h2 id="creating-a-page">Creating a page</h2>
+<p>A page has two parts: a prefab, and a page class marked with <code>[Page]</code>.</p>
+<ol><li>Run the menu item <code>Hex/New Page</code>, enter the name <code>Shop</code>, choose the template <code>FullScreen</code> or <code>Popup</code>, and click <code>新建</code> (Create). The editor creates the prefab <code>ShopUI</code> and the page class <code>ShopPage</code>, which can be opened as soon as the code is compiled.</li><li>Open the prefab and place the controls. Names of nodes that code controls start with <code>@</code>, such as <code>@BuyButton</code>.</li><li>Save and leave the prefab. The code for the controls is updated, and the page class can use <code>UI.BuyButton</code>. For the naming rules see <a href="#binding-controls">Binding controls</a>.</li><li>Write the page class. The services it needs go into the constructor. The arguments for opening and the result after closing are properties:</li></ol>
 <pre><button class="copy">Copy</button><code>[Page(AssetKeys.Prefabs.ShopUI, Layer = PageLayer.Popup)]
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> ShopPage : Page&lt;ShopUI&gt;
 {
@@ -165,24 +179,103 @@ the page class can use <code>UI.BuyButton</code>.</li><li>Write the page. The se
         UI.GoldText.SetText(<span class="string">"home.gold"</span>, profile.Gold);
     }
 }</code></pre>
-<p>Now you can open it. Classes with <code>[Page]</code> are <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a>:</p>
+<p>Members you can use or override in a page class:</p>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>UI</code></td><td>The controls of the prefab</td></tr><tr><td><code>OnOpenAsync()</code></td><td>Runs after the view is created. The page appears when it has finished. Fill in content, listen to buttons and load images here</td></tr><tr><td><code>Assets</code></td><td>Loads assets, for example <code>await Assets.LoadAsync&lt;Sprite&gt;(key)</code>, and releases them when the page closes</td></tr><tr><td><code>CloseToken</code></td><td>Pass it to asynchronous work in the page, which then stops when the page closes</td></tr><tr><td><code>DisposeOnClose(disposable)</code></td><td>Disposes an object when the page closes, for example a data subscription</td></tr><tr><td><code>OnClose()</code></td><td>Runs when the page closes, for any other cleanup</td></tr><tr><td><code>OnBack()</code></td><td>Handles the back button. For the default behavior see <a href="#opening-and-closing-pages">Opening and closing pages</a></td></tr></tbody></table></div>
+<h2 id="opening-and-closing-pages">Opening and closing pages</h2>
+<p>Classes marked with <code>[Page]</code> are <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a>, so you can open them right away:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> shop = <span class="keyword">await</span> ui.OpenAsync&lt;ShopPage&gt;(page =&gt; page.TabId = 2);
 
 <span class="comment">// Wait for it to close when you need the result.</span>
 <span class="keyword">await</span> shop.WaitForCloseAsync();
 <span class="keyword">if</span> (shop.IsBought) { }</code></pre>
-<ul><li>The page appears after <code>OnOpenAsync</code> has finished. You can load images in it with <code>await Assets.LoadAsync&lt;Sprite&gt;(key)</code>, and they are released when the page closes.
-While a page opens, no page can be clicked, which prevents double clicks.</li><li>Pass <code>CloseToken</code> to asynchronous work in a page so that it stops when the page closes. Other cleanup goes into <code>OnClose</code>.</li><li><code>Layer</code> is <code>Normal</code>, <code>Popup</code> or <code>Top</code>. Within a layer the page opened last is on top.</li><li>Add <code>IsCached = true</code> to a page that opens often. Its prefab stays after closing and is released when memory is low.</li><li>The back button or Esc closes the topmost page, except when only one is left. Override <code>OnBack</code> to change this.</li><li>Call <code>ui.CloseAll()</code> to close all pages when the procedure changes.</li><li>When opening fails an exception is thrown, and no half-open page remains.</li></ul>
-<p>The component <code>ShopUI</code> references the controls of the prefab. It is updated automatically after the prefab is saved. The generated file is overwritten completely; your own code is in the page class and is not affected.
-While you edit a prefab or run the game, the update waits until you are done. It does not run on the command line. You can also start it with the menu item <code>Hex/Generate UI Code</code>.
-Which component is used when a node has several, and where the code goes, is set in <code>Assets/Settings/Hex/UICodeSettings.asset</code>.
-When a prefab with <code>@</code> nodes is nested in another prefab, give it a name that starts with <code>@</code> too, and the outer one can reach its component.</p>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>ui.OpenAsync&lt;TPage&gt;(setup)</code></td><td>Opens a page and returns when it is visible. <code>setup</code> runs before that and passes the arguments</td></tr><tr><td><code>ui.OpenInQueueAsync&lt;TPage&gt;(setup)</code></td><td>Opens a popup when it is its turn, see <a href="#popups-in-a-queue">Popups in a queue</a></td></tr><tr><td><code>ui.ShowLoading&lt;TPage&gt;()</code></td><td>Blocks clicks and shows the loading page while you wait, see <a href="#toasts-and-the-loading-page">Toasts and the loading page</a></td></tr><tr><td><code>ui.CloseAll()</code></td><td>Closes all pages and cancels the ones in the queue. Use it when the procedure changes</td></tr><tr><td><code>ui.Add&lt;TPage&gt;(create)</code></td><td>Registers a page by hand. Not needed for pages that are registered automatically</td></tr><tr><td><code>page.Close()</code></td><td>Closes the page</td></tr><tr><td><code>page.WaitForCloseAsync()</code></td><td>Waits until the page closes. Read the result from its properties afterwards</td></tr></tbody></table></div>
+<p>A page goes through these steps from opening to closing:</p>
+<figure><a href="../../Doc/images/page.en.svg"><img src="../../Doc/images/page.en.svg" alt="A page from opening to closing" loading="lazy"></a><figcaption>A page from opening to closing</figcaption></figure>
+<ul><li><strong>Double clicks</strong>: while a page opens, no page reacts to clicks, so nothing opens twice.</li><li><strong>When opening fails</strong>: an exception is thrown and no half-open page remains.</li><li><strong>Back button</strong>: the Android back button or Esc closes the topmost page, except when only one is left. Override <code>OnBack</code> to change this.</li></ul>
+<h2 id="popups-in-a-queue">Popups in a queue</h2>
+<p>The home page may have several popups to show at once: the daily reward, an event and the news. Open them with <code>OpenInQueueAsync</code> and they appear one after another instead of on top of each other:</p>
+<pre><button class="copy">Copy</button><code>ui.OpenInQueueAsync&lt;DailyRewardPage&gt;().Forget();
+ui.OpenInQueueAsync&lt;EventPage&gt;(page =&gt; page.EventId = 3).Forget();</code></pre>
+<p>A popup opens right away when no other popup is open, and otherwise waits until they are closed. If <code>CloseAll</code> runs while it still waits, for example because the player already started a game, it does not open any more.</p>
+<h2 id="toasts-and-the-loading-page">Toasts and the loading page</h2>
+<p>The starter project has both, ready to use:</p>
+<pre><button class="copy">Copy</button><code><span class="comment">// A message that disappears after two seconds and does not get in the way of clicks.</span>
+ui.ShowToast(<span class="string">"account.linked"</span>);
+
+<span class="comment">// Nothing can be clicked while waiting. It ends by itself.</span>
+<span class="keyword">using</span> (ui.ShowLoading())
+    <span class="keyword">await</span> account.DeleteAsync();</code></pre>
+<ul><li><strong>No flashing</strong>: the loading page appears after 0.3 seconds. Anything faster only blocks clicks.</li><li><strong>Nesting</strong>: when several places wait at the same time, it disappears after the last one has finished.</li><li><strong>Changing the look</strong>: the toast is the prefab <code>ToastUI</code> with <code>ToastPage</code>, the loading page is the prefab <code>LoadingUI</code> with <code>LoadingPage</code>. Both are ordinary pages on the layer <code>PageLayer.Tip</code>.</li></ul>
+<p>In an app that started from an empty scene, make these two pages first and then write the extension methods:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">class</span> TipExtensions
+{
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> ShowToast(<span class="keyword">this</span> IUIService ui, <span class="keyword">string</span> messageKey)
+    {
+        ui.OpenAsync&lt;ToastPage&gt;(toast =&gt; toast.MessageKey = messageKey).Forget();
+    }
+
+    <span class="keyword">public</span> <span class="keyword">static</span> IDisposable ShowLoading(<span class="keyword">this</span> IUIService ui)
+    {
+        <span class="keyword">return</span> ui.ShowLoading&lt;LoadingPage&gt;();
+    }
+}</code></pre>
+<h2 id="page-options">Page options</h2>
+<p>Options are part of <code>[Page]</code>, for example <code>[Page(AssetKeys.Prefabs.ShopUI, Layer = PageLayer.Popup, IsCached = true)]</code>:</p>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td>Asset address</td><td>Required</td><td>The address of the prefab. Use the constants in <code>AssetKeys.Prefabs</code></td></tr><tr><td><code>Layer</code></td><td><code>PageLayer.Normal</code></td><td>The layer of the page</td></tr><tr><td><code>IsFullScreen</code></td><td><code>false</code></td><td>The page fills the screen and hides everything below it, including popups with a blurred screenshot as the background. While it is open, the pages below are not drawn</td></tr><tr><td><code>IsCached</code></td><td><code>false</code></td><td>Keeps the prefab after closing, so opening again does not load it, and releases it when memory is low. For pages that open often</td></tr></tbody></table></div>
+<p><code>Layer</code> has four values, and a later layer always covers an earlier one. Within a layer the page opened last is on top.</p>
+<div class="table"><table><thead><tr><th>Layer</th><th>Use it for</th></tr></thead><tbody><tr><td><code>Normal</code></td><td>Ordinary pages</td></tr><tr><td><code>Popup</code></td><td>Popups</td></tr><tr><td><code>Top</code></td><td>Content that covers popups, such as reconnecting</td></tr><tr><td><code>Tip</code></td><td>Content that is only looked at, such as toasts and the loading page, shown above the tutorial. It takes no clicks and no back button, there is only one of each kind, and <code>CloseAll</code> leaves it open</td></tr></tbody></table></div>
+<h2 id="binding-controls">Binding controls</h2>
+<p>For every prefab with <code>@</code> nodes the editor generates a component of the same name, such as <code>ShopUI</code>, adds it to the root of the prefab and fills in the references.</p>
+<div class="alert important"><p class="label">Important</p><p>The generated file is overwritten completely every time, so do not write code in it. Your own code belongs in the page class and is not affected.</p></div>
+<ul><li><strong>Node names</strong>: after <code>@</code> the name starts with an uppercase letter and contains only letters and digits. It has to be unique within the prefab.</li><li><strong>Several components</strong>: when a node has several components, the one that comes first in the <code>Component Types</code> list is referenced, for example <code>Button</code> before <code>Image</code>. When none is in the list, <code>RectTransform</code> is used.</li><li><strong>Nested prefabs</strong>: when you put a prefab with <code>@</code> nodes into another prefab, give its node a name that starts with <code>@</code> too. The outer prefab can then reach its component.</li><li><strong>When it updates</strong>: automatically after the prefab is saved. While you edit a prefab or run the game, the update waits until you are done, and on the command line it does not run. To update by hand, use the menu item <code>Hex/Generate UI Code</code>.</li><li><strong>Settings</strong>: the <code>Component Types</code> list and the folder for the code are set in <code>Assets/Settings/Hex/UICodeSettings.asset</code>.</li></ul>
+<h2 id="nested-pages">Nested pages</h2>
+<p>For tabs and split views, write every part as a page of its own and let the outer page put it into one of its nodes:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">protected</span> <span class="keyword">override</span> <span class="keyword">async</span> UniTask OnOpenAsync()
+{
+    <span class="keyword">await</span> OpenInsideAsync&lt;UpgradePage&gt;(UI.UpgradeTab);
+    <span class="keyword">await</span> OpenInsideAsync&lt;ShopPage&gt;(UI.ShopTab, page =&gt; page.TabId = 2);
+}</code></pre>
+<ul><li><strong>Layout and closing</strong>: the inner page fills the node and closes together with the outer page. It can also close earlier on its own.</li><li><strong>Back button</strong>: only the outer page handles it.</li><li><strong>On its own</strong>: an inner page is written like any other page and can also be opened by itself with <code>OpenAsync</code>.</li></ul>
+<h3 id="tabs-that-slide">Tabs that slide</h3>
+<p>The <code>TabView</code> component places pages side by side and slides to the next one when a tab is tapped or the page is dragged:</p>
+<ol><li>Put the pages below one parent, from left to right, each as wide as the screen. Every tab is a <code>Button</code> with a <code>TabButton</code>.</li><li>Add <code>TabView</code> to the node that contains both, and enter the pages and the tabs in the same order.</li></ol>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>Select(index)</code></td><td>Slides to a page. The first one is 0</td></tr><tr><td><code>Selected</code></td><td>The current page</td></tr></tbody></table></div>
+<p>For a finished one, see <a href="../../Doc/reference-game.en.html#home-page">the home page of the reference game</a>.</p>
+<h2 id="close-animation">Close animation</h2>
+<p>Popups can use <code>PageMotion</code> from <a href="#animations">Animations</a>. For another effect, implement <code>ICloseAnimation</code> on a component at the root of the prefab. After the page closes, the animation plays first and the view is destroyed afterwards:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> FadeOut : MonoBehaviour, ICloseAnimation
+{
+    [SerializeField] <span class="keyword">private</span> CanvasGroup _group;
+
+    <span class="keyword">public</span> <span class="keyword">async</span> UniTask PlayCloseAsync(CancellationToken cancellationToken)
+    {
+        <span class="keyword">while</span> (_group.alpha &gt; 0f)
+        {
+            _group.alpha -= Time.unscaledDeltaTime * 5f;
+            <span class="keyword">await</span> UniTask.Yield(cancellationToken);
+        }
+    }
+}</code></pre>
+<p>The page is already closed while the animation plays: <code>WaitForCloseAsync</code> does not wait for it, and the disappearing view does not react to clicks.</p>
+<h2 id="animations">Animations</h2>
+<p>These components work as soon as you add them to a node, without any code:</p>
+<div class="table"><table><thead><tr><th>Component</th><th>Effect</th></tr></thead><tbody><tr><td><code>PageMotion</code></td><td>A popup pops open, and shrinks away when it closes</td></tr><tr><td><code>Appear</code></td><td>Controls appear one after another. They pop up, land like a stamp, or fly in from one side</td></tr><tr><td><code>ButtonFeedback</code></td><td>A button shrinks when pressed, bounces when released, and plays a sound when clicked</td></tr><tr><td><code>PressFeedback</code></td><td>Shrinks while held, for controls that are not a <code>Button</code></td></tr><tr><td><code>IdleMotion</code></td><td>Keeps moving gently: sways, breathes, hops or spins</td></tr><tr><td><code>Shine</code></td><td>A streak of light crosses the main button from time to time</td></tr><tr><td><code>JumpText</code></td><td>The letters of the game title form an arch and jump out one by one</td></tr><tr><td><code>FloatText</code></td><td>A text such as "+5" floats up and fades. Works in the scene and on pages, together with <a href="../../Doc/modules/entity.en.html#despawning-by-itself">despawning by itself</a></td></tr></tbody></table></div>
+<p>The app provides the sound of the buttons, once in the hotfix entry: <code>ButtonFeedback.Clicked = () =&gt; audio.PlaySound(AssetKeys.Audio.Click);</code>. The starter project already does.</p>
+<p>To play an animation from code, use <code>Tween.RunAsync</code>. It keeps running while the game is paused. Pass <code>destroyCancellationToken</code> to stop it when the object is destroyed.</p>
 <h2 id="long-lists">Long lists</h2>
-<p>For a list with much data, add a <code>VirtualList</code> component to the <code>ScrollRect</code> and choose the template of an item. Then say how many items there are and how to fill one:</p>
+<p>Use the <code>VirtualList</code> component for lists with a lot of data. It creates only the visible items and reuses them, so scrolling through ten thousand entries allocates no memory.</p>
+<ol><li>Add <code>VirtualList</code> to the node with the <code>ScrollRect</code> and set <code>Item Template</code> to the prefab of an item. Leave only one scroll direction on in the <code>ScrollRect</code>.</li><li>In the page, pass the number of items and the method that fills one:</li></ol>
 <pre><button class="copy">Copy</button><code>UI.RankList.Show&lt;RankItemUI&gt;(ranks.Count, (item, index) =&gt; item.NameText.text = ranks[index].Name);</code></pre>
-<ul><li>Only the visible items are created. Scrolling through ten thousand entries allocates no memory.</li><li>Call <code>Show</code> again when the count changes, <code>Refresh</code> when only the content changed, and <code>ScrollTo</code> to jump to an entry.</li><li>For a grid set <code>Items Per Line</code> on the component. When items have different heights, the third argument returns the height: <code>index =&gt; heights[index]</code>.</li></ul>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>Show&lt;TItem&gt;(count, bind, getSize = null)</code></td><td>Shows the list. Call it again when the count changes. The scroll position is kept</td></tr><tr><td><code>Refresh()</code></td><td>Fills the visible items again when only the content changed, not the count</td></tr><tr><td><code>ScrollTo(index)</code></td><td>Jumps to an item</td></tr></tbody></table></div>
+<ul><li><strong>Grid</strong>: set <code>Items Per Line</code> on the component. All items must have the same size.</li><li><strong>Different heights</strong>: the third argument of <code>Show</code> returns the height of an item, for example <code>index =&gt; heights[index]</code>.</li></ul>
+<h2 id="icons">Icons</h2>
+<p>Use the <code>AssetImage</code> component for icons that come from a table. It loads and releases the image itself. It clears the old image first, so a reused item of a <code>VirtualList</code> never shows the previous icon.</p>
+<ol><li>Add <code>AssetImage</code> to the node with the <code>Image</code> and give the node a name that starts with <code>@</code>.</li><li>In the page, pass the address:</li></ol>
+<pre><button class="copy">Copy</button><code>item.IconImage.Show(row.Icon);                              <span class="comment">// A single image. The table contains its address</span>
+item.IconImage.Show(AssetKeys.Atlas.GameUI, row.Icon);      <span class="comment">// An image in an atlas. The table contains its name</span></code></pre>
+<p>Nothing is shown when the address is empty. Until <code>Show</code> is called, the image in the prefab stays.</p>
 <h2 id="adapting-to-screens">Adapting to screens</h2>
-<ul><li>Add a <code>SafeArea</code> component to the node that holds buttons and texts. It avoids the notch, the rounded corners and the bar at the bottom, and updates when the screen rotates. Keep the background outside so that it fills the screen.</li><li>You can check the result without a device: open <code>Window/General/Device Simulator</code>, choose a model and an orientation, and run.</li></ul>
+<ul><li><strong>Safe area</strong>: add a <code>SafeArea</code> component to the node that holds buttons and texts. The content avoids the notch, the rounded corners and the bar at the bottom, and updates when the screen rotates. Keep the background outside so that it fills the screen.</li><li><strong>Landscape layout</strong>: lay out the prefab for portrait. Add a <code>WideLayout</code> component to controls that need another position and size in landscape, and enter the values for landscape.</li><li><strong>Preview</strong>: open <code>Window/General/Device Simulator</code>, choose a model and an orientation, and run. You do not need a device.</li></ul>
 <h2 id="complete-example">Complete example</h2>
 <p>A popup that asks for a number. It takes an argument when it opens and has a result after it closes. The prefab <code>CountUI</code> contains <code>@CountSlider</code>, <code>@CountText</code>, <code>@OkButton</code> and <code>@CloseButton</code>:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
@@ -227,7 +320,7 @@ When a prefab with <code>@</code> nodes is nested in another prefab, give it a n
         }
     }
 }</code></pre>
-<p>Write an extension method so that using it takes one line:</p>
+<p>Put opening and waiting into an extension method, so that using the popup takes one line:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Modules.UI;
 
@@ -251,9 +344,9 @@ When a prefab with <code>@</code> nodes is nested in another prefab, give it a n
 <span class="keyword">if</span> (count &gt; 0)
     Sell(itemId, count);</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Page 'X' is not added.</code></td><td>The class has no <code>[Page]</code>, or its assembly is not <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a></td></tr><tr><td><code>'X' has no [Page] attribute.</code></td><td>The page class has no <code>[Page(AssetKeys.Prefabs.XxxUI)]</code></td></tr><tr><td><code>The prefab of 'X' has no XxxUI on its root.</code></td><td>The code for the controls is not up to date. Fix compile errors and the messages about prefabs in the Console, then run <code>Hex/Generate UI Code</code></td></tr><tr><td><code>Page prefab 'X' has no Canvas.</code></td><td>The prefab has no <code>Canvas</code></td></tr><tr><td><code>'X' was already opened.</code></td><td><code>Add</code> returns the same page object. Create a <code>new</code> one every time</td></tr><tr><td><code>是手写的代码，不能覆盖</code> (is written by hand and cannot be overwritten)</td><td>Your class has the same name as the component to generate. Page classes end with <code>Page</code>, prefabs with <code>UI</code></td></tr><tr><td><code>The item template of virtual list 'X' has no Y on its root.</code></td><td>The type in <code>Show&lt;Y&gt;</code> differs from the component on the item prefab</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>Page 'X' is not added.</code></td><td>The class is not marked with <code>[Page]</code>, or its assembly does not use automatic registration</td><td>Add the attribute, or turn on <a href="../../Doc/modules/host.en.html#automatic-registration">automatic registration</a></td></tr><tr><td><code>'X' has no [Page] attribute.</code></td><td>A page class registered by hand is not marked with <code>[Page]</code></td><td>Add <code>[Page(AssetKeys.Prefabs.XxxUI)]</code></td></tr><tr><td><code>The prefab of 'X' has no XxxUI on its root.</code></td><td>The code for the controls is not up to date</td><td>Fix compile errors and the messages about prefabs in the Console, then run <code>Hex/Generate UI Code</code></td></tr><tr><td><code>Page prefab 'X' has no Canvas.</code></td><td>The prefab has no <code>Canvas</code></td><td>Add one to the root or to a child</td></tr><tr><td><code>'X' was already opened.</code></td><td><code>Add</code> returns the same page object every time</td><td>Create a <code>new</code> object every time</td></tr><tr><td><code>是手写的代码，不能覆盖</code> (is written by hand and cannot be overwritten)</td><td>Your class has the same name as the component to generate</td><td>End page classes with <code>Page</code> and prefabs with <code>UI</code></td></tr><tr><td><code>The item template of virtual list 'X' has no Y on its root.</code></td><td>The type in <code>Show&lt;Y&gt;</code> differs from the component on the item prefab</td><td>Use the type of the component at the root of the prefab</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#making-a-page">Making a page</a><a class="level2" href="#long-lists">Long lists</a><a class="level2" href="#adapting-to-screens">Adapting to screens</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#creating-a-page">Creating a page</a><a class="level2" href="#opening-and-closing-pages">Opening and closing pages</a><a class="level2" href="#popups-in-a-queue">Popups in a queue</a><a class="level2" href="#toasts-and-the-loading-page">Toasts and the loading page</a><a class="level2" href="#page-options">Page options</a><a class="level2" href="#binding-controls">Binding controls</a><a class="level2" href="#nested-pages">Nested pages</a><a class="level3" href="#tabs-that-slide">Tabs that slide</a><a class="level2" href="#close-animation">Close animation</a><a class="level2" href="#animations">Animations</a><a class="level2" href="#long-lists">Long lists</a><a class="level2" href="#icons">Icons</a><a class="level2" href="#adapting-to-screens">Adapting to screens</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

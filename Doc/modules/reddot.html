@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html" class="active">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,18 +133,28 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="红点">红点</h1>
 <p>中文 | <a href="../../Doc/modules/reddot.en.html">English</a></p>
-<p>提醒玩家哪里有新内容，上级自动汇总下级的数量。</p>
+<p>红点模块在按钮等位置提醒玩家有新内容。业务只设置最下面一级的数量，上级自动汇总，例如邮件按钮显示各类邮件的总数。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>IRedDotService</code></td></tr><tr><td>登记</td><td><code>RedDotInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>无</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.RedDot</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IRedDotService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> RedDotInstaller())</code></pre>
-<h2 id="设置和显示">设置和显示</h2>
-<p>数据变化的地方设置数量，路径用 <code>/</code> 分级，上一级自动等于下面各级的总和：</p>
+<h2 id="设置数量">设置数量</h2>
+<p>在数据变化的位置设置数量。路径用 <code>/</code> 分级，上级的数量等于下面各级的总和：</p>
 <pre><button class="copy">复制</button><code>redDots.SetCount(<span class="string">"mail/system"</span>, 3);
 redDots.SetCount(<span class="string">"mail/friend"</span>, 2);
 <span class="comment">// 主界面的邮件按钮显示 mail，数量是 5。</span></code></pre>
-<p>界面上在按钮节点加 <code>RedDot</code> 组件，填写路径，指定小红点和数量文本，不需要写代码。列表里的各项路径不同，用 <code>item.RedDot.Path = $"mail/{id}"</code> 设置。菜单 <code>Hex/Red Dots</code> 列出运行中的全部红点。</p>
+<div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>SetCount(path, count)</code></td><td>设置数量，0 表示没有新内容</td></tr><tr><td><code>GetCount(path)</code></td><td>读取数量，包括下面各级。没有设置过时是 0</td></tr><tr><td><code>Subscribe(path, handler)</code></td><td>数量变化时通知，释放返回值即取消</td></tr></tbody></table></div>
+<p>运行时执行菜单 <code>Hex/Red Dots</code>，可以查看全部红点和它们的数量。</p>
+<h2 id="显示红点">显示红点</h2>
+<p>在按钮这类始终显示的节点上添加 <code>RedDot</code> 组件，不需要写代码：</p>
+<div class="table"><table><thead><tr><th>选项</th><th>填写内容</th></tr></thead><tbody><tr><td><code>Path</code></td><td>红点的路径，例如 <code>mail</code></td></tr><tr><td><code>Dot</code></td><td>有数量时显示、没有时隐藏的节点</td></tr><tr><td><code>Count Text</code></td><td>显示数量的文本，超过 99 时显示 <code>99+</code>。只需要一个点时留空</td></tr></tbody></table></div>
+<p>列表中各项的路径不同，在代码中设置：<code>item.RedDot.Path = $"mail/{id}"</code>。</p>
+<p>不使用 <code>RedDot</code> 组件时，在页面中先读取一次数量，再监听变化：</p>
+<pre><button class="copy">复制</button><code>badge.SetActive(redDots.GetCount(<span class="string">"mail"</span>) &gt; 0);
+DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt; badge.SetActive(count &gt; 0)));</code></pre>
+<h2 id="规则与限制">规则与限制</h2>
+<ul><li><strong>只设置最下面一级</strong>：给上级也设置数量时，它会与下级的总和相加。</li><li><strong>切换账号</strong>：红点的数量不会自动清空，需要按新账号的数据重新设置。像完整示例那样监听玩家数据时，会自动重新计算。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>红点跟着玩家数据变化，业务改了数据就自动更新，切换账号时也会重新计算：</p>
+<p>红点跟随玩家数据变化，业务只修改数据，不直接设置红点：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Collections.Generic;
 
@@ -181,13 +205,10 @@ redDots.SetCount(<span class="string">"mail/friend"</span>, 2);
         }
     }
 }</code></pre>
-<p>不用 <code>RedDot</code> 组件，自己显示时订阅数量：</p>
-<pre><button class="copy">复制</button><code>badge.SetActive(redDots.GetCount(<span class="string">"mail"</span>) &gt; 0);
-DisposeOnClose(redDots.Subscribe(<span class="string">"mail"</span>, count =&gt; badge.SetActive(count &gt; 0)));</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>'x' is not a valid red dot path.</code></td><td>路径是空的，或者开头、结尾有 <code>/</code>，例如写成 <code>mail/system</code></td></tr><tr><td>上级的数量比下级的总和大</td><td>给上级也设置了数量，两者会相加。只设置最下面一级</td></tr><tr><td>重新登录后红点还在</td><td>换账号时要按新账号的数据再设置一次</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>'x' is not a valid red dot path.</code></td><td>路径为空，或者以 <code>/</code> 开头或结尾</td><td>写成 <code>mail/system</code> 这样的路径</td></tr><tr><td>上级的数量大于下级的总和</td><td>给上级也设置了数量</td><td>只设置最下面一级</td></tr><tr><td>重新登录后红点仍然显示</td><td>切换账号后没有重新设置数量</td><td>按新账号的数据重新设置，见<a href="#规则与限制">规则与限制</a></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#设置和显示">设置和显示</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#设置数量">设置数量</a><a class="level2" href="#显示红点">显示红点</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

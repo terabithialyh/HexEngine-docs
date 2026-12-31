@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html" class="active">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,22 +133,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="http">HTTP</h1>
 <p>中文 | <a href="../../Doc/modules/http.en.html">English</a></p>
-<p>请求自己的服务器和第三方接口。</p>
+<p>HTTP 模块向游戏服务器和第三方接口发送请求，统一处理超时、重试和签名。失败时返回原因，不抛出异常。需要服务器主动推送消息时使用<a href="../../Doc/modules/network.html">长连接</a>。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>IHttpService</code></td></tr><tr><td>登记</td><td><code>HttpInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>无</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.Http</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IHttpService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> HttpInstaller())</code></pre>
-<h2 id="发出请求">发出请求</h2>
-<p>业务从构造函数拿 <code>IHttpService</code>，一行发出请求：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">var</span> result = <span class="keyword">await</span> http.GetAsync(<span class="string">"https://example.com/notice"</span>);
-<span class="keyword">if</span> (result.IsSuccess)
-    ShowNotice(result.Text);
-<span class="keyword">else</span>
-    ShowError(result.Error);</code></pre>
-<pre><button class="copy">复制</button><code><span class="keyword">var</span> result = <span class="keyword">await</span> http.PostJsonAsync(<span class="string">"https://example.com/login"</span>, json);</code></pre>
-<p>请求失败不抛异常，原因看 <code>result.Error</code>：</p>
-<div class="table"><table><thead><tr><th><code>Error</code></th><th>含义</th></tr></thead><tbody><tr><td><code>None</code></td><td>成功，状态码是 2xx</td></tr><tr><td><code>Network</code></td><td>连不上服务器，或者连接中途断开</td></tr><tr><td><code>Timeout</code></td><td>服务器没有在时限内返回</td></tr><tr><td><code>BadStatus</code></td><td>服务器返回了其他状态码，见 <code>result.StatusCode</code> 和 <code>result.Text</code></td></tr></tbody></table></div>
-<p>每个方法最后都可以传取消令牌。取消和应用关闭时抛出 <code>OperationCanceledException</code>。</p>
-<p>超时、重试、公共请求头和签名在 <code>AppComposition</code> 里配置一次，都可以省略：</p>
+<p>超时、重试、公共请求头和签名在登记时配置一次，都可以省略：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> HttpInstaller(<span class="keyword">new</span> HttpOptions
 {
     Timeout = 10f,
@@ -142,14 +145,33 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
     Headers = { [<span class="string">"X-Version"</span>] = Application.version },
     Sign = request =&gt; request.Headers[<span class="string">"Authorization"</span>] = account.Token
 }))</code></pre>
-<ul><li>GET 遇到网络错误、超时和状态码 408、429、5xx 会自动重试，间隔逐次翻倍。POST 不重试，避免服务器重复处理。</li><li><code>Sign</code> 在每次发送前调用，重试时会重新签名。</li><li>公共请求头和 <code>Sign</code> 对所有地址生效。令牌只能发给自己的服务器时，在 <code>Sign</code> 里先判断 <code>request.Url</code>。</li><li>工程禁止明文 HTTP，<code>http://</code> 只能访问本机。</li><li>响应全部读入内存，不要用来下载大文件。</li></ul>
-<p>需要上传二进制内容、单独加请求头或允许 POST 重试时，用 <code>HttpRequest</code>：</p>
+<div class="table"><table><thead><tr><th>选项</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>Timeout</code></td><td>10</td><td>等待服务器返回的最长秒数，每次重试重新计时</td></tr><tr><td><code>RetryCount</code></td><td>2</td><td>失败后最多重试的次数，0 表示不重试</td></tr><tr><td><code>RetryDelay</code></td><td>0.5</td><td>第一次重试前最多等待的秒数，之后每次翻倍，不超过 30 秒</td></tr><tr><td><code>Headers</code></td><td>空</td><td>公共请求头，每个请求都会带上</td></tr><tr><td><code>Sign</code></td><td>无</td><td>每次发送前调用，用来写入签名或登录令牌。重试时重新签名</td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">警告</p><p><code>Headers</code> 和 <code>Sign</code> 对所有地址生效，包括第三方接口。令牌只能发给自己的服务器时，先在 <code>Sign</code> 中判断 <code>request.Url</code>。</p></div>
+<h2 id="发送请求">发送请求</h2>
+<p>用 GET 读取内容：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">var</span> result = <span class="keyword">await</span> http.GetAsync(<span class="string">"https://example.com/notice"</span>);
+<span class="keyword">if</span> (result.IsSuccess)
+    ShowNotice(result.Text);
+<span class="keyword">else</span>
+    ShowError(result.Error);</code></pre>
+<p>用 POST 发送 JSON：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">var</span> result = <span class="keyword">await</span> http.PostJsonAsync(<span class="string">"https://example.com/login"</span>, json);</code></pre>
+<div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>GetAsync(url)</code></td><td>发送 GET 请求，失败时自动重试</td></tr><tr><td><code>PostJsonAsync(url, json)</code></td><td>用 POST 发送 JSON，失败时不重试</td></tr><tr><td><code>SendAsync(request)</code></td><td>发送自定义请求，见<a href="#自定义请求">自定义请求</a></td></tr></tbody></table></div>
+<p>每个方法的最后一个参数都可以传入取消令牌。取消请求和应用关闭时抛出 <code>OperationCanceledException</code>。</p>
+<h2 id="失败原因">失败原因</h2>
+<p>请求失败时 <code>result.IsSuccess</code> 为 <code>false</code>，原因在 <code>result.Error</code> 中：</p>
+<div class="table"><table><thead><tr><th><code>Error</code></th><th>含义</th></tr></thead><tbody><tr><td><code>None</code></td><td>成功，状态码是 2xx</td></tr><tr><td><code>Network</code></td><td>无法连接服务器，或者连接中途断开</td></tr><tr><td><code>Timeout</code></td><td>服务器没有在时限内返回</td></tr><tr><td><code>BadStatus</code></td><td>服务器返回了其他状态码，见 <code>result.StatusCode</code> 和 <code>result.Text</code></td></tr></tbody></table></div>
+<h2 id="自定义请求">自定义请求</h2>
+<p>需要上传二进制内容、为单个请求添加请求头，或者允许 POST 重试时，使用 <code>HttpRequest</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> request = HttpRequest.Post(<span class="string">"https://example.com/logs"</span>, bytes, <span class="string">"application/octet-stream"</span>);
 request.Headers[<span class="string">"X-Log-Id"</span>] = logId;
 request.CanRetry = <span class="keyword">true</span>;
 <span class="keyword">var</span> result = <span class="keyword">await</span> http.SendAsync(request);</code></pre>
+<div class="alert important"><p class="label">重要</p><p>只有服务器能识别重复请求时，才能为 POST 打开 <code>CanRetry</code>，否则同一个订单可能被处理两次。</p></div>
+<h2 id="规则与限制">规则与限制</h2>
+<ul><li><strong>自动重试</strong>：GET 遇到网络错误、超时和状态码 408、429、5xx 时自动重试。POST 默认不重试，避免服务器重复处理。</li><li><strong>明文 HTTP</strong>：工程禁止明文 HTTP，<code>http://</code> 只能访问本机。</li><li><strong>响应大小</strong>：响应全部读入内存，不要用来下载大文件。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>从服务器读取排行榜，提交自己的成绩：</p>
+<p>从服务器读取排行榜，并提交自己的成绩：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Collections.Generic;
 
@@ -224,9 +246,9 @@ request.CanRetry = <span class="keyword">true</span>;
     }
 }</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>Plain HTTP is blocked by the project.</code></td><td>地址要用 <code>https://</code>，<code>http://</code> 只能访问本机</td></tr><tr><td><code>Pass a full address starting with https:// or http://</code></td><td>地址没有写协议或域名</td></tr><tr><td>同一个订单处理了两次</td><td>给 POST 打开了 <code>CanRetry</code>，只有服务器能识别重复请求时才能打开</td></tr><tr><td>网页里请求失败，其他平台正常</td><td>服务器没有允许跨域，要返回 <code>Access-Control-Allow-Origin</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>Plain HTTP is blocked by the project.</code></td><td>使用了 <code>http://</code> 地址</td><td>改用 <code>https://</code></td></tr><tr><td><code>Pass a full address starting with https:// or http://</code></td><td>地址缺少协议或域名</td><td>填写完整的地址，例如 <code>https://example.com</code></td></tr><tr><td>同一个订单处理了两次</td><td>为 POST 打开了 <code>CanRetry</code></td><td>服务器不能识别重复请求时关闭它</td></tr><tr><td>网页版请求失败，其他平台正常</td><td>服务器没有允许跨域</td><td>让服务器返回 <code>Access-Control-Allow-Origin</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#发出请求">发出请求</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#发送请求">发送请求</a><a class="level2" href="#失败原因">失败原因</a><a class="level2" href="#自定义请求">自定义请求</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

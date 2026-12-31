@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,36 +133,54 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="localization">Localization</h1>
 <p><a href="../../Doc/modules/localization.html">中文</a> | English</p>
-<p>Texts, images and fonts change with the language.</p>
+<p>The localization module switches texts, images and fonts to the language the player chooses. The content of all languages is in one text table. Components on the pages refer to it with keys and update automatically when the language changes.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Interface</td><td><code>ILocalizationService</code></td></tr><tr><td>Registration</td><td><code>LocalizationInstaller</code> in <code>AppComposition</code>. Already registered in the starter project</td></tr><tr><td>Depends on</td><td>Assets (<code>IAssetService</code>), settings (<code>ISettingService</code>)</td></tr><tr><td>API list</td><td><code>Hex.Modules.Localization</code></td></tr></tbody></table></div>
+<p>Where each kind of content goes and how a page uses it:</p>
+<div class="table"><table><thead><tr><th>Content</th><th>In the text table</th><th>On the page</th></tr></thead><tbody><tr><td><a href="#texts">Texts</a></td><td>The text</td><td><code>Key</code> of <code>Localized Text</code></td></tr><tr><td><a href="#images">Images</a></td><td>The asset address of the image</td><td><code>Key</code> of <code>Localized Image</code></td></tr><tr><td><a href="#fonts">Fonts</a></td><td>The asset address of the font</td><td><code>Font Key</code> of <code>Localized Text</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
-<p>Register the supported languages in <code>AppComposition</code>. The first one is the default. The starter project already does. Your code asks for <code>ILocalizationService</code> in the constructor:</p>
+<p>Register the supported languages. The first one is the default:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> LocalizationInstaller(<span class="string">"zh"</span>, <span class="string">"en"</span>))</code></pre>
-<p><code>PreloadProcedure</code> sets once where the texts come from. In the starter project they come from a config table:</p>
+<p>Set once at launch where the texts come from. The starter project does it in <code>PreloadProcedure</code> and reads a config table:</p>
 <pre><button class="copy">Copy</button><code>localization.SetTextSource(<span class="keyword">new</span> ConfigTextSource(configs));</code></pre>
-<h2 id="texts-and-images">Texts and images</h2>
-<p>Texts are in the tables in <code>Config/Data/Text</code>, one column per language. You can split them into several files. Images and fonts are in the same table, as asset addresses:</p>
-<div class="table"><table><thead><tr><th><code>##var</code></th><th>key</th><th>values</th><th></th></tr></thead><tbody><tr><td><code>##var</code></td><td></td><td>zh</td><td>en</td></tr><tr><td><code>##</code></td><td>Key</td><td>Chinese</td><td>English</td></tr><tr><td></td><td>app.title</td><td>花园小蛇</td><td>Garden Snake</td></tr><tr><td></td><td>login.version</td><td>版本 {0}</td><td>Version {0}</td></tr><tr><td></td><td>login.language_icon</td><td>Textures/Login/Language_zh</td><td>Textures/Login/Language_en</td></tr><tr><td></td><td>font</td><td>Fonts/NotoSansSC</td><td>Fonts/LiberationSans</td></tr></tbody></table></div>
-<p>After a change run the <a href="../../Tools/README.en.html">export</a> and then the menu item <code>Hex/Update Fonts</code>, which adds the new characters to the fonts.</p>
-<p>Texts and images on a page need no code and update automatically when the language changes:</p>
-<ul><li>Text: add <code>Localized Text</code> to the TextMeshPro text and enter the key of the text. When languages use different fonts, also enter the key of the font.</li><li>Image: add <code>Localized Image</code> to the <code>Image</code> and enter the key of the image.</li></ul>
-<p>When a text has arguments, pass them from code. They are kept when the language changes:</p>
+<p>If your texts are not in a config table, implement <code>ITextSource</code>, see the <a href="#complete-example">complete example</a>.</p>
+<h2 id="editing-the-text-table">Editing the text table</h2>
+<p>The text table is in <code>Config/Data/Text</code>, with one column per language. You can split it into several files:</p>
+<div class="table"><table><thead><tr><th><code>##var</code></th><th>key</th><th>values</th><th></th></tr></thead><tbody><tr><td><code>##var</code></td><td></td><td>zh</td><td>en</td></tr><tr><td><code>##</code></td><td>Key</td><td>Chinese</td><td>English</td></tr><tr><td></td><td>app.title</td><td>花园小蛇</td><td>Garden Snake</td></tr><tr><td></td><td>login.version</td><td>版本 {0}</td><td>Version {0}</td></tr><tr><td></td><td>login.language_icon</td><td>Textures/Login/Language_zh</td><td>Textures/Login/Language_en</td></tr><tr><td></td><td>font</td><td>Fonts/Rounded</td><td>Fonts/RoundedLatin</td></tr></tbody></table></div>
+<p>After every change:</p>
+<ol><li>Run the <a href="../../Tools/README.en.html">export</a>.</li><li>Run the menu item <code>Hex/Update Fonts</code>, which adds the new characters to the fonts. If you forget it, <code>FontTests</code> fails and lists the missing characters.</li></ol>
+<h2 id="texts">Texts</h2>
+<p>Add a <code>Localized Text</code> component to the TextMeshPro text and enter the key of the text in <code>Key</code>. No code is needed.</p>
+<p>When a text has arguments such as <code>{0}</code>, pass them from code. They are kept when the language changes:</p>
 <pre><button class="copy">Copy</button><code>[SerializeField] <span class="keyword">private</span> LocalizedText _versionText;
 
 _versionText.SetText(<span class="string">"login.version"</span>, Application.version);</code></pre>
-<p>For texts that are not on a page, and for changing the language, use <code>ILocalizationService</code> from the constructor:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">var</span> message = localization.GetText(<span class="string">"login.version"</span>, Application.version);
-
-localization.SetLanguage(<span class="string">"en"</span>); <span class="comment">// The page updates at once and the choice is kept for the next launch</span></code></pre>
-<ul><li>Until the player chooses a language, the system language is used, or the default when it is not supported.</li><li>When the current language has no content, the default language is used; when the key does not exist, the key itself is shown. Both log one warning per problem.</li><li>The menu item <code>Hex/Missing Texts</code> lists which keys miss which languages while the game runs.</li><li>When you stored a result of <code>GetText</code>, use <code>SubscribeLanguage</code> to read it again after a change.</li><li>The font of the current language stays in memory. The old one is released after the language changes.</li></ul>
-<p>To add a language, add a column to the text table and add it in <code>AppComposition</code>. The first one is the default:</p>
+<p>Read texts that are not shown by a component with <code>ILocalizationService</code>:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">var</span> message = localization.GetText(<span class="string">"login.version"</span>, Application.version);</code></pre>
+<p>When content is missing, the following is shown. Both cases log a warning, once per problem:</p>
+<div class="table"><table><thead><tr><th>Case</th><th>What is shown</th></tr></thead><tbody><tr><td>The current language has no content</td><td>The content of the default language</td></tr><tr><td>The key does not exist</td><td>The key itself</td></tr></tbody></table></div>
+<p>While the game runs, the menu item <code>Hex/Missing Texts</code> lists which keys miss which languages.</p>
+<h3 id="rolling-numbers">Rolling numbers</h3>
+<p>For numbers such as gold and scores, also add the <code>RollingText</code> component to the node. When the number changes, it rolls to the new value:</p>
+<pre><button class="copy">Copy</button><code>UI.GoldText.Show(<span class="string">"home.gold"</span>, profile.Gold);</code></pre>
+<p>The first number appears at once. For a result page, turn on <code>Is Rolled From Zero</code> to start at 0.</p>
+<h2 id="images">Images</h2>
+<p>Add a <code>Localized Image</code> component to the <code>Image</code> and enter the key of the image in <code>Key</code>, such as <code>login.language_icon</code>. No code is needed.</p>
+<h2 id="fonts">Fonts</h2>
+<p>When languages use different fonts, enter the key of the font in <code>Font Key</code> of <code>Localized Text</code>, such as <code>font</code>. Leave it empty when they share one font.</p>
+<p>A font is loaded when it is first used and stays in memory. It is released after the language changes. The starter project loads it early in <code>PreloadProcedure</code> with <code>LoadFontAsync("font")</code>, so the first page shows its texts as soon as it opens.</p>
+<p>The starter project includes two font files, in <code>Assets/ArtRaw/Fonts</code>:</p>
+<div class="table"><table><thead><tr><th>Font file</th><th>Used by</th><th>Shipped with the player</th></tr></thead><tbody><tr><td><code>NotoSansSC.ttf</code></td><td>The launch screen</td><td>The whole file, with all common characters of GB2312</td></tr><tr><td><code>ResourceHanRounded.ttf</code></td><td>All other pages</td><td>Only the characters that <code>Hex/Update Fonts</code> takes from it</td></tr></tbody></table></div>
+<p>To change the font:</p>
+<ol><li>Put the font file into <code>Assets/ArtRaw/Fonts</code>.</li><li>Select it, run the menu item <code>Assets/Create/TextMeshPro/Font Asset/SDF</code>, and move the resulting font asset to <code>Assets/ArtRes/Fonts</code>.</li><li>Enter its address in the <code>font</code> row of the text table, export, and run <code>Hex/Update Fonts</code>.</li></ol>
+<h2 id="changing-the-language">Changing the language</h2>
+<pre><button class="copy">Copy</button><code>localization.SetLanguage(<span class="string">"en"</span>); <span class="comment">// The page updates at once and the choice is kept for the next launch</span></code></pre>
+<ul><li><strong>Initial language</strong>: until the player chooses a language, the system language is used, or the default when it is not supported.</li><li><strong>Texts stored in code</strong>: results of <code>GetText</code> do not update by themselves. Use <code>SubscribeLanguage</code> to read them again after a change.</li></ul>
+<h2 id="adding-a-language">Adding a language</h2>
+<p>To add Japanese, for example, the registration becomes:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> LocalizationInstaller(<span class="string">"zh"</span>, <span class="string">"en"</span>, <span class="string">"ja"</span>))</code></pre>
-<p><code>Hex/Update Fonts</code> takes the characters used in the text table from the font files in <code>Assets/ArtRaw/Fonts</code>. If you forget to run it, <code>FontTests</code> fails and lists the missing characters.
-The included <code>NotoSansSC.ttf</code> has all common characters of GB2312. It ships with the player and is used by the launch screen; the other pages use the reduced font. To change the font or add a language:</p>
-<ol><li>Put the font file into <code>Assets/ArtRaw/Fonts</code>, choose the menu item <code>Assets/Create/TextMeshPro/Font Asset/SDF</code> on it, and move the result to <code>Assets/ArtRes/Fonts</code>.</li><li>Enter its address in the <code>font</code> row of the text table and run <code>Hex/Update Fonts</code>.</li></ol>
-<p>A font is loaded when it is first used and stays until the language changes. <code>PreloadProcedure</code> loads it early with <code>LoadFontAsync("font")</code>, so the first page has its texts when it opens.</p>
-<p>If your texts are not in a config table, implement <code>ITextSource</code> and pass it to <code>ILocalizationService.SetTextSource</code> at launch, see the <a href="#complete-example">complete example</a>.</p>
+<ol><li>Add a column <code>ja</code> to the text table and fill in the content of every key, including the <code>font</code> row.</li><li>Add the language code in <code>AppComposition</code> as shown above.</li><li>Export, then run <code>Hex/Update Fonts</code>. If it reports that the source file of the font lacks some characters, change the font as described in <a href="#fonts">Fonts</a>.</li></ol>
 <h2 id="complete-example">Complete example</h2>
-<p>A button on the settings page that changes the language, and a text you build yourself that is shown again afterwards:</p>
+<p>A button on the settings page that changes the language, and a text built in code that is shown again afterwards:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Linq;
 <span class="keyword">using</span> Hex.Modules.Localization;
@@ -185,7 +217,7 @@ The included <code>NotoSansSC.ttf</code> has all common characters of GB2312. It
         }
     }
 }</code></pre>
-<p>When texts are not in a config table but, for example, in code, implement <code>ITextSource</code>. Return <code>null</code> when there is no content and the default language is used:</p>
+<p>A source with texts written in code. Return <code>null</code> when there is no content, and the default language is used:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Collections.Generic;
 <span class="keyword">using</span> Hex.Modules.Localization;
 
@@ -213,9 +245,9 @@ The included <code>NotoSansSC.ttf</code> has all common characters of GB2312. It
     }
 }</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td>The page shows a key such as <code>shop.title</code></td><td>The key is not in the text table, or the table was not exported. The menu item <code>Hex/Missing Texts</code> lists all missing keys</td></tr><tr><td>Characters appear as boxes</td><td>Run <code>Hex/Update Fonts</code>. If it reports that the source file has no such character, use a font file that contains it</td></tr><tr><td><code>No texts are available. Call SetTextSource during startup.</code></td><td>A text was read before <code>PreloadProcedure</code> finished</td></tr><tr><td><code>Language 'ja' is not supported.</code></td><td>It was not added to <code>LocalizationInstaller</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>The page shows a key such as <code>shop.title</code></td><td>The key is not in the text table, or the table was not exported</td><td>Add the content and export. <code>Hex/Missing Texts</code> lists all missing keys</td></tr><tr><td>Characters appear as boxes</td><td>The font does not contain them</td><td>Run <code>Hex/Update Fonts</code>. If it reports that the source file has no such character, use a font file that contains it</td></tr><tr><td><code>No texts are available. Call SetTextSource during startup.</code></td><td>A text was read before <code>PreloadProcedure</code> finished</td><td>Read it after the text source is set</td></tr><tr><td><code>Language 'ja' is not supported.</code></td><td>It was not added to <code>LocalizationInstaller</code></td><td>Follow the steps in <a href="#adding-a-language">Adding a language</a></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#texts-and-images">Texts and images</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#editing-the-text-table">Editing the text table</a><a class="level2" href="#texts">Texts</a><a class="level3" href="#rolling-numbers">Rolling numbers</a><a class="level2" href="#images">Images</a><a class="level2" href="#fonts">Fonts</a><a class="level2" href="#changing-the-language">Changing the language</a><a class="level2" href="#adding-a-language">Adding a language</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

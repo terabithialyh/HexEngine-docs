@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,14 +133,16 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="build-tools">Build tools</h1>
 <p><a href="../../Doc/modules/build.html">中文</a> | English</p>
-<p>Add your own steps before and after building players and asset bundles. Editor only. For how to run a build see <a href="../../Doc/release.en.html">Build and release</a>.</p>
+<p>The package <code>com.hex.build</code> builds asset bundles and players. Its extension points let you add your own steps before and after a build, add build options or connect another asset framework. It is only used in the Editor. For how to run a build see <a href="../../Doc/release.en.html">Build and release</a>.</p>
+<div class="table"><table><thead><tr><th>Task</th><th>Implement or derive from</th><th>When it runs</th></tr></thead><tbody><tr><td><a href="#extending-player-builds">Extend player builds</a></td><td><code>IPlayerBuildStep</code></td><td>Before a player is built, and after it succeeded</td></tr><tr><td><a href="#extending-bundle-builds">Extend bundle builds</a></td><td><code>IBundleBuildStep</code></td><td>Before asset bundles are built</td></tr><tr><td><a href="#adding-build-profile-options">Add build profile options</a></td><td><code>AppBuildProfile</code></td><td>Before a player is built</td></tr><tr><td><a href="#connecting-a-bundle-builder">Connect a bundle builder</a></td><td><code>IBundleBuilder</code></td><td>When asset bundles are built with this backend</td></tr><tr><td><a href="#adding-a-project-check">Add a project check</a></td><td><code>IProjectCheck</code></td><td>When the Hex Hub window gets the focus</td></tr></tbody></table></div>
+<p>To change only how assets are split into bundles and their download tags, you do not write code, see <a href="#asset-group-rules">Asset group rules</a>. For the full API see <code>Hex.Build.Editor</code>.</p>
 <h2 id="enable">Enable</h2>
-<p>The package is <code>com.hex.build</code> and needs no registration. Implement one of the interfaces below in an Editor assembly and the build finds and runs it. The class needs a constructor without parameters.
-Put your own Editor code in <code>Assets/HexApp/Editor</code>, which already references <code>Hex.Build.Editor</code>.</p>
-<div class="table"><table><thead><tr><th>Interface</th><th>When it runs</th><th>What it is for</th></tr></thead><tbody><tr><td><code>IPlayerBuildStep</code></td><td>Before and after building a player</td><td>Change settings, check content, process the finished player</td></tr><tr><td><code>IBundleBuildStep</code></td><td>Before building asset bundles</td><td>Generate or check content that goes into the bundles</td></tr><tr><td><code>IBundleBuilder</code></td><td>When this backend is selected</td><td>Connect another asset framework</td></tr></tbody></table></div>
-<h2 id="adding-a-step-to-player-builds">Adding a step to player builds</h2>
-<p><code>Prepare</code> runs before the build and <code>Finish</code> after it succeeded. <code>Finish</code> is optional.</p>
-<ul><li>Use <code>context.Edit</code> to change settings assets in the project. They are restored after the build and leave no changes behind.</li><li>To stop the build, throw an exception. Its message is shown in the window and in the log.</li></ul>
+<p>Nothing to register. Implement an interface from the table above in an Editor assembly, and the build finds and runs it. The class must have a public constructor without parameters.</p>
+<p>Put your own Editor code in <code>Assets/HexApp/Editor</code>, which already references <code>Hex.Build.Editor</code>.</p>
+<h2 id="extending-player-builds">Extending player builds</h2>
+<p>Implement <code>IPlayerBuildStep</code> to change settings, check content or process the finished player:</p>
+<div class="table"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>Prepare(context)</code></td><td>Runs before the asset bundles and the player are built. An exception stops the build, and its message is shown in the window and in the log</td></tr><tr><td><code>Finish(context)</code></td><td>Runs after the player was built successfully. It is optional</td></tr></tbody></table></div>
+<p>This example checks the icon before the build and writes a note next to the player:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.IO;
 <span class="keyword">using</span> Hex.Build.Editor;
@@ -154,8 +170,9 @@ Put your own Editor code in <code>Assets/HexApp/Editor</code>, which already ref
         }
     }
 }</code></pre>
-<h2 id="adding-a-step-to-bundle-builds">Adding a step to bundle builds</h2>
-<p>Write the version into the asset folder and read it in the game with <code>LoadAsync&lt;TextAsset&gt;("Generated/ContentInfo")</code>:</p>
+<div class="alert important"><p class="label">Important</p><p>Always change settings assets in the project with <code>context.Edit</code>. They are restored after the build. Changing them directly leaves changes in the project.</p></div>
+<h2 id="extending-bundle-builds">Extending bundle builds</h2>
+<p>Implement <code>IBundleBuildStep</code> to generate or check content that goes into the bundles. This example writes the version into the asset folder. The game reads it with <code>LoadAsync&lt;TextAsset&gt;("Generated/ContentInfo")</code>:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.IO;
 <span class="keyword">using</span> Hex.Build.Editor;
 <span class="keyword">using</span> UnityEditor;
@@ -177,11 +194,26 @@ Put your own Editor code in <code>Assets/HexApp/Editor</code>, which already ref
         }
     }
 }</code></pre>
-<p>Add an entry for the generated folder to the <a href="#asset-groups-and-tags">asset groups</a> and check <code>Is Generated</code> so that no address constant is created. Do not write into <code>Assets/ArtRes/Config</code>,
-because exporting tables deletes unknown files there.</p>
-<h2 id="connecting-another-bundle-builder">Connecting another bundle builder</h2>
-<p>After you implement <code>IBundleBuilder</code>, the backend list in the <code>Hex/Bundle Builder</code> window has a new entry, and the command line selects it with <code>-builder MyBundles</code>.
-<code>Build</code> returns the path of the output and throws an exception on failure. <code>Settings</code> is the settings asset shown in the window; return <code>null</code> if there is none.</p>
+<p>Add an entry for the generated folder to the <a href="#asset-group-rules">asset group rules</a> and check <code>Is Generated</code>.</p>
+<div class="alert warning"><p class="label">Warning</p><p>Do not generate files in <code>Assets/ArtRes/Config</code>. Exporting tables deletes unknown files there.</p></div>
+<h2 id="adding-build-profile-options">Adding build profile options</h2>
+<p>A build profile is an <code>AppBuildProfile</code> from <code>Hex.Launch.Editor</code>. To add an option:</p>
+<ol><li>Add references to <code>Hex.Launch</code> and <code>Hex.Launch.Editor</code> in <code>HexApp.Editor.asmdef</code>.</li><li>Write a subclass in <code>Assets/HexApp/Editor</code> and add a <code>[SerializeField]</code> field.</li><li>Use the field in <code>Configure</code>.</li><li>Create the build profiles from the menu item set in <code>[CreateAssetMenu]</code>.</li></ol>
+<pre><button class="copy">Copy</button><code>[CreateAssetMenu(menuName = <span class="string">"My Game/Build Profile"</span>)]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> GameBuildProfile : AppBuildProfile
+{
+    [SerializeField, Tooltip(<span class="string">"Always show the debug panel in internal builds"</span>)] <span class="keyword">private</span> <span class="keyword">bool</span> _isDebugPanelForced;
+
+    <span class="keyword">public</span> <span class="keyword">override</span> <span class="keyword">void</span> Configure(PlayerBuildContext context)
+    {
+        <span class="keyword">base</span>.Configure(context);
+        <span class="keyword">if</span> (_isDebugPanelForced)
+            context.Edit(Settings, target =&gt; target.FindProperty(<span class="string">"_isDebugPanelVisible"</span>).boolValue = <span class="keyword">true</span>);
+    }
+}</code></pre>
+<h2 id="connecting-a-bundle-builder">Connecting a bundle builder</h2>
+<p>After you implement <code>IBundleBuilder</code>, the backend list in the <code>Hex/Bundle Builder</code> window has a new entry, and the command line selects it with <code>-builder MyBundles</code>.</p>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>Name</code></td><td>The name used in the window and on the command line</td></tr><tr><td><code>Settings</code></td><td>The settings asset shown in the window. Return <code>null</code> when there is none</td></tr><tr><td><code>Build(request)</code></td><td>Runs the build and returns the path of the catalog file. Throws an exception on failure</td></tr></tbody></table></div>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.IO;
 <span class="keyword">using</span> System.Linq;
 <span class="keyword">using</span> Hex.Build.Editor;
@@ -205,7 +237,7 @@ because exporting tables deletes unknown files there.</p>
             <span class="keyword">var</span> directory = Path.Combine(request.OutputRoot, request.Target.ToString(), request.Version);
             Directory.CreateDirectory(directory);
 
-            <span class="keyword">var</span> rules = SettingsAsset.LoadOrCreate&lt;AssetGroupRules&gt;();
+            <span class="keyword">var</span> rules = AssetGroupRules.Load(request.PackageName);
             <span class="keyword">var</span> bundles = rules.FindAssets()
                 .GroupBy(rules.GetBundleName)
                 .Select(group =&gt; <span class="keyword">new</span> AssetBundleBuild { assetBundleName = group.Key, assetNames = group.ToArray() })
@@ -215,33 +247,30 @@ because exporting tables deletes unknown files there.</p>
             <span class="keyword">if</span> (manifest == <span class="keyword">null</span>)
                 <span class="keyword">throw</span> <span class="keyword">new</span> BuildFailedException(<span class="string">"The bundles were not built. See the errors in the Console."</span>);
 
-            <span class="keyword">return</span> directory;
+            <span class="keyword">return</span> Path.Combine(directory, request.Version);
         }
     }
 }</code></pre>
+<p><code>Build</code> returns the path of the asset catalog file, not a folder. Unity names the catalog after the output folder, so the example returns <code>Path.Combine(directory, request.Version)</code>.</p>
 <p>To load these bundles at runtime you also have to implement <code>IAssetService</code>, see <a href="../../Doc/modules/assets.en.html#switching-the-asset-framework">Switching the asset framework</a>.</p>
-<h2 id="adding-an-option-to-the-build-profile">Adding an option to the build profile</h2>
-<p>A build profile is a subclass of <code>PlayerBuildProfile</code>; in this project it is <code>AppBuildProfile</code>. Add a <code>[SerializeField]</code> field and use it in
-<code>Configure</code>. The option then appears in every profile:</p>
-<pre><button class="copy">Copy</button><code>[SerializeField, Tooltip(<span class="string">"Always show the debug panel in internal builds"</span>)] <span class="keyword">private</span> <span class="keyword">bool</span> _isDebugPanelForced;
-
-<span class="keyword">public</span> <span class="keyword">override</span> <span class="keyword">void</span> Configure(PlayerBuildContext context)
-{
-    <span class="keyword">var</span> settings = AssetDatabase.LoadAssetAtPath&lt;AppSettings&gt;(SettingsPath);
-    <span class="keyword">if</span> (_isDebugPanelForced)
-        context.Edit(settings, target =&gt; target.FindProperty(<span class="string">"_isDebugPanelVisible"</span>).boolValue = <span class="keyword">true</span>);
-}</code></pre>
-<h2 id="asset-groups-and-tags">Asset groups and tags</h2>
-<p>By default every folder becomes one bundle. To put a whole tree into one bundle, to give every file its own bundle, or to add a download tag, add an entry to
-<code>Assets/Settings/Hex/AssetGroupRules.asset</code>:</p>
-<div class="table"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Folder</td><td>A folder relative to <code>Assets/ArtRes</code>, such as <code>Levels/Chapter2</code></td></tr><tr><td>Split</td><td><code>Folder</code>: one bundle per folder. <code>Group</code>: one bundle for the whole entry. <code>File</code>: one bundle per file</td></tr><tr><td>Tags</td><td>The tags used for <a href="../../Doc/modules/assets.en.html#downloadable-content">downloadable content</a>, separated by semicolons</td></tr><tr><td>Is Generated</td><td>Content created by tools that code does not load directly. No address constants are generated for it</td></tr></tbody></table></div>
+<h2 id="adding-a-project-check">Adding a project check</h2>
+<p>After you implement <code>IProjectCheck</code>, the overview of the Hex Hub has a new check. <code>Check</code> runs on the main thread and has to finish quickly. It returns <code>ProjectCheckResult.Passed</code> or <code>ProjectCheckResult.Failed</code>, and a failed check can offer a button to fix the problem. For an example see <code>Assets/HexApp/Editor/TextCheck.cs</code>.</p>
+<h2 id="asset-group-rules">Asset group rules</h2>
+<p>By default every folder becomes one bundle. To split a folder differently or to add a download tag, add an entry to <code>Assets/Settings/Hex/AssetGroupRules.asset</code>:</p>
+<div class="table"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code>Folder</code></td><td>A folder relative to <code>Assets/ArtRes</code>, such as <code>Levels/Chapter2</code></td></tr><tr><td><code>Split</code></td><td><code>Folder</code>: one bundle per folder. <code>Group</code>: one bundle for the whole entry. <code>File</code>: one bundle per file</td></tr><tr><td><code>Tags</code></td><td>The tags used for <a href="../../Doc/modules/assets.en.html#downloadable-content">downloadable content</a>, separated by semicolons</td></tr><tr><td><code>Is Generated</code></td><td>Content created by tools that code does not load directly. No address constants are generated for it</td></tr></tbody></table></div>
 <p>An Editor tool that needs the address of a file reads the same rules:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> rules = SettingsAsset.LoadOrCreate&lt;AssetGroupRules&gt;();
 <span class="keyword">var</span> address = rules.GetAddress(<span class="string">"Assets/ArtRes/Audio/Click.wav"</span>); <span class="comment">// Audio/Click</span></code></pre>
+<h3 id="several-asset-folders">Several asset folders</h3>
+<p>A project can hold several independent sets of content, such as your own app and a sample. Each set becomes its own asset package, and building one app does not include the assets of the other.</p>
+<p>Put another copy of the settings into the folder of that content. The Editor tools find it by themselves and stop using it when the folder is deleted:</p>
+<div class="table"><table><thead><tr><th>File</th><th>What to enter</th></tr></thead><tbody><tr><td><code>AssetGroupRules.asset</code></td><td>The asset folder, a unique <code>Package Name</code>, and where the address constants go. With hot-update code, enter the assembly with the entry point in <code>Hotfix Assembly</code>, so that only this one and the hot-update assemblies it uses are packed</td></tr><tr><td><code>UICodeSettings.asset</code></td><td>The prefab folder, and the folder and namespace of the UI code</td></tr><tr><td><code>ConfigExportSettings.asset</code></td><td>The config table folder, which has its own <code>luban.conf</code></td></tr></tbody></table></div>
+<p>To choose which set is used:</p>
+<ul><li><strong>Asset package</strong>: <code>Asset Package Name</code> in <code>AppSettings</code> must match <code>Package Name</code> in <code>AssetGroupRules</code>.</li><li><strong>Start scene of the player</strong>: set by <code>Scene</code> in the build profile.</li><li><strong>Start scene in the Editor</strong>: the menu item <code>Hex/Play/Switch Entry Scene</code> selects which scene starts when you press Play.</li></ul>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td>Your step does not run</td><td>The class is not in an Editor assembly, or it has no constructor without parameters</td></tr><tr><td>The project has extra changes after a build</td><td>You changed a settings asset directly. Use <code>context.Edit</code></td></tr><tr><td><code>请用 -builder 指定构建后端</code> (choose a backend with -builder)</td><td>There is more than one backend. Enter its name in Bundle Builder in the build profile, or add <code>-builder</code> on the command line</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>Your step does not run</td><td>The class is not in an Editor assembly, or it has no constructor without parameters</td><td>Move it to <code>Assets/HexApp/Editor</code> and keep a constructor without parameters</td></tr><tr><td>The project has extra changes after a build</td><td>A settings asset was changed directly</td><td>Use <code>context.Edit</code></td></tr><tr><td><code>请用 -builder 指定构建后端</code> (choose a backend with -builder)</td><td>The project has more than one backend</td><td>Enter the name in <code>Bundle Builder</code> in the build profile, or add <code>-builder</code> on the command line</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#adding-a-step-to-player-builds">Adding a step to player builds</a><a class="level2" href="#adding-a-step-to-bundle-builds">Adding a step to bundle builds</a><a class="level2" href="#connecting-another-bundle-builder">Connecting another bundle builder</a><a class="level2" href="#adding-an-option-to-the-build-profile">Adding an option to the build profile</a><a class="level2" href="#asset-groups-and-tags">Asset groups and tags</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#extending-player-builds">Extending player builds</a><a class="level2" href="#extending-bundle-builds">Extending bundle builds</a><a class="level2" href="#adding-build-profile-options">Adding build profile options</a><a class="level2" href="#connecting-a-bundle-builder">Connecting a bundle builder</a><a class="level2" href="#adding-a-project-check">Adding a project check</a><a class="level2" href="#asset-group-rules">Asset group rules</a><a class="level3" href="#several-asset-folders">Several asset folders</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

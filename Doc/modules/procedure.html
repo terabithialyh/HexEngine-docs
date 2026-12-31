@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,17 +133,17 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="流程与状态机">流程与状态机</h1>
 <p>中文 | <a href="../../Doc/modules/procedure.en.html">English</a></p>
-<p>流程负责有先后顺序的异步工作，例如启动、登录、进入玩法。状态机负责角色和 AI 这类每帧更新的同步逻辑。</p>
+<p>流程编排有先后顺序的异步工作，状态机管理单个对象逐帧更新的同步逻辑。流程机在状态机的基础上增加了异步进入和取消，两者用相同的写法切换。</p>
+<div class="table"><table><thead><tr><th>对比项</th><th>流程 <code>Procedure</code></th><th>状态机 <code>Fsm&lt;TOwner&gt;</code></th></tr></thead><tbody><tr><td>适用内容</td><td>资源初始化、更新、登录、进入玩法等阶段</td><td>角色、AI 等对象的行为</td></tr><tr><td>进入方式</td><td>异步，可以等待加载和网络</td><td>同步</td></tr><tr><td>取消异步操作</td><td>离开时自动取消</td><td>不支持</td></tr><tr><td>数量</td><td>整个应用共用一个流程机 <code>ProcedureMachine</code></td><td>每个对象创建自己的状态机</td></tr><tr><td>逐帧更新</td><td>由宿主调用</td><td>由拥有者调用 <code>Update</code></td></tr></tbody></table></div>
+<p>完整接口见 <code>Hex.Core</code>。</p>
 <h2 id="启用">启用</h2>
-<p>流程机由应用的 <code>AppInstaller</code> 创建，已经登记。热更层里继承 <code>Procedure</code> 的类会<a href="../../Doc/modules/host.html#自动登记">自动加入</a>，需要的服务写在构造函数里：</p>
+<p>流程机由 <code>LaunchInstaller</code> 创建，起步项目已登记。热更层中继承 <code>Procedure</code> 的类会<a href="../../Doc/modules/host.html#自动登记">自动登记</a>，需要的服务写在构造函数中：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> LoadLevelProcedure : Procedure
 {
     <span class="keyword">public</span> LoadLevelProcedure(IAssetService assets)</code></pre>
-<p>状态机不需要登记，直接 <code>new Fsm&lt;TOwner&gt;(...)</code>。</p>
+<p>状态机不需要登记，由拥有者用 <code>new Fsm&lt;TOwner&gt;(...)</code> 创建。</p>
 <h2 id="流程">流程</h2>
-<p>有先后顺序或异步的工作写成 <code>Procedure</code>，例如资源初始化、更新、登录。</p>
-<ul><li><code>OnEnterAsync</code> 完成后才开始调用 <code>OnUpdate</code>。</li><li>用 <code>ChangeTo&lt;T&gt;()</code> 切换。在 <code>OnEnterAsync</code> 里调用时，等它执行完才切换。</li><li>离开流程或流程机关闭时，传给 <code>OnEnterAsync</code> 的取消令牌会被取消，然后执行 <code>OnExit</code>。进入之后还在进行的异步操作也用这个令牌，例如等广告播完再打开界面，先看它有没有取消。</li><li>流程在进入或退出时抛出异常，流程机记录日志、停止并触发 <code>Failed</code>。进入途中出错也会执行 <code>OnExit</code>，清理时要考虑只准备了一部分的情况。<code>OnUpdate</code> 抛出的异常由宿主记录，流程继续运行。</li><li>在 <code>Failed</code> 里切换到能让玩家重试的流程，否则游戏会停住。起步项目切换到 <code>RecoverProcedure</code>，它提示玩家，点重试后从 <code>PreloadProcedure</code> 重新开始。</li></ul>
-<p>切换时可以给目标流程传参，在它进入之前执行：</p>
+<p>每个阶段写成一个继承 <code>Procedure</code> 的类，用 <code>ChangeTo</code> 切换。需要传参时，把参数写成目标流程的属性：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> BattleProcedure : Procedure
 {
     <span class="keyword">public</span> <span class="keyword">int</span> LevelId { <span class="keyword">get</span>; <span class="keyword">set</span>; }
@@ -137,9 +151,12 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 
 <span class="comment">// 在另一个流程里</span>
 ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3);</code></pre>
-<p>从外部切换的写法相同：<code>machine.ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3)</code>。</p>
+<p>页面和服务从构造函数取得 <code>ProcedureMachine</code>，切换的写法相同：<code>machine.ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3)</code>。</p>
+<div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>OnEnterAsync(cancellationToken)</code></td><td>进入时执行。完成后才开始调用 <code>OnUpdate</code></td></tr><tr><td><code>OnUpdate(deltaTime, unscaledDeltaTime)</code></td><td>每帧执行</td></tr><tr><td><code>OnExit()</code></td><td>离开流程或流程机关闭时执行，用于清理</td></tr><tr><td><code>ChangeTo&lt;T&gt;(setup = null)</code></td><td>切换到另一个流程</td></tr></tbody></table></div>
+<h3 id="取消异步操作">取消异步操作</h3>
+<p>离开流程或流程机关闭时，先取消传给 <code>OnEnterAsync</code> 的令牌，再执行 <code>OnExit</code>。进入之后仍在进行的异步操作也使用这个令牌，例如等待广告播放结束后打开界面，打开之前先检查令牌是否已经取消。</p>
 <h2 id="状态机">状态机</h2>
-<p>角色、AI 等同步逻辑用 <code>Fsm&lt;TOwner&gt;</code>。状态继承 <code>FsmState&lt;TOwner&gt;</code>，只重写需要的方法，通过 <code>Owner</code> 访问拥有者：</p>
+<p>状态继承 <code>FsmState&lt;TOwner&gt;</code>，只重写需要的方法，通过 <code>Owner</code> 访问拥有者：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> Enemy : MonoBehaviour
 {
     <span class="keyword">private</span> Fsm&lt;Enemy&gt; _fsm;
@@ -176,11 +193,17 @@ ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3);</code></pre>
         }
     }
 }</code></pre>
-<ul><li>第一次调用 <code>ChangeTo</code> 就开始运行。<code>Stop</code> 退出当前状态，之后可以再次 <code>ChangeTo</code>。</li><li>切换立即执行。切换途中再次请求时，等当前切换完成后执行，多次请求以最后一次为准。</li><li>状态在进入或退出时抛出异常，状态机记录日志并停止，进入途中出错也会执行 <code>OnExit</code>。
-<code>OnUpdate</code> 的异常直接抛给调用 <code>Update</code> 的代码。</li><li>传参只设置这一次的值，不传时状态保留原来的值。</li></ul>
-<p><code>ProcedureMachine</code> 就是在它上面增加了异步进入和取消。</p>
+<div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>Fsm.ChangeTo&lt;TState&gt;(setup = null)</code></td><td>切换到另一个状态。第一次调用时开始运行</td></tr><tr><td><code>Fsm.Update(deltaTime, unscaledDeltaTime)</code></td><td>更新当前状态，由拥有者每帧调用</td></tr><tr><td><code>Fsm.Stop()</code></td><td>退出当前状态并停止，之后可以再次调用 <code>ChangeTo</code></td></tr><tr><td><code>Fsm.Current</code></td><td>当前状态，没有运行时为空</td></tr><tr><td><code>FsmState.OnEnter()</code>、<code>OnUpdate(...)</code>、<code>OnExit()</code></td><td>进入、每帧更新和退出时执行</td></tr></tbody></table></div>
+<h2 id="切换规则">切换规则</h2>
+<p>以下规则同时适用于流程和状态机：</p>
+<ul><li><strong>切换时机</strong>：调用 <code>ChangeTo</code> 后立即切换。流程的 <code>OnEnterAsync</code> 还没有完成时，等它完成后再切换。</li><li><strong>重复请求</strong>：切换途中再次请求时，等当前切换完成后执行。多次请求以最后一次为准。</li><li><strong>传参</strong>：参数在目标进入之前设置，只影响这一次切换。不传参时，目标保留原来的值。</li></ul>
+<h2 id="异常处理">异常处理</h2>
+<div class="table"><table><thead><tr><th>抛出异常的位置</th><th>流程</th><th>状态机</th></tr></thead><tbody><tr><td>进入或退出</td><td>记录日志并停止，触发 <code>ProcedureMachine.Failed</code></td><td>记录日志并停止</td></tr><tr><td><code>OnUpdate</code></td><td>由宿主记录日志，流程继续运行</td><td>直接抛给调用 <code>Update</code> 的代码</td></tr></tbody></table></div>
+<p>进入途中出错时也会执行 <code>OnExit</code>，清理时要考虑只准备了一部分的情况。</p>
+<div class="alert important"><p class="label">重要</p><p>必须在 <code>Failed</code> 中切换到能让玩家重试的流程，否则出错后游戏停留在当前画面，玩家无法继续。</p></div>
+<p>起步项目切换到 <code>RecoverProcedure</code>，它提示玩家，点击重试后从 <code>PreloadProcedure</code> 重新开始。</p>
 <h2 id="完整示例">完整示例</h2>
-<p>加载一关，完成后倒计时三秒开始。没有处理的错误会让玩家从头进入游戏，所以能处理的错误在流程里处理掉：</p>
+<p>加载一关，完成后倒计时三秒开始。没有处理的错误会让玩家从头进入游戏，因此能处理的错误在流程中处理：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Core;
@@ -236,12 +259,12 @@ ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3);</code></pre>
         }
     }
 }</code></pre>
-<p>从页面或服务里切换：</p>
+<p>从页面或服务中切换：</p>
 <pre><button class="copy">复制</button><code>procedures.ChangeTo&lt;LoadLevelProcedure&gt;(procedure =&gt; procedure.LevelId = 3);</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>State 'RankProcedure' is not added.</code></td><td>所在的程序集没有<a href="../../Doc/modules/host.html#自动登记">自动登记</a>，也没有用 <code>procedures.Add</code> 加入流程机，或者没有传给 <code>Fsm</code> 的构造函数</td></tr><tr><td><code>State 'X' already belongs to another state machine.</code></td><td>同一个实例加进了两个状态机，每个状态机创建自己的实例</td></tr><tr><td><code>OnUpdate</code> 没有执行</td><td><code>OnEnterAsync</code> 还没有完成，它完成后才开始更新</td></tr><tr><td>流程停住不动</td><td>进入或退出时抛出了异常，流程机已经停止，看日志里的错误。在 <code>Failed</code> 里切换到能重试的流程</td></tr><tr><td>弹出“进入游戏失败，请重试。”</td><td>某个流程进入或退出时抛出了异常，看日志里 <code>State '…' failed.</code> 后面的错误</td></tr><tr><td>已经离开流程，之前的异步操作还在继续</td><td>把 <code>OnEnterAsync</code> 的取消令牌传给它，或者等待以后检查令牌有没有取消</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>State 'RankProcedure' is not added.</code></td><td>流程没有加入流程机，或状态没有传给 <code>Fsm</code> 的构造函数</td><td>确认程序集已<a href="../../Doc/modules/host.html#自动登记">自动登记</a>，或用 <code>procedures.Add</code> 加入；状态在创建 <code>Fsm</code> 时传入</td></tr><tr><td><code>State 'X' already belongs to another state machine.</code></td><td>同一个实例加进了两个状态机</td><td>每个状态机创建自己的实例</td></tr><tr><td><code>OnUpdate</code> 没有执行</td><td><code>OnEnterAsync</code> 还没有完成</td><td>检查其中等待的操作</td></tr><tr><td>游戏停留在某个流程，没有后续动作</td><td>进入或退出时抛出了异常，流程机已经停止</td><td>按日志修复错误，并在 <code>Failed</code> 中切换到能重试的流程</td></tr><tr><td>界面提示“进入游戏失败，请重试。”</td><td>某个流程在进入或退出时抛出了异常</td><td>查看日志中 <code>State '…' failed.</code> 后面的错误</td></tr><tr><td>离开流程后，之前的异步操作仍在继续</td><td>操作没有使用取消令牌</td><td>传入 <code>OnEnterAsync</code> 的令牌，或在等待之后检查它</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#流程">流程</a><a class="level2" href="#状态机">状态机</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#流程">流程</a><a class="level3" href="#取消异步操作">取消异步操作</a><a class="level2" href="#状态机">状态机</a><a class="level2" href="#切换规则">切换规则</a><a class="level2" href="#异常处理">异常处理</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

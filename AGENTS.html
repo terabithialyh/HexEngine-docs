@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="Doc/environment.html">运行环境</a>
 <a href="Doc/new-project.html">创建新项目</a>
 <a href="Doc/getting-started.html">快速开始</a>
-<a href="Doc/first-feature.html">加一个带界面的功能</a>
+<a href="Doc/first-feature.html">制作完整功能</a>
 <a href="Doc/reference-game.html">参考游戏</a>
 <a href="Doc/sdk.html">SDK 与渠道</a>
+<a href="Doc/server.html">游戏服务器协议</a>
 <a href="Doc/release.html">构建与发布</a>
 <a href="Doc/store-checklist.html">上架检查清单</a>
 <a href="Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="Doc/modules/events.html">事件与定时器</a>
 <a href="Doc/modules/hotfix.html">热更代码</a>
 <a href="Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="Doc/modules/assets.html">资源</a>
 <a href="Doc/modules/update.html">更新</a>
 <a href="Doc/modules/scene.html">场景切换</a>
-<a href="Doc/modules/entity.html">反复出现的物体</a>
+<a href="Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="Doc/modules/ui.html">界面</a>
 <a href="Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="Doc/modules/http.html">HTTP</a>
 <a href="Doc/modules/network.html">长连接</a>
 <a href="Doc/modules/clock.html">服务器时间</a>
-<a href="Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="Doc/modules/audio.html">音频</a>
 <a href="Doc/modules/input.html">输入</a>
 <a href="Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="Doc/modules/platform.html">平台能力</a>
 <a href="Doc/modules/logging.html">日志</a>
 <a href="Doc/modules/debugger.html">调试面板</a>
@@ -119,67 +133,92 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="repository-guidelines">Repository Guidelines</h1>
 <p>中文 | <a href="AGENTS.en.html">English</a></p>
+<p>本文件规定在此仓库中开发时必须遵守的目录、依赖、接口、命名和提交规则。使用框架开发游戏时，从<a href="Doc/README.html">文档首页</a>开始阅读。</p>
+<h2 id="核心规则">核心规则</h2>
+<p>提交前确认以下几点，详细说明见对应章节：</p>
+<ul><li><strong>依赖单向</strong>：<code>HexApp.Hotfix -&gt; HexApp.Runtime -&gt; Hex.Launch -&gt; Hex.Modules.* / Hex.Provider.* -&gt; Hex.Core</code>，见<a href="#依赖规则">依赖规则</a>。</li><li><strong>服务通过构造函数取得依赖</strong>，不使用全局单例和静态服务定位，见<a href="#模块设计">模块设计</a>。</li><li><strong>公共接口保持最小</strong>，其余使用 <code>internal</code>，见<a href="#对外接口">对外接口</a>。</li><li><strong>修改代码后运行 EditMode 测试</strong>；修改启动流程、模块登记、场景或资源加载时，再运行 PlayMode 测试，见<a href="#构建测试与开发命令">构建、测试与开发命令</a>。</li><li><strong>资源和 <code>.meta</code> 一起提交</strong>，见 <a href="#unity-项目协作规则">Unity 项目协作规则</a>。</li><li><strong>文档的中英文同时修改</strong>，见<a href="#文档规范">文档规范</a>。</li></ul>
 <h2 id="项目概览">项目概览</h2>
-<p>这是一个 Unity 6 项目，工程目录在 <code>HexClient/</code>，编辑器版本固定为 <code>6000.3.31f1</code>。框架是 <code>HexClient/Packages/com.hex.*</code> 下的一组内嵌包，应用代码在 <code>HexClient/Assets/HexApp</code>。</p>
-<ul><li>入口场景：<code>Assets/HexApp/Scenes/HexApp.unity</code></li><li>入口 Prefab：<code>Assets/HexApp/Prefabs/AppEntry.prefab</code></li><li>应用配置：<code>Assets/HexApp/Settings/AppSettings.asset</code></li></ul>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>Unity 工程</td><td><code>HexClient/</code>，编辑器版本固定为 <code>6000.3.31f1</code></td></tr><tr><td>框架</td><td><code>HexClient/Packages/com.hex.*</code>，一组内嵌包</td></tr><tr><td>应用</td><td><code>HexClient/Assets/HexApp</code>，同时是新项目的模板</td></tr><tr><td>入口场景</td><td><code>Assets/HexApp/Scenes/HexApp.unity</code></td></tr><tr><td>入口 Prefab</td><td><code>Assets/HexApp/Prefabs/AppEntry.prefab</code></td></tr><tr><td>应用配置</td><td><code>Assets/HexApp/Settings/AppSettings.asset</code></td></tr></tbody></table></div>
 <h2 id="目录结构与程序集">目录结构与程序集</h2>
-<p>以下路径相对 <code>HexClient/</code>。</p>
-<div class="table"><table><thead><tr><th>目录</th><th>程序集</th><th>内容</th></tr></thead><tbody><tr><td><code>Packages/com.hex.core</code></td><td><code>Hex.Core</code>、<code>.Editor</code></td><td>宿主、日志、事件、定时器、对象池、状态机、流程、文件、设置、资源和配表契约</td></tr><tr><td><code>Packages/com.hex.modules/&lt;能力&gt;</code></td><td><code>Hex.Modules.&lt;能力&gt;</code></td><td>可选能力，目前有 <code>UI</code>、<code>RedDot</code>、<code>Guide</code>、<code>Audio</code>、<code>Scene</code>、<code>Entity</code>、<code>Input</code>、<code>Save</code>、<code>Http</code>、<code>Network</code>、<code>Clock</code>、<code>Localization</code>、<code>Update</code>、<code>LogFile</code>、<code>Performance</code> 和 <code>Debugger</code>，部分另有 <code>.Editor</code></td></tr><tr><td><code>Packages/com.hex.rendering</code></td><td><code>Hex.Rendering</code>、<code>.Editor</code></td><td>画质分级、世界相机、震屏、弹窗的模糊背景和着色器预热</td></tr><tr><td><code>Packages/com.hex.platform</code></td><td><code>Hex.Platform</code></td><td>平台名、网络类型、磁盘空间等平台能力，以及后台运行、常亮和帧率设置</td></tr><tr><td><code>Packages/com.hex.provider.yooasset</code></td><td><code>Hex.Provider.YooAsset</code>、<code>.Editor</code></td><td>用 YooAsset 实现资源加载和资源包构建</td></tr><tr><td><code>Packages/com.hex.provider.hybridclr</code></td><td><code>Hex.Provider.HybridCLR</code>、<code>.Editor</code></td><td>用 HybridCLR 加载热更代码，构建资源包时编译热更 DLL</td></tr><tr><td><code>Packages/com.hex.provider.addressables</code></td><td><code>Hex.Provider.Addressables</code>、<code>.Editor</code></td><td>用 Addressables 实现资源加载和资源包构建，安装 Addressables 后才编译</td></tr><tr><td><code>Packages/com.hex.provider.luban</code></td><td><code>Hex.Provider.Luban</code>、<code>.Editor</code></td><td>用 Luban 实现配表读取</td></tr><tr><td><code>Packages/com.hex.provider.protobuf</code></td><td><code>Hex.Provider.Protobuf</code></td><td>用 Protobuf 实现消息编解码</td></tr><tr><td><code>Packages/com.hex.sdk</code></td><td><code>Hex.Sdk</code>、<code>.Mock</code>、<code>.Editor</code></td><td>登录、支付、广告、统计等第三方能力的契约、隐私同意和初始化顺序，以及模拟 SDK</td></tr><tr><td><code>Packages/com.hex.sdk.unityiap</code></td><td><code>Hex.Sdk.UnityIap</code></td><td>用 Unity IAP 支付</td></tr><tr><td><code>Packages/com.hex.sdk.apple</code></td><td><code>Hex.Sdk.Apple</code>、<code>.Editor</code></td><td>Apple 登录、跟踪权限和推送</td></tr><tr><td><code>Packages/com.hex.sdk.google</code></td><td><code>Hex.Sdk.Google</code>、<code>.Editor</code></td><td>Android 上的 Google 登录</td></tr><tr><td><code>Packages/com.hex.sdk.levelplay</code></td><td><code>Hex.Sdk.LevelPlay</code></td><td>用 LevelPlay 播放广告，安装 LevelPlay 后才编译</td></tr><tr><td><code>Packages/com.hex.build</code></td><td><code>Hex.Build.Editor</code></td><td>安装包和资源包的构建窗口、命令行入口和构建步骤契约</td></tr><tr><td><code>Assets/HexApp/Runtime</code></td><td><code>HexApp.Runtime</code></td><td>入口、组合根、应用配置和流程</td></tr><tr><td><code>Assets/HexApp/Hotfix</code></td><td><code>HexApp.Hotfix</code></td><td>业务代码，可以热更，入口是 <code>HotfixEntry</code></td></tr><tr><td><code>Assets/HexApp/Editor</code></td><td><code>HexApp.Editor</code></td><td>项目专用编辑器工具</td></tr><tr><td><code>Assets/HexApp/Tests</code></td><td><code>HexApp.Tests</code>、<code>HexApp.PlayModeTests</code></td><td>规则检查、冷启动和资源框架一致性测试</td></tr></tbody></table></div>
-<p>其他目录：<code>Assets/Settings</code> 是编辑器配置，<code>Assets/ArtRaw</code> 和 <code>Assets/ArtRes</code> 是原始资源和可构建资源，
-<code>Assets/StreamingAssets/yoo</code> 是 YooAsset 构建产物，<code>Assets/ArtRes/Code</code> 是编译出来的热更 DLL，
-<code>ReleaseKey</code> 是发布用的私钥，都不入库。仓库根目录的 <code>Config</code> 是策划表和协议，<code>Tools/Luban</code> 是导表工具，<code>Tools/Protobuf</code> 是协议代码的生成工具，<code>Tools/Server</code> 是开发用的游戏服务器，用法见 <a href="Tools/README.html">工具说明</a>。</p>
-<p><a href="Doc/reference-game.html">参考游戏</a>的代码、资源、配表和测试都放在名叫 <code>Sample</code> 的目录或文件里，创建新项目时整个去掉。其他地方不引用它们。</p>
+<h3 id="程序集">程序集</h3>
+<p>路径相对于 <code>HexClient/</code>。</p>
+<div class="table"><table><thead><tr><th>目录</th><th>程序集</th><th>内容</th></tr></thead><tbody><tr><td><code>Packages/com.hex.core</code></td><td><code>Hex.Core</code>、<code>.Editor</code></td><td>宿主、日志、事件、定时器、对象池、状态机、流程、文件、设置、资源和配表契约</td></tr><tr><td><code>Packages/com.hex.modules/&lt;能力&gt;</code></td><td><code>Hex.Modules.&lt;能力&gt;</code></td><td>可选能力，目前有 <code>UI</code>、<code>RedDot</code>、<code>Guide</code>、<code>Audio</code>、<code>Scene</code>、<code>Entity</code>、<code>Input</code>、<code>Save</code>、<code>Http</code>、<code>Network</code>、<code>Clock</code>、<code>Localization</code>、<code>Update</code>、<code>LogFile</code>、<code>Performance</code> 和 <code>Debugger</code>，部分另有 <code>.Editor</code></td></tr><tr><td><code>Packages/com.hex.rendering</code></td><td><code>Hex.Rendering</code>、<code>.Editor</code></td><td>画质分级、世界相机、震屏、弹窗的模糊背景和着色器预热</td></tr><tr><td><code>Packages/com.hex.platform</code></td><td><code>Hex.Platform</code></td><td>平台名、网络类型、磁盘空间等平台能力，以及后台运行、常亮和帧率设置</td></tr><tr><td><code>Packages/com.hex.provider.yooasset</code></td><td><code>Hex.Provider.YooAsset</code>、<code>.Editor</code></td><td>用 YooAsset 实现资源加载和资源包构建</td></tr><tr><td><code>Packages/com.hex.provider.hybridclr</code></td><td><code>Hex.Provider.HybridCLR</code>、<code>.Editor</code></td><td>用 HybridCLR 加载热更代码，构建资源包时编译热更 DLL</td></tr><tr><td><code>Packages/com.hex.provider.addressables</code></td><td><code>Hex.Provider.Addressables</code>、<code>.Editor</code></td><td>用 Addressables 实现资源加载和资源包构建，安装 Addressables 后才编译</td></tr><tr><td><code>Packages/com.hex.provider.luban</code></td><td><code>Hex.Provider.Luban</code>、<code>.Editor</code></td><td>用 Luban 实现配表读取</td></tr><tr><td><code>Packages/com.hex.provider.protobuf</code></td><td><code>Hex.Provider.Protobuf</code></td><td>用 Protobuf 实现消息编解码</td></tr><tr><td><code>Packages/com.hex.sdk</code></td><td><code>Hex.Sdk</code>、<code>.Mock</code>、<code>.Editor</code></td><td>登录、支付、广告、统计等第三方能力的契约、隐私同意和初始化顺序，以及模拟 SDK</td></tr><tr><td><code>Packages/com.hex.sdk.unityiap</code></td><td><code>Hex.Sdk.UnityIap</code></td><td>用 Unity IAP 支付</td></tr><tr><td><code>Packages/com.hex.sdk.apple</code></td><td><code>Hex.Sdk.Apple</code>、<code>.Editor</code></td><td>Apple 登录、跟踪权限和推送</td></tr><tr><td><code>Packages/com.hex.sdk.google</code></td><td><code>Hex.Sdk.Google</code>、<code>.Editor</code></td><td>Android 上的 Google 登录</td></tr><tr><td><code>Packages/com.hex.sdk.levelplay</code></td><td><code>Hex.Sdk.LevelPlay</code></td><td>用 LevelPlay 播放广告，安装 LevelPlay 后才编译</td></tr><tr><td><code>Packages/com.hex.launch</code></td><td><code>Hex.Launch</code>、<code>.Editor</code></td><td>应用入口的基类、启动画面、检查更新、加载热更代码，应用配置和渠道，崩溃上报和远程配置</td></tr><tr><td><code>Packages/com.hex.build</code></td><td><code>Hex.Build.Editor</code></td><td>安装包和资源包的构建窗口、命令行入口和构建步骤契约</td></tr><tr><td><code>Assets/HexApp/Runtime</code></td><td><code>HexApp.Runtime</code></td><td>入口和组合根</td></tr><tr><td><code>Assets/HexApp/Hotfix</code></td><td><code>HexApp.Hotfix</code></td><td>业务代码，可以热更，入口是 <code>HotfixEntry</code></td></tr><tr><td><code>Assets/HexApp/Editor</code></td><td><code>HexApp.Editor</code></td><td>项目专用编辑器工具</td></tr><tr><td><code>Assets/HexApp/Tests</code></td><td><code>HexApp.Tests</code>、<code>HexApp.PlayModeTests</code></td><td>规则检查、冷启动和资源框架一致性测试</td></tr></tbody></table></div>
+<h3 id="其他目录">其他目录</h3>
+<div class="table"><table><thead><tr><th>目录</th><th>内容</th><th>是否入库</th></tr></thead><tbody><tr><td><code>HexClient/Assets/Settings</code></td><td>编辑器配置</td><td>是</td></tr><tr><td><code>HexClient/Assets/ArtRaw</code>、<code>HexClient/Assets/ArtRes</code></td><td>原始资源，以及可以构建的资源</td><td>是</td></tr><tr><td><code>HexClient/Assets/HexSample</code></td><td><a href="Doc/reference-game.html">参考游戏</a>，有独立的入口、热更程序集、资源和配表</td><td>是</td></tr><tr><td><code>HexClient/Assets/StreamingAssets/yoo</code></td><td>YooAsset 的构建产物</td><td>否</td></tr><tr><td><code>HexClient/Assets/ArtRes/Code</code></td><td>编译后的热更 DLL</td><td>否</td></tr><tr><td><code>ReleaseKey</code></td><td>发布用的私钥</td><td>否</td></tr><tr><td><code>Config</code></td><td>策划表和协议</td><td>是</td></tr><tr><td><code>Tools</code></td><td>导表（<code>Luban</code>）、协议生成（<code>Protobuf</code>）、开发服务器（<code>Server</code>）等，见<a href="Tools/README.html">工具说明</a></td><td>是</td></tr></tbody></table></div>
+<p><code>HexSample</code> 和 <code>HexApp</code> 互不引用。<code>HexApp</code> 是新项目的模板，不能放只有示例使用的内容。</p>
 <h2 id="依赖规则">依赖规则</h2>
-<pre><button class="copy">复制</button><code>HexApp.Hotfix -&gt; HexApp.Runtime -&gt; Hex.Modules.* / Hex.Provider.* -&gt; Hex.Core</code></pre>
-<ul><li><code>Hex.Core</code> 只依赖 UnityEngine 和 UniTask。</li><li>模块、<code>Hex.Rendering</code> 和 Provider 的运行时程序集只依赖 <code>Hex.Core</code>，互相之间不引用。</li><li>框架包不引用 <code>HexApp</code>，运行时代码不引用 <code>UnityEditor</code>。</li><li>每家 SDK 的包只依赖 <code>Hex.Core</code> 和 <code>Hex.Sdk</code>，互相之间不引用。用哪些 SDK 由渠道配置决定，不改代码。</li><li>第三方类型只出现在对应的 Provider 或 SDK 包里，不进入公共接口。导表和协议生成的代码是例外，它们直接使用 Luban 和 Protobuf。</li><li>只有 <code>AppComposition</code> 可以选择具体 Provider。</li><li>模块和 Provider 的编辑器程序集可以额外引用 <code>Hex.Build.Editor</code>。</li></ul>
-<p><code>ProjectRulesTests</code> 会检查程序集引用和命名，新增程序集后要运行它。</p>
-<p>运行时代码不直接使用 <code>Resources.Load</code>、<code>PlayerPrefs</code>、<code>Debug.Log</code>、线程等接口，也由它检查。完整列表、原因和替代做法见 <code>BannedApi.cs</code>。</p>
+<pre><button class="copy">复制</button><code>HexApp.Hotfix -&gt; HexApp.Runtime -&gt; Hex.Launch -&gt; Hex.Modules.* / Hex.Provider.* -&gt; Hex.Core</code></pre>
+<div class="table"><table><thead><tr><th>程序集</th><th>可以引用</th><th>禁止引用</th></tr></thead><tbody><tr><td><code>Hex.Core</code></td><td>UnityEngine、UniTask</td><td>其他任何内容</td></tr><tr><td>模块、<code>Hex.Rendering</code> 和 Provider 的运行时程序集</td><td><code>Hex.Core</code></td><td>彼此</td></tr><tr><td>模块和 Provider 的编辑器程序集</td><td>对应的运行时程序集、<code>Hex.Build.Editor</code></td><td></td></tr><tr><td><code>Hex.Launch</code></td><td>模块、平台和 SDK 接口</td><td>Provider</td></tr><tr><td>各家 SDK 的包</td><td><code>Hex.Core</code>、<code>Hex.Sdk</code></td><td>其他 SDK 的包</td></tr><tr><td>全部框架包</td><td></td><td><code>HexApp</code></td></tr><tr><td>全部运行时代码</td><td></td><td><code>UnityEditor</code></td></tr></tbody></table></div>
+<p>此外：</p>
+<ul><li><strong>Provider 的选择</strong>：只有 <code>AppComposition</code> 可以选择具体 Provider。</li><li><strong>SDK 的选择</strong>：使用哪些 SDK 由渠道配置决定，不修改代码。</li><li><strong>第三方类型</strong>：只能出现在对应的 Provider 或 SDK 包中，不进入公共接口。导表和协议生成的代码例外，它们直接使用 Luban 和 Protobuf。</li><li><strong>禁用接口</strong>：运行时代码不直接使用 <code>Resources.Load</code>、<code>PlayerPrefs</code>、<code>Debug.Log</code> 和线程等接口。完整列表、原因和替代做法见 <code>BannedApi.cs</code>。</li></ul>
+<p><code>FrameworkRulesTests</code> 检查程序集引用、命名和禁用接口，新增程序集后必须运行。</p>
 <h2 id="模块设计">模块设计</h2>
-<p>启动过程见 <a href="Doc/README.html">文档首页</a>，每个模块的用法在 <code>Doc/modules</code> 里。</p>
-<ul><li>每个模块提供一个 <code>IModuleInstaller</code>，按契约登记服务。服务是普通 C# 类，不需要继承基类，也不挂到 Prefab 上。</li><li>依赖通过构造函数传入，在登记时用 <code>services.Get&lt;T&gt;()</code> 获取。启动顺序由依赖推导，关闭按相反顺序。</li><li>热更层的服务加 <code>[Service]</code>，由 <code>Tools/Generators</code> 里的生成器登记，页面和流程自动登记。只有要传入配置或选择实现的写在 <code>HotfixEntry</code> 里。</li><li>需要同步初始化时实现 <code>IInitializable</code>，需要逐帧更新时实现 <code>IUpdatable</code>，需要清理时实现 <code>IDisposable</code>。</li><li>异步或有先后顺序的步骤写成 <code>Procedure</code>，不放进服务的初始化里。</li><li>不使用全局单例和静态服务定位。业务代码只从构造函数拿依赖。</li><li>配置集中在 <code>AppSettings</code>，各环境的不同之处也填在里面，渠道的不同之处和使用的 SDK 填在 <code>ChannelProfile</code>。每次打包会变的参数放在 <code>BuildInfo</code>。</li></ul>
+<p>启动过程见<a href="Doc/README.html#启动过程">文档首页</a>，服务的登记和生命周期见<a href="Doc/modules/host.html">宿主与服务</a>，每个模块的用法在 <code>Doc/modules</code>。</p>
+<h3 id="服务">服务</h3>
+<ul><li><strong>登记</strong>：每个模块提供一个 <code>IModuleInstaller</code>，按契约登记服务。服务是普通 C# 类，不继承基类，也不挂到 Prefab 上。</li><li><strong>依赖</strong>：通过构造函数传入，登记时用 <code>services.Get&lt;T&gt;()</code> 获取。启动顺序由依赖推导，关闭顺序相反。</li><li><strong>热更层</strong>：服务加 <code>[Service]</code>，由 <code>Tools/Generators</code> 中的生成器登记；页面和流程自动登记。只有需要传入配置或选择实现的服务写在 <code>HotfixEntry</code> 中。</li><li><strong>生命周期</strong>：需要同步初始化时实现 <code>IInitializable</code>，需要逐帧更新时实现 <code>IUpdatable</code>，需要清理时实现 <code>IDisposable</code>。</li><li><strong>异步步骤</strong>：异步或有先后顺序的步骤写成 <code>Procedure</code>，不放进服务的初始化。</li><li><strong>禁止全局访问</strong>：不使用全局单例和静态服务定位，业务代码只从构造函数取得依赖。</li></ul>
+<h3 id="配置">配置</h3>
+<div class="table"><table><thead><tr><th>内容</th><th>位置</th></tr></thead><tbody><tr><td>应用配置，以及各环境的差异</td><td><code>AppSettings</code></td></tr><tr><td>各渠道的差异，以及使用的 SDK</td><td><code>ChannelProfile</code></td></tr><tr><td>每次打包都会变化的参数</td><td><code>BuildInfo</code></td></tr></tbody></table></div>
 <h2 id="对外接口">对外接口</h2>
-<p>对外接口必须简单、容易理解。使用者只看名字和参数就知道怎么用，不需要先读实现。</p>
-<ul><li>常见用法一两行写完。先写出调用方的代码，再定接口。</li><li>只公开使用者会直接用到的类型和成员，其余一律 <code>internal</code>。没有实际调用者的能力先不加。</li><li>方法名直接说明做什么，用常见的词，例如 <code>Load</code>、<code>Save</code>、<code>Get</code>、<code>Set</code>。同一个意思在所有模块里用同一个词。</li><li>必填内容作为参数，参数不超过 3 个；可选内容给合理的默认值，多了就收进一个 <code>Options</code> 类型。</li><li>不要求调用方按特定顺序调用多个方法，也不暴露内部状态、第三方类型和实现细节。</li><li>出错时异常信息说明原因和处理办法。失败属于正常情况时，用返回值表达。</li><li>1.0 以后公共接口保持兼容。改动后测试会要求更新清单 <code>Doc/api</code>，弃用和升级的做法见 <a href="Doc/versioning.html">版本与升级</a>。</li><li>每个公共接口有一句话的 <code>summary</code>。每个模块在 <code>Doc/modules</code> 里有一页，写明用途、怎么启用、能直接复制的示例和常见错误。</li><li>文档有中文和英文两份，<code>ui.md</code> 的英文版是 <code>ui.en.md</code>，一起修改，<code>python3 Tools/Docs/build.py --check</code> 会比较两份是否一致。</li></ul>
+<p>对外接口必须简单、容易理解：使用者只看名字和参数就知道如何使用，不需要阅读实现。</p>
+<h3 id="设计要求">设计要求</h3>
+<ul><li><strong>调用简单</strong>：常见用法用一到两行完成。先写出调用方的代码，再确定接口。</li><li><strong>范围最小</strong>：只公开使用者会直接用到的类型和成员，其余一律 <code>internal</code>。没有实际调用者的能力不添加。</li><li><strong>命名直接</strong>：方法名说明做什么，使用 <code>Load</code>、<code>Save</code>、<code>Get</code>、<code>Set</code> 等常见的词。同一个含义在所有模块中使用同一个词。</li><li><strong>参数精简</strong>：必填内容作为参数，不超过 3 个。可选内容提供合理的默认值，较多时放进 <code>Options</code> 类型。</li><li><strong>没有隐含约定</strong>：不要求调用方按特定顺序调用多个方法，不暴露内部状态、第三方类型和实现细节。</li><li><strong>错误可处理</strong>：异常信息说明原因和处理办法。失败属于正常情况时，用返回值表达。</li></ul>
+<h3 id="兼容和说明">兼容和说明</h3>
+<ul><li><strong>兼容</strong>：1.0 以后公共接口保持兼容。改动后测试会要求更新清单 <code>Doc/api</code>，弃用和升级的做法见<a href="Doc/versioning.html">版本与升级</a>。</li><li><strong>注释</strong>：每个公共接口有一句话的 <code>summary</code>。</li><li><strong>文档</strong>：每个模块在 <code>Doc/modules</code> 中有一页，写法见<a href="#文档规范">文档规范</a>。</li></ul>
 <h2 id="构建测试与开发命令">构建、测试与开发命令</h2>
-<p>以下命令在仓库根目录执行，先设置编辑器路径：</p>
+<p>以下命令在仓库根目录执行，更多用法见<a href="CI/README.html">测试与构建命令</a>。先设置编辑器路径：</p>
 <pre><button class="copy">复制</button><code>UNITY=/Applications/Unity/Hub/Editor/6000.3.31f1/Unity.app/Contents/MacOS/Unity</code></pre>
 <p>打开工程：</p>
 <pre><button class="copy">复制</button><code>"$UNITY" -projectPath ./HexClient</code></pre>
-<p>运行测试。<code>-testPlatform</code> 可以是 <code>EditMode</code> 或 <code>PlayMode</code>。不要加 <code>-quit</code>，测试结束后会自动退出：</p>
+<h3 id="运行测试">运行测试</h3>
+<p><code>-testPlatform</code> 可以是 <code>EditMode</code> 或 <code>PlayMode</code>。不要加 <code>-quit</code>，测试结束后会自动退出：</p>
 <pre><button class="copy">复制</button><code>"$UNITY" -batchmode -nographics -projectPath ./HexClient \
   -runTests -testPlatform EditMode -testResults ./TestResults/EditMode.xml</code></pre>
-<p>编辑器已经打开工程时，上面的命令无法启动，改用 Unity CLI 在编辑器里直接跑，速度也快得多：</p>
+<p>编辑器已经打开工程时，上面的命令无法启动，改用 Unity CLI 在编辑器中运行，速度也更快：</p>
 <pre><button class="copy">复制</button><code>unity command script recompile --project-path ./HexClient
 unity command test run --mode editor --project-path ./HexClient</code></pre>
-<p>它依赖工程里的 <code>com.unity.pipeline</code> 包，运行时部分默认不会进入 Player。不要定义 <code>ENABLE_RUNTIME_PIPELINE</code>。用 <code>unity command --query &lt;关键词&gt;</code> 查找其他命令。</p>
-<p>构建资源包：</p>
+<p>Unity CLI 依赖工程中的 <code>com.unity.pipeline</code> 包，它的运行时部分默认不会进入安装包。其他命令用 <code>unity command --query &lt;关键词&gt;</code> 查找。</p>
+<div class="alert warning"><p class="label">警告</p><p>不要定义 <code>ENABLE_RUNTIME_PIPELINE</code>，它会把编辑器的远程控制功能带进安装包。</p></div>
+<h3 id="构建资源包">构建资源包</h3>
 <pre><button class="copy">复制</button><code>"$UNITY" -batchmode -nographics -projectPath ./HexClient -buildTarget Android \
   -executeMethod Hex.Build.Editor.BundleBuildCommand.Run -buildVersion 1.0.0</code></pre>
-<p>平台由 <code>-buildTarget</code> 决定。可选参数有 <code>-builder</code>、<code>-packageName</code>、<code>-buildVersion</code>、<code>-outputRoot</code>，省略时使用 <code>Assets/Settings/Hex/BundleBuildSettings.asset</code> 里的值。编辑器里对应的窗口是 <code>Hex/Bundle Builder</code>。</p>
-<p>改了主界面、玩法入口、公用的配表或文档后，检查<a href="Doc/new-project.html">创建新项目</a>的命令是否正常：<code>python3 Tools/Template/check.py</code>。加上 <code>--unity</code> 再跑新项目自己的测试。</p>
-<p>纯逻辑优先写 EditMode 测试，启动、场景和资源加载用 PlayMode 测试。</p>
+<p>平台由 <code>-buildTarget</code> 决定。可选参数有 <code>-builder</code>、<code>-packageName</code>、<code>-buildVersion</code> 和 <code>-outputRoot</code>，省略时使用 <code>Assets/Settings/Hex/BundleBuildSettings.asset</code> 中的值。编辑器中对应的窗口是 <code>Hex/Bundle Builder</code>。</p>
 <p>构建安装包、上传和发布的步骤见<a href="Doc/release.html">构建与发布</a>。</p>
-<p>功能先在编辑器里做完并跑通，日常改动只跑测试。各平台的 Player 构建和真机测试放到最后统一执行。</p>
+<h3 id="验证要求">验证要求</h3>
+<div class="table"><table><thead><tr><th>改动</th><th>需要的验证</th></tr></thead><tbody><tr><td>任何代码</td><td>EditMode 测试</td></tr><tr><td>启动流程、模块登记、场景、资源加载</td><td>再运行 PlayMode 测试，并冷启动 <code>HexApp.unity</code></td></tr><tr><td><code>HexApp</code> 的主界面、玩法入口和配表，或 <code>com.hex.setup</code></td><td>再运行 <code>python3 CI/check-new-project.py</code>，见<a href="CI/README.html#检查新建项目">检查新建项目</a></td></tr><tr><td>文档</td><td><code>python3 Tools/Docs/build.py --check</code></td></tr></tbody></table></div>
+<ul><li>纯逻辑优先编写 EditMode 测试，启动、场景和资源加载使用 PlayMode 测试。</li><li>功能先在编辑器中完成并通过测试，日常改动只运行测试。各平台的安装包构建和真机测试在最后统一执行。</li></ul>
 <h2 id="编码风格与命名">编码风格与命名</h2>
-<p>C# 编码风格以微软 .NET Runtime 的
-<a href="https://github.com/dotnet/runtime/blob/main/docs/coding-guidelines/coding-style.md">C# Coding Style</a>
-为基准，以下规则作为本项目的统一约束。使用 4 空格缩进，花括号采用 Allman 风格。</p>
-<p>命名规则：</p>
+<p>C# 编码风格以 .NET Runtime 的 <a href="https://github.com/dotnet/runtime/blob/main/docs/coding-guidelines/coding-style.md">C# Coding Style</a> 为基准，并遵守以下规则。新增和修改的第一方代码必须遵循，第三方和自动生成的代码保持原有风格。</p>
+<h3 id="标识符">标识符</h3>
 <div class="table"><table><thead><tr><th>对象</th><th>规则</th><th>示例</th></tr></thead><tbody><tr><td>命名空间、类型、方法（含私有方法和局部函数）、属性、事件</td><td><code>PascalCase</code></td><td><code>TimerService</code>、<code>InitializeAsync</code></td></tr><tr><td>公共和受保护字段</td><td><code>PascalCase</code></td><td><code>FontSize</code></td></tr><tr><td><code>private</code> / <code>internal</code> 实例字段（含 <code>readonly</code> 和 Unity 序列化字段）</td><td><code>_camelCase</code></td><td><code>_options</code>、<code>_unloadCountdown</code></td></tr><tr><td><code>private</code> / <code>internal</code> 静态字段（含 <code>static readonly</code>）</td><td><code>s_camelCase</code></td><td><code>s_targets</code></td></tr><tr><td><code>private</code> / <code>internal</code> 的 <code>[ThreadStatic]</code> 字段</td><td><code>t_camelCase</code></td><td><code>t_cachedValue</code></td></tr><tr><td>参数、局部变量</td><td><code>camelCase</code></td><td><code>packageName</code>、<code>remainingTime</code></td></tr><tr><td>常量（所有可见性，含局部常量）</td><td><code>PascalCase</code>，无字段前缀</td><td><code>LogTag</code></td></tr><tr><td>接口</td><td><code>I</code> 前缀加 <code>PascalCase</code></td><td><code>IUpdatable</code></td></tr><tr><td>类型参数</td><td><code>T</code> 或 <code>T</code> 前缀加描述性名称</td><td><code>T</code>、<code>TAsset</code></td></tr></tbody></table></div>
-<p>类型和程序集的命名：</p>
-<ul><li>包、目录、程序集、命名空间一一对应：<code>com.hex.core</code> → <code>Packages/com.hex.core</code> → <code>Hex.Core</code> → <code>namespace Hex.Core</code>。应用侧是 <code>HexApp.Runtime</code> → <code>namespace HexApp</code>。</li><li>每个程序集只用一个命名空间，不按子目录再拆分。asmdef 用程序集名称引用，不用 GUID。</li><li>类型名不重复命名空间里已有的 <code>Hex</code> 前缀。</li><li>不用含义模糊的缩写，写 <code>Manager</code> 或更具体的名称，不写 <code>Mgr</code>。<code>Url</code>、<code>Cdn</code>、<code>Fps</code> 按普通单词大小写。</li><li>代码热更统一写作 <code>Hotfix</code>。</li><li>服务契约叫 <code>I&lt;能力&gt;Service</code>，默认实现去掉 <code>I</code>，第三方实现加厂商名，例如 <code>IAssetService</code>、<code>YooAssetService</code>。</li><li>布尔成员以 <code>Is</code>、<code>Has</code>、<code>Can</code> 开头。</li><li>Prefab 与根节点上的入口组件同名。</li><li>异常和运行时日志用英文，注释、Inspector 提示和编辑器界面用中文。</li></ul>
-<p>常量优先使用常量命名规则。明确写出访问修饰符，字段尽量使用 <code>readonly</code>；修饰符顺序使用 <code>static readonly</code>。避免不必要的 <code>this.</code>。<code>using</code> 放在命名空间外，<code>System.*</code> 在前，其余按字母顺序排列。字段放在类型定义的前部。</p>
-<p>新增和修改的第一方代码统一遵循上述规则，第三方及自动生成代码保持原有规范。重命名 Unity 序列化字段时使用 <code>FormerlySerializedAs</code> 保留数据兼容，并检查现有
-Prefab、场景和配置资源，避免重命名导致序列化数据丢失。</p>
-<p>每个类型单独放在同名文件中，只被外层使用的类型写成嵌套类型。模块内部实现优先使用 <code>internal</code>，避免扩大公共 API。类写得太大时按职责拆成多个类，不用 <code>partial</code> 拆文件。</p>
-<p>注释只写代码本身看不出来的原因和约束，不复述代码。不留注释掉的代码、空基类和没有调用者的重载。</p>
+<h3 id="类型和程序集">类型和程序集</h3>
+<ul><li><strong>一一对应</strong>：包、目录、程序集和命名空间名称一致，例如 <code>com.hex.core</code> → <code>Packages/com.hex.core</code> → <code>Hex.Core</code> → <code>namespace Hex.Core</code>。应用侧是 <code>HexApp.Runtime</code> → <code>namespace HexApp</code>。</li><li><strong>命名空间</strong>：每个程序集只用一个命名空间，不按子目录拆分。asmdef 用程序集名称引用，不用 GUID。</li><li><strong>前缀</strong>：类型名不重复命名空间中已有的 <code>Hex</code> 前缀。</li><li><strong>缩写</strong>：不使用含义模糊的缩写，写 <code>Manager</code> 或更具体的名称，不写 <code>Mgr</code>。<code>Url</code>、<code>Cdn</code>、<code>Fps</code> 按普通单词处理大小写。</li><li><strong>热更</strong>：代码热更统一写作 <code>Hotfix</code>。</li><li><strong>服务</strong>：契约命名为 <code>I&lt;能力&gt;Service</code>，默认实现去掉 <code>I</code>，第三方实现加厂商名，例如 <code>IAssetService</code>、<code>YooAssetService</code>。</li><li><strong>布尔成员</strong>：以 <code>Is</code>、<code>Has</code> 或 <code>Can</code> 开头。</li><li><strong>Prefab</strong>：与根节点上的入口组件同名。</li></ul>
+<h3 id="代码格式">代码格式</h3>
+<ul><li><strong>缩进和括号</strong>：4 个空格缩进，花括号采用 Allman 风格。</li><li><strong>修饰符</strong>：明确写出访问修饰符，字段尽量使用 <code>readonly</code>，顺序为 <code>static readonly</code>。不写多余的 <code>this.</code>。</li><li><strong>using</strong>：放在命名空间外，<code>System.*</code> 在前，其余按字母顺序排列。</li><li><strong>字段</strong>：放在类型定义的前部。常量使用常量的命名规则。</li></ul>
+<h3 id="类型组织">类型组织</h3>
+<ul><li><strong>文件</strong>：每个类型放在同名文件中，只被外层使用的类型写成嵌套类型。</li><li><strong>可见性</strong>：模块的内部实现使用 <code>internal</code>，避免扩大公共 API。</li><li><strong>拆分</strong>：类过大时按职责拆成多个类，不用 <code>partial</code> 拆文件。</li></ul>
+<h3 id="注释和文字">注释和文字</h3>
+<ul><li><strong>注释</strong>：只说明代码本身看不出来的原因和约束，不复述代码。</li><li><strong>清理</strong>：不保留注释掉的代码、空基类和没有调用者的重载。</li><li><strong>语言</strong>：异常和运行时日志用英文，注释、Inspector 提示和编辑器界面用中文。</li></ul>
 <h2 id="unity-项目协作规则">Unity 项目协作规则</h2>
-<ul><li>资源、脚本和文件夹的重命名或移动优先在 Unity Editor 中完成，避免丢失 GUID。</li><li>任何新增、删除、移动资源都必须连同对应 <code>.meta</code> 提交。</li><li>不要提交 <code>Library/</code>、<code>Logs/</code>、<code>UserSettings/</code>、自动生成的 <code>.csproj</code> 或 <code>.sln</code>。</li><li>修改 scene、prefab、asset 时只提交必要变化，避免无关的全量 reserialize。</li><li>修改 <code>ProjectSettings</code>、<code>Packages/manifest.json</code> 或 asmdef 时，在 PR 中说明原因和影响。</li><li><code>Assets/ArtRes</code> 里新增、移动或删除资源后，<code>AssetKeys</code> 会自动更新，把它一起提交。命令行里不会自动更新，要执行菜单 <code>Hex/Generate Asset Keys</code>。</li><li>YooAsset 采集配置由 <code>AssetGroupRules</code> 自动生成，不要手动修改。</li><li>修改启动流程、模块登记或资源初始化时，运行 PlayMode 测试并冷启动 <code>HexApp.unity</code>。</li><li><code>AppEntry</code> 跨场景保留，业务场景中不要再放置入口 Prefab。</li><li>调整资源目录时同步检查运行时加载路径和 YooAsset 构建配置。</li></ul>
+<h3 id="资源">资源</h3>
+<ul><li><strong>重命名和移动</strong>：资源、脚本和文件夹优先在 Unity 编辑器中重命名或移动，避免丢失 GUID。</li><li><strong><code>.meta</code> 文件</strong>：新增、删除和移动资源时，必须连同对应的 <code>.meta</code> 提交。</li><li><strong>最小改动</strong>：修改 scene、prefab、asset 时只提交必要的变化，避免无关的全量 reserialize。</li><li><strong>序列化字段</strong>：重命名时使用 <code>FormerlySerializedAs</code> 保留数据，并检查现有的 Prefab、场景和配置资源。</li><li><strong>目录调整</strong>：同步检查运行时加载路径和 YooAsset 构建配置。</li><li><strong>入口 Prefab</strong>：<code>AppEntry</code> 跨场景保留，业务场景中不能再次放置。</li></ul>
+<h3 id="自动生成的内容">自动生成的内容</h3>
+<div class="table"><table><thead><tr><th>内容</th><th>要求</th></tr></thead><tbody><tr><td><code>AssetKeys</code></td><td><code>Assets/ArtRes</code> 中的资源有变化时自动更新，与资源一起提交。命令行中不会自动更新，需要执行菜单 <code>Hex/Generate Asset Keys</code></td></tr><tr><td>YooAsset 采集配置</td><td>由 <code>AssetGroupRules</code> 自动生成，不要手动修改</td></tr><tr><td><code>Library/</code>、<code>Logs/</code>、<code>UserSettings/</code>、<code>.csproj</code>、<code>.sln</code></td><td>不提交</td></tr></tbody></table></div>
+<h3 id="工程配置">工程配置</h3>
+<p>修改 <code>ProjectSettings</code>、<code>Packages/manifest.json</code> 或 asmdef 时，在 PR 中说明原因和影响。</p>
+<h2 id="文档规范">文档规范</h2>
+<p>文档面向第一次使用框架的开发者，要求重点明确、结构一致、用词准确。</p>
+<h3 id="结构">结构</h3>
+<ul><li><strong>概述</strong>：第一段用一到两句话说明页面的用途和适用情况，有相近的能力时说明如何选择。</li><li><strong>模块页</strong>：依次是概述、信息表、启用、使用、规则与限制、完整示例、常见错误，参考<a href="Doc/modules/audio.html">音频</a>和<a href="Doc/modules/save.html">存档与玩家数据</a>。</li><li><strong>指南</strong>：按读者的任务组织，先给出全貌，再分节展开。有先后顺序的操作写成编号步骤，并写明预期结果。</li><li><strong>常见错误</strong>：表格分为“现象”“原因”“处理”三列。</li></ul>
+<h3 id="格式">格式</h3>
+<ul><li><strong>表格</strong>：选项、参数、平台差异等有固定字段的内容使用表格。</li><li><strong>列表</strong>：三条以上并列的规则，每条以加粗的短语开头。</li><li><strong>提示块</strong>：<code>&gt; [!NOTE]</code> 用于补充说明，<code>&gt; [!IMPORTANT]</code> 用于不遵守就会出错的要求，<code>&gt; [!WARNING]</code> 用于数据丢失、安全和不可恢复的操作。每页一般不超过三个。</li><li><strong>界面文字</strong>：编辑器中的按钮和选项使用「」，菜单路径、类型、文件和命令使用反引号。</li></ul>
+<h3 id="维护">维护</h3>
+<ul><li><strong>中英文</strong>：<code>ui.md</code> 是中文，<code>ui.en.md</code> 是英文，必须同时修改。</li><li><strong>示例代码</strong>：可以直接复制使用，两种语言除注释和字符串外完全相同。</li><li><strong>图片</strong>：放在 <code>Doc/images</code>，单独写成一行并写明说明。流程图由 <code>Tools/Docs/diagrams.py</code> 生成，改了流程要一起改图，见<a href="Tools/README.html#图片">图片</a>。</li><li><strong>检查</strong>：修改后执行 <code>python3 Tools/Docs/build.py --check</code>，它检查链接、表格、图片和中英文是否一致。</li></ul>
 <h2 id="提交与-pr">提交与 PR</h2>
-<p>提交主题保持简短、聚焦，可使用中文或简洁英文，例如 <code>开放模块查询接口</code>。一次提交只处理一件事。</p>
-<p>PR 至少包含变更目的、验证方式和影响范围。涉及编辑器窗口、UI、场景、Prefab 或资源构建结果时附截图或录屏。影响资源管线、入口场景、包依赖或程序集边界时单独列出风险。</p>
+<ul><li><strong>提交主题</strong>：简短、聚焦，可以使用中文或简洁的英文，例如 <code>开放模块查询接口</code>。</li><li><strong>提交范围</strong>：一次提交只处理一件事。</li></ul>
+<p>PR 包含以下内容：</p>
+<div class="table"><table><thead><tr><th>内容</th><th>要求</th></tr></thead><tbody><tr><td>变更目的、验证方式和影响范围</td><td>必须</td></tr><tr><td>截图或录屏</td><td>涉及编辑器窗口、UI、场景、Prefab 或资源构建结果时</td></tr><tr><td>单独列出的风险</td><td>影响资源管线、入口场景、包依赖或程序集边界时</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#项目概览">项目概览</a><a class="level2" href="#目录结构与程序集">目录结构与程序集</a><a class="level2" href="#依赖规则">依赖规则</a><a class="level2" href="#模块设计">模块设计</a><a class="level2" href="#对外接口">对外接口</a><a class="level2" href="#构建测试与开发命令">构建、测试与开发命令</a><a class="level2" href="#编码风格与命名">编码风格与命名</a><a class="level2" href="#unity-项目协作规则">Unity 项目协作规则</a><a class="level2" href="#提交与-pr">提交与 PR</a></aside>
+<aside><a class="level2" href="#核心规则">核心规则</a><a class="level2" href="#项目概览">项目概览</a><a class="level2" href="#目录结构与程序集">目录结构与程序集</a><a class="level3" href="#程序集">程序集</a><a class="level3" href="#其他目录">其他目录</a><a class="level2" href="#依赖规则">依赖规则</a><a class="level2" href="#模块设计">模块设计</a><a class="level3" href="#服务">服务</a><a class="level3" href="#配置">配置</a><a class="level2" href="#对外接口">对外接口</a><a class="level3" href="#设计要求">设计要求</a><a class="level3" href="#兼容和说明">兼容和说明</a><a class="level2" href="#构建测试与开发命令">构建、测试与开发命令</a><a class="level3" href="#运行测试">运行测试</a><a class="level3" href="#构建资源包">构建资源包</a><a class="level3" href="#验证要求">验证要求</a><a class="level2" href="#编码风格与命名">编码风格与命名</a><a class="level3" href="#标识符">标识符</a><a class="level3" href="#类型和程序集">类型和程序集</a><a class="level3" href="#代码格式">代码格式</a><a class="level3" href="#类型组织">类型组织</a><a class="level3" href="#注释和文字">注释和文字</a><a class="level2" href="#unity-项目协作规则">Unity 项目协作规则</a><a class="level3" href="#资源">资源</a><a class="level3" href="#自动生成的内容">自动生成的内容</a><a class="level3" href="#工程配置">工程配置</a><a class="level2" href="#文档规范">文档规范</a><a class="level3" href="#结构">结构</a><a class="level3" href="#格式">格式</a><a class="level3" href="#维护">维护</a><a class="level2" href="#提交与-pr">提交与 PR</a></aside>
 <script src="search.js"></script>
 <script>
 const root = "";

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 482" width="820" height="482">
+<style>
+svg { --back: #f6f8fa; --area: #ffffff; --line: #8a97a5; --text: #1f2933; --muted: #5b6875;
+      --plain: #ffffff; --main: #dcebfb; --game: #dff3e4; --bad: #fde8e4; --edge: #c3ccd5; }
+@media (prefers-color-scheme: dark) {
+  svg { --back: #1a2027; --area: #14191f; --line: #8191a1; --text: #dfe5ec; --muted: #97a3b0;
+        --plain: #232c36; --main: #1c3a5a; --game: #1d4330; --bad: #55302b; --edge: #3b4753; }
+}
+text { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; fill: var(--text); }
+.title { font-size: 15px; font-weight: 600; }
+.note, .label { font-size: 12.5px; fill: var(--muted); }
+.label { paint-order: stroke; stroke: var(--back); stroke-width: 5px; }
+.area { fill: var(--area); stroke: var(--edge); stroke-dasharray: 5 4; }
+.box { stroke: var(--edge); }
+.arrow { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.dashed { stroke-dasharray: 5 4; }
+</style>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--line)"/></marker></defs>
+<rect width="820" height="482" rx="12" style="fill: var(--back)"/>
+<rect class="area" x="20" y="16" width="780" height="168" rx="10"/>
+<text class="note" x="34" y="38" text-anchor="start">你的代码，升级框架时不会改动</text>
+<rect class="area" x="20" y="204" width="780" height="262" rx="10"/>
+<text class="note" x="34" y="226" text-anchor="start">框架，跟随版本升级</text>
+<rect class="box" x="200" y="46" width="420" height="52" rx="8" style="fill: var(--game)"/>
+<text class="title" x="410.0" y="68.5" text-anchor="middle">HexApp.Hotfix</text>
+<text class="note" x="410.0" y="86.5" text-anchor="middle">玩法、页面、流程、配表代码。可以热更</text>
+<rect class="box" x="200" y="120" width="420" height="52" rx="8" style="fill: var(--game)"/>
+<text class="title" x="410.0" y="142.5" text-anchor="middle">HexApp.Runtime</text>
+<text class="note" x="410.0" y="160.5" text-anchor="middle">入口和组合根：选择使用哪些实现</text>
+<rect class="box" x="200" y="234" width="400" height="52" rx="8" style="fill: var(--main)"/>
+<text class="title" x="400.0" y="256.5" text-anchor="middle">Hex.Launch</text>
+<text class="note" x="400.0" y="274.5" text-anchor="middle">启动画面、检查更新、应用配置</text>
+<rect class="box" x="36" y="318" width="190" height="62" rx="8" style="fill: var(--main)"/>
+<text class="title" x="131.0" y="345.5" text-anchor="middle">Hex.Modules.*</text>
+<text class="note" x="131.0" y="363.5" text-anchor="middle">界面、存档、网络、音频等</text>
+<rect class="box" x="244" y="318" width="172" height="62" rx="8" style="fill: var(--main)"/>
+<text class="title" x="330.0" y="337.0" text-anchor="middle">平台和画质</text>
+<text class="note" x="330.0" y="355.0" text-anchor="middle">Hex.Platform</text>
+<text class="note" x="330.0" y="372.0" text-anchor="middle">Hex.Rendering</text>
+<rect class="box" x="434" y="318" width="166" height="62" rx="8" style="fill: var(--main)"/>
+<text class="title" x="517.0" y="345.5" text-anchor="middle">Hex.Sdk</text>
+<text class="note" x="517.0" y="363.5" text-anchor="middle">登录、支付、广告等</text>
+<rect class="box" x="622" y="318" width="162" height="62" rx="8" style="fill: var(--main)"/>
+<text class="title" x="703.0" y="345.5" text-anchor="middle">Hex.Provider.*</text>
+<text class="note" x="703.0" y="363.5" text-anchor="middle">YooAsset、Luban 等</text>
+<rect class="box" x="36" y="408" width="748" height="46" rx="8" style="fill: var(--main)"/>
+<text class="title" x="410.0" y="427.5" text-anchor="middle">Hex.Core</text>
+<text class="note" x="410.0" y="445.5" text-anchor="middle">宿主、事件、定时器、流程，以及全部能力的接口</text>
+<path class="arrow" d="M410 98 L410 120" marker-end="url(#head)"/>
+<path class="arrow" d="M400 172 L400 234" marker-end="url(#head)"/>
+<path class="arrow" d="M620 146 L703 146 L703 318" marker-end="url(#head)"/>
+<text class="label" x="712" y="240" text-anchor="start">只有这里选择</text>
+<text class="label" x="712" y="256" text-anchor="start">具体实现</text>
+<path class="arrow" d="M215 286 L215 302 L131 302 L131 318" marker-end="url(#head)"/>
+<path class="arrow" d="M330 286 L330 302 L330 302 L330 318" marker-end="url(#head)"/>
+<path class="arrow" d="M517 286 L517 302 L517 302 L517 318" marker-end="url(#head)"/>
+<path class="arrow" d="M131 380 L131 408" marker-end="url(#head)"/>
+<path class="arrow" d="M330 380 L330 408" marker-end="url(#head)"/>
+<path class="arrow" d="M517 380 L517 408" marker-end="url(#head)"/>
+<path class="arrow" d="M703 380 L703 408" marker-end="url(#head)"/>
+</svg>

@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html" class="active">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,31 +133,61 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="应用配置">应用配置</h1>
 <p>中文 | <a href="../../Doc/modules/settings.en.html">English</a></p>
-<p>应用、环境和渠道的配置写在哪里。</p>
+<p><code>AppSettings</code> 保存跟随安装包发布的配置，例如 CDN 地址、服务器地址和日志等级，读取时自动使用当前环境和渠道的值。需要经常修改的值放在<a href="../../Doc/sdk.html#远程配置">远程配置</a>或<a href="../../Doc/modules/config.html">配表</a>中。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>类型</td><td><code>AppSettings</code>（配置）、<code>ChannelProfile</code>（渠道）、<code>BuildInfo</code>（当前的环境和渠道），都在 <code>com.hex.launch</code> 包中</td></tr><tr><td>登记</td><td><code>LaunchInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>接口清单</td><td><code>Hex.Launch</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p><code>AppSettings</code> 由 <code>AppInstaller</code> 登记，业务从构造函数拿它：</p>
+<p>从构造函数取得 <code>AppSettings</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">public</span> HelpService(AppSettings settings, IPlatformService platform)</code></pre>
 <h2 id="配置文件">配置文件</h2>
-<div class="table"><table><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody><tr><td><code>Assets/HexApp/Settings/AppSettings.asset</code></td><td>运行、资源和调试配置</td></tr><tr><td><code>Assets/HexApp/Settings/BuildInfo.asset</code></td><td>环境、渠道、是否开启远程资源</td></tr><tr><td><code>Assets/Settings/Hex/BundleBuildSettings.asset</code></td><td>资源包构建的平台、包名、版本和输出目录</td></tr><tr><td><code>Assets/Settings/Hex/YooAssetBuildSettings.asset</code></td><td>YooAsset 的压缩、文件名，以及哪些内容放进安装包</td></tr><tr><td><code>Assets/Settings/Hex/AssetGroupRules.asset</code></td><td>资源目录、分组和地址常量的生成位置</td></tr><tr><td><code>Assets/Settings/YooAsset/AssetBundleCollectorSetting.asset</code></td><td>YooAsset 采集配置，由 <code>AssetGroupRules</code> 生成</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody><tr><td><code>Assets/HexApp/Settings/AppSettings.asset</code></td><td>运行、资源和调试配置</td></tr><tr><td><code>Assets/HexApp/Settings/BuildInfo.asset</code></td><td>环境、渠道、是否开启远程资源</td></tr><tr><td><code>Assets/Settings/Hex/BundleBuildSettings.asset</code></td><td>资源包构建的平台、包名、版本和输出目录</td></tr><tr><td><code>Assets/Settings/Hex/YooAssetBuildSettings.asset</code></td><td>YooAsset 的压缩方式、文件名，以及放进安装包的内容</td></tr><tr><td><code>Assets/Settings/Hex/AssetGroupRules.asset</code></td><td>资源目录、分组和地址常量的生成位置</td></tr><tr><td><code>Assets/Settings/YooAsset/AssetBundleCollectorSetting.asset</code></td><td>YooAsset 采集配置，由 <code>AssetGroupRules</code> 生成</td></tr></tbody></table></div>
 <h2 id="环境和渠道">环境和渠道</h2>
-<p><code>AppSettings</code> 上半部分是基础值，下半部分列出开发、测试、正式环境的不同之处，勾选的才生效。渠道的不同之处写在它的 <code>ChannelProfile</code> 里，两边都勾选时渠道优先，做法见 <a href="../../Doc/sdk.html#渠道">SDK 与渠道</a>。当前用哪个环境和渠道由 <code>BuildInfo</code> 决定，读取时不用区分：</p>
+<p>同一项配置可以在三个位置填写，按以下优先级生效。环境和渠道中的值勾选后才生效：</p>
+<div class="table"><table><thead><tr><th>优先级</th><th>来源</th><th>填写位置</th></tr></thead><tbody><tr><td>1</td><td>渠道</td><td>渠道的 <code>ChannelProfile</code>，见 <a href="../../Doc/sdk.html#渠道">SDK 与渠道</a></td></tr><tr><td>2</td><td>环境：开发、测试、正式</td><td><code>AppSettings</code> 的下半部分</td></tr><tr><td>3</td><td>基础值</td><td><code>AppSettings</code> 的上半部分</td></tr></tbody></table></div>
+<p>可以按环境和渠道覆盖的配置有 CDN 地址、备用 CDN 地址、服务器地址、反馈地址和日志等级。</p>
+<p><code>BuildInfo</code> 决定当前使用的环境和渠道，读取时不需要区分：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> url = settings.CdnRoot; <span class="comment">// 当前环境和渠道的值</span></code></pre>
-<ul><li>开启远程资源后，启动时会检查 CDN 地址，缺少或格式不对时报错。正式环境必须用 HTTPS。</li><li>要让更多的值可以覆盖，在 <code>AppSettingsOverride</code> 里加一个同名字段，再照 <code>AppSettings.CdnRoot</code> 的写法读取。</li></ul>
+<div class="alert important"><p class="label">重要</p><p>开启远程资源后必须填写有效的 CDN 地址，正式环境必须使用 HTTPS。否则启动时报错，应用无法运行。</p></div>
+<h2 id="规则与限制">规则与限制</h2>
+<ul><li><strong>更新方式</strong>：配置和它的代码都跟随安装包，修改后需要发布新的安装包。</li><li><strong>扩展配置</strong>：游戏需要更多配置时，继承 <code>AppSettings</code> 和 <code>ChannelProfile</code>，写法见<a href="#完整示例">完整示例</a>。升级框架不影响这些子类。</li><li><strong>启动检查</strong>：需要检查新增的配置时，重写 <code>Validate</code>，先调用 <code>base.Validate()</code>，有问题时抛出异常。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>加一个“帮助网址”，海外渠道使用不同的地址：</p>
-<ol><li><p>在 <code>AppSettings.cs</code> 里加字段和属性：</p>
-<pre><button class="copy">复制</button><code>[SerializeField, Tooltip(<span class="string">"帮助页面的地址"</span>)] <span class="keyword">private</span> <span class="keyword">string</span> _helpUrl = <span class="string">"https://example.com/help"</span>;
+<p>增加一项“帮助网址”，海外渠道使用不同的地址：</p>
+<ol><li><p>在 <code>Assets/HexApp/Runtime</code> 中编写两个子类。<code>OverrideValue&lt;T&gt;</code> 是带勾选框的值，没有勾选时使用基础值：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Launch;
+<span class="keyword">using</span> UnityEngine;
 
-<span class="keyword">public</span> <span class="keyword">string</span> HelpUrl =&gt; ChannelOverride.HelpUrl.Or(EnvironmentOverride.HelpUrl.Or(_helpUrl));</code></pre></li></ol>
-<ol><li><p>在 <code>AppSettingsOverride.cs</code> 里加同名字段，环境和渠道就能覆盖它：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">public</span> OverrideValue&lt;<span class="keyword">string</span>&gt; HelpUrl;</code></pre></li></ol>
-<ol><li>在海外渠道的 <code>ChannelProfile</code> 里勾选 <code>Help Url</code>，填写海外的地址。</li><li><p>业务里直接读取，不用判断渠道：</p>
+<span class="keyword">namespace</span> HexApp
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// 渠道里可以覆盖的游戏配置。</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> GameChannel : ChannelProfile
+    {
+        [SerializeField] <span class="keyword">private</span> OverrideValue&lt;<span class="keyword">string</span>&gt; _helpUrl;
+
+        <span class="keyword">public</span> OverrideValue&lt;<span class="keyword">string</span>&gt; HelpUrl =&gt; _helpUrl;
+    }
+}</code></pre>
+<pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Launch;
+<span class="keyword">using</span> UnityEngine;
+
+<span class="keyword">namespace</span> HexApp
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// 游戏自己的配置。</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> GameSettings : AppSettings
+    {
+        [SerializeField, Tooltip(<span class="string">"帮助页面的地址"</span>)] <span class="keyword">private</span> <span class="keyword">string</span> _helpUrl = <span class="string">"https://example.com/help"</span>;
+
+        <span class="keyword">public</span> <span class="keyword">string</span> HelpUrl =&gt; ((GameChannel)Channel).HelpUrl.Or(_helpUrl);
+    }
+}</code></pre></li><li>修改现有资产的类型。选中 <code>AppSettings.asset</code>，在 Inspector 右上角的菜单中切换到「Debug」，把「Script」改为 <code>GameSettings</code>，再切回「Normal」，已经填写的值会保留。用同样的方法把每个渠道的资产改为 <code>GameChannel</code>。</li><li><p>在 <code>HotfixEntry.Install</code> 中登记，业务从构造函数取得 <code>GameSettings</code>：</p>
+<pre><button class="copy">复制</button><code>registry.Add(services =&gt; (GameSettings)services.Get&lt;AppSettings&gt;());</code></pre></li><li><p>在海外渠道中勾选「Help Url」，填写海外的地址。业务直接读取，不需要判断渠道：</p>
 <pre><button class="copy">复制</button><code>platform.OpenUrl(settings.HelpUrl);</code></pre></li></ol>
-<p>这两个文件跟随安装包，改动以后要发布新的安装包。经常要改的值放在<a href="../../Doc/sdk.html#远程配置">远程配置</a>或者<a href="../../Doc/modules/config.html">配表</a>里。</p>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>启动时提示 CDN 地址不对</td><td>开启远程资源后必须填写，正式环境要用 <code>https://</code></td></tr><tr><td>改了基础值，运行时没有变化</td><td>当前的环境或渠道覆盖了它，看 <code>AppSettings</code> 下半部分和 <code>ChannelProfile</code> 里勾选的项</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>Production needs an HTTPS address, but Cdn Root is 'X'.</code></td><td>开启远程资源后没有填写 CDN 地址或格式不对，或正式环境没有使用 HTTPS</td><td>填写正确的地址，正式环境以 <code>https://</code> 开头</td></tr><tr><td>修改基础值后，运行时没有变化</td><td>当前的环境或渠道覆盖了它</td><td>检查 <code>AppSettings</code> 下半部分和 <code>ChannelProfile</code> 中勾选的项</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#配置文件">配置文件</a><a class="level2" href="#环境和渠道">环境和渠道</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#配置文件">配置文件</a><a class="level2" href="#环境和渠道">环境和渠道</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

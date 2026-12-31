@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.en.html">Environment</a>
 <a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/getting-started.en.html">Getting started</a>
-<a href="../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../Doc/server.en.html">Game server protocol</a>
 <a href="../Doc/release.en.html" class="active">Build and release</a>
 <a href="../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/assets.en.html">Assets</a>
 <a href="../Doc/modules/update.en.html">Updates</a>
 <a href="../Doc/modules/scene.en.html">Scenes</a>
-<a href="../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../Doc/modules/ui.en.html">UI</a>
 <a href="../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.en.html">HTTP</a>
 <a href="../Doc/modules/network.en.html">Network connection</a>
 <a href="../Doc/modules/clock.en.html">Server time</a>
-<a href="../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../Doc/modules/audio.en.html">Audio</a>
 <a href="../Doc/modules/input.en.html">Input</a>
@@ -119,79 +133,92 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="build-and-release">Build and release</h1>
 <p><a href="../Doc/release.html">中文</a> | English</p>
-<p>The player and the content are released separately: the player goes to the store, assets and hot-update code go to your own CDN. On a new computer or with a new person, just follow this page step by step.</p>
+<p>A HexEngine app has two release lines: the player goes to the app store, while assets, config tables and hot-update code go to your own CDN as hot-update content. This page first shows which line a change belongs to, then gives the full steps of both lines from building to releasing and rolling back.</p>
+<p>The commands on this page are written for a game project, where the Unity project is the repository root. In the framework repository the project is in <code>HexClient</code>: replace <code>-projectPath .</code> with <code>-projectPath ./HexClient</code>, and put <code>HexClient/</code> in front of <code>Builds</code> and <code>Bundles</code>.</p>
+<h2 id="choosing-a-release-line">Choosing a release line</h2>
+<div class="table"><table><thead><tr><th>Aspect</th><th>Player</th><th>Hot-update content</th></tr></thead><tbody><tr><td>Contains</td><td>The engine, plugins, the framework, <code>HexApp.Runtime</code>, and one packaged copy of the assets and hot-update code</td><td>Assets, config tables and the code of <code>HexApp.Hotfix</code></td></tr><tr><td>Released to</td><td>The app store. macOS and Windows can also be distributed by yourself</td><td>Your own CDN</td></tr><tr><td>When players get it</td><td>After updating in the store or installing again</td><td>Automatically at the next launch</td></tr><tr><td>When to use it</td><td>The first release, and changes to the engine version, plugins, SDKs, permissions, Player settings, the framework or <code>HexApp.Runtime</code></td><td>Changes that only affect the UI, assets, config tables or the code of <code>HexApp.Hotfix</code></td></tr><tr><td>When something goes wrong</td><td>Submit a new player with a higher build number</td><td>Return to any earlier release</td></tr><tr><td>Platforms</td><td>All</td><td>Android, iOS, macOS, Windows</td></tr><tr><td>Steps</td><td><a href="#building-a-player">Building a player</a>, <a href="#releasing-on-each-platform">Releasing on each platform</a></td><td><a href="#publishing-hot-update-content">Publishing hot-update content</a></td></tr></tbody></table></div>
+<p>Web has no separate hot-update content. The hot-update code is compiled into the website, and deploying again is the update. See <a href="#web">Web</a>.</p>
+<p>Hot-update content must not change the main purpose of the app. For the limits of the stores see <a href="../Doc/store-checklist.en.html#hot-update-compliance">Hot-update compliance</a>.</p>
 <h2 id="building-a-player">Building a player</h2>
-<p>Every kind of player has a build profile in <code>Assets/Settings/Hex/Profiles</code>. It sets the platform, the environment, the channel, whether debugging features are kept, and the size limit.
-Create another one with <code>Assets/Create/Hex/Build Profile</code>. The file name is the name of the profile.</p>
-<p>In the Editor open the menu item <code>Hex/Player Builder</code>, choose a profile, enter the version and the build number, and click <code>构建</code> (Build). The command line and the build machine use the same process:</p>
+<h3 id="build-profiles">Build profiles</h3>
+<p>Every kind of player has a build profile in <code>Assets/Settings/Hex/Profiles</code>. It sets the platform, the environment, the channel, whether debugging features are kept, and the size limit. The starter project has these profiles:</p>
+<div class="table"><table><thead><tr><th>Profile</th><th>Environment</th><th>Result</th><th>Purpose</th></tr></thead><tbody><tr><td><code>Android</code></td><td>Production</td><td>AAB. The build fails above 150 MB</td><td>Upload to Google Play</td></tr><tr><td><code>AndroidTest</code></td><td>Test</td><td>APK with debugging features</td><td>Install directly on test devices</td></tr><tr><td><code>iOS</code></td><td>Production</td><td>Xcode project</td><td>Upload to the App Store</td></tr><tr><td><code>iOSTest</code></td><td>Test</td><td>Xcode project with debugging features</td><td>Testing</td></tr><tr><td><code>macOS</code></td><td>Production</td><td>Supports Apple silicon and Intel</td><td>Release</td></tr><tr><td><code>macOSTest</code></td><td>Test</td><td>Apple silicon only, with debugging features</td><td>Testing</td></tr><tr><td><code>Windows</code></td><td>Production</td><td>64-bit program</td><td>Release</td></tr><tr><td><code>Web</code></td><td>Production</td><td>Website folder. The build fails above 40 MB</td><td>Release</td></tr></tbody></table></div>
+<p>Create another profile with the menu item <code>Assets/Create/Hex/Build Profile</code>. The file name is the name of the profile. Check two options in a profile for release:</p>
+<ul><li><strong>Is Debug Enabled</strong>: leave it unchecked. The player then only keeps error logs and has no debug panel.</li><li><strong>Is Remote Content Enabled</strong>: check it when you need hot updates. It is unchecked by default.</li></ul>
+<div class="alert important"><p class="label">Important</p><p>A player built without <code>Is Remote Content Enabled</code> never checks for updates, and players can only replace the app. If you plan to use hot updates, <a href="../Doc/modules/update.en.html#before-the-first-release">prepare the keys and the CDN address</a> before you build the first store player.</p></div>
+<h3 id="signing-information">Signing information</h3>
+<p>Signing information is only read from environment variables and never written into the project. Without it you can still build, but you cannot upload the result to a store:</p>
+<div class="table"><table><thead><tr><th>Environment variable</th><th>Contents</th></tr></thead><tbody><tr><td><code>HEX_ANDROID_KEYSTORE</code>, <code>HEX_ANDROID_KEYSTORE_PASSWORD</code></td><td>Path and password of the Android keystore</td></tr><tr><td><code>HEX_ANDROID_KEY_ALIAS</code>, <code>HEX_ANDROID_KEY_PASSWORD</code></td><td>Name and password of the key in the keystore</td></tr><tr><td><code>HEX_APPLE_TEAM_ID</code></td><td>Apple team id</td></tr><tr><td><code>HEX_APPLE_API_KEY</code>, <code>HEX_APPLE_API_KEY_ID</code>, <code>HEX_APPLE_API_ISSUER</code></td><td>Key file, key id and issuer id of App Store Connect</td></tr><tr><td><code>HEX_APPLE_DEVELOPER_ID</code></td><td>Name of the certificate for releasing the macOS player outside the store</td></tr></tbody></table></div>
+<ul><li><strong>Android</strong>: set all four variables together. With none of them the player gets a debug signature, and with only some of them the build fails.</li><li><strong>iOS</strong>: without <code>HEX_APPLE_TEAM_ID</code> you have to choose the development team by hand in Xcode.</li><li><strong>Build machine</strong>: keep these values in the secret store of the pipeline.</li><li><strong>Accidental commits</strong>: <code>CI/check-secrets.sh</code> checks the repository for secrets committed by mistake.</li></ul>
+<h3 id="build-steps">Build steps</h3>
+<ol><li>Before the first build on a computer, run the menu item <code>HybridCLR/Installer...</code> and finish the installation.</li><li>Open the menu item <code>Hex/Player Builder</code>, choose a profile, and enter the version and the build number. Players see the version. The build number has to be higher with every upload to a store.</li><li>Click <code>构建</code> (Build). When the current platform differs from the profile, the button reads <code>切换到 {平台}</code> (Switch to {platform}). Click it first to switch.</li><li>When the build is done, find the result in <code>Builds/{profile}/{version}.{build number}</code>.</li></ol>
+<p>The command line and the build machine use the same process. Close the Editor before you run it:</p>
 <pre><button class="copy">Copy</button><code>UNITY=/Applications/Unity/Hub/Editor/6000.3.31f1/Unity.app/Contents/MacOS/Unity
-"$UNITY" -batchmode -nographics -projectPath ./HexClient -buildTarget Android \
+"$UNITY" -batchmode -nographics -projectPath . -buildTarget Android \
   -executeMethod Hex.Build.Editor.PlayerBuildCommand.Run \
   -profile Android -appVersion 1.2.0 -buildNumber 12 -logFile -</code></pre>
-<p>It prepares the hot-update code, builds the asset bundles, builds the player, checks the size, and finally restores the settings it changed. The result is in
-<code>HexClient/Builds/{profile}/{version}.{build number}</code>:</p>
-<div class="table"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td>The player</td><td>Upload it to the store or test it yourself</td></tr><tr><td><code>build.json</code></td><td>Version, content version, commit and size, to find out how this player was made</td></tr><tr><td><code>AotAssemblies</code></td><td>The APIs in this player. You need them to publish hot updates for it later, so keep them with the player</td></tr></tbody></table></div>
-<ul><li>Before the first build on a computer run the menu item <code>HybridCLR/Installer...</code>.</li><li>The version is for players. The build number has to be larger with every upload to a store.</li><li>A player built without <code>Is Debug Enabled</code> only has error logs and no debug panel. Build store players this way.</li><li>To add a step before or after the build, implement <code>IPlayerBuildStep</code>. The build finds it automatically.</li></ul>
-<p>Signing information is only read from environment variables and never written into the project. Without it you can still build, but not upload to a store:</p>
-<div class="table"><table><thead><tr><th>Environment variable</th><th>Contents</th></tr></thead><tbody><tr><td><code>HEX_ANDROID_KEYSTORE</code>, <code>HEX_ANDROID_KEYSTORE_PASSWORD</code></td><td>Path and password of the Android keystore</td></tr><tr><td><code>HEX_ANDROID_KEY_ALIAS</code>, <code>HEX_ANDROID_KEY_PASSWORD</code></td><td>Name and password of the key in the keystore</td></tr><tr><td><code>HEX_APPLE_TEAM_ID</code></td><td>Apple team id</td></tr><tr><td><code>HEX_APPLE_API_KEY</code>, <code>HEX_APPLE_API_KEY_ID</code>, <code>HEX_APPLE_API_ISSUER</code></td><td>Key file, key id and issuer id of App Store Connect</td></tr><tr><td><code>HEX_APPLE_DEVELOPER_ID</code></td><td>Name of the certificate for releasing the macOS player outside the store</td></tr></tbody></table></div>
-<p>On the build machine these values are in the secret store of the pipeline. <code>CI/check-secrets.sh</code> checks the repository for secrets committed by mistake.</p>
+<p>The build prepares the hot-update code, builds the asset bundles, builds the player, checks the size, and finally restores the settings it changed. The output folder contains:</p>
+<div class="table"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td>The player</td><td>Upload it to the store or use it for testing</td></tr><tr><td><code>build.json</code></td><td>Version, content version, commit and size, to find out where this player came from</td></tr><tr><td><code>AotAssemblies</code></td><td>The APIs in this player, needed later to publish hot-update content for it. Web does not have it</td></tr><tr><td>Symbols</td><td>Needed to restore crash call stacks. For the location on each platform see <a href="#restoring-crash-call-stacks">Restoring crash call stacks</a></td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">Warning</p><p>Keep the complete build folder of every released version. Building again does not guarantee <code>AotAssemblies</code> and symbols that match the released player. Without them you can neither check whether hot-update code fits nor restore native crashes.</p></div>
+<p>To add a step before or after the build, implement <code>IPlayerBuildStep</code>. The build runs it automatically. See <a href="../Doc/modules/build.en.html">Build tools</a>.</p>
+<h2 id="releasing-on-each-platform">Releasing on each platform</h2>
 <h3 id="android">Android</h3>
-<ul><li><code>Android</code> creates the AAB for Google Play, <code>AndroidTest</code> an APK that can be installed directly and has debugging features.</li><li><code>symbols.zip</code> next to the player holds the symbols. Upload it with the AAB, and the store uses it to restore crash call stacks.</li><li>When there are many assets and the base package exceeds the limit of the store, check <code>Is Asset Pack Enabled</code>. The packaged content then goes into a separate asset pack that is downloaded together.</li><li>The player only asks for permissions it uses. After adding an SDK, check the merged manifest for additional permissions.</li></ul>
+<ol><li>Set the four environment variables that start with <code>HEX_ANDROID_</code> and build with the <code>Android</code> profile to get the AAB.</li><li>Check the merged manifest. The player only asks for permissions it uses. After adding an SDK, make sure there are no unnecessary ones.</li><li>Upload the AAB to Google Play together with the symbols next to it, a file whose name ends with <code>symbols.zip</code>. The console uses them to restore crash call stacks.</li></ol>
+<p>When there are many assets and the base package exceeds the limit of the store, check <code>Is Asset Pack Enabled</code> in the profile. The packaged content then goes into a separate asset pack that is downloaded during installation.</p>
 <h3 id="ios">iOS</h3>
-<p>The build creates an Xcode project. With the environment variables above set, this archives it and uploads it to TestFlight:</p>
-<pre><button class="copy">Copy</button><code>CI/upload-ios.sh HexClient/Builds/iOS/1.2.0.12/Xcode</code></pre>
-<ul><li><code>iOS</code> is for the store, <code>iOSTest</code> has debugging features.</li><li>Without a device you can run it in the simulator first: in <code>Player Settings/iOS</code> set <code>Target SDK</code> to <code>Simulator SDK</code> and
-<code>Simulator Architecture</code> to <code>ARM64</code>, build, and choose a simulator in Xcode. Change them back before uploading to the store.
-The simulator does not support 2x antialiasing. With the quality "High" there is one <code>RenderPass</code> error in one frame after launch, which you can ignore.</li><li>The privacy manifest already covers the APIs the framework uses. Add the data your app collects in <code>Assets/Plugins/iOS/PrivacyInfo.xcprivacy</code>; the build merges it.</li><li>When your app only uses encryption that needs no export declaration, such as HTTPS, check <code>Is Encryption Exempt</code> and you do not have to answer the question for every upload.</li></ul>
+<ol><li>Set <code>HEX_APPLE_TEAM_ID</code> and the three environment variables that start with <code>HEX_APPLE_API_</code>.</li><li>Describe the data your app collects in <code>Assets/Plugins/iOS/PrivacyInfo.xcprivacy</code>. The build merges it into the privacy manifest, which already covers the APIs the framework uses.</li><li>When your app only uses encryption that needs no export declaration, such as HTTPS, check <code>Is Encryption Exempt</code> in the profile. You are then no longer asked at every upload.</li><li>Build with the <code>iOS</code> profile to get the Xcode project.</li><li><p>Archive it and upload it to TestFlight:</p>
+<pre><button class="copy">Copy</button><code>CI/upload-ios.sh Builds/iOS/1.2.0.12/Xcode</code></pre></li></ol>
+<p>Without a device you can run the app in the simulator: in <code>Player Settings/iOS</code> set <code>Target SDK</code> to <code>Simulator SDK</code> and <code>Simulator Architecture</code> to <code>ARM64</code>, build, and choose a simulator in Xcode. Change them back before uploading to the store. The simulator does not support 2x antialiasing. With the quality <code>高</code> (High) one frame after launch reports a <code>RenderPass</code> error, which you can ignore.</p>
 <h3 id="macos">macOS</h3>
-<p>The player supports Apple silicon and Intel. Outside the store it has to be signed and notarized, or it does not open on other computers:</p>
-<pre><button class="copy">Copy</button><code>CI/sign-macos.sh HexClient/Builds/macOS/1.2.0.12/HexEngine.app</code></pre>
+<p><code>macOSTest</code> has <code>Is Apple Silicon Only</code> checked. The code is compiled once instead of twice, and the build is much faster. Uncheck it when a tester has an Intel Mac.</p>
+<p>Outside the store the app has to be signed and notarized, or it does not open on other computers. Set <code>HEX_APPLE_DEVELOPER_ID</code> and the three environment variables that start with <code>HEX_APPLE_API_</code>, then run this. The result is a zip file next to the app:</p>
+<pre><button class="copy">Copy</button><code>CI/sign-macos.sh Builds/macOS/1.2.0.12/HexEngine.app</code></pre>
 <h3 id="windows">Windows</h3>
-<p>The player uses IL2CPP and can only be built on Windows. It needs Windows Build Support (IL2CPP) of Unity
-and "Desktop development with C++" in Visual Studio. The build command is the same with <code>-buildTarget StandaloneWindows64</code> and the profile <code>Windows</code>.
-Sign it with your own certificate:</p>
-<pre><button class="copy">Copy</button><code>signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /a HexEngine.exe</code></pre>
-<p>An IL2CPP program needs the Visual C++ runtime, so include <code>vc_redist.x64.exe</code> in the installer.</p>
+<ol><li>Prepare a Windows computer with Windows Build Support (IL2CPP) of Unity and "Desktop development with C++" of Visual Studio. The player uses IL2CPP and can only be built on Windows.</li><li>Use the same build command with <code>-buildTarget StandaloneWindows64</code> and the profile <code>Windows</code>.</li><li><p>Sign it with your own certificate:</p>
+<pre><button class="copy">Copy</button><code>signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /a HexEngine.exe</code></pre></li><li>Include <code>vc_redist.x64.exe</code> in the installer. An IL2CPP program needs the Visual C++ runtime.</li></ol>
 <h3 id="web">Web</h3>
-<p>Hot-update code is compiled in, and deploying again is the update. Upload the whole <code>HexEngine</code> folder to the website, keep the old files, and upload <code>index.html</code> last.
-To update only assets and tables, build the asset bundles again and upload <code>Assets/StreamingAssets/yoo</code> to <code>StreamingAssets/yoo</code> on the website,
-with <code>Main.version</code> last.</p>
-<p>The website has to meet the points below. For nginx see <code>Tools/Web/nginx.conf</code>:</p>
-<ul><li>Use HTTPS. Browsers only support Brotli over HTTPS and on the local machine.</li><li><code>.br</code> files return <code>Content-Encoding: br</code>, and <code>.wasm.br</code> has the <code>Content-Type</code> <code>application/wasm</code>.</li><li>File names in <code>Build</code> contain a hash and can be cached forever. <code>index.html</code> and <code>Main.version</code> must not be cached, or players do not see updates.</li><li>Do not change the domain or the folder after the release. Saves are stored in the browser by address, and with another address the old ones are lost.</li></ul>
-<p>More notes:</p>
-<ul><li>The loading page is <code>Assets/WebGLTemplates/Hex/index.html</code> and can be replaced with your own.</li><li>It runs in every browser with WebGL 2: Chrome and Edge 80, Firefox 79, Safari 15.2 or later. The loading page asks for an update when the browser is too old.</li><li>The size limit only counts the <code>Build</code> folder, which is what has to be downloaded before the game starts.</li></ul>
-<h2 id="restoring-crash-call-stacks">Restoring crash call stacks</h2>
-<p>Reports of C# and hot-update code contain method names. Native code only has addresses, which need the symbols of the same build, so keep the build folder of every released version:</p>
-<div class="table"><table><thead><tr><th>Platform</th><th>Symbols</th><th>How to restore</th></tr></thead><tbody><tr><td>Android</td><td><code>symbols.zip</code></td><td>Unzip it and run <code>$NDK/ndk-stack -sym &lt;folder&gt;/arm64-v8a -dump crash.txt</code>. After uploading it to Google Play the console does it automatically</td></tr><tr><td>iOS, macOS</td><td><code>dSYMs</code> in the Xcode archive</td><td><code>atos -arch arm64 -o &lt;file in the dSYM&gt; -l &lt;load address&gt; &lt;address&gt;</code>. After uploading to App Store Connect the Organizer in Xcode does it automatically</td></tr></tbody></table></div>
-<p><code>appVersion</code> in the report says which player it was, and <code>contentVersion</code> which hot-update version was in use.</p>
-<h2 id="publishing-assets-and-code">Publishing assets and code</h2>
-<p>The release folder is <code>{CDN root}/{platform}/{app version}</code>. It can be a local folder or a remote folder of <a href="https://rclone.org">rclone</a>,
-which supports the common object storages. Before the first release prepare the <a href="../Doc/modules/update.en.html#preparation">keys and addresses</a>.</p>
-<ol><li><a href="../CI/README.en.html#building-asset-bundles">Build the asset bundles</a> with a new version number. The same version cannot be published twice with different content.</li><li><p>Upload them. Players do not see them yet. One folder can hold several versions, and unchanged files are not uploaded again:</p>
-<pre><button class="copy">Copy</button><code>Tools/Release/release.sh upload HexClient/Bundles/Android/Main/1.2.1 cdn:game/Android/1.2.0</code></pre></li></ol>
-<ol><li>In the menu item <code>Hex/Release</code> choose the output folder and click <code>生成发布文件</code> (Generate release file).</li><li><p>Publish. Players update at the next launch:</p>
-<pre><button class="copy">Copy</button><code>Tools/Release/release.sh publish HexClient/Bundles/Android/Main/1.2.1/release.txt cdn:game/Android/1.2.0</code></pre></li></ol>
-<p><code>release.txt</code> decides which version players use. It is signed, and any change to it is rejected. The CDN must not cache it for long.
-Hot-update code is compiled for a store player by default. To update a test player with debugging features, add <code>-profile AndroidTest</code> or choose its build profile in <code>Hex/Bundle Builder</code>.
-Before publishing hot-update code, copy the <code>AotAssemblies</code> saved next to the player to
-<code>HexClient/Library/HybridCLR/AssembliesPostIl2CppStrip/{platform}</code>. Building the bundles then checks whether the player contains the APIs the hot-update code uses.</p>
+<p>Before the first release configure the website as follows. For nginx see <code>Tools/Web/nginx.conf</code>:</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Requirement</th></tr></thead><tbody><tr><td>Protocol</td><td>Use HTTPS. Browsers only support Brotli over HTTPS and on the local machine</td></tr><tr><td>Response headers</td><td><code>.br</code> files return <code>Content-Encoding: br</code>, and <code>.wasm.br</code> has the <code>Content-Type</code> <code>application/wasm</code></td></tr><tr><td>Cached for long</td><td>File names in <code>Build</code> contain a hash, so these files can be cached forever</td></tr><tr><td>Not cached</td><td><code>index.html</code> and <code>Main.version</code>, or players do not see updates</td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">Warning</p><p>Do not change the domain or the folder after the release. Saves are stored in the browser by address, and players cannot read their old saves at another address.</p></div>
+<p>For every deployment and update keep the old files on the website and upload the entry file last:</p>
+<div class="table"><table><thead><tr><th>What changed</th><th>Upload</th><th>Upload last</th></tr></thead><tbody><tr><td>Code, or code and assets</td><td>Build with the <code>Web</code> profile and upload the whole website folder. It is named after the product, for example <code>HexEngine</code></td><td><code>index.html</code></td></tr><tr><td>Only assets and config tables</td><td>Build the asset bundles again and upload <code>Assets/StreamingAssets/yoo</code> to <code>StreamingAssets/yoo</code> on the website</td><td><code>Main.version</code></td></tr></tbody></table></div>
+<ul><li><strong>Loading page</strong>: it is <code>Assets/WebGLTemplates/Hex/index.html</code> and can be replaced with your own.</li><li><strong>Browsers</strong>: WebGL 2 is required, which means Chrome and Edge 80, Firefox 79, Safari 15.2 or later. The loading page asks for an update when the browser is too old.</li><li><strong>Size limit</strong>: it only counts the <code>Build</code> folder, which has to be downloaded before the game starts.</li></ul>
+<h2 id="publishing-hot-update-content">Publishing hot-update content</h2>
+<p>Hot-update content is published to <code>{CDN root}/{platform}/{app version}</code>. Every app version has its own release folder and does not affect the others. The release folder can be a local folder or a remote folder of <a href="https://rclone.org">rclone</a>, which supports the common object storages.</p>
+<p><code>release.txt</code> in the release folder decides which version players use. It is signed, and the client rejects any change to it.</p>
+<p>The platform names in the release folder are <code>Android</code>, <code>iOS</code>, <code>macOS</code> and <code>Windows</code>. The folders <code>Bundles</code> and <code>AssembliesPostIl2CppStrip</code> use the names of the build targets: <code>StandaloneOSX</code> for macOS, <code>StandaloneWindows64</code> for Windows, and the same names for the others.</p>
+<p>Before the first release <a href="../Doc/modules/update.en.html#before-the-first-release">prepare the keys and the CDN address</a>, and make sure the CDN does not cache <code>release.txt</code> for long.</p>
+<h3 id="publishing-a-new-version">Publishing a new version</h3>
+<p>This example uses app version 1.2.0 and the new content version 1.2.1:</p>
+<ol><li>Copy the contents of <code>AotAssemblies</code> from the build folder of the 1.2.0 player to <code>Library/HybridCLR/AssembliesPostIl2CppStrip/{build target}</code>. Building the bundles then checks whether the player contains the APIs the hot-update code uses.</li><li><a href="../CI/README.en.html#building-asset-bundles">Build the asset bundles</a> with a new version number. Hot-update code is compiled for a store player by default. To update a test player with debugging features, add <code>-profile AndroidTest</code> or choose its build profile in the menu item <code>Hex/Bundle Builder</code>.</li><li><p>Upload the bundles. Players do not see the new version yet, and unchanged files are not uploaded again:</p>
+<pre><button class="copy">Copy</button><code>Tools/Release/release.sh upload Bundles/Android/Main/1.2.1 cdn:game/Android/1.2.0</code></pre></li><li>Open the menu item <code>Hex/Release</code>, choose the build result as <code>资源包输出目录</code> (Bundle output folder), enter <code>1.2.0</code> as <code>应用版本</code> (App version), and click <code>生成发布文件</code> (Generate release file). <code>release.txt</code> is written to the chosen folder.</li><li><p>Publish:</p>
+<pre><button class="copy">Copy</button><code>Tools/Release/release.sh publish Bundles/Android/Main/1.2.1/release.txt cdn:game/Android/1.2.0</code></pre></li></ol>
+<div class="alert warning"><p class="label">Warning</p><p><code>publish</code> takes effect for live players at once, and players of this app version update at the next launch. Use a <a href="#staged-rollout">staged rollout</a> for larger changes first, and <a href="#returning-to-an-older-version">return to an older version</a> when something goes wrong.</p></div>
+<ul><li><strong>Version numbers</strong>: the same content version cannot be published twice with different content. When the content changes, build again with another version number.</li><li><strong>Keep old files</strong>: one release folder can hold several content versions. Do not delete old content or the records in the <code>releases</code> folder. Returning to an older version needs them.</li></ul>
 <h3 id="staged-rollout">Staged rollout</h3>
 <p>Let some of the players use the new version first, and release it to everyone when there are no problems:</p>
-<ol><li>Upload the new version.</li><li>In <code>Hex/Release</code> choose the current version as <code>资源包输出目录</code> (Bundle output folder), open <code>灰度</code> (Rollout), choose the folder of the new version and enter a percentage. Generate and publish.</li><li>Raise the percentage step by step, generating and publishing each time. Players who already have the new version do not go back.</li><li>When there are no problems, choose the new version as <code>资源包输出目录</code>, leave the rollout empty, generate and publish.</li></ol>
-<p>Devices listed in <code>灰度设备编号</code> (Rollout device ids) always use the new version, so testers can check the production environment. The id is shown after the version number on the login page.</p>
+<ol><li>Build and upload the new version with steps 1 to 3 of <a href="#publishing-a-new-version">Publishing a new version</a>.</li><li>In <code>Hex/Release</code> choose the current version as <code>资源包输出目录</code> (Bundle output folder), open <code>灰度</code> (Rollout), choose the new version as <code>灰度资源包目录</code> (Rollout bundle folder), and enter <code>灰度比例 %</code> (Rollout percentage).</li><li>Click <code>生成发布文件</code> (Generate release file), then <code>publish</code> the <code>release.txt</code> in the folder of the current version.</li><li>Raise the percentage step by step, generating and publishing each time. Players who already have the new version do not go back.</li><li>When there are no problems, choose the new version as <code>资源包输出目录</code>, clear the rollout settings, generate and publish.</li></ol>
+<p>Devices listed in <code>灰度设备编号</code> (Rollout device ids) always use the new version, so testers can check the production environment. Separate several ids with commas. The id is shown after the version number on the login page.</p>
 <h3 id="returning-to-an-older-version">Returning to an older version</h3>
-<p>Every release is recorded. List the earlier ones and return to one of them:</p>
+<p>Every release is recorded. List the recent ones, then return to one of them:</p>
 <pre><button class="copy">Copy</button><code>Tools/Release/release.sh list cdn:game/Android/1.2.0
 Tools/Release/release.sh rollback 20270101120000 cdn:game/Android/1.2.0</code></pre>
-<p><code>rollback</code> signs it again with a new number, so run it on the computer with the private key and close the Editor first. While the Editor is open,
-sign it with <code>退回以前的发布</code> (Return to an earlier release) in <code>Hex/Release</code> and then run <code>publish</code>.</p>
+<p><code>rollback</code> signs that release again with a new number and publishes it, and players return to it at the next launch. It starts Unity and reads the private key, so run it on the computer that has the key and close the Editor first. When the key is not at the default path <code>ReleaseKey/private-key.xml</code>, set its path with the environment variable <code>HEX_RELEASE_KEY</code>.</p>
+<p>While the Editor is open, do this instead:</p>
+<ol><li>Download <code>releases/{release number}.txt</code> from the release folder.</li><li>In <code>Hex/Release</code> click <code>退回以前的发布…</code> (Return to an earlier release…) and choose this file to sign it again.</li><li>Publish this file with <code>publish</code>.</li></ol>
 <h3 id="maintenance-and-retiring-old-apps">Maintenance and retiring old apps</h3>
-<p>In <code>Hex/Release</code> check <code>正在维护</code> (Under maintenance) or <code>需要到商店更新</code> (Update in the store required), enter a notice, generate and publish. Every app version has its own release folder,
-so to retire an old version, publish in the folder of that version.</p>
+<p>In <code>Hex/Release</code> check one of these options, enter a notice in <code>公告</code> (Notice), then generate and publish. Players see the notice at launch and cannot enter the game:</p>
+<div class="table"><table><thead><tr><th>Option</th><th>When to use it</th><th>What players can do</th></tr></thead><tbody><tr><td><code>正在维护</code> (Under maintenance)</td><td>Temporary situations such as server downtime</td><td>Retry</td></tr><tr><td><code>需要到商店更新</code> (Update in the store required)</td><td>Retiring an old app version</td><td>Go to the store and update</td></tr></tbody></table></div>
+<ul><li><strong>Where to publish</strong>: every app version has its own release folder. To retire an old version, publish in the folder of that version.</li><li><strong>Returning to normal</strong>: uncheck the option, generate and publish again.</li></ul>
+<h2 id="restoring-crash-call-stacks">Restoring crash call stacks</h2>
+<p>Reports of C# and hot-update code contain method names. Native code only has addresses, which have to be restored with the symbols of the same build:</p>
+<div class="table"><table><thead><tr><th>Platform</th><th>Symbols</th><th>How to restore</th></tr></thead><tbody><tr><td>Android</td><td>The file next to the player whose name ends with <code>symbols.zip</code></td><td>Unzip it and run <code>$NDK/ndk-stack -sym &lt;folder&gt;/arm64-v8a -dump crash.txt</code>. After uploading it to Google Play the console does it automatically</td></tr><tr><td>iOS, macOS</td><td><code>dSYMs</code> in the Xcode archive</td><td><code>atos -arch arm64 -o &lt;file in the dSYM&gt; -l &lt;load address&gt; &lt;address&gt;</code>. After uploading to App Store Connect the Organizer in Xcode does it automatically</td></tr></tbody></table></div>
+<p><code>appVersion</code> in the report is the version of the player, and <code>contentVersion</code> the hot-update version in use at that time.</p>
 <h2 id="command-line-arguments">Command line arguments</h2>
-<div class="table"><table><thead><tr><th>Entry point</th><th>Arguments</th></tr></thead><tbody><tr><td><code>Hex.Build.Editor.PlayerBuildCommand.Run</code></td><td><code>-profile</code>, <code>-appVersion</code>, <code>-buildNumber</code></td></tr><tr><td><code>Hex.Build.Editor.BundleBuildCommand.Run</code></td><td><code>-builder</code>, <code>-packageName</code>, <code>-buildVersion</code>, <code>-outputRoot</code>, <code>-profile</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Run</code></td><td><code>-contentDirectory</code>, <code>-appVersion</code>, <code>-notice</code>, <code>-maintenance</code>, <code>-appOutdated</code>, <code>-trialDirectory</code>, <code>-trialPercent</code>, <code>-trialDevices</code>, <code>-privateKey</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Renew</code></td><td><code>-release</code>, <code>-privateKey</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Entry point</th><th>Purpose</th><th>Arguments</th></tr></thead><tbody><tr><td><code>Hex.Build.Editor.PlayerBuildCommand.Run</code></td><td>Build a player</td><td><code>-profile</code>, <code>-appVersion</code>, <code>-buildNumber</code></td></tr><tr><td><code>Hex.Build.Editor.BundleBuildCommand.Run</code></td><td>Build asset bundles</td><td><code>-builder</code>, <code>-packageName</code>, <code>-buildVersion</code>, <code>-outputRoot</code>, <code>-profile</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Run</code></td><td>Generate a release file</td><td><code>-contentDirectory</code>, <code>-appVersion</code>, <code>-notice</code>, <code>-maintenance</code>, <code>-appOutdated</code>, <code>-trialDirectory</code>, <code>-trialPercent</code>, <code>-trialDevices</code>, <code>-privateKey</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Renew</code></td><td>Sign an earlier release file again</td><td><code>-release</code>, <code>-privateKey</code></td></tr></tbody></table></div>
+<p>When you omit the version or the build number of a player, the values in <code>Player Settings</code> are used.</p>
 </article></main>
-<aside><a class="level2" href="#building-a-player">Building a player</a><a class="level3" href="#android">Android</a><a class="level3" href="#ios">iOS</a><a class="level3" href="#macos">macOS</a><a class="level3" href="#windows">Windows</a><a class="level3" href="#web">Web</a><a class="level2" href="#restoring-crash-call-stacks">Restoring crash call stacks</a><a class="level2" href="#publishing-assets-and-code">Publishing assets and code</a><a class="level3" href="#staged-rollout">Staged rollout</a><a class="level3" href="#returning-to-an-older-version">Returning to an older version</a><a class="level3" href="#maintenance-and-retiring-old-apps">Maintenance and retiring old apps</a><a class="level2" href="#command-line-arguments">Command line arguments</a></aside>
+<aside><a class="level2" href="#choosing-a-release-line">Choosing a release line</a><a class="level2" href="#building-a-player">Building a player</a><a class="level3" href="#build-profiles">Build profiles</a><a class="level3" href="#signing-information">Signing information</a><a class="level3" href="#build-steps">Build steps</a><a class="level2" href="#releasing-on-each-platform">Releasing on each platform</a><a class="level3" href="#android">Android</a><a class="level3" href="#ios">iOS</a><a class="level3" href="#macos">macOS</a><a class="level3" href="#windows">Windows</a><a class="level3" href="#web">Web</a><a class="level2" href="#publishing-hot-update-content">Publishing hot-update content</a><a class="level3" href="#publishing-a-new-version">Publishing a new version</a><a class="level3" href="#staged-rollout">Staged rollout</a><a class="level3" href="#returning-to-an-older-version">Returning to an older version</a><a class="level3" href="#maintenance-and-retiring-old-apps">Maintenance and retiring old apps</a><a class="level2" href="#restoring-crash-call-stacks">Restoring crash call stacks</a><a class="level2" href="#command-line-arguments">Command line arguments</a></aside>
 <script src="../search.en.js"></script>
 <script>
 const root = "../";

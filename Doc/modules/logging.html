@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html" class="active">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,23 +133,31 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="日志">日志</h1>
 <p>中文 | <a href="../../Doc/modules/logging.en.html">English</a></p>
-<p>输出和保存日志，玩家反馈问题时可以带上。</p>
+<p>日志模块输出运行信息，并把最近几次启动的日志保存在本机，应用闪退后仍能找回。玩家反馈问题时可以一起发送给开发者。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>Log</code>（写入日志）、<code>ILogFileService</code>（读取日志文件）</td></tr><tr><td>登记</td><td><code>Log</code> 不需要登记。日志文件由 <code>LogFileInstaller</code> 提供，在 <code>AppComposition</code> 中，起步项目已登记</td></tr><tr><td>依赖</td><td>文件（<code>IFileStore</code>）</td></tr><tr><td>接口清单</td><td><code>Hex.Core</code>、<code>Hex.Modules.LogFile</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p><code>Log</code> 不需要登记，任何地方都可以直接调用。保存日志文件要在 <code>AppComposition</code> 里登记，起步项目已经登记：</p>
+<p><code>Log</code> 可以在任何位置直接调用。保存日志文件需要登记：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> LogFileInstaller())</code></pre>
-<h2 id="写日志">写日志</h2>
+<h2 id="写入日志">写入日志</h2>
 <p>最后一个参数是标签，显示在内容前面，可以省略：</p>
 <pre><button class="copy">复制</button><code>Log.Info(<span class="string">"Battle started."</span>, <span class="string">"Battle"</span>);                     <span class="comment">// [Battle] Battle started.</span>
 Log.Warning(<span class="string">$"Item {id} has no icon."</span>, <span class="string">"Bag"</span>);
 Log.Error(<span class="string">"The purchase failed."</span>, exception, <span class="string">"Shop"</span>);      <span class="comment">// 带上异常，会写出调用栈</span></code></pre>
-<ul><li>级别从低到高是 <code>Trace</code>、<code>Debug</code>、<code>Info</code>、<code>Warning</code>、<code>Error</code>、<code>Fatal</code>。低于 <code>Log.MinLevel</code> 的不输出，在 <code>AppSettings</code> 的 <code>Min Log Level</code> 里设置。</li><li><code>Log.Error</code> 以下的四种在没有定义 <code>HEX_LOG</code> 时会被编译器移除，包括参数里的字符串拼接。<code>Log.Error</code> 和 <code>Log.Fatal</code> 始终保留。</li><li>要把日志送到别的地方时，实现 <code>ILogTarget</code> 并调用 <code>Log.AddTarget</code>，写法见<a href="#完整示例">完整示例</a>。</li></ul>
+<p>需要把日志发送到其他位置时，实现 <code>ILogTarget</code> 并调用 <code>Log.AddTarget</code>，写法见<a href="#完整示例">完整示例</a>。</p>
+<h2 id="日志级别">日志级别</h2>
+<p>级别从低到高排列。没有定义 <code>HEX_LOG</code> 时，编译器会移除低级别的调用，包括参数中的字符串拼接：</p>
+<div class="table"><table><thead><tr><th>级别</th><th>没有定义 <code>HEX_LOG</code> 时</th></tr></thead><tbody><tr><td><code>Trace</code>、<code>Debug</code>、<code>Info</code>、<code>Warning</code></td><td>移除</td></tr><tr><td><code>Error</code>、<code>Fatal</code></td><td>保留</td></tr></tbody></table></div>
+<ul><li><strong>最低级别</strong>：低于 <code>Log.MinLevel</code> 的日志不输出，在 <code>AppSettings</code> 的 <code>Min Log Level</code> 中设置。</li><li><strong>平台</strong>：工程为 Android、iOS 和桌面平台定义了 <code>HEX_LOG</code> 和 <code>HEX_DEBUG</code>，编辑器切换到 Web 平台时没有。</li><li><strong>安装包</strong>：构建配置没有勾选「Is Debug Enabled」时，安装包会去掉这两个定义。</li></ul>
+<div class="alert important"><p class="label">重要</p><p>商店包的构建配置不要勾选「Is Debug Enabled」，否则全部日志和调试面板都会保留在安装包中。</p></div>
 <h2 id="日志文件和玩家反馈">日志文件和玩家反馈</h2>
-<p>日志会自动保存在本机，闪退后也能找回。需要时一次读出来：</p>
+<p>需要时一次读取最近几次启动的日志：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> text = logs.ReadRecent(); <span class="comment">// ILogFileService，最近几次启动的日志</span></code></pre>
-<ul><li>每 10 秒写一次，出现错误、切到后台和退出时马上写。最多保留 8 个文件，每个约 64 KB。</li><li>密码、令牌、邮箱和手机号在写入之前就隐去了。其他个人信息不要写进日志。</li><li>不会自动上传。设置界面的“反馈问题”由玩家点击后，才把日志、版本和设备型号发到服务器，并显示反馈编号。</li><li>在 <code>AppSettings</code> 的 Feedback Url 里填写接收地址，留空时不显示反馈按钮。服务器收到的 JSON 见 <code>FeedbackReport</code>，按 <code>id</code> 保存即可。</li></ul>
-<p>工程给 Android、iOS 和桌面平台定义了 <code>HEX_LOG</code> 和 <code>HEX_DEBUG</code>，编辑器切换到 Web 平台时没有。构建配置没有勾选「Is Debug Enabled」时，安装包里会去掉它们，商店包不要勾选。</p>
+<ul><li><strong>写入时机</strong>：每 10 秒写入一次。出现错误后 1 秒内写入，切到后台和退出时立即写入。</li><li><strong>保留数量</strong>：最多保留 8 个文件，每个约 64 KB。</li></ul>
+<div class="alert warning"><p class="label">警告</p><p>写入前只会自动隐去密码、令牌、邮箱和手机号。其他个人信息不要写进日志。</p></div>
+<p>日志不会自动上传，只有玩家主动反馈时才发送。启用反馈的步骤：</p>
+<ol><li>在 <code>AppSettings</code> 的 <code>Feedback Url</code> 中填写接收地址。留空时设置界面不显示“反馈问题”按钮。</li><li>服务器接收 JSON，字段见 <code>FeedbackReport</code>，按 <code>id</code> 保存。内容包括日志、账号编号、设备编号、版本、平台、设备型号和系统版本。</li><li>玩家点击“反馈问题”并确认发送后，界面显示反馈编号，也就是 <code>id</code>。客服用它查找对应的日志。</li></ol>
 <h2 id="完整示例">完整示例</h2>
-<p>把错误数量显示在自己的界面上。<code>Write</code> 可能在任意线程执行，里面不要调用 Unity 的接口：</p>
+<p>把错误数量显示在自己的界面上。<code>Write</code> 可能在任意线程执行，不要在其中调用 Unity 的接口：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Hex.Core;
@@ -169,9 +191,9 @@ Log.Error(<span class="string">"The purchase failed."</span>, exception, <span c
     }
 }</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>看不到 <code>Log.Info</code> 的内容</td><td>这个平台没有定义 <code>HEX_LOG</code>，或者 <code>AppSettings</code> 的 <code>Min Log Level</code> 更高</td></tr><tr><td>正式包里日志太多</td><td>构建配置是测试环境的，见<a href="../../Doc/release.html#构建安装包">构建安装包</a></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>看不到 <code>Log.Info</code> 的内容</td><td>当前平台没有定义 <code>HEX_LOG</code>，或者 <code>Min Log Level</code> 高于 <code>Info</code></td><td>检查平台的编译符号和 <code>AppSettings</code></td></tr><tr><td>正式包中日志太多</td><td>构建配置勾选了「Is Debug Enabled」</td><td>使用正式包的构建配置，见<a href="../../Doc/release.html#构建安装包">构建安装包</a></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#写日志">写日志</a><a class="level2" href="#日志文件和玩家反馈">日志文件和玩家反馈</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#写入日志">写入日志</a><a class="level2" href="#日志级别">日志级别</a><a class="level2" href="#日志文件和玩家反馈">日志文件和玩家反馈</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

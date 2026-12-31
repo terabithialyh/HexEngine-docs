@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,32 +133,39 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="graphics-quality-and-camera">Graphics quality and camera</h1>
 <p><a href="../../Doc/modules/rendering.html">中文</a> | English</p>
-<p>Quality levels with automatic selection, camera shake and blurred backgrounds.</p>
+<p>The rendering module chooses the graphics quality for the device and lowers it by one level when the frame rate stays low. It also provides the camera of the game world, camera shake and blurred backgrounds for popups.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Interface</td><td><code>IGraphicsService</code> (quality), <code>ICameraService</code> (camera)</td></tr><tr><td>Components</td><td><code>WorldCamera</code>, <code>BlurredBackground</code></td></tr><tr><td>Registration</td><td><code>RenderingInstaller</code> in <code>AppComposition</code>. Already registered in the starter project</td></tr><tr><td>Depends on</td><td>Assets (<code>IAssetService</code>), settings (<code>ISettingService</code>)</td></tr><tr><td>API list</td><td><code>Hex.Rendering</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IGraphicsService</code> and <code>ICameraService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> RenderingInstaller(minFrameRate: 40f)) <span class="comment">// With automatic quality, a frame rate that stays below this lowers the level</span></code></pre>
+<p><code>minFrameRate</code> is optional and defaults to 40. For a game with a target of 30 frames per second use 25.</p>
 <h2 id="graphics-quality">Graphics quality</h2>
-<p>There are four levels: low, medium, high and ultra. Each has its own URP asset in <code>Assets/Settings/Urp</code>. Phones and Web have no ultra.
-By default the level is chosen for the device and lowered by one when the frame rate stays low. Use it like this on a settings page:</p>
+<p>There are four levels: <code>Low</code>, <code>Medium</code>, <code>High</code> and <code>Ultra</code>. Each has its own URP asset in <code>Assets/Settings/Urp</code>. Phones and Web have no <code>Ultra</code>.</p>
+<p>Read and change the quality on a settings page:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">foreach</span> (<span class="keyword">var</span> quality <span class="keyword">in</span> graphics.Qualities) { }  <span class="comment">// The levels this platform offers</span>
 graphics.Quality = GraphicsQuality.High;         <span class="comment">// The player chose a level, so it is no longer adjusted automatically</span>
 graphics.IsAutomatic = <span class="keyword">true</span>;                     <span class="comment">// Back to automatic</span></code></pre>
-<p>The first use of a shader causes a short hitch. Play through the main scenes and pages once in the Editor, then run the menu item <code>Hex/Collect Shader Variants</code>.
-The preload step then compiles these shaders in advance. Run it again after the visuals changed noticeably.</p>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>Qualities</code></td><td>The levels this platform offers, from low to high</td></tr><tr><td><code>Quality</code></td><td>The current level. Setting it saves the choice and turns off automatic adjustment</td></tr><tr><td><code>IsAutomatic</code></td><td>Whether the level is chosen automatically, <code>true</code> by default</td></tr></tbody></table></div>
+<p>While the game runs, automatic selection only lowers the quality and never raises it, so it does not switch back and forth. At the next launch the level is chosen for the device again.</p>
+<h2 id="shader-warm-up">Shader warm-up</h2>
+<p>The first use of a shader causes a short hitch. Collect the shaders you use, and the starter project compiles them in advance in the preload step:</p>
+<ol><li>Run the game in the Editor and visit the main scenes and pages.</li><li>Run the menu item <code>Hex/Collect Shader Variants</code>. The result is saved to <code>Assets/ArtRes/Shaders/Warmup.shadervariants</code>.</li><li>Repeat both steps after the visuals changed noticeably.</li></ol>
 <h2 id="camera">Camera</h2>
-<p>Add a <code>WorldCamera</code> component to the camera that shows the game world, and use the service instead of <code>Camera.main</code>:</p>
+<p>Add a <code>WorldCamera</code> component to the camera that shows the game world, and use <code>ICameraService</code> instead of <code>Camera.main</code>:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> ray = cameras.World.ScreenPointToRay(point);
 cameras.Shake(0.2f);                             <span class="comment">// Shakes the screen without affecting code that follows with the camera</span></code></pre>
-<p>When a game scene has its own camera, the camera of the entry scene turns off and comes back after the scene is unloaded. Read <code>World</code> each time you use it.
-The UI is drawn directly on the screen. It needs no camera and does not become blurry at lower quality levels.</p>
-<p>For a blurred picture behind a popup, add a <code>BlurredBackground</code> component to the lowest <code>RawImage</code> and capture the screen once when the page opens:</p>
+<p>The first argument of <code>Shake</code> is the largest distance of the movement in meters. The second argument, <code>duration</code>, is the length in seconds and defaults to 0.3.</p>
+<div class="alert important"><p class="label">Important</p><p>Read <code>World</code> each time you use it and do not store it. When a game scene has its own camera, the camera of the entry scene turns off and comes back after the scene is unloaded.</p></div>
+<h2 id="blurred-background">Blurred background</h2>
+<p>Add a <code>BlurredBackground</code> component to the lowest <code>RawImage</code> of a popup. It captures and blurs the current picture once when the page opens:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">protected</span> <span class="keyword">override</span> <span class="keyword">async</span> UniTask OnOpenAsync()
 {
     UI.ScoreText.SetText(<span class="string">"result.score"</span>, Score);
     <span class="keyword">await</span> UI.Background.CaptureAsync();
 }</code></pre>
+<h2 id="rules-and-limits">Rules and limits</h2>
+<ul><li><strong>Level names</strong>: the levels in <code>Project Settings/Quality</code> must be named <code>Low</code>, <code>Medium</code>, <code>High</code> and <code>Ultra</code>. Levels with other names are ignored.</li><li><strong>UI</strong>: the UI is drawn directly on the screen. It needs no camera and does not become blurry at lower quality levels.</li></ul>
 <h2 id="complete-example">Complete example</h2>
-<p>A button on the settings page that steps through automatic, low, medium and high:</p>
+<p>A quality button on the settings page that steps through automatic, low, medium, high and ultra:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Linq;
 <span class="keyword">using</span> Hex.Rendering;
 
@@ -182,9 +203,9 @@ The UI is drawn directly on the screen. It needs no camera and does not become b
 Object.Instantiate(prefab, position, Quaternion.identity);
 cameras.Shake(0.3f, duration: 0.2f);</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Project Settings/Quality has no level named Low, Medium, High or Ultra</code></td><td>The quality levels were renamed. Use these four names again</td></tr><tr><td><code>cameras.World</code> is <code>null</code></td><td>The camera of the current scene has no <code>WorldCamera</code> component</td></tr><tr><td>The background behind a popup is black</td><td>Nothing can be captured when no picture is shown, for example when running from the command line</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>Project Settings/Quality has no level named Low, Medium, High or Ultra for this platform.</code></td><td>The quality levels were renamed</td><td>Use these four names again</td></tr><tr><td><code>cameras.World</code> is <code>null</code></td><td>The camera of the current scene has no <code>WorldCamera</code> component</td><td>Add the component</td></tr><tr><td>The background behind a popup is black</td><td>Nothing can be captured when no picture is shown, for example when running from the command line</td><td>Check it in an environment that shows a picture</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#graphics-quality">Graphics quality</a><a class="level2" href="#camera">Camera</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#graphics-quality">Graphics quality</a><a class="level2" href="#shader-warm-up">Shader warm-up</a><a class="level2" href="#camera">Camera</a><a class="level2" href="#blurred-background">Blurred background</a><a class="level2" href="#rules-and-limits">Rules and limits</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

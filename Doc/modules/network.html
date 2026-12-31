@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html" class="active">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,9 +133,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="长连接">长连接</h1>
 <p>中文 | <a href="../../Doc/modules/network.en.html">English</a></p>
-<p>用 WebSocket 和游戏服务器通信，断线自动重连。</p>
+<p>长连接模块用 WebSocket 与游戏服务器保持一条连接，断开后自动重连，手机、桌面和网页的写法相同。需要服务器主动推送消息时使用它，只有一问一答的接口使用 <a href="../../Doc/modules/http.html">HTTP</a>。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>INetworkService</code></td></tr><tr><td>登记</td><td><code>NetworkInstaller</code>，在 <code>HotfixEntry.Install</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>消息编码（<code>IMessageCodec</code>），由 <code>ProtobufInstaller</code> 提供</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.Network</code>、<code>Hex.Provider.Protobuf</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p>消息由热更层定义，所以在 <code>HotfixEntry.Install</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>INetworkService</code>：</p>
+<p>消息由热更层定义，所以在 <code>HotfixEntry.Install</code> 中登记，而不是 <code>AppComposition</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">new</span> ProtobufInstaller(GameReflection.Descriptor).Install(registry); <span class="comment">// 每个 .proto 文件一个 Descriptor</span>
 <span class="keyword">new</span> NetworkInstaller(<span class="keyword">new</span> NetworkOptions
 {
@@ -129,39 +144,56 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
     HeartbeatInterval = 4f,
     ReconnectTimeout = 60f,
 }).Install(registry);</code></pre>
-<h2 id="连接和请求">连接和请求</h2>
-<p>游戏服务器用 WebSocket 连接，手机、桌面和网页的写法一样。先连接并登录，再发请求：</p>
+<p>选项都可以省略，单位是秒：</p>
+<div class="table"><table><thead><tr><th>选项</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>Timeout</code></td><td>10</td><td>连接服务器和等待回复的最长时间。超过这个时间没有收到任何内容时，视为连接已断开</td></tr><tr><td><code>HeartbeatInterval</code></td><td>4</td><td>超过这个时间没有收到内容时，发送一次心跳</td></tr><tr><td><code>ReconnectTimeout</code></td><td>60</td><td>断开后最多重连多久</td></tr></tbody></table></div>
+<h2 id="连接和登录">连接和登录</h2>
+<p>连接服务器时传入登录方法，两步都成功时 <code>ConnectAsync</code> 返回 <code>true</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> isConnected = <span class="keyword">await</span> network.ConnectAsync(<span class="string">"wss://game.example.com/ws"</span>, LogInAsync);
 
-<span class="keyword">async</span> UniTask&lt;<span class="keyword">bool</span>&gt; LogInAsync()
+<span class="keyword">async</span> UniTask&lt;<span class="keyword">bool</span>&gt; LogInAsync(ILoginConnection connection)
 {
-    <span class="keyword">var</span> result = <span class="keyword">await</span> network.RequestAsync&lt;LoginReply&gt;(<span class="keyword">new</span> LoginRequest { Token = token });
+    <span class="keyword">var</span> result = <span class="keyword">await</span> connection.RequestAsync&lt;LoginReply&gt;(<span class="keyword">new</span> LoginRequest { Token = token });
     <span class="keyword">return</span> result.IsSuccess;
 }</code></pre>
+<p>登录方法自己的请求用传入的 <code>connection</code> 发送。登录完成之前，<code>network.RequestAsync</code> 发出的请求都会等待，登录成功后再发送。</p>
+<p>地址以 <code>wss://</code> 开头，本机测试可以使用 <code>ws://</code>。网页用 HTTPS 打开时，只能连接 <code>wss://</code>。</p>
+<h2 id="发送请求">发送请求</h2>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> result = <span class="keyword">await</span> network.RequestAsync&lt;BuyReply&gt;(<span class="keyword">new</span> BuyRequest { ItemId = 1001 });
 <span class="keyword">if</span> (result.IsSuccess)
     ShowItem(result.Reply);
 <span class="keyword">else</span> <span class="keyword">if</span> (result.Error == NetworkError.Rejected)
     ShowError(result.Code); <span class="comment">// 服务器给出的错误码</span></code></pre>
-<p>接收服务器主动发来的消息：</p>
+<p>请求失败不抛异常，原因在 <code>result.Error</code> 中：</p>
+<div class="table"><table><thead><tr><th><code>Error</code></th><th>含义</th></tr></thead><tbody><tr><td><code>None</code></td><td>成功，回复在 <code>result.Reply</code> 中</td></tr><tr><td><code>Rejected</code></td><td>服务器拒绝了请求，错误码在 <code>result.Code</code> 中</td></tr><tr><td><code>Timeout</code></td><td>服务器没有在时限内回复</td></tr><tr><td><code>Disconnected</code></td><td>没有连接，或者等待回复时连接断开</td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">警告</p><p>遇到 <code>Timeout</code> 和 <code>Disconnected</code> 时，服务器可能已经处理了请求。购买这类操作要先查询结果，不要直接重发。</p></div>
+<p>不需要回复的消息用 <code>network.Send(message)</code> 发送，没有连接或登录还没有完成时会被丢弃。</p>
+<h2 id="接收推送">接收推送</h2>
+<p>订阅服务器主动发送的消息，不再需要时释放返回值：</p>
 <pre><button class="copy">复制</button><code>_subscription = network.Subscribe&lt;NoticeMessage&gt;(notice =&gt; ShowNotice(notice.Text));</code></pre>
-<p>请求失败不抛异常，原因看 <code>result.Error</code>：</p>
-<div class="table"><table><thead><tr><th><code>Error</code></th><th>含义</th></tr></thead><tbody><tr><td><code>None</code></td><td>成功，回复在 <code>result.Reply</code></td></tr><tr><td><code>Rejected</code></td><td>服务器拒绝了，见 <code>result.Code</code></td></tr><tr><td><code>Timeout</code></td><td>服务器没有在时限内回复</td></tr><tr><td><code>Disconnected</code></td><td>没有连接，或者等待回复时断开了</td></tr></tbody></table></div>
-<ul><li>断开后自动重连，间隔逐次变长。重连后会再执行一次 <code>LogInAsync</code>，其他请求等登录完成后才发送。</li><li>遇到 <code>Disconnected</code> 和 <code>Timeout</code> 时，服务器可能已经处理过这个请求。购买这类操作要先查询结果，不要直接重发。</li><li>用 <code>network.SubscribeState</code> 显示“正在重连”。变成 <code>Disconnected</code> 时说明不会再重连，回到登录界面。</li><li>服务器用 4000 到 4999 的关闭代码表示不要重连，例如账号在别处登录，原因在 <code>network.CloseReason</code> 里。</li><li>超时、心跳间隔和重连时长在 <code>NetworkInstaller</code> 里配置，都可以省略。</li><li>网页用 HTTPS 打开时，只能连接 <code>wss://</code>。</li></ul>
+<h2 id="断线重连">断线重连</h2>
+<p>已经连上的连接断开后，按以下顺序自动恢复：</p>
+<ol><li>状态变为 <code>Reconnecting</code>，按逐次变长的间隔重新连接。</li><li>连上后再次执行 <code>ConnectAsync</code> 传入的登录方法。登录失败时断开，继续重连。</li><li>登录成功后状态恢复为 <code>Connected</code>，断开和登录期间发出且没有超时的请求在此时发送。</li><li>超过 <code>ReconnectTimeout</code> 仍未恢复时，状态变为 <code>Disconnected</code>，不再重连。</li></ol>
+<p>用 <code>network.SubscribeState</code> 监听状态，写法见<a href="#完整示例">完整示例</a>：</p>
+<div class="table"><table><thead><tr><th><code>NetworkState</code></th><th>含义</th><th>界面处理</th></tr></thead><tbody><tr><td><code>Connecting</code></td><td>第一次连接，包括登录</td><td>等待 <code>ConnectAsync</code> 返回</td></tr><tr><td><code>Connected</code></td><td>已连接并登录</td><td>正常使用</td></tr><tr><td><code>Reconnecting</code></td><td>连接已断开，正在自动重连</td><td>显示“正在重连”</td></tr><tr><td><code>Disconnected</code></td><td>没有连接，也不会自动重连</td><td>回到登录界面</td></tr></tbody></table></div>
+<p>服务器使用 4000 到 4999 的关闭代码时，客户端不再重连，例如账号在别处登录。服务器给出的原因在 <code>network.CloseReason</code> 中。</p>
 <h2 id="协议">协议</h2>
-<p>消息写在 <code>Config/Proto</code> 里，编号从 100 开始，不能重复：</p>
+<h3 id="定义消息">定义消息</h3>
+<p>消息写在 <code>Config/Proto</code> 的 <code>.proto</code> 文件中，用 <code>option (hex.id)</code> 指定编号。编号从 100 开始，不能重复：</p>
 <pre><button class="copy">复制</button><code>import "options.proto";
 
 message BuyRequest {
   option (hex.id) = 2001;
   int32 item_id = 1;
 }</code></pre>
-<p>改完后执行 <code>Tools/Protobuf/generate.sh</code>（Windows 用 <code>generate.ps1</code>），C# 代码生成到 <code>HexApp.Hotfix</code>，可以热更。增加新的 <code>.proto</code> 文件时，把它加到 <code>HotfixEntry</code> 的 <code>ProtobufInstaller</code> 里。</p>
-<p>服务器收发的每条消息是一个二进制 WebSocket 消息，整数的高位在前：</p>
-<div class="table"><table><thead><tr><th>字节</th><th>内容</th></tr></thead><tbody><tr><td>0 到 3</td><td>消息编号。<code>0</code> 是心跳，原样发回。<code>1</code> 表示拒绝请求，内容是 4 字节错误码加 UTF-8 说明</td></tr><tr><td>4 到 7</td><td>请求序号。回复时带上同样的序号，主动发送的消息写 <code>0</code></td></tr><tr><td>8 以后</td><td>Protobuf 编码的消息</td></tr></tbody></table></div>
-<p>不用 Protobuf 时，实现 <code>IMessageCodec</code> 并在 <code>HotfixEntry</code> 里替换 <code>ProtobufInstaller</code>，业务代码不用改。</p>
+<p>修改协议后：</p>
+<ol><li>执行 <code>Tools/Protobuf/generate.sh</code>，Windows 使用 <code>generate.ps1</code>。C# 代码生成到 <code>HexApp.Hotfix</code>，可以热更。</li><li>如果新增了 <code>.proto</code> 文件，把它的 <code>Descriptor</code> 传给 <code>HotfixEntry</code> 中的 <code>ProtobufInstaller</code>。</li></ol>
+<h3 id="消息格式">消息格式</h3>
+<p>每条消息是一个二进制 WebSocket 消息，整数的高位在前。服务器按同样的格式收发：</p>
+<div class="table"><table><thead><tr><th>字节</th><th>内容</th></tr></thead><tbody><tr><td>0 到 3</td><td>消息编号。<code>0</code> 是心跳，服务器原样发回。<code>1</code> 表示拒绝请求，内容是 4 字节错误码和 UTF-8 说明</td></tr><tr><td>4 到 7</td><td>请求序号。回复时带上同样的序号，服务器主动发送的消息写 <code>0</code></td></tr><tr><td>8 以后</td><td>Protobuf 编码的消息</td></tr></tbody></table></div>
+<h3 id="更换编码方式">更换编码方式</h3>
+<p>不使用 Protobuf 时，实现 <code>IMessageCodec</code>，并在 <code>HotfixEntry</code> 中替换 <code>ProtobufInstaller</code>。业务代码不需要修改。</p>
 <h2 id="完整示例">完整示例</h2>
-<p>连接游戏服务器，显示公告，断开时通知界面。消息使用 <code>Config/Proto/game.proto</code> 里已有的：</p>
+<p>连接游戏服务器，显示公告，连接断开且不再重连时通知界面。使用的消息已在 <code>Config/Proto/game.proto</code> 中定义：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
@@ -210,9 +242,9 @@ message BuyRequest {
         }
 
         <span class="comment">// 每次重连以后也会执行。</span>
-        <span class="keyword">private</span> <span class="keyword">async</span> UniTask&lt;<span class="keyword">bool</span>&gt; LogInAsync()
+        <span class="keyword">private</span> <span class="keyword">async</span> UniTask&lt;<span class="keyword">bool</span>&gt; LogInAsync(ILoginConnection connection)
         {
-            <span class="keyword">var</span> result = <span class="keyword">await</span> _network.RequestAsync&lt;LoginReply&gt;(
+            <span class="keyword">var</span> result = <span class="keyword">await</span> connection.RequestAsync&lt;LoginReply&gt;(
                 <span class="keyword">new</span> LoginRequest { AccountId = _accountId, Token = _token });
             <span class="keyword">if</span> (!result.IsSuccess)
                 Log.Warning(<span class="string">$"Login failed: {result.Error} {result.ErrorText}"</span>, <span class="string">"Network"</span>);
@@ -227,9 +259,9 @@ message BuyRequest {
     }
 }</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>'x' is not a WebSocket address.</code></td><td>地址要以 <code>wss://</code> 开头，本机测试用 <code>ws://</code></td></tr><tr><td><code>X has no id.</code></td><td>消息没有写 <code>option (hex.id)</code>，或者所在的 <code>.proto</code> 没有传给 <code>ProtobufInstaller</code></td></tr><tr><td><code>There is no message with id 2001.</code></td><td>客户端的协议比服务器旧，重新生成代码</td></tr><tr><td><code>The state is Connected. Call Disconnect before connecting again.</code></td><td>已经连接时又调用了 <code>ConnectAsync</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>登录总是超时，日志中有 <code>A request timed out while waiting for the login to finish.</code></td><td>登录方法用 <code>INetworkService</code> 发送请求，请求在等登录完成，登录又在等请求的回复</td><td>改用传入的 <code>ILoginConnection</code> 发送</td></tr><tr><td><code>'x' is not a WebSocket address.</code></td><td>地址的协议不是 WebSocket</td><td>使用 <code>wss://</code> 开头的地址，本机测试使用 <code>ws://</code></td></tr><tr><td><code>X has no id.</code></td><td>消息没有写 <code>option (hex.id)</code>，或者所在的 <code>.proto</code> 没有传给 <code>ProtobufInstaller</code></td><td>按<a href="#定义消息">定义消息</a>补上编号或登记</td></tr><tr><td><code>There is no message with id 2001.</code></td><td>客户端的协议比服务器旧</td><td>更新 <code>.proto</code> 文件并重新生成代码</td></tr><tr><td><code>The state is Connected. Call Disconnect before connecting again.</code></td><td>已经连接时再次调用了 <code>ConnectAsync</code></td><td>先调用 <code>Disconnect</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#连接和请求">连接和请求</a><a class="level2" href="#协议">协议</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#连接和登录">连接和登录</a><a class="level2" href="#发送请求">发送请求</a><a class="level2" href="#接收推送">接收推送</a><a class="level2" href="#断线重连">断线重连</a><a class="level2" href="#协议">协议</a><a class="level3" href="#定义消息">定义消息</a><a class="level3" href="#消息格式">消息格式</a><a class="level3" href="#更换编码方式">更换编码方式</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

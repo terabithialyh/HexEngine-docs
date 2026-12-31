@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 408" width="820" height="408">
+<style>
+svg { --back: #f6f8fa; --area: #ffffff; --line: #8a97a5; --text: #1f2933; --muted: #5b6875;
+      --plain: #ffffff; --main: #dcebfb; --game: #dff3e4; --bad: #fde8e4; --edge: #c3ccd5; }
+@media (prefers-color-scheme: dark) {
+  svg { --back: #1a2027; --area: #14191f; --line: #8191a1; --text: #dfe5ec; --muted: #97a3b0;
+        --plain: #232c36; --main: #1c3a5a; --game: #1d4330; --bad: #55302b; --edge: #3b4753; }
+}
+text { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; fill: var(--text); }
+.title { font-size: 15px; font-weight: 600; }
+.note, .label { font-size: 12.5px; fill: var(--muted); }
+.label { paint-order: stroke; stroke: var(--back); stroke-width: 5px; }
+.area { fill: var(--area); stroke: var(--edge); stroke-dasharray: 5 4; }
+.box { stroke: var(--edge); }
+.arrow { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.dashed { stroke-dasharray: 5 4; }
+</style>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill: var(--line)"/></marker></defs>
+<rect width="820" height="408" rx="12" style="fill: var(--back)"/>
+<rect class="box" x="30" y="24" width="216" height="56" rx="8" style="fill: var(--plain)"/>
+<text class="title" x="138.0" y="48.5" text-anchor="middle">隐私政策</text>
+<text class="note" x="138.0" y="66.5" text-anchor="middle">同意之前不启动任何 SDK</text>
+<rect class="box" x="302" y="24" width="216" height="56" rx="8" style="fill: var(--game)"/>
+<text class="title" x="410.0" y="48.5" text-anchor="middle">登录界面</text>
+<text class="note" x="410.0" y="66.5" text-anchor="middle">玩家选择登录方式</text>
+<path class="arrow" d="M246 52 L302 52" marker-end="url(#head)"/>
+<rect class="box" x="30" y="128" width="216" height="56" rx="8" style="fill: var(--main)"/>
+<text class="title" x="138.0" y="152.5" text-anchor="middle">ResumeAsync</text>
+<text class="note" x="138.0" y="170.5" text-anchor="middle">继续上次的登录</text>
+<path class="arrow" d="M410 80 L410 104 L138 104 L138 128" marker-end="url(#head)"/>
+<path class="arrow" d="M138 184 L138 208 L410 208 L410 232" marker-end="url(#head)"/>
+<rect class="box" x="302" y="128" width="216" height="56" rx="8" style="fill: var(--main)"/>
+<text class="title" x="410.0" y="152.5" text-anchor="middle">游客</text>
+<text class="note" x="410.0" y="170.5" text-anchor="middle">第一次使用，编号存在本机</text>
+<path class="arrow" d="M410 80 L410 104 L410 104 L410 128" marker-end="url(#head)"/>
+<path class="arrow" d="M410 184 L410 208 L410 208 L410 232" marker-end="url(#head)"/>
+<rect class="box" x="574" y="128" width="216" height="56" rx="8" style="fill: var(--main)"/>
+<text class="title" x="682.0" y="152.5" text-anchor="middle">Apple、Google</text>
+<text class="note" x="682.0" y="170.5" text-anchor="middle">打开系统界面，取得凭证</text>
+<path class="arrow" d="M410 80 L410 104 L682 104 L682 128" marker-end="url(#head)"/>
+<path class="arrow" d="M682 184 L682 208 L410 208 L410 232" marker-end="url(#head)"/>
+<rect class="box" x="302" y="232" width="216" height="56" rx="8" style="fill: var(--main)"/>
+<text class="title" x="410.0" y="256.5" text-anchor="middle">自己的服务器</text>
+<text class="note" x="410.0" y="274.5" text-anchor="middle">核对凭证，返回账号编号</text>
+<rect class="box" x="302" y="328" width="216" height="56" rx="8" style="fill: var(--game)"/>
+<text class="title" x="410.0" y="352.5" text-anchor="middle">玩家数据</text>
+<text class="note" x="410.0" y="370.5" text-anchor="middle">按账号编号载入</text>
+<rect class="box" x="574" y="328" width="216" height="56" rx="8" style="fill: var(--game)"/>
+<text class="title" x="682.0" y="352.5" text-anchor="middle">主界面</text>
+<text class="note" x="682.0" y="370.5" text-anchor="middle">游客在账号界面绑定登录方式</text>
+<path class="arrow" d="M410 288 L410 328" marker-end="url(#head)"/>
+<path class="arrow" d="M518 356 L574 356" marker-end="url(#head)"/>
+</svg>

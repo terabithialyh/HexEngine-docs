@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.en.html">Environment</a>
 <a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/getting-started.en.html">Getting started</a>
-<a href="../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../Doc/server.en.html" class="active">Game server protocol</a>
 <a href="../Doc/release.en.html">Build and release</a>
 <a href="../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/assets.en.html">Assets</a>
 <a href="../Doc/modules/update.en.html">Updates</a>
 <a href="../Doc/modules/scene.en.html">Scenes</a>
-<a href="../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../Doc/modules/ui.en.html">UI</a>
 <a href="../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.en.html">HTTP</a>
 <a href="../Doc/modules/network.en.html">Network connection</a>
 <a href="../Doc/modules/clock.en.html">Server time</a>
-<a href="../Doc/server.en.html" class="active">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../Doc/modules/audio.en.html">Audio</a>
 <a href="../Doc/modules/input.en.html">Input</a>
@@ -119,33 +133,38 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="game-server-protocol">Game server protocol</h1>
 <p><a href="../Doc/server.html">中文</a> | English</p>
-<p>The app talks to your own server through <code>IGameServer</code>: synchronizing the time, checking logins, managing accounts, checking payments and storing push tokens. Remote config and crash reports use it as well.
-With an address in <code>Server Url</code> in <code>AppSettings</code>, <code>HttpGameServer</code> is used. Without one, <code>LocalGameServer</code> is used:
-accounts only exist on the device and payments are not checked, so it is only suitable for development and offline demos.</p>
-<p><code>Tools/Server/server.py</code> runs every endpoint on your own computer:</p>
-<pre><button class="copy">Copy</button><code>python3 Tools/Server/server.py --port 8080</code></pre>
-<p>Then set <code>Server Url</code> to <code>http://127.0.0.1:8080</code>. It does not check logins and payments with Apple and Google and must not be put on the internet.</p>
+<p>The app talks to your own server through <code>IGameServer</code> to synchronize the time, manage accounts, store the progress, verify payments and store push tokens. Remote config and crash reports use the same address. This page describes the endpoints the server has to implement and the checks that must be finished before a release.</p>
+<p><code>Server Url</code> in <code>AppSettings</code> decides which implementation is used:</p>
+<div class="table"><table><thead><tr><th><code>Server Url</code></th><th>Implementation</th><th>Description</th></tr></thead><tbody><tr><td>Set</td><td><code>HttpGameServer</code></td><td>Talks to the server with the protocol on this page</td></tr><tr><td>Empty</td><td><code>LocalGameServer</code></td><td>Accounts only exist on the device and payments are not verified. Only suitable for development and offline demos</td></tr></tbody></table></div>
+<h2 id="local-server">Local server</h2>
+<p><code>Tools/Server/server.py</code> implements every endpoint, so you can try login, cloud saves, payments, remote config and crash reports on your own computer:</p>
+<ol><li><p>Start the server. It stores its data in <code>server.json</code> in the current folder:</p>
+<pre><button class="copy">Copy</button><code>python3 Tools/Server/server.py --port 8080</code></pre></li><li>Set <code>Server Url</code> to <code>http://127.0.0.1:8080</code> and run the app.</li></ol>
+<p>It only listens on the local machine, and other devices cannot reach it.</p>
+<div class="alert warning"><p class="label">Warning</p><p>Do not put the local server on the internet. It does not verify logins and payments with Apple and Google, so anyone who knows the id of a player could log in to that account, and orders could be forged.</p></div>
 <h2 id="conventions">Conventions</h2>
-<ul><li>All content is JSON in UTF-8. The production environment requires HTTPS, which is checked during the build.</li><li>A successful login returns a <code>session</code>. Later requests send it in the header <code>Authorization: Bearer &lt;session&gt;</code>.</li><li>Success returns 200. Other status codes have the content <code>{"error": "reason"}</code>, which is only logged and not shown to the player.</li><li>The login method <code>method</code> is one of <code>guest</code>, <code>apple</code>, <code>google</code> and <code>channel</code>.</li></ul>
-<div class="table"><table><thead><tr><th>Status code</th><th>Meaning</th><th>What the client does</th></tr></thead><tbody><tr><td>400</td><td>The content of the request is wrong</td><td>Treats it as an error</td></tr><tr><td>401</td><td>Not logged in, or expired</td><td>Returns to the login</td></tr><tr><td>409</td><td>The login method belongs to another account</td><td>Tells the player</td></tr><tr><td>5xx</td><td>A temporary problem on the server</td><td>Asks to try again later and keeps the order</td></tr></tbody></table></div>
+<ul><li><strong>Format</strong>: requests and responses are JSON in UTF-8.</li><li><strong>Encryption</strong>: the production environment requires HTTPS, which is checked during the build.</li><li><strong>Session</strong>: a successful login returns a <code>session</code>. Later requests send it in the header <code>Authorization: Bearer &lt;session&gt;</code>.</li><li><strong>Login methods</strong>: <code>method</code> is one of <code>guest</code>, <code>apple</code>, <code>google</code> and <code>channel</code>.</li><li><strong>Errors</strong>: success returns 200. Other status codes have the content <code>{"error": "reason"}</code>. The reason is only logged and not shown to the player.</li></ul>
+<div class="table"><table><thead><tr><th>Status code</th><th>Meaning</th><th>What the client does</th></tr></thead><tbody><tr><td>400</td><td>The content of the request is wrong</td><td>Treats it as an error</td></tr><tr><td>401</td><td>Not logged in, or the login expired</td><td>Returns to the login</td></tr><tr><td>409</td><td>The login method belongs to another account, or another device has saved newer progress</td><td>Tells the player, or lets the player choose the progress at the next login</td></tr><tr><td>5xx</td><td>A temporary problem on the server</td><td>Asks to try again later and keeps the order. At login, goes on offline with the progress on the device</td></tr></tbody></table></div>
 <h2 id="endpoints">Endpoints</h2>
-<div class="table"><table><thead><tr><th>Endpoint</th><th>Request</th><th>Response</th></tr></thead><tbody><tr><td><code>POST /time</code></td><td>Empty</td><td><code>utc</code>, the current time of the server in milliseconds since 1970. No login needed</td></tr><tr><td><code>POST /account/login</code></td><td><code>method</code>, <code>userId</code>, <code>token</code></td><td><code>accountId</code>, <code>session</code>, <code>methods</code></td></tr><tr><td><code>POST /account/resume</code></td><td>Empty</td><td>Same as above, with a new <code>session</code></td></tr><tr><td><code>POST /account/bind</code></td><td><code>method</code>, <code>userId</code>, <code>token</code></td><td>Empty</td></tr><tr><td><code>POST /account/unbind</code></td><td><code>method</code></td><td>Empty</td></tr><tr><td><code>POST /account/delete</code></td><td>Empty</td><td>Empty</td></tr><tr><td><code>POST /account/push</code></td><td><code>token</code>, empty when turned off</td><td>Empty</td></tr><tr><td><code>POST /payment/deliver</code></td><td><code>orderId</code>, <code>productId</code>, <code>receipt</code>, <code>channel</code></td><td><code>status</code></td></tr><tr><td><code>GET /config?device=&amp;channel=&amp;version=</code></td><td></td><td><code>values</code>, each with <code>name</code> and <code>value</code>. All values are written as text</td></tr></tbody></table></div>
-<h3 id="crash-reports">Crash reports</h3>
-<p><code>POST /crash</code> does not need a login. The request has <code>deviceId</code>, <code>appVersion</code>, <code>contentVersion</code>, <code>channel</code>, <code>platform</code>, <code>device</code>, <code>system</code>
-and <code>reports</code>. The client only sends it after the player accepted the privacy policy, and deletes the local reports when the response is 200. Each entry of <code>reports</code> has:</p>
-<div class="table"><table><thead><tr><th>Field</th><th>Contents</th></tr></thead><tbody><tr><td><code>time</code></td><td>When it happened (UTC)</td></tr><tr><td><code>kind</code></td><td><code>exception</code>: an unhandled exception. <code>error</code>: an error log. <code>handled</code>: reported by the game. <code>crash</code>: a crash in native code. <code>anr</code>: the app did not respond. <code>memory</code>: out of memory</td></tr><tr><td><code>message</code>, <code>stack</code></td><td>The reason and the call stack, with personal information masked</td></tr><tr><td><code>info</code></td><td>Information added by the game, each with <code>name</code> and <code>value</code>, such as the current account</td></tr></tbody></table></div>
-<p>Call stacks of C# and hot-update code contain method names. Those of native code contain addresses. Use <code>contentVersion</code> and <code>appVersion</code> to find the symbols of that build,
-see <a href="../Doc/release.en.html#restoring-crash-call-stacks">Build and release</a>.</p>
-<h2 id="what-a-production-server-has-to-do">What a production server has to do</h2>
-<p>The example server leaves out the checks below. A production server needs all of them:</p>
-<ol><li><strong>Login</strong>: check the signature, the expiry and the <code>aud</code> of the <code>token</code> with the public keys of Apple and Google, and take the player id from the <code>token</code>. Do not trust the
-<code>userId</code> in the request. A guest only has an id and cannot recover the account on another device, so the app encourages linking an account. The <code>userId</code> of a guest is a password:
-only store its hash, never log it, and create a separate <code>accountId</code>, because the <code>accountId</code> is shown to the player.</li><li><strong>Payments</strong>: the <code>receipt</code> of the App Store is a JWS; check its signature with Apple's root certificate. The <code>receipt</code> of Google Play contains a <code>purchaseToken</code>;
-ask the Google Play Developer API. Check the product id, the bundle id, whether it was refunded, and whether the order belongs to this player.</li><li><strong>Duplicates</strong>: deliver each <code>orderId</code> only once. When it arrives again, still return <code>delivered</code>, because the client only then confirms with the store.</li><li><strong>Refunds</strong>: receive App Store Server Notifications and the real-time notifications of Google Play, and take back what was delivered.</li><li><strong>Account deletion</strong>: delete the account and the personal data. For players with an Apple login also call Apple's endpoint to revoke the authorization.</li><li><strong>Sessions</strong>: create <code>session</code> with a secure random generator, give it an expiry and store its hash. Invalidate all of them when an account is stolen or deleted.</li><li><strong>Rate limits</strong>: limit how often login, payment and crash endpoints are called and how large the content is. They can be reached without a login or use many resources.</li><li><strong>Groups for remote config</strong>: calculate the group from <code>device</code>, so that a device always stays in the same group. Otherwise the result of an A/B test means nothing.</li></ol>
-<p>The meaning of <code>status</code>: with <code>delivered</code> the product was delivered and the client confirms the order. With <code>rejected</code> the check failed and the order is not tried again.
-Any other value means that it cannot be processed now, and the order is kept until the next login.</p>
+<div class="table"><table><thead><tr><th>Endpoint</th><th>Purpose</th><th>Login required</th><th>Request</th><th>Response</th></tr></thead><tbody><tr><td><code>POST /time</code></td><td>Synchronize the time</td><td>No</td><td>Empty</td><td><code>utc</code>, the current time of the server in milliseconds since 1970</td></tr><tr><td><code>POST /account/login</code></td><td>Verify the credential and log in. The first login creates the account</td><td>No</td><td><code>method</code>, <code>userId</code>, <code>token</code></td><td><code>accountId</code>, <code>session</code>, <code>methods</code></td></tr><tr><td><code>GET /config?device=&amp;channel=&amp;version=</code></td><td>Read the remote config</td><td>No</td><td>Empty</td><td><code>values</code>, each with <code>name</code> and <code>value</code>. All values are written as text</td></tr><tr><td><code>POST /crash</code></td><td>Report crashes</td><td>No</td><td>See <a href="#crash-report-content">Crash report content</a></td><td>Empty</td></tr><tr><td><code>POST /account/resume</code></td><td>Continue the last login</td><td>Yes</td><td>Empty</td><td>Same as login, with a new <code>session</code></td></tr><tr><td><code>POST /account/bind</code></td><td>Add a login method</td><td>Yes</td><td><code>method</code>, <code>userId</code>, <code>token</code></td><td>Empty</td></tr><tr><td><code>POST /account/unbind</code></td><td>Remove a login method</td><td>Yes</td><td><code>method</code></td><td>Empty</td></tr><tr><td><code>POST /account/delete</code></td><td>Delete the account</td><td>Yes</td><td>Empty</td><td>Empty</td></tr><tr><td><code>POST /account/push</code></td><td>Store the push token</td><td>Yes</td><td><code>token</code>, empty when push is turned off</td><td>Empty</td></tr><tr><td><code>POST /save/load</code></td><td>Load the progress</td><td>Yes</td><td>Empty</td><td><code>version</code>, <code>utc</code>, <code>data</code>. <code>version</code> is 0 when nothing was saved yet</td></tr><tr><td><code>POST /save/store</code></td><td>Store the progress</td><td>Yes</td><td><code>version</code>, <code>data</code>, see <a href="#storing-the-progress">Storing the progress</a></td><td><code>version</code>, the new version</td></tr><tr><td><code>POST /payment/deliver</code></td><td>Verify a payment</td><td>Yes</td><td><code>orderId</code>, <code>productId</code>, <code>receipt</code>, <code>channel</code></td><td><code>status</code>, see <a href="#order-status">Order status</a></td></tr></tbody></table></div>
+<h3 id="storing-the-progress">Storing the progress</h3>
+<p><code>data</code> is a text exported by the client. The server stores and returns it unchanged and does not have to understand it. <code>version</code> starts at 1 and grows by one with every save.</p>
+<p>The <code>version</code> sent to <code>POST /save/store</code> is the version the client changed. Store the data when it equals the version on the server. When it differs, return 409 and do not store anything: another device has saved in between, and its progress would be lost. Compare and store in one transaction.</p>
+<h3 id="order-status">Order status</h3>
+<p>The <code>status</code> returned by <code>POST /payment/deliver</code> decides what the client does with the order:</p>
+<div class="table"><table><thead><tr><th><code>status</code></th><th>Meaning</th><th>What the client does</th></tr></thead><tbody><tr><td><code>delivered</code></td><td>The product was delivered, now or earlier</td><td>Confirms the order with the store</td></tr><tr><td><code>rejected</code></td><td>The verification failed</td><td>Does not try again</td></tr><tr><td>Any other value</td><td>It cannot be processed now</td><td>Keeps the order and tries again at the next login</td></tr></tbody></table></div>
+<h2 id="crash-report-content">Crash report content</h2>
+<p>The request of <code>POST /crash</code> contains <code>deviceId</code>, <code>appVersion</code>, <code>contentVersion</code>, <code>channel</code>, <code>platform</code>, <code>device</code>, <code>system</code> and <code>reports</code>. The client only sends it after the player accepted the privacy policy, and deletes the reports on the device when the response is 200. Each entry of <code>reports</code> contains:</p>
+<div class="table"><table><thead><tr><th>Field</th><th>Contents</th></tr></thead><tbody><tr><td><code>time</code></td><td>When it happened (UTC)</td></tr><tr><td><code>kind</code></td><td>The kind, see the table below</td></tr><tr><td><code>message</code>, <code>stack</code></td><td>The reason and the call stack, with personal information masked</td></tr><tr><td><code>info</code></td><td>Information added by the game, each with <code>name</code> and <code>value</code>, such as the current account</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th><code>kind</code></th><th>Meaning</th><th>Platforms</th></tr></thead><tbody><tr><td><code>exception</code></td><td>An unhandled exception</td><td>All</td></tr><tr><td><code>error</code></td><td>An error log</td><td>All</td></tr><tr><td><code>handled</code></td><td>An exception reported by the game</td><td>All</td></tr><tr><td><code>crash</code></td><td>A crash in native code</td><td>iOS, Android 11 or later</td></tr><tr><td><code>anr</code></td><td>The app did not respond</td><td>Android 11 or later</td></tr><tr><td><code>memory</code></td><td>Out of memory</td><td>Android 11 or later</td></tr></tbody></table></div>
+<p>Call stacks of C# and hot-update code contain method names. Those of native code contain addresses. Find the build with <code>appVersion</code> and <code>contentVersion</code>, then use its symbols for <a href="../Doc/release.en.html#restoring-crash-call-stacks">restoring crash call stacks</a>.</p>
+<h2 id="production-requirements">Production requirements</h2>
+<div class="alert important"><p class="label">Important</p><p>The local server leaves out everything below, and a production server needs all of it. Without the checks for logins and payments, accounts can be impersonated and products can be obtained without paying.</p></div>
+<ol><li><p><strong>Login</strong>: verify who the player is. Never trust the <code>userId</code> in the request.</p>
+<ul><li>For Apple and Google logins check the signature, the expiry and the <code>aud</code> of the <code>token</code> with their public keys, and take the player id from the <code>token</code>.</li><li>A guest only has an id and cannot recover the account on another device, so the app encourages players to link another login method.</li><li>The <code>userId</code> of a guest works like a password. Only store its hash and never log it.</li><li>The <code>accountId</code> is shown to the player, so it has to be created separately and must differ from the <code>userId</code>.</li></ul></li><li><p><strong>Payments</strong>: verify the order with the store. Check the product id, the bundle id, whether it was refunded, and whether the order belongs to this player.</p>
+<ul><li>The <code>receipt</code> of the App Store is a JWS. Check its signature with Apple's root certificate.</li><li>The <code>receipt</code> of Google Play contains a <code>purchaseToken</code>. Look it up with the Google Play Developer API.</li></ul></li><li><strong>Duplicates</strong>: deliver each <code>orderId</code> only once. When it arrives again, still return <code>delivered</code>, because the client only then confirms with the store.</li><li><strong>Refunds</strong>: receive App Store Server Notifications and the real-time notifications of Google Play, and take back what was delivered.</li><li><strong>Progress</strong>: limit the size of <code>data</code>. It is created by the client and never proves what a player owns. For paid products only the orders count.</li><li><strong>Account deletion</strong>: delete the account, the progress and the personal data. For players with an Apple login also call Apple's endpoint to revoke the authorization.</li><li><strong>Sessions</strong>: create <code>session</code> with a secure random generator, give it an expiry and only store its hash. Invalidate all sessions of an account when it is stolen or deleted.</li><li><strong>Rate limits</strong>: limit how often the login, payment and crash endpoints are called and how large their content is. They can be reached without a login or use many resources.</li><li><strong>Groups for remote config</strong>: calculate the group from <code>device</code>, so that a device always stays in the same group. Otherwise the result of an A/B test means nothing.</li></ol>
 </article></main>
-<aside><a class="level2" href="#conventions">Conventions</a><a class="level2" href="#endpoints">Endpoints</a><a class="level3" href="#crash-reports">Crash reports</a><a class="level2" href="#what-a-production-server-has-to-do">What a production server has to do</a></aside>
+<aside><a class="level2" href="#local-server">Local server</a><a class="level2" href="#conventions">Conventions</a><a class="level2" href="#endpoints">Endpoints</a><a class="level3" href="#storing-the-progress">Storing the progress</a><a class="level3" href="#order-status">Order status</a><a class="level2" href="#crash-report-content">Crash report content</a><a class="level2" href="#production-requirements">Production requirements</a></aside>
 <script src="../search.en.js"></script>
 <script>
 const root = "../";

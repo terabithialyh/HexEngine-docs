@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html" class="active">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,16 +133,60 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="场景切换">场景切换</h1>
 <p>中文 | <a href="../../Doc/modules/scene.en.html">English</a></p>
-<p>带转场界面地切换游戏场景。</p>
+<p>场景模块切换游戏场景，并在卸载和加载期间显示转场界面。入口场景始终保留，游戏场景叠加在它之上。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>ISceneService</code></td></tr><tr><td>登记</td><td><code>SceneInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>资源（<code>IAssetService</code>）</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.Scene</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>ISceneService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> SceneInstaller())</code></pre>
-<p>场景文件放在 <code>Assets/ArtRes/Scenes</code>，会自动生成 <code>AssetKeys.Scenes</code> 里的常量，不用加到 Build Profiles。</p>
-<h2 id="切换">切换</h2>
-<p>入口场景一直保留，游戏场景叠加在它上面：</p>
+<p>场景文件放在 <code>Assets/ArtRes/Scenes</code>，<code>AssetKeys.Scenes</code> 中的常量会自动生成，不需要加到 Build Profiles。</p>
+<div class="alert important"><p class="label">重要</p><p>不要在游戏场景中放置 <code>EventSystem</code> 和 <code>AppEntry</code>，入口场景中已经包含它们。</p></div>
+<h2 id="切换场景">切换场景</h2>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> scenes.SwitchAsync(AssetKeys.Scenes.Battle, PrepareAsync);</code></pre>
-<p>它依次显示转场界面、卸载原来的场景、加载新的、执行 <code>PrepareAsync</code>，最后隐藏转场界面。敌人、界面这些要在玩家看到场景之前准备好的，都放在 <code>PrepareAsync</code> 里。</p>
-<ul><li>从战斗回到只有界面的大厅，调用 <code>scenes.UnloadAsync()</code>。</li><li>大地图的一块这类叠加的场景用 <code>scenes.AddAsync(key)</code>，切换场景时自动卸载。</li><li>默认的转场是黑屏淡入淡出。要换成自己的加载界面，实现 <code>ISceneTransition</code> 后设置 <code>scenes.Transition</code>。</li><li>切换途中又切换到别的场景，前一次会取消。失败或取消时回到没有场景的状态，并抛出异常。</li><li>业务场景里不要放 <code>EventSystem</code> 和 <code>AppEntry</code>，入口场景里已经有了。</li></ul>
+<p><code>SwitchAsync</code> 按以下顺序执行：</p>
+<ol><li>显示转场界面。</li><li>卸载原来的场景。</li><li>加载新的场景。</li><li>执行 <code>PrepareAsync</code>。敌人、界面等必须在玩家看到场景之前准备好的内容，都在这里创建。</li><li>隐藏转场界面。</li></ol>
+<div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>SwitchAsync(key, prepare, cancellationToken)</code></td><td>切换到另一个场景。后两个参数可以省略</td></tr><tr><td><code>AddAsync(key)</code></td><td>叠加一个场景，例如大地图中的一块。切换场景时自动卸载</td></tr><tr><td><code>UnloadAsync()</code></td><td>卸载全部游戏场景，例如从战斗返回只有界面的大厅</td></tr><tr><td><code>Transition</code></td><td>转场界面，默认是黑屏淡入淡出</td></tr></tbody></table></div>
+<h2 id="自定义转场界面">自定义转场界面</h2>
+<p>实现 <code>ISceneTransition</code>，再赋值给 <code>scenes.Transition</code>。以带进度条的界面为例，先制作一个预制体，在根节点上添加 <code>Canvas</code> 和以下组件：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
+<span class="keyword">using</span> Hex.Modules.Scene;
+<span class="keyword">using</span> UnityEngine;
+<span class="keyword">using</span> UnityEngine.UI;
+
+<span class="keyword">namespace</span> HexApp.Hotfix
+{
+    <span class="comment">/// &lt;summary&gt;</span>
+    <span class="comment">/// 带进度条的转场界面。</span>
+    <span class="comment">/// &lt;/summary&gt;</span>
+    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> LoadingView : MonoBehaviour, ISceneTransition
+    {
+        [SerializeField] <span class="keyword">private</span> Slider _progress;
+
+        <span class="keyword">public</span> UniTask ShowAsync()
+        {
+            _progress.value = 0f;
+            gameObject.SetActive(<span class="keyword">true</span>);
+            <span class="keyword">return</span> UniTask.CompletedTask;
+        }
+
+        <span class="keyword">public</span> <span class="keyword">void</span> SetProgress(<span class="keyword">float</span> progress)
+        {
+            _progress.value = progress;
+        }
+
+        <span class="keyword">public</span> UniTask HideAsync()
+        {
+            gameObject.SetActive(<span class="keyword">false</span>);
+            <span class="keyword">return</span> UniTask.CompletedTask;
+        }
+    }
+}</code></pre>
+<p>然后在 <code>PreloadProcedure</code> 中创建一次，之后每次切换场景都使用它。转场界面需要一直保留，因此不释放资源：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">var</span> handle = <span class="keyword">await</span> assets.LoadAsync&lt;GameObject&gt;(<span class="string">"Prefabs/Loading/LoadingView"</span>);
+<span class="keyword">var</span> view = Object.Instantiate(handle.Asset);
+Object.DontDestroyOnLoad(view); <span class="comment">// 切换场景时不能跟着销毁</span>
+view.SetActive(<span class="keyword">false</span>);
+scenes.Transition = view.GetComponent&lt;LoadingView&gt;();</code></pre>
+<h2 id="规则与限制">规则与限制</h2>
+<ul><li><strong>连续切换</strong>：切换过程中再次切换时，前一次切换会取消。</li><li><strong>失败与取消</strong>：切换失败或取消后，回到没有游戏场景的状态，并抛出异常。</li></ul>
 <h2 id="完整示例">完整示例</h2>
 <p>进入关卡的流程。物体和界面在转场界面盖住画面时准备好，离开时回收：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System.Threading;
@@ -177,51 +235,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         }
     }
 }</code></pre>
-<h2 id="自己的转场界面">自己的转场界面</h2>
-<p>做一个带进度条的预制体，根节点上放 <code>Canvas</code> 和这个组件：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
-<span class="keyword">using</span> Hex.Modules.Scene;
-<span class="keyword">using</span> UnityEngine;
-<span class="keyword">using</span> UnityEngine.UI;
-
-<span class="keyword">namespace</span> HexApp.Hotfix
-{
-    <span class="comment">/// &lt;summary&gt;</span>
-    <span class="comment">/// 带进度条的转场界面。</span>
-    <span class="comment">/// &lt;/summary&gt;</span>
-    <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> LoadingView : MonoBehaviour, ISceneTransition
-    {
-        [SerializeField] <span class="keyword">private</span> Slider _progress;
-
-        <span class="keyword">public</span> UniTask ShowAsync()
-        {
-            _progress.value = 0f;
-            gameObject.SetActive(<span class="keyword">true</span>);
-            <span class="keyword">return</span> UniTask.CompletedTask;
-        }
-
-        <span class="keyword">public</span> <span class="keyword">void</span> SetProgress(<span class="keyword">float</span> progress)
-        {
-            _progress.value = progress;
-        }
-
-        <span class="keyword">public</span> UniTask HideAsync()
-        {
-            gameObject.SetActive(<span class="keyword">false</span>);
-            <span class="keyword">return</span> UniTask.CompletedTask;
-        }
-    }
-}</code></pre>
-<p>在 <code>PreloadProcedure</code> 里创建一次，之后每次切换场景都用它。它一直使用，所以不释放：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">var</span> handle = <span class="keyword">await</span> assets.LoadAsync&lt;GameObject&gt;(<span class="string">"Prefabs/Loading/LoadingView"</span>);
-<span class="keyword">var</span> view = Object.Instantiate(handle.Asset);
-Object.DontDestroyOnLoad(view); <span class="comment">// 切换场景时不能跟着销毁</span>
-view.SetActive(<span class="keyword">false</span>);
-scenes.Transition = view.GetComponent&lt;LoadingView&gt;();</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>抛出 <code>OperationCanceledException</code></td><td>切换途中又切换到了别的场景，前一次会取消，这是正常的</td></tr><tr><td>提示有两个 <code>EventSystem</code> 或 <code>AudioListener</code></td><td>业务场景里不要再放，入口场景里已经有了</td></tr><tr><td>进入场景后先看到空场景，再出现物体</td><td>准备工作要放在 <code>PrepareAsync</code> 里，不要放在 <code>SwitchAsync</code> 之后</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>抛出 <code>OperationCanceledException</code></td><td>切换过程中又切换到了其他场景</td><td>属于正常行为，见<a href="#规则与限制">规则与限制</a></td></tr><tr><td>提示有两个 <code>EventSystem</code> 或 <code>AudioListener</code></td><td>游戏场景中重复放置，入口场景中已经有了</td><td>从游戏场景中删除</td></tr><tr><td>进入场景后先看到空场景，再出现物体</td><td>准备工作写在 <code>SwitchAsync</code> 之后</td><td>移到 <code>PrepareAsync</code> 中</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#切换">切换</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#自己的转场界面">自己的转场界面</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#切换场景">切换场景</a><a class="level2" href="#自定义转场界面">自定义转场界面</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

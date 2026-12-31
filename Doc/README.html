@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.html">运行环境</a>
 <a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
-<a href="../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../Doc/first-feature.html">制作完整功能</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
+<a href="../Doc/server.html">游戏服务器协议</a>
 <a href="../Doc/release.html">构建与发布</a>
 <a href="../Doc/store-checklist.html">上架检查清单</a>
 <a href="../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/events.html">事件与定时器</a>
 <a href="../Doc/modules/hotfix.html">热更代码</a>
 <a href="../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../Doc/modules/assets.html">资源</a>
 <a href="../Doc/modules/update.html">更新</a>
 <a href="../Doc/modules/scene.html">场景切换</a>
-<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../Doc/modules/ui.html">界面</a>
 <a href="../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.html">HTTP</a>
 <a href="../Doc/modules/network.html">长连接</a>
 <a href="../Doc/modules/clock.html">服务器时间</a>
-<a href="../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../Doc/modules/audio.html">音频</a>
 <a href="../Doc/modules/input.html">输入</a>
 <a href="../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../Doc/modules/platform.html">平台能力</a>
 <a href="../Doc/modules/logging.html">日志</a>
 <a href="../Doc/modules/debugger.html">调试面板</a>
@@ -119,35 +133,29 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="hexengine-文档">HexEngine 文档</h1>
 <p>中文 | <a href="../Doc/README.en.html">English</a></p>
-<p>基于 Unity 6 的模块化游戏框架。这里描述仓库当前已经实现的内容。</p>
-<h2 id="从哪里开始">从哪里开始</h2>
-<div class="table"><table><thead><tr><th>想做什么</th><th>看哪里</th></tr></thead><tbody><tr><td>准备电脑和工具</td><td><a href="../Doc/environment.html">运行环境</a></td></tr><tr><td>开始自己的游戏</td><td><a href="../Doc/new-project.html">创建新项目</a></td></tr><tr><td>打开工程，十分钟做出第一个界面</td><td><a href="../Doc/getting-started.html">快速开始</a></td></tr><tr><td>跟着做一个完整的功能</td><td><a href="../Doc/first-feature.html">加一个带界面的功能</a></td></tr><tr><td>看一个做完的游戏</td><td><a href="../Doc/reference-game.html">参考游戏</a></td></tr><tr><td>接登录、支付和广告</td><td><a href="../Doc/sdk.html">SDK 与渠道</a></td></tr><tr><td>打包、热更和灰度发布</td><td><a href="../Doc/release.html">构建与发布</a></td></tr><tr><td>准备上架</td><td><a href="../Doc/store-checklist.html">上架检查清单</a></td></tr><tr><td>升级框架</td><td><a href="../Doc/versioning.html">版本与升级</a></td></tr><tr><td>用命令行测试和构建</td><td><a href="../CI/README.html">测试与构建命令</a>、<a href="../Tools/README.html">工具</a></td></tr><tr><td>写框架代码</td><td><a href="../AGENTS.html">协作规范</a></td></tr></tbody></table></div>
+<p>HexEngine 是基于 Unity 6 的模块化游戏框架。本文档描述仓库当前已经实现的内容，尚未验证的部分见<a href="#当前限制">当前限制</a>。</p>
+<h2 id="指南">指南</h2>
+<p>第一次使用时，依次阅读“入门”中的四篇。</p>
+<div class="table"><table><thead><tr><th>阶段</th><th>文档</th><th>内容</th></tr></thead><tbody><tr><td>入门</td><td><a href="../Doc/environment.html">运行环境</a></td><td>需要安装的工具，支持的平台和版本</td></tr><tr><td>入门</td><td><a href="../Doc/new-project.html">创建新项目</a></td><td>从 Unity 空工程得到可以运行的项目</td></tr><tr><td>入门</td><td><a href="../Doc/getting-started.html">快速开始</a></td><td>运行项目，制作第一个界面，构建安装包</td></tr><tr><td>入门</td><td><a href="../Doc/first-feature.html">制作完整功能</a></td><td>从配表、界面、存档到测试的教程</td></tr><tr><td>开发</td><td><a href="../Doc/reference-game.html">参考游戏</a></td><td>一个完成的小游戏，以及它的代码结构和界面规范</td></tr><tr><td>开发</td><td><a href="../Doc/sdk.html">SDK 与渠道</a></td><td>接入登录、支付、广告、统计和推送</td></tr><tr><td>开发</td><td><a href="../Doc/server.html">游戏服务器协议</a></td><td>应用与自有服务器之间的接口，以及正式环境要求</td></tr><tr><td>发布</td><td><a href="../Doc/release.html">构建与发布</a></td><td>构建安装包，发布热更，灰度和回滚</td></tr><tr><td>发布</td><td><a href="../Doc/store-checklist.html">上架检查清单</a></td><td>提交 App Store 和 Google Play 之前的检查</td></tr><tr><td>维护</td><td><a href="../Doc/versioning.html">版本与升级</a></td><td>版本规则、接口兼容和框架升级</td></tr><tr><td>维护</td><td><a href="../CI/README.html">测试与构建命令</a></td><td>合并前检查、命令行测试和构建机</td></tr><tr><td>维护</td><td><a href="../Tools/README.html">工具</a></td><td>导表、协议生成、框架发布和文档网页</td></tr><tr><td>维护</td><td><a href="../AGENTS.html">协作规范</a></td><td>目录、依赖、命名和提交规则</td></tr></tbody></table></div>
 <h2 id="模块">模块</h2>
-<p>每一页都有用途、启用的方法、可以直接复制的完整示例和常见错误。先看<a href="../Doc/modules/overview.html">模块一览</a>，再按需要点进去。</p>
-<div class="table"><table><thead><tr><th>用途</th><th>模块</th></tr></thead><tbody><tr><td>总览</td><td><a href="../Doc/modules/overview.html">模块一览</a></td></tr><tr><td>程序结构</td><td><a href="../Doc/modules/host.html">宿主与服务</a>、<a href="../Doc/modules/procedure.html">流程与状态机</a>、<a href="../Doc/modules/events.html">事件与定时器</a>、<a href="../Doc/modules/hotfix.html">热更代码</a>、<a href="../Doc/modules/settings.html">应用配置</a></td></tr><tr><td>资源和更新</td><td><a href="../Doc/modules/assets.html">资源</a>、<a href="../Doc/modules/update.html">更新</a>、<a href="../Doc/modules/scene.html">场景切换</a>、<a href="../Doc/modules/entity.html">反复出现的物体</a></td></tr><tr><td>界面</td><td><a href="../Doc/modules/ui.html">界面</a>、<a href="../Doc/modules/reddot.html">红点</a>、<a href="../Doc/modules/guide.html">新手引导</a>、<a href="../Doc/modules/localization.html">多语言</a></td></tr><tr><td>数据</td><td><a href="../Doc/modules/config.html">配表</a>、<a href="../Doc/modules/save.html">存档与玩家数据</a>、<a href="../Doc/modules/storage.html">文件与设置</a></td></tr><tr><td>网络</td><td><a href="../Doc/modules/http.html">HTTP</a>、<a href="../Doc/modules/network.html">长连接</a>、<a href="../Doc/modules/clock.html">服务器时间</a>、<a href="../Doc/server.html">游戏服务器协议</a></td></tr><tr><td>表现</td><td><a href="../Doc/modules/audio.html">音频</a>、<a href="../Doc/modules/input.html">输入</a>、<a href="../Doc/modules/rendering.html">画质与相机</a></td></tr><tr><td>平台和排查</td><td><a href="../Doc/modules/platform.html">平台能力</a>、<a href="../Doc/modules/logging.html">日志</a>、<a href="../Doc/modules/debugger.html">调试面板</a>、<a href="../Doc/modules/performance.html">性能统计</a></td></tr><tr><td>编辑器</td><td><a href="../Doc/modules/build.html">构建工具</a></td></tr></tbody></table></div>
+<p><a href="../Doc/modules/overview.html">模块一览</a>列出每个模块的登记方式、接口和最短用法。每个模块的页面包含启用方法、使用说明、可以直接复制的完整示例和常见错误。</p>
+<div class="table"><table><thead><tr><th>用途</th><th>模块</th></tr></thead><tbody><tr><td>总览</td><td><a href="../Doc/modules/overview.html">模块一览</a></td></tr><tr><td>程序结构</td><td><a href="../Doc/modules/host.html">宿主与服务</a>、<a href="../Doc/modules/procedure.html">流程与状态机</a>、<a href="../Doc/modules/events.html">事件与定时器</a>、<a href="../Doc/modules/hotfix.html">热更代码</a>、<a href="../Doc/modules/settings.html">应用配置</a></td></tr><tr><td>资源与更新</td><td><a href="../Doc/modules/assets.html">资源</a>、<a href="../Doc/modules/update.html">更新</a>、<a href="../Doc/modules/scene.html">场景切换</a>、<a href="../Doc/modules/entity.html">实体</a></td></tr><tr><td>界面</td><td><a href="../Doc/modules/ui.html">界面</a>、<a href="../Doc/modules/reddot.html">红点</a>、<a href="../Doc/modules/guide.html">新手引导</a>、<a href="../Doc/modules/localization.html">多语言</a></td></tr><tr><td>数据</td><td><a href="../Doc/modules/config.html">配表</a>、<a href="../Doc/modules/save.html">存档与玩家数据</a>、<a href="../Doc/modules/storage.html">文件与设置</a></td></tr><tr><td>网络</td><td><a href="../Doc/modules/http.html">HTTP</a>、<a href="../Doc/modules/network.html">长连接</a>、<a href="../Doc/modules/clock.html">服务器时间</a></td></tr><tr><td>表现</td><td><a href="../Doc/modules/audio.html">音频</a>、<a href="../Doc/modules/input.html">输入</a>、<a href="../Doc/modules/rendering.html">画质与相机</a></td></tr><tr><td>平台与诊断</td><td><a href="../Doc/modules/platform.html">平台能力</a>、<a href="../Doc/modules/logging.html">日志</a>、<a href="../Doc/modules/debugger.html">调试面板</a>、<a href="../Doc/modules/performance.html">性能统计</a></td></tr><tr><td>编辑器</td><td><a href="../Doc/modules/build.html">构建工具</a></td></tr></tbody></table></div>
 <h2 id="启动过程">启动过程</h2>
-<p>入口场景 <code>HexApp.unity</code> 引用 <code>AppEntry.prefab</code>，Prefab 上是 <code>AppEntry</code> 组件和启动界面，配置来自 <code>AppSettings.asset</code>。</p>
-<pre><button class="copy">复制</button><code>AppEntry.Awake      跨场景保留，AppComposition 创建宿主并启动全部服务
-AppEntry.Start      进入 LaunchProcedure，准备本机的资源，不需要网络
-UpdateProcedure     检查并下载新版本
-HotfixProcedure     核对并加载热更代码
-HotfixEntry.Start   热更层接上自己的流程，从 PreloadProcedure 开始，读入配表、多语言文本、字体和操作配置
-LoginProcedure      显示登录界面，收起启动界面，点击开始后登录
-HomeProcedure       显示主界面，从这里去玩法和设置
-BattleProcedure     切换到玩法场景，返回时回到主界面
-RecoverProcedure    上面某个热更流程出错时进入，提示玩家，点重试后从 PreloadProcedure 重新开始
-AppEntry.Update     依次更新实现了 IUpdatable 的服务
-AppEntry.OnDestroy  按启动的相反顺序清理服务</code></pre>
-<p><code>FixedUpdate</code>、<code>LateUpdate</code>、暂停、焦点、退出和低内存同样由 <code>AppEntry</code> 转发给宿主，服务不直接订阅 <code>Application</code> 的对应事件。</p>
-<p>一个进程里只应存在一个 <code>AppEntry</code>，不要在业务场景里再次放置。</p>
-<h3 id="开始一个新游戏">开始一个新游戏</h3>
-<p>还没有项目时先<a href="../Doc/new-project.html">创建新项目</a>。一个做完的游戏是什么样，见<a href="../Doc/reference-game.html">参考游戏</a>。</p>
-<p>运行起步项目就能走完更新、登录、主界面、进入玩法、返回这个循环。新游戏在这套流程上修改，业务代码都在 <code>Assets/HexApp/Hotfix</code>：</p>
-<div class="table"><table><thead><tr><th>要做的事</th><th>改哪里</th></tr></thead><tbody><tr><td>玩法</td><td>从 <code>BattleProcedure</code> 开始写，进入、每帧更新和离开都在这里。场景是 <code>ArtRes/Scenes/Battle.unity</code>，界面是 <code>BattlePage</code></td></tr><tr><td>玩家数据</td><td><code>PlayerProfile</code>，修改后自动保存，写法见 <a href="../Doc/modules/save.html#玩家数据">玩家数据</a></td></tr><tr><td>账号和付款</td><td>在 <code>AppSettings</code> 填写 Server Url，按<a href="../Doc/server.html">游戏服务器协议</a>实现服务器。没有填写时账号只存在本机</td></tr><tr><td>商店</td><td>按<a href="../Doc/sdk.html#支付">支付</a>里的例子写，发货只写在一处</td></tr><tr><td>登录、支付、广告等 SDK</td><td>渠道配置，见 <a href="../Doc/sdk.html">SDK 与渠道</a></td></tr><tr><td>界面</td><td>用菜单 <code>Hex/New Page</code> 新建。预制体在 <code>ArtRes/Prefabs/Modules</code>，页面的代码在 <code>Pages</code>，写法见 <a href="../Doc/modules/ui.html">界面</a></td></tr><tr><td>文字</td><td><code>Config/Data/Text</code>，写法见 <a href="../Doc/modules/localization.html">多语言</a></td></tr><tr><td>数值</td><td><code>Config/Data</code>，例如新账号的初始金币在 <code>Global.xlsx</code> 里</td></tr><tr><td>启动界面</td><td><code>AppEntry.prefab</code> 里的 <code>LaunchView</code>，文字在 <code>LaunchTexts</code>，它们在热更之前显示，不能热更。第一个界面打开后调用 <code>ILaunchView.Hide</code> 收起</td></tr></tbody></table></div>
+<p>入口场景 <code>HexApp.unity</code> 引用 <code>AppEntry.prefab</code>。Prefab 上有 <code>AppEntry</code> 组件和启动界面，配置来自 <code>AppSettings.asset</code>。</p>
+<div class="alert important"><p class="label">重要</p><p>一个进程中只能存在一个 <code>AppEntry</code>。它会跨场景保留，不要在业务场景中再次放置。</p></div>
+<p>启动时依次经过以下阶段：</p>
+<figure><a href="../Doc/images/startup.svg"><img src="../Doc/images/startup.svg" alt="从打开应用到进入玩法" loading="lazy"></a><figcaption>从打开应用到进入玩法</figcaption></figure>
+<div class="table"><table><thead><tr><th>顺序</th><th>阶段</th><th>职责</th></tr></thead><tbody><tr><td>1</td><td><code>AppEntry.Awake</code></td><td>标记为跨场景保留，由 <code>AppComposition</code> 创建宿主并启动全部服务</td></tr><tr><td>2</td><td><code>LaunchProcedure</code></td><td>准备本机的资源，不需要网络</td></tr><tr><td>3</td><td><code>UpdateProcedure</code></td><td>检查并下载新版本</td></tr><tr><td>4</td><td><code>HotfixProcedure</code></td><td>校验并加载热更代码</td></tr><tr><td>5</td><td><code>HotfixEntry.Start</code></td><td>进入热更层，从 <code>PreloadProcedure</code> 开始执行业务流程</td></tr><tr><td>6</td><td><code>PreloadProcedure</code></td><td>读入配表、多语言文本、字体和操作配置</td></tr><tr><td>7</td><td><code>LoginProcedure</code></td><td>显示登录界面，收起启动界面，玩家点击开始后登录</td></tr><tr><td>8</td><td><code>HomeProcedure</code></td><td>显示主界面，由此进入玩法和设置</td></tr><tr><td>9</td><td><code>BattleProcedure</code></td><td>切换到玩法场景，结束后返回主界面</td></tr></tbody></table></div>
+<p>热更层的流程出错时进入 <code>RecoverProcedure</code>，提示玩家重试，并从 <code>PreloadProcedure</code> 重新开始。</p>
+<p>运行期间，<code>AppEntry</code> 把以下事件转发给宿主，服务不需要直接订阅 <code>Application</code> 的对应事件：</p>
+<ul><li><strong>逐帧更新</strong>：<code>Update</code>、<code>LateUpdate</code> 和 <code>FixedUpdate</code>，按启动顺序更新实现了对应接口的服务。</li><li><strong>应用状态</strong>：暂停、焦点、退出和低内存。</li><li><strong>销毁</strong>：<code>OnDestroy</code> 时按启动的相反顺序清理服务。</li></ul>
+<h2 id="基于起步项目开发">基于起步项目开发</h2>
+<p><a href="../Doc/new-project.html">创建新项目</a>得到的起步项目已经包含更新、登录、主界面、进入玩法和返回的完整循环。新游戏在这套流程上修改，业务代码都在 <code>Assets/HexApp/Hotfix</code>：</p>
+<div class="table"><table><thead><tr><th>要做的事</th><th>修改位置</th><th>说明</th></tr></thead><tbody><tr><td>玩法</td><td><code>BattleProcedure</code></td><td>负责进入、每帧更新和离开。场景是 <code>ArtRes/Scenes/Battle.unity</code>，界面是 <code>BattlePage</code></td></tr><tr><td>界面</td><td><code>Pages</code>、<code>ArtRes/Prefabs/Modules</code></td><td>用菜单 <code>Hex/New Page</code> 新建，见<a href="../Doc/modules/ui.html">界面</a></td></tr><tr><td>玩家数据</td><td><code>PlayerProfile</code></td><td>修改后自动保存，见<a href="../Doc/modules/save.html#玩家数据">玩家数据</a></td></tr><tr><td>数值</td><td><code>Config/Data</code></td><td>例如新账号的初始金币在 <code>Global.xlsx</code> 中，见<a href="../Doc/modules/config.html">配表</a></td></tr><tr><td>文字</td><td><code>Config/Data/Text</code></td><td>见<a href="../Doc/modules/localization.html">多语言</a></td></tr><tr><td>账号和付款</td><td><code>AppSettings</code> 的 Server Url</td><td>按<a href="../Doc/server.html">游戏服务器协议</a>实现服务器。没有填写时账号只保存在本机</td></tr><tr><td>商店</td><td>自己的商店服务</td><td>按<a href="../Doc/sdk.html#支付">支付</a>中的示例实现，发货只写在一处</td></tr><tr><td>登录、支付、广告等 SDK</td><td>渠道配置</td><td>见 <a href="../Doc/sdk.html">SDK 与渠道</a></td></tr><tr><td>启动界面</td><td><code>AppEntry.prefab</code> 中的 <code>LaunchView</code></td><td>文字在 <code>LaunchTexts</code>。启动界面在热更之前显示，不能热更。第一个界面打开后调用 <code>ILaunchView.Hide</code> 收起</td></tr></tbody></table></div>
 <h2 id="当前限制">当前限制</h2>
-<ul><li>资源更新和代码热更在编辑器和 macOS 安装包里验证过。iOS 模拟器里能运行包内的热更代码，还没有试过更新；Android 还没有在真机上运行。</li><li>更新时不能限制下载速度，YooAsset 没有提供这个能力。</li><li>Web 平台只在桌面 Chrome 内核里验证过，还没有测试 Safari 和手机浏览器。首次下载约 17 MB。</li><li>登录、支付和推送的代码只在编辑器里用模拟 SDK 和开发用的服务器走通过，还没有用真实的商店账号测试。</li><li>还没有选定统计和归因的供应商，没有接入 Firebase、UMP 和国内渠道，Android 收不到服务器的推送。</li><li>长连接用本机服务器测试过，还没有接入真实的游戏服务器。</li><li>界面、触摸和安全区在 iOS 模拟器里看过横屏和竖屏，返回键和真机还没有检查。</li><li>画质自动选择的分界线要用真机的帧率校准。</li><li>自动降低画质只看帧率，不读取温度。</li></ul>
+<div class="table"><table><thead><tr><th>范围</th><th>现状</th></tr></thead><tbody><tr><td>资源更新和代码热更</td><td>已在编辑器和 macOS 安装包中验证。iOS 模拟器可以运行包内的热更代码，尚未测试更新。Android 尚未在真机上运行</td></tr><tr><td>下载速度</td><td>更新时不能限速，YooAsset 没有提供这项能力</td></tr><tr><td>Web</td><td>只在桌面 Chrome 内核中验证，尚未测试 Safari 和手机浏览器。首次下载约 17 MB</td></tr><tr><td>登录、支付和推送</td><td>只在编辑器中用模拟 SDK 和开发服务器验证，尚未使用真实的商店账号</td></tr><tr><td>第三方服务</td><td>统计和归因的供应商尚未选定。没有接入 Firebase、UMP 和国内渠道，Android 不能接收服务器推送</td></tr><tr><td>长连接</td><td>用本机服务器测试过，尚未接入真实的游戏服务器</td></tr><tr><td>界面和输入</td><td>界面、触摸和安全区已在 iOS 模拟器中检查横屏和竖屏，返回键和真机尚未检查</td></tr><tr><td>画质</td><td>自动选择的分界线需要用真机帧率校准。自动降低画质只依据帧率，不读取温度</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#从哪里开始">从哪里开始</a><a class="level2" href="#模块">模块</a><a class="level2" href="#启动过程">启动过程</a><a class="level3" href="#开始一个新游戏">开始一个新游戏</a><a class="level2" href="#当前限制">当前限制</a></aside>
+<aside><a class="level2" href="#指南">指南</a><a class="level2" href="#模块">模块</a><a class="level2" href="#启动过程">启动过程</a><a class="level2" href="#基于起步项目开发">基于起步项目开发</a><a class="level2" href="#当前限制">当前限制</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

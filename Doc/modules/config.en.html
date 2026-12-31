@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,26 +133,17 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="config-tables">Config tables</h1>
 <p><a href="../../Doc/modules/config.html">中文</a> | English</p>
-<p>Designers enter numbers in Excel, and the export turns them into strongly typed code and data.</p>
+<p>The config module reads the numbers that designers enter in Excel. The official Luban tool exports the tables to C# code and binary data. Fields, enums and references are strongly typed, and mistakes are found during the export.</p>
+<div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Interface</td><td><code>IConfigService</code></td></tr><tr><td>Registration</td><td><code>LubanInstaller</code> in <code>AppComposition</code>. Already registered in the starter project</td></tr><tr><td>Depends on</td><td>Assets (<code>IAssetService</code>)</td></tr><tr><td>API list</td><td><code>Hex.Core</code>, <code>Hex.Provider.Luban</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
-<p>Register it in <code>AppComposition</code>. The starter project already does. Your code asks for <code>IConfigService</code> in the constructor:</p>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> LubanInstaller())</code></pre>
-<p><code>PreloadProcedure</code> loads the data once at launch. After that you can use the tables:</p>
+<p><code>PreloadProcedure</code> loads the data once at launch. After that you can get a table anywhere:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">await</span> configs.LoadAsync&lt;Tables&gt;();</code></pre>
-<h2 id="reading-data">Reading data</h2>
-<p>The official Luban tool exports the tables to code and data. Just ask for a table:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">var</span> item = configs.Get&lt;ItemTable&gt;().Get(1001);
-<span class="keyword">var</span> capacity = configs.Get&lt;GlobalTable&gt;().BagCapacity;</code></pre>
-<p>Enums, polymorphic types and references are all strongly typed:</p>
-<pre><button class="copy">Copy</button><code><span class="keyword">if</span> (item.Quality == ItemQuality.Epic)
-    ShowGlow();
-<span class="keyword">if</span> (item.Effect <span class="keyword">is</span> HealEffect heal)
-    Heal(heal.Amount);
-<span class="keyword">if</span> (item.Effect <span class="keyword">is</span> GiftEffect gift)
-    AddItem(gift.ItemId_Ref, gift.Count); <span class="comment">// _Ref is the referenced row itself</span></code></pre>
-<ul><li><code>Tables</code>, <code>ItemTable</code> and similar types are generated by the export and are part of <code>HexApp.Hotfix</code>.</li><li><code>Get</code> on a table throws an exception when the id does not exist. Use <code>GetOrDefault</code> when you are not sure.</li><li><code>LoadAsync</code> only reads the data. A table is parsed the first time you ask for it, together with the tables it references.</li><li>When you export again while the game runs in the Editor, the new data takes effect at once. Getting a table is only a dictionary lookup, so get it when you need it; a table you stored yourself is not updated.</li><li>After changing the structure of a table, leave Play mode and wait for the code to compile.</li></ul>
+<h2 id="workflow">Workflow</h2>
+<p>It takes four steps from a new table to using it. To change numbers in an existing table, you only need steps 2 and 3:</p>
+<ol><li>Define the structure in <code>Config/Schema</code> and add the validation rules after the field types, see <a href="#adding-a-table">Adding a table</a> and <a href="#validation">Validation</a>.</li><li>Fill in the table in <code>Config/Data</code>.</li><li>Export the tables, see <a href="#exporting">Exporting</a>. If one check fails, nothing is exported and the files in the project stay the same.</li><li>Get the table in code, see <a href="#reading-data">Reading data</a>.</li></ol>
 <h2 id="adding-a-table">Adding a table</h2>
-<p>Heroes as an example. First write the structure in <code>Config/Schema/Hero.xml</code>:</p>
+<p>This example is a table of heroes. First write the structure in <code>Config/Schema/Hero.xml</code>:</p>
 <pre><button class="copy">Copy</button><code>&lt;module name=""&gt;
     &lt;bean name="Hero" comment="Hero"&gt;
         &lt;var name="id" type="int" comment="Hero id"/&gt;
@@ -148,19 +153,33 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 
     &lt;table name="HeroTable" value="Hero" input="Hero.xlsx" comment="Heroes"/&gt;
 &lt;/module&gt;</code></pre>
-<p>Then fill in <code>Config/Data/Hero.xlsx</code>. The first column is for markers: <code>##var</code> holds the field names and <code>##</code> holds descriptions for people:</p>
+<p>Then fill in <code>Config/Data/Hero.xlsx</code>. The first column is for markers. The <code>##var</code> row holds the field names and the <code>##</code> row holds descriptions:</p>
 <div class="table"><table><thead><tr><th><code>##var</code></th><th>id</th><th>name</th><th>weaponId</th></tr></thead><tbody><tr><td><code>##</code></td><td>Hero id</td><td>Name</td><td>First weapon</td></tr><tr><td></td><td>1</td><td>Warrior</td><td>2001</td></tr></tbody></table></div>
-<p>Finally run the <a href="../../Tools/README.en.html">export</a>, and <code>configs.Get&lt;HeroTable&gt;()</code> works.</p>
-<p>For a table with a single row add <code>mode="one"</code>, see <code>Config/Schema/Global.xml</code>. For enums and polymorphic types see <code>Config/Schema/Item.xml</code>.</p>
-<p>A table can be split into several files. Set <code>input</code> to the name of a folder. <code>Config/Schema/Text.xml</code>, for example, has <code>input="Text"</code> and reads every file in <code>Config/Data/Text</code>.</p>
+<p>After the export you can use <code>configs.Get&lt;HeroTable&gt;()</code>. Other structures:</p>
+<div class="table"><table><thead><tr><th>Structure</th><th>How to write it</th><th>See</th></tr></thead><tbody><tr><td>A table with a single row</td><td>Add <code>mode="one"</code> to <code>table</code></td><td><code>Config/Schema/Global.xml</code></td></tr><tr><td>Enums and polymorphic types</td><td>Define them with <code>enum</code> and nested <code>bean</code> elements</td><td><code>Config/Schema/Item.xml</code></td></tr><tr><td>One table in several files</td><td>Set <code>input</code> to the name of a folder. Every file in it is read</td><td><code>Config/Schema/Text.xml</code> reads <code>Config/Data/Text</code></td></tr></tbody></table></div>
 <h2 id="validation">Validation</h2>
-<p>Rules follow the field type and are checked during the export. If one check fails, nothing is exported:</p>
-<div class="table"><table><thead><tr><th>Check</th><th>How to write it</th></tr></thead><tbody><tr><td>The referenced id exists</td><td><code>int#ref=ItemTable</code></td></tr><tr><td>The number is in range</td><td><code>int#range=[0,99999]</code></td></tr><tr><td>The asset exists</td><td><code>string#path=normal;*.prefab</code></td></tr></tbody></table></div>
-<ul><li>Asset addresses are the same as in code, relative to <code>Assets/ArtRes</code> without the extension, such as <code>Prefabs/Modules/HomeUI/HomeUI</code>.
-The extension is part of the rule, so an asset of another type is an error too. To allow an empty value write <code>path=normal?;*.prefab</code>.</li><li>A wrong type is reported with its cell, such as <code>[D6]</code>. A broken rule is reported with the file, sheet, id and field, such as <code>ItemTable[1002].price</code>.</li><li>File names on macOS and Windows ignore upper and lower case, so a wrong case in an address is not found there but fails to load. Linux finds it.</li></ul>
-<h2 id="viewing-tables">Viewing tables</h2>
-<p>The menu item <code>Hex/Config Tables</code> opens a window with every exported row and field, searchable by any content.
-The button <code>导表</code> (Export) does the same as the export command and shows errors in the window. New tables appear automatically without registration.</p>
+<p>Rules follow the field type and are checked during the export:</p>
+<div class="table"><table><thead><tr><th>Check</th><th>How to write it</th></tr></thead><tbody><tr><td>The referenced id exists</td><td><code>int#ref=ItemTable</code></td></tr><tr><td>The number is in range</td><td><code>int#range=[0,99999]</code></td></tr><tr><td>The asset exists</td><td><code>string#path=normal;*.prefab</code></td></tr><tr><td>The asset exists or the value is empty</td><td><code>string#path=normal?;*.prefab</code></td></tr></tbody></table></div>
+<ul><li><strong>Asset addresses</strong>: the same as in code, relative to <code>Assets/ArtRes</code> without the extension, such as <code>Prefabs/Modules/HomeUI/HomeUI</code>. The extension is part of the rule, so an asset of another type is an error too.</li><li><strong>Error positions</strong>: a wrong type is reported with its cell, such as <code>[D6]</code>. A broken rule is reported with the file, sheet, id and field, such as <code>ItemTable[1002].price</code>.</li><li><strong>Upper and lower case</strong>: file names on macOS and Windows ignore case, so the export does not find a wrong case in an address there, but loading fails. Linux is case-sensitive and finds it.</li></ul>
+<h2 id="exporting">Exporting</h2>
+<p>There are two ways with the same result:</p>
+<ul><li><strong>Command line</strong>: run the <a href="../../Tools/README.en.html">export command</a>. It can also validate without exporting.</li><li><strong>Editor</strong>: open the menu item <code>Hex/Config Tables</code> and click <code>导表</code> (Export). Errors are shown in the window.</li></ul>
+<p>The <code>Hex/Config Tables</code> window also shows every exported row and field and can be searched by any content. New tables appear automatically without registration.</p>
+<div class="alert important"><p class="label">Important</p><p>The code and the data must come from the same export, and you have to commit and release them together. Otherwise a table with a different structure cannot be read.</p></div>
+<h2 id="reading-data">Reading data</h2>
+<p><code>Tables</code>, <code>ItemTable</code> and similar types are generated by the export and are in the namespace <code>HexApp.Hotfix</code>:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">var</span> item = configs.Get&lt;ItemTable&gt;().Get(1001);
+<span class="keyword">var</span> capacity = configs.Get&lt;GlobalTable&gt;().BagCapacity;</code></pre>
+<p>Enums, polymorphic types and references are strongly typed and can be used directly:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">if</span> (item.Quality == ItemQuality.Epic)
+    ShowGlow();
+<span class="keyword">if</span> (item.Effect <span class="keyword">is</span> HealEffect heal)
+    Heal(heal.Amount);
+<span class="keyword">if</span> (item.Effect <span class="keyword">is</span> GiftEffect gift)
+    AddItem(gift.ItemId_Ref, gift.Count); <span class="comment">// _Ref is the referenced row itself</span></code></pre>
+<ul><li><strong>Missing ids</strong>: <code>Get</code> on a table throws an exception. Use <code>GetOrDefault</code> when you are not sure that the id exists. It returns <code>null</code> when nothing is found.</li><li><strong>Parsing</strong>: <code>LoadAsync</code> only reads the data. A table is parsed the first time you get it, together with the tables it references.</li><li><strong>Do not store tables</strong>: getting a table is only a dictionary lookup, so get it every time you need it. A table you stored yourself is not updated by a new export.</li></ul>
+<h3 id="updating-data-while-the-game-runs">Updating data while the game runs</h3>
+<p>When you export again while the game runs in the Editor, the new data takes effect at once. After changing the structure of a table, leave Play mode and wait for the code to compile.</p>
 <h2 id="complete-example">Complete example</h2>
 <p>Using an item whose effect depends on a type in the table. When designers add an effect, add a branch here:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Collections.Generic;
@@ -207,9 +226,9 @@ The button <code>导表</code> (Export) does the same as the export command and 
     }
 }</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>Config is not loaded.</code></td><td>A table was used before <code>PreloadProcedure</code> finished</td></tr><tr><td><code>'X' is not a config table.</code></td><td>The new table has not been exported yet. Export again</td></tr><tr><td><code>The data of 'x' does not match the generated code.</code></td><td>The code and the data come from different exports. Export again, then commit and release both together</td></tr><tr><td>A number changed in the table but not in the game</td><td>The table was not exported, or your code stored the table it got earlier</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>Config is not loaded.</code></td><td>A table was used before <code>PreloadProcedure</code> finished</td><td>Wait until <code>LoadAsync</code> has finished</td></tr><tr><td><code>'X' is not a config table.</code></td><td>The new table has not been exported yet</td><td>Export again</td></tr><tr><td><code>The data of 'x' does not match the generated code.</code></td><td>The code and the data come from different exports</td><td>Export again, then commit and release both together</td></tr><tr><td>A number changed in the table but not in the game</td><td>The table was not exported, or your code stored the table it got earlier</td><td>Export again, and get the table every time you need it</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#reading-data">Reading data</a><a class="level2" href="#adding-a-table">Adding a table</a><a class="level2" href="#validation">Validation</a><a class="level2" href="#viewing-tables">Viewing tables</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#workflow">Workflow</a><a class="level2" href="#adding-a-table">Adding a table</a><a class="level2" href="#validation">Validation</a><a class="level2" href="#exporting">Exporting</a><a class="level2" href="#reading-data">Reading data</a><a class="level3" href="#updating-data-while-the-game-runs">Updating data while the game runs</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

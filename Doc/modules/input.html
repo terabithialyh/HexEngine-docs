@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html" class="active">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,23 +133,37 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="输入">输入</h1>
 <p>中文 | <a href="../../Doc/modules/input.en.html">English</a></p>
-<p>键盘、手柄和触摸使用同一套操作名字，支持玩家改键。</p>
+<p>输入模块让键盘、手柄和触摸使用同一组操作名称，玩法代码不需要区分设备。它还负责修改和保存按键，并在玩家更换设备时通知界面。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>IInputService</code></td></tr><tr><td>登记</td><td><code>InputInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>资源（<code>IAssetService</code>）、设置（<code>ISettingService</code>）</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.Input</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IInputService</code>：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> InputInstaller())</code></pre>
-<p>操作配置由 <code>PreloadProcedure</code> 读入一次，之后才能使用：</p>
+<p>操作配置在启动时加载一次，加载完成后才能读取操作。起步项目在 <code>PreloadProcedure</code> 中加载：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> input.LoadAsync(AssetKeys.Input.GameInput);</code></pre>
+<h2 id="配置操作">配置操作</h2>
+<p>双击 <code>Assets/ArtRes/Input/GameInput.inputactions</code>，编辑操作和对应的按键。代码只使用操作的名称，写成 <code>分组/操作</code>，例如 <code>Battle/Steer</code>。</p>
+<p>界面的点击由 <code>EventSystem</code> 处理，不需要在这里配置。</p>
 <h2 id="读取操作">读取操作</h2>
-<p>有哪些操作、用哪些键，在 <code>Assets/ArtRes/Input/GameInput.inputactions</code> 里双击编辑，代码只关心操作的名字：</p>
 <pre><button class="copy">复制</button><code>input.SetGroupEnabled(<span class="string">"Battle"</span>, <span class="keyword">true</span>);   <span class="comment">// 进入战斗时打开，离开时关闭</span>
 <span class="keyword">var</span> steer = input.GetAction(<span class="string">"Battle/Steer"</span>).ReadValue&lt;Vector2&gt;();
 <span class="keyword">if</span> (input.GetAction(<span class="string">"Battle/Boost"</span>).WasPressedThisFrame() &amp;&amp; !input.IsPointerOverUI) { }</code></pre>
-<p>设置界面里改键：</p>
+<div class="alert important"><p class="label">重要</p><p>全部分组默认关闭，用 <code>SetGroupEnabled</code> 打开后，其中的操作才有反应。</p></div>
+<p>点击界面时不应触发玩法中的操作，读取前先判断 <code>IsPointerOverUI</code>。</p>
+<h2 id="修改按键">修改按键</h2>
+<p>在设置界面中显示和修改按键。方向键这类组合按键，名称后面要写明方向：</p>
 <pre><button class="copy">复制</button><code>UI.KeyText.text = input.GetBindingText(<span class="string">"Battle/Steer/left"</span>);
 <span class="keyword">if</span> (<span class="keyword">await</span> input.RebindAsync(<span class="string">"Battle/Steer/left"</span>)) { }   <span class="comment">// 按 Esc 放弃时返回 false</span></code></pre>
-<ul><li>改过的按键自动保存。新的键已经用在同组的其他操作上时，两个操作交换按键。</li><li><code>DeviceKind</code> 是玩家最近在用的设备，换成手柄时用 <code>SubscribeDeviceKind</code> 更新界面上的按键提示。</li><li>手机上要屏幕摇杆和按钮时，用 Input System 自带的 <code>On-Screen Stick</code> 和 <code>On-Screen Button</code>，它们相当于手柄，读取操作的代码不用改。跟着手指移动的摇杆见示例里的 <code>Joystick</code>。</li><li>界面的点击由 <code>EventSystem</code> 处理，不需要写在这里。</li></ul>
+<ul><li><strong>修改范围</strong>：替换玩家当前设备的按键，并自动保存。</li><li><strong>按键重复</strong>：新的键已经用在同组的其他操作上时，两个操作交换按键。</li><li><strong>恢复默认</strong>：调用 <code>ResetBindings()</code> 恢复全部默认按键。</li></ul>
+<h2 id="显示按键提示">显示按键提示</h2>
+<p><code>DeviceKind</code> 是玩家最近使用的设备，有 <code>KeyboardMouse</code>、<code>Gamepad</code>、<code>Touch</code> 三个值。用 <code>SubscribeDeviceKind</code> 监听变化，更新界面上的按键提示，页面关闭时自动取消监听：</p>
+<pre><button class="copy">复制</button><code>DisposeOnClose(input.SubscribeDeviceKind(kind =&gt;
+    UI.HintText.text = kind == InputDeviceKind.Touch ? <span class="string">""</span> : input.GetBindingText(<span class="string">"Battle/Steer/left"</span>)));</code></pre>
+<h2 id="屏幕摇杆和按钮">屏幕摇杆和按钮</h2>
+<p>手机上使用 Input System 自带的 <code>On-Screen Stick</code> 和 <code>On-Screen Button</code> 组件。它们相当于手柄，读取操作的代码不需要修改。</p>
+<p>需要跟随手指移动的摇杆时，使用框架的 <code>Joystick</code> 组件：手指按在哪里，摇杆就移到哪里，拖得太远时底盘会跟过来。</p>
+<ol><li>在界面上放一个透明的 <code>Image</code>，大小是手指可以按下的区域，添加 <code>Joystick</code>。</li><li>在它下面放底盘，底盘下面放摇杆头，分别填进 <code>Base</code> 和 <code>Knob</code>。两张图都关闭 <code>Raycast Target</code>。</li></ol>
+<p>它默认相当于手柄的左摇杆，在操作配置中给移动绑定 <code>&lt;Gamepad&gt;/leftStick</code> 即可。成品见<a href="../../Doc/reference-game.html">花园小蛇</a>的 <code>BattleUI</code>。</p>
 <h2 id="完整示例">完整示例</h2>
-<p>移动一个物体。实现 <code>IUpdatable</code> 并登记以后，<code>Update</code> 会自动执行：</p>
+<p>移动一个物体。类实现 <code>IUpdatable</code> 并<a href="../../Doc/modules/host.html#自动登记">登记</a>后，每帧自动执行 <code>Update</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Core;
 <span class="keyword">using</span> Hex.Modules.Input;
 <span class="keyword">using</span> UnityEngine;
@@ -182,13 +210,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         }
     }
 }</code></pre>
-<p>按键提示随设备变化，页面关闭时自动取消：</p>
-<pre><button class="copy">复制</button><code>DisposeOnClose(input.SubscribeDeviceKind(kind =&gt;
-    UI.HintText.text = kind == InputDeviceKind.Touch ? <span class="string">""</span> : input.GetBindingText(<span class="string">"Battle/Steer/left"</span>)));</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>Input actions are not loaded.</code></td><td>在 <code>PreloadProcedure</code> 完成之前读取了操作</td></tr><tr><td><code>'GameInput' has no action 'Fire'.</code></td><td>名字要带上分组，例如 <code>Battle/Fire</code></td></tr><tr><td>操作没有反应</td><td>没有用 <code>SetGroupEnabled</code> 打开所在的分组</td></tr><tr><td>点按钮时角色也动了</td><td>读取操作时先判断 <code>IsPointerOverUI</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>Input actions are not loaded.</code></td><td>在 <code>PreloadProcedure</code> 完成之前读取了操作</td><td>等加载完成后再读取</td></tr><tr><td><code>'GameInput' has no action 'Fire'.</code></td><td>操作不存在，或名称中没有写分组</td><td>写成 <code>Battle/Fire</code>，并在操作配置中核对</td></tr><tr><td>操作没有反应</td><td>所在的分组没有打开</td><td>调用 <code>SetGroupEnabled</code></td></tr><tr><td>点击按钮时角色也移动</td><td>读取操作时没有排除界面上的点击</td><td>先判断 <code>IsPointerOverUI</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#读取操作">读取操作</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#配置操作">配置操作</a><a class="level2" href="#读取操作">读取操作</a><a class="level2" href="#修改按键">修改按键</a><a class="level2" href="#显示按键提示">显示按键提示</a><a class="level2" href="#屏幕摇杆和按钮">屏幕摇杆和按钮</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

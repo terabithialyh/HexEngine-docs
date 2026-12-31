@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,12 +133,54 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="存档与玩家数据">存档与玩家数据</h1>
 <p>中文 | <a href="../../Doc/modules/save.en.html">English</a></p>
-<p>保存玩家进度。跟着账号走的数据用玩家数据，需要自己决定保存时机的用存档。</p>
+<p>存档模块把玩家进度保存在本机，提供两个接口。大多数情况使用玩家数据，只有需要自己决定保存时机时才使用存档。</p>
+<div class="table"><table><thead><tr><th>对比项</th><th>玩家数据 <code>IPlayerDataService</code></th><th>存档 <code>ISaveService</code></th></tr></thead><tbody><tr><td>适用内容</td><td>跟随账号的数据，例如金币、背包、任务进度</td><td>与账号无关，或需要在特定时刻保存的内容</td></tr><tr><td>保存时机</td><td>修改后自动保存</td><td>调用 <code>SaveAsync</code> 时保存</td></tr><tr><td>变化通知</td><td>支持，界面可以自动刷新</td><td>不支持</td></tr><tr><td>账号切换</td><td>自动隔离不同账号的数据</td><td>由业务自己用键区分</td></tr></tbody></table></div>
+<p>两者都会校验文件完整性并保留上一份，写入中断不会损坏原来的数据。完整接口见 <code>Hex.Modules.Save</code>。</p>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>ISaveService</code> 或 <code>IPlayerDataService</code>：</p>
+<p>在 <code>AppComposition</code> 中登记，起步项目已登记：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> SaveInstaller())</code></pre>
+<h2 id="玩家数据">玩家数据</h2>
+<p>每种数据写成一个标记了 <code>[Serializable]</code> 的类，不需要登记：</p>
+<pre><button class="copy">复制</button><code>[Serializable]
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> Wallet
+{
+    <span class="keyword">public</span> <span class="keyword">int</span> Gold = 100; <span class="comment">// 新账号的初始值</span>
+}</code></pre>
+<p>登录后载入一次，之后可以在任何地方读取和修改：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">await</span> players.LoadAsync(<span class="string">"user-1001"</span>);
+
+<span class="keyword">var</span> gold = players.Get&lt;Wallet&gt;().Gold;
+players.Change&lt;Wallet&gt;(wallet =&gt; wallet.Gold += 100);</code></pre>
+<div class="alert important"><p class="label">重要</p><p>修改数据必须使用 <code>Change</code>。直接修改 <code>Get</code> 返回的对象既不会保存，也不会通知界面刷新。</p></div>
+<p>监听数据变化，不再需要时释放返回值：</p>
+<pre><button class="copy">复制</button><code><span class="comment">// 打开界面时</span>
+_subscription = players.Subscribe&lt;Wallet&gt;(wallet =&gt; ShowGold(wallet.Gold));
+
+<span class="comment">// 关闭界面时</span>
+_subscription.Dispose();</code></pre>
+<h3 id="保存规则">保存规则</h3>
+<ul><li><strong>保存时机</strong>：修改后 3 秒内自动保存；切到后台、切换账号和关闭应用时立即保存。应用崩溃时可能丢失最近 3 秒的修改。</li><li><strong>一致性</strong>：一个账号的全部数据保存在同一个存档中。同一帧内扣除金币和增加道具会一起保存，不会只保存一半。</li><li><strong>切换账号</strong>：用另一个账号再次调用 <code>LoadAsync</code>。监听者会收到新账号的数据。</li></ul>
+<h3 id="处理损坏的数据">处理损坏的数据</h3>
+<p>数据无法读取时，<code>LoadAsync</code> 抛出 <code>SaveException</code>，原因见<a href="#读取失败">读取失败</a>。损坏时可以让玩家选择重新开始：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">try</span>
+{
+    <span class="keyword">await</span> players.LoadAsync(accountId);
+}
+<span class="keyword">catch</span> (SaveException exception) <span class="keyword">when</span> (exception.Error == SaveError.Damaged)
+{
+    <span class="comment">// 先征得玩家同意</span>
+    <span class="keyword">await</span> players.DeleteAsync(accountId);
+    <span class="keyword">await</span> players.LoadAsync(accountId);
+}</code></pre>
+<p>如果只有某一种数据由更新版本的应用保存，则由读取它的 <code>Get</code> 或 <code>Change</code> 抛出异常，其他数据不受影响。</p>
+<h2 id="云存档">云存档</h2>
+<p>起步项目登录后自动把玩家数据保存到自己的服务器，换设备后用同一个账号登录就能接着玩。它由 <code>HexApp</code> 的 <code>CloudSaveService</code> 完成，业务只管修改玩家数据，不需要调用任何接口。</p>
+<div class="table"><table><thead><tr><th>时机</th><th>做什么</th></tr></thead><tbody><tr><td>登录</td><td>只有一边有新的进度时直接使用它，两边都有时让玩家选择</td></tr><tr><td>修改以后</td><td>每 30 秒上传一次，切到后台和登出时马上上传</td></tr><tr><td>连不上服务器</td><td>继续使用上次的账号和本机的进度，连上以后自动上传。第一次登录和登出以后必须有网络</td></tr></tbody></table></div>
+<figure><a href="../../Doc/images/cloud-save.webp"><img src="../../Doc/images/cloud-save.webp" alt="两台设备上都有新的进度时，由玩家选择" loading="lazy"></a><figcaption>两台设备上都有新的进度时，由玩家选择</figcaption></figure>
+<ul><li><strong>不会互相覆盖</strong>：服务器记录版本，另一台设备已经保存过时拒绝上传。玩到一半不打断玩家，下次登录时再选择。</li><li><strong>启用</strong>：在 <code>AppSettings</code> 中填写 <code>Server Url</code>，服务器实现<a href="../../Doc/server.html#接口">保存进度的接口</a>。没有填写时进度只保存在本机。</li><li><strong>修改界面</strong>：选择进度的界面是 <code>CloudSavePage</code>。</li><li><strong>不能代替校验</strong>：上传的内容来自客户端，可以被修改。付费商品和排行榜这类数据由服务器自己计算和保存。</li></ul>
+<p>需要自己同步时，使用玩家数据的这几个成员：</p>
+<div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>Export()</code></td><td>导出当前账号的全部数据，得到一段文字</td></tr><tr><td><code>Import(data)</code></td><td>换成导出的另一份，随后通知监听者并自动保存</td></tr><tr><td><code>LastChangedTime</code></td><td>最后一次修改的时间，用来判断有没有需要上传的内容。从来没有修改过时为空</td></tr></tbody></table></div>
 <h2 id="存档">存档</h2>
-<p>需要自己决定何时保存的内容用 <code>ISaveService</code>，从构造函数传入。跟着账号走的数据用 <a href="#玩家数据">玩家数据</a> 更省事。</p>
 <p>存档类型需要标记 <code>[Serializable]</code>，要保存的内容写成公共字段：</p>
 <pre><button class="copy">复制</button><code>[Serializable]
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> PlayerProgress
@@ -133,12 +189,14 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 }</code></pre>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> saves.SaveAsync(<span class="string">"progress"</span>, <span class="keyword">new</span> PlayerProgress { Level = 3 });
 <span class="keyword">var</span> (exists, progress) = <span class="keyword">await</span> saves.TryLoadAsync&lt;PlayerProgress&gt;(<span class="string">"progress"</span>); <span class="comment">// 没有存档时 exists 为 false</span>
-<span class="keyword">await</span> saves.DeleteAsync(<span class="string">"progress"</span>); <span class="comment">// 没有存档时什么也不做</span></code></pre>
-<ul><li>每个键保存成 <code>Save</code> 目录下的一个文件，上一份保留在 <code>Save/Backup</code>。键区分大小写，可以包含任意字符。</li><li>写入中断不影响原来的存档。文件被截断或改动时能发现，自动改用上一份并记录错误。</li><li>用 <code>JsonUtility</code> 转换，字典和属性不会被保存。</li></ul>
-<p>存档无法读取时抛出 <code>SaveException</code>，原文件保持不变，原因看 <code>Error</code>：</p>
-<div class="table"><table><thead><tr><th><code>Error</code></th><th>含义</th><th>处理办法</th></tr></thead><tbody><tr><td><code>Damaged</code></td><td>存档已损坏，也没有完整的上一份</td><td>告诉玩家，确认后删除或重新保存</td></tr><tr><td><code>NewerVersion</code></td><td>存档由更新版本的应用保存，这时 <code>SaveAsync</code> 也会拒绝覆盖</td><td>提示玩家更新应用</td></tr><tr><td><code>WrongEncryptionKey</code></td><td>存档已加密，密钥没有设置或者不一致</td><td>改回原来的密钥</td></tr></tbody></table></div>
-<h3 id="存档结构变化">存档结构变化</h3>
-<p>新增字段不用处理，旧存档里没有的字段保留默认值。改名或换算时实现 <code>IVersionedSave</code>，旧存档读取后会自动升级：</p>
+<span class="keyword">await</span> saves.DeleteAsync(<span class="string">"progress"</span>); <span class="comment">// 没有存档时不做任何事</span></code></pre>
+<p>每个键对应 <code>Save</code> 目录下的一个文件，上一份保留在 <code>Save/Backup</code>。键区分大小写，可以包含任意字符。</p>
+<h3 id="读取失败">读取失败</h3>
+<p>文件被截断或改动时，自动改用上一份并记录错误日志。两份都不能使用时抛出 <code>SaveException</code>，原文件保持不变，原因在 <code>Error</code> 中：</p>
+<div class="table"><table><thead><tr><th><code>Error</code></th><th>含义</th><th>处理</th></tr></thead><tbody><tr><td><code>Damaged</code></td><td>存档已损坏，也没有完整的上一份</td><td>告知玩家，确认后删除或重新保存</td></tr><tr><td><code>NewerVersion</code></td><td>存档由更新版本的应用保存，此时 <code>SaveAsync</code> 也会拒绝覆盖</td><td>提示玩家更新应用</td></tr><tr><td><code>WrongEncryptionKey</code></td><td>存档已加密，密钥没有设置或不一致</td><td>恢复原来的密钥</td></tr></tbody></table></div>
+<h2 id="存档结构变化">存档结构变化</h2>
+<p>以下规则同时适用于玩家数据和存档：</p>
+<div class="table"><table><thead><tr><th>变化</th><th>处理</th></tr></thead><tbody><tr><td>新增字段</td><td>不需要处理，旧存档中没有的字段保留默认值</td></tr><tr><td>字段改名或换算</td><td>实现 <code>IVersionedSave</code>，读取旧存档时自动升级</td></tr><tr><td>改变已有字段的类型</td><td>不允许。新增一个字段，再从旧字段换算</td></tr></tbody></table></div>
 <pre><button class="copy">复制</button><code>[Serializable]
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> PlayerProgress : IVersionedSave
 {
@@ -153,44 +211,16 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
             Gold = Coin;
     }
 }</code></pre>
-<p>没有实现 <code>IVersionedSave</code> 时保存的都是版本 1，所以第一次修改结构时从 2 开始。旧字段要留着，不要改变已有字段的类型。</p>
-<h3 id="加密">加密</h3>
-<p>默认不加密。需要时在 <code>AppComposition</code> 里设置密钥，已有的未加密存档仍能读取，下次保存时加密：</p>
+<p>没有实现 <code>IVersionedSave</code> 的类型按版本 1 保存，因此第一次修改结构时版本号从 2 开始。升级用到的旧字段需要保留。</p>
+<h2 id="加密">加密</h2>
+<p>默认不加密。需要时在 <code>AppComposition</code> 中设置密钥，已有的未加密存档仍能读取，下次保存时加密：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> SaveInstaller(<span class="keyword">new</span> SaveOptions { EncryptionKey = <span class="string">"任意字符串"</span> }))</code></pre>
-<p>密钥就在安装包里，只能防止玩家随手修改，防不住有心破解，重要数据要由服务器校验。上线后不要更换或去掉密钥，否则已有的加密存档无法读取。</p>
-<h2 id="玩家数据">玩家数据</h2>
-<p>金币、背包、任务进度这类跟着账号走的数据用 <code>IPlayerDataService</code>，从构造函数传入。每种数据写成一个类，不用登记：</p>
-<pre><button class="copy">复制</button><code>[Serializable]
-<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> Wallet
-{
-    <span class="keyword">public</span> <span class="keyword">int</span> Gold = 100; <span class="comment">// 新账号的初始值</span>
-}</code></pre>
-<p>登录后载入一次，之后在任何地方读取、修改和监听，修改后自动保存：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">await</span> players.LoadAsync(<span class="string">"user-1001"</span>);
-
-<span class="keyword">var</span> gold = players.Get&lt;Wallet&gt;().Gold;
-players.Change&lt;Wallet&gt;(wallet =&gt; wallet.Gold += 100);</code></pre>
-<pre><button class="copy">复制</button><code><span class="comment">// 打开界面时</span>
-_subscription = players.Subscribe&lt;Wallet&gt;(wallet =&gt; ShowGold(wallet.Gold));
-
-<span class="comment">// 关闭界面时</span>
-_subscription.Dispose();</code></pre>
-<ul><li>修改一定要用 <code>Change</code>。直接改 <code>Get</code> 返回的对象不会通知监听者，也不会触发保存。</li><li>修改后 3 秒内自动保存，切到后台、切换账号和关闭应用时立即保存。应用崩溃时可能丢失最近 3 秒的修改。</li><li>切换账号就是用另一个账号再次调用 <code>LoadAsync</code>。不同账号的数据互不影响，监听者会收到新账号的数据。</li><li>一个账号的全部数据保存在同一个存档里。同一帧里扣金币和加道具会一起保存，不会只保存一半。</li><li>数据按类名保存，上线后不要改类名，两个类也不能同名。结构变化时同样实现 <code>IVersionedSave</code>。</li></ul>
-<p>存档无法读取时，<code>LoadAsync</code> 抛出 <code>SaveException</code>，原因和存档相同。其中某一份数据由更新版本的应用保存时，由读取它的 <code>Get</code> 或 <code>Change</code> 抛出，其他数据照常使用。</p>
-<p>存档损坏时可以让玩家选择重新开始：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">try</span>
-{
-    <span class="keyword">await</span> players.LoadAsync(accountId);
-}
-<span class="keyword">catch</span> (SaveException exception) <span class="keyword">when</span> (exception.Error == SaveError.Damaged)
-{
-    <span class="comment">// 先征得玩家同意</span>
-    <span class="keyword">await</span> players.DeleteAsync(accountId);
-    <span class="keyword">await</span> players.LoadAsync(accountId);
-}</code></pre>
-<p>以 <code>player:</code> 开头的存档键留给玩家数据，业务自己的存档不要使用。</p>
+<div class="alert warning"><p class="label">警告</p><p>上线后不要更换或去掉密钥，否则已有的加密存档无法读取。</p></div>
+<p>密钥保存在安装包中，只能防止玩家随手修改，无法防止有意破解。重要数据必须由服务器校验。</p>
+<h2 id="规则与限制">规则与限制</h2>
+<ul><li><strong>可保存的内容</strong>：转换使用 <code>JsonUtility</code>，只保存公共字段。字典和属性不会保存，字典可以用列表代替。</li><li><strong>类名</strong>：玩家数据按类名保存，上线后不要修改类名，不同的类也不能同名。</li><li><strong>保留的键</strong>：以 <code>player:</code> 开头的键供玩家数据使用，业务自己的存档不要使用。</li></ul>
 <h2 id="完整示例">完整示例</h2>
-<p>背包：数据是一个类，规则是一个服务。数据变化后自动保存，界面自动刷新：</p>
+<p>以背包为例：数据写成一个类，规则写成一个服务。数据变化后自动保存，界面自动刷新。</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Collections.Generic;
 
@@ -269,9 +299,9 @@ _subscription.Dispose();</code></pre>
 <pre><button class="copy">复制</button><code>UI.GoldText.text = players.Get&lt;Bag&gt;().Gold.ToString();
 DisposeOnClose(players.Subscribe&lt;Bag&gt;(bag =&gt; UI.GoldText.text = bag.Gold.ToString()));</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>'X' cannot be saved. Mark it with [Serializable].</code></td><td>存档的类型没有标 <code>[Serializable]</code></td></tr><tr><td>有的内容没有存下来</td><td>写成了属性、字典或私有字段。改成公共字段，字典换成列表</td></tr><tr><td>改了数据，界面不刷新，也没有保存</td><td>直接改了 <code>Get</code> 返回的对象，要用 <code>Change</code></td></tr><tr><td><code>No player data is loaded.</code></td><td>登录后没有调用 <code>LoadAsync</code></td></tr><tr><td><code>Save 'x' has version 3, but this app only supports version 2.</code></td><td>玩家装回了旧版本，提示更新应用</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>'X' cannot be saved. Mark it with [Serializable].</code></td><td>类型没有标记 <code>[Serializable]</code></td><td>加上标记</td></tr><tr><td>部分内容没有保存</td><td>写成了属性、字典或私有字段</td><td>改成公共字段，字典换成列表</td></tr><tr><td>修改数据后界面不刷新，也没有保存</td><td>直接修改了 <code>Get</code> 返回的对象</td><td>改用 <code>Change</code></td></tr><tr><td><code>No player data is loaded.</code></td><td>登录后没有调用 <code>LoadAsync</code></td><td>登录成功后先载入</td></tr><tr><td><code>Save 'x' has version 3, but this app only supports version 2.</code></td><td>玩家安装了旧版本的应用</td><td>提示更新应用</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#存档">存档</a><a class="level3" href="#存档结构变化">存档结构变化</a><a class="level3" href="#加密">加密</a><a class="level2" href="#玩家数据">玩家数据</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#玩家数据">玩家数据</a><a class="level3" href="#保存规则">保存规则</a><a class="level3" href="#处理损坏的数据">处理损坏的数据</a><a class="level2" href="#云存档">云存档</a><a class="level2" href="#存档">存档</a><a class="level3" href="#读取失败">读取失败</a><a class="level2" href="#存档结构变化">存档结构变化</a><a class="level2" href="#加密">加密</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

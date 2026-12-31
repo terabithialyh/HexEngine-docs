@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html" class="active">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,17 +133,25 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="音频">音频</h1>
 <p>中文 | <a href="../../Doc/modules/audio.en.html">English</a></p>
-<p>播放音乐和音效，保存玩家设置的音量。</p>
+<p>音频模块播放背景音乐和音效，并保存玩家设置的音量。音乐切换时自动淡入淡出，音效自动控制同时播放的数量，业务代码不需要管理 <code>AudioSource</code>。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>IAudioService</code></td></tr><tr><td>登记</td><td><code>AudioInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>资源（<code>IAssetService</code>）、设置（<code>ISettingService</code>）</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.Audio</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。业务从构造函数拿 <code>IAudioService</code>：</p>
-<pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> AudioInstaller(settings.AudioMixer)) <span class="comment">// 混音器可以不传</span></code></pre>
+<pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> AudioInstaller(settings.AudioMixer)) <span class="comment">// 混音器可以省略</span></code></pre>
+<p>混音器在 <code>Assets/HexApp/Settings/AudioMixer.mixer</code> 中编辑。</p>
+<div class="alert important"><p class="label">重要</p><p>混音器必须包含名为 <code>Music</code> 和 <code>Sound</code> 的分组，改名后应用无法启动。</p></div>
 <h2 id="播放">播放</h2>
-<pre><button class="copy">复制</button><code>audio.PlayMusic(AssetKeys.Audio.HomeMusic);        <span class="comment">// 循环播放，和上一首淡入淡出</span>
+<p>声音文件放在 <code>Assets/ArtRes/Audio</code>，用 <code>AssetKeys.Audio</code> 中的常量指定：</p>
+<pre><button class="copy">复制</button><code>audio.PlayMusic(AssetKeys.Audio.HomeMusic);        <span class="comment">// 循环播放，与上一首淡入淡出</span>
 audio.PlaySound(AssetKeys.Audio.Eat);
-audio.PlaySound(AssetKeys.Audio.Eat, pitch: 1.2f); <span class="comment">// 音调更高，例如连续吃到时</span>
-audio.PlaySound(AssetKeys.Audio.Crash, position);   <span class="comment">// 从这个位置发出，离得远就小声</span>
+audio.PlaySound(AssetKeys.Audio.Eat, pitch: 1.2f); <span class="comment">// 提高音调，例如连续命中时</span>
+audio.PlaySound(AssetKeys.Audio.Crash, position);   <span class="comment">// 从指定位置发出，音量随距离衰减</span>
 audio.MusicVolume = 0.5f;                          <span class="comment">// 自动保存</span></code></pre>
-<ul><li>声音放在 <code>Assets/ArtRes/Audio</code>，用到时才加载，低内存时释放没有在播放的。</li><li>同一个音效同时最多 4 个，间隔太短的会跳过，一次打中很多敌人时不会爆音。</li><li>混音效果在 <code>Assets/HexApp/Settings/AudioMixer.mixer</code> 里做，分组 <code>Music</code> 和 <code>Sound</code> 的名字不能改。</li><li>较长的音乐在导入设置里选 <code>Streaming</code>，可以少占很多内存。</li></ul>
+<p>引擎、火焰、加速这类一直响的声音用 <code>PlayLoop</code>，要停下时释放返回的对象：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">var</span> engine = audio.PlayLoop(AssetKeys.Audio.Engine, car.transform); <span class="comment">// 跟着车移动，车离得远就小声</span>
+engine.Dispose();                                                   <span class="comment">// 停止</span></code></pre>
+<div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>PlayMusic(key, fadeDuration = 1)</code></td><td>循环播放音乐。已在播放同一首时不会重新开始</td></tr><tr><td><code>StopMusic(fadeDuration = 1)</code></td><td>淡出并停止音乐</td></tr><tr><td><code>PlaySound(key, position, pitch = 1)</code></td><td>播放一次音效。省略 <code>position</code> 时音量与位置无关</td></tr><tr><td><code>PlayLoop(key, target)</code></td><td>循环播放音效，对返回的对象调用 <code>Dispose</code> 时停止。省略 <code>target</code> 时音量与位置无关</td></tr><tr><td><code>MusicVolume</code>、<code>SoundVolume</code></td><td>音量，范围 0 到 1，修改后自动保存</td></tr></tbody></table></div>
+<h2 id="规则与限制">规则与限制</h2>
+<ul><li><strong>并发数量</strong>：同一个音效最多同时播放 4 个，间隔不足 0.05 秒的会跳过，避免大量命中时爆音。</li><li><strong>距离</strong>：带位置的音效在 10 米以内是原音量，再远逐渐变小，40 米以外听不见。距离从场景中的 <code>Audio Listener</code> 算起，通常在相机上。</li><li><strong>循环音效</strong>：不占上面的数量。跟随的物体销毁或隐藏时自动停止，例如回到对象池。玩法暂停时由业务代码停止。</li><li><strong>加载时机</strong>：声音在首次播放时加载。低内存时释放没有在播放的音效。</li><li><strong>长音乐</strong>：在导入设置中选择 <code>Streaming</code>，可以明显减少内存占用。</li></ul>
 <h2 id="完整示例">完整示例</h2>
 <p>战斗里的声音。连续吃到时音调越来越高，离开时停掉音乐：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Hex.Modules.Audio;
@@ -184,9 +206,9 @@ musicSlider.onValueChanged.AddListener(value =&gt; audio.MusicVolume = value);
 soundSlider.SetValueWithoutNotify(audio.SoundVolume);
 soundSlider.onValueChanged.AddListener(value =&gt; audio.SoundVolume = value);</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>Audio mixer 'X' has no group named 'Music'.</code></td><td>混音器里的分组改了名字，要叫 <code>Music</code> 和 <code>Sound</code></td></tr><tr><td>网页里一开始没有声音</td><td>浏览器要求玩家先点击一次，之后会自动恢复</td></tr><tr><td>连续播放时少了几次</td><td>同一个音效同时最多 4 个，间隔太短的会跳过</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>Audio mixer 'X' has no group named 'Music'.</code></td><td>混音器中的分组被改名</td><td>恢复为 <code>Music</code> 和 <code>Sound</code></td></tr><tr><td>网页版启动后没有声音</td><td>浏览器要求玩家先与页面交互</td><td>无需处理，玩家点击一次后自动恢复</td></tr><tr><td>快速连续播放时缺少几次</td><td>超过并发数量或间隔过短</td><td>属于正常行为，见<a href="#规则与限制">规则与限制</a></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#播放">播放</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#播放">播放</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

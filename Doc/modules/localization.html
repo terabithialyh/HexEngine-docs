@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,35 +133,54 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="多语言">多语言</h1>
 <p>中文 | <a href="../../Doc/modules/localization.en.html">English</a></p>
-<p>文字、图片和字体随语言切换。</p>
+<p>多语言模块让文本、图片和字体随玩家选择的语言切换。各语言的内容写在同一张文本表中，界面上的组件通过键引用，切换语言后自动更新。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>ILocalizationService</code></td></tr><tr><td>登记</td><td><code>LocalizationInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>资源（<code>IAssetService</code>）、设置（<code>ISettingService</code>）</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.Localization</code></td></tr></tbody></table></div>
+<p>三种内容的填写位置和用法：</p>
+<div class="table"><table><thead><tr><th>内容</th><th>文本表中填写</th><th>界面上使用</th></tr></thead><tbody><tr><td><a href="#文本">文本</a></td><td>文字</td><td><code>Localized Text</code> 的 <code>Key</code></td></tr><tr><td><a href="#图片">图片</a></td><td>图片的资源地址</td><td><code>Localized Image</code> 的 <code>Key</code></td></tr><tr><td><a href="#字体">字体</a></td><td>字体的资源地址</td><td><code>Localized Text</code> 的 <code>Font Key</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记支持的语言，第一个是默认语言。起步项目已经登记。业务从构造函数拿 <code>ILocalizationService</code>：</p>
+<p>登记支持的语言，第一个是默认语言：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> LocalizationInstaller(<span class="string">"zh"</span>, <span class="string">"en"</span>))</code></pre>
-<p>文本从哪里来由 <code>PreloadProcedure</code> 设置一次，起步项目来自配表：</p>
+<p>启动时设置一次文本的来源。起步项目在 <code>PreloadProcedure</code> 中设置，内容来自配表：</p>
 <pre><button class="copy">复制</button><code>localization.SetTextSource(<span class="keyword">new</span> ConfigTextSource(configs));</code></pre>
-<h2 id="文本和图片">文本和图片</h2>
-<p>文本写在 <code>Config/Data/Text</code> 目录的表格里，每种语言一列，可以按功能分成几个文件。图片和字体也在这张表里，填的是资源地址：</p>
-<div class="table"><table><thead><tr><th><code>##var</code></th><th>key</th><th>values</th><th></th></tr></thead><tbody><tr><td><code>##var</code></td><td></td><td>zh</td><td>en</td></tr><tr><td><code>##</code></td><td>键</td><td>中文</td><td>英文</td></tr><tr><td></td><td>app.title</td><td>花园小蛇</td><td>Garden Snake</td></tr><tr><td></td><td>login.version</td><td>版本 {0}</td><td>Version {0}</td></tr><tr><td></td><td>login.language_icon</td><td>Textures/Login/Language_zh</td><td>Textures/Login/Language_en</td></tr><tr><td></td><td>font</td><td>Fonts/NotoSansSC</td><td>Fonts/LiberationSans</td></tr></tbody></table></div>
-<p>改完后运行<a href="../../Tools/README.html">导表命令</a>，再执行菜单 <code>Hex/Update Fonts</code>，把新用到的字加进字体。</p>
-<p>界面上的文字和图片不用写代码，切换语言时自动更新：</p>
-<ul><li>文字：在 TextMeshPro 文本上添加 <code>Localized Text</code>，填文本的键。各语言用不同字体时，再填字体的键。</li><li>图片：在 <code>Image</code> 上添加 <code>Localized Image</code>，填图片的键。</li></ul>
-<p>文本里有参数时，从代码里传入，切换语言后参数会保留：</p>
+<p>文本不放在配表中时，自己实现 <code>ITextSource</code>，写法见<a href="#完整示例">完整示例</a>。</p>
+<h2 id="编辑文本表">编辑文本表</h2>
+<p>文本表在 <code>Config/Data/Text</code> 目录，每种语言一列，可以按功能分成多个文件：</p>
+<div class="table"><table><thead><tr><th><code>##var</code></th><th>key</th><th>values</th><th></th></tr></thead><tbody><tr><td><code>##var</code></td><td></td><td>zh</td><td>en</td></tr><tr><td><code>##</code></td><td>键</td><td>中文</td><td>英文</td></tr><tr><td></td><td>app.title</td><td>花园小蛇</td><td>Garden Snake</td></tr><tr><td></td><td>login.version</td><td>版本 {0}</td><td>Version {0}</td></tr><tr><td></td><td>login.language_icon</td><td>Textures/Login/Language_zh</td><td>Textures/Login/Language_en</td></tr><tr><td></td><td>font</td><td>Fonts/Rounded</td><td>Fonts/RoundedLatin</td></tr></tbody></table></div>
+<p>每次修改后执行两步：</p>
+<ol><li>运行<a href="../../Tools/README.html">导表命令</a>。</li><li>执行菜单 <code>Hex/Update Fonts</code>，把新用到的字符加入字体。遗漏这一步时，<code>FontTests</code> 会失败并列出缺少的字符。</li></ol>
+<h2 id="文本">文本</h2>
+<p>在 TextMeshPro 文本上添加 <code>Localized Text</code> 组件，<code>Key</code> 填写文本的键，不需要写代码。</p>
+<p>文本中有 <code>{0}</code> 这样的参数时，在代码中传入，切换语言后参数会保留：</p>
 <pre><button class="copy">复制</button><code>[SerializeField] <span class="keyword">private</span> LocalizedText _versionText;
 
 _versionText.SetText(<span class="string">"login.version"</span>, Application.version);</code></pre>
-<p>不在界面上的文本，以及切换语言，用 <code>ILocalizationService</code>，从构造函数传入：</p>
-<pre><button class="copy">复制</button><code><span class="keyword">var</span> message = localization.GetText(<span class="string">"login.version"</span>, Application.version);
-
-localization.SetLanguage(<span class="string">"en"</span>); <span class="comment">// 界面立即更新，下次启动继续使用</span></code></pre>
-<ul><li>玩家没有选择过语言时跟随系统，系统语言不支持时用默认语言。</li><li>当前语言没有内容时用默认语言的，键不存在时显示键名。两种情况都会记录一条警告，同一个问题只记录一次。</li><li>菜单 <code>Hex/Missing Texts</code> 在运行时列出哪些键缺少哪些语言。</li><li>自己保存了 <code>GetText</code> 的结果时，用 <code>SubscribeLanguage</code> 在切换后重新取。</li><li>当前语言用到的字体一直保留在内存里，切换语言后释放旧的。</li></ul>
-<p>增加一种语言时，在文本表里加一列，再加到 <code>AppComposition</code> 里。第一个是默认语言：</p>
+<p>不显示在界面组件上的文本，用 <code>ILocalizationService</code> 读取：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">var</span> message = localization.GetText(<span class="string">"login.version"</span>, Application.version);</code></pre>
+<p>缺少内容时的处理如下，两种情况都会记录一条警告，同一个问题只记录一次：</p>
+<div class="table"><table><thead><tr><th>情况</th><th>显示的内容</th></tr></thead><tbody><tr><td>当前语言没有内容</td><td>默认语言的内容</td></tr><tr><td>键不存在</td><td>键名</td></tr></tbody></table></div>
+<p>运行时执行菜单 <code>Hex/Missing Texts</code>，可以查看哪些键缺少哪些语言。</p>
+<h3 id="滚动的数字">滚动的数字</h3>
+<p>金币、得分这类数字，在同一个节点上再添加 <code>RollingText</code> 组件，变化时会一路滚动到新的值：</p>
+<pre><button class="copy">复制</button><code>UI.GoldText.Show(<span class="string">"home.gold"</span>, profile.Gold);</code></pre>
+<p>第一次显示时直接出现。用在结算界面时勾选 <code>Is Rolled From Zero</code>，从 0 开始滚动。</p>
+<h2 id="图片">图片</h2>
+<p>在 <code>Image</code> 上添加 <code>Localized Image</code> 组件，<code>Key</code> 填写图片的键，例如 <code>login.language_icon</code>，不需要写代码。</p>
+<h2 id="字体">字体</h2>
+<p>各语言使用不同的字体时，在 <code>Localized Text</code> 的 <code>Font Key</code> 中填写字体的键，例如 <code>font</code>。使用同一个字体时留空。</p>
+<p>字体在第一次使用时加载，保留在内存中，切换语言后释放。起步项目在 <code>PreloadProcedure</code> 中用 <code>LoadFontAsync("font")</code> 提前加载，第一个界面打开时文字会同时显示。</p>
+<p>起步项目自带两个字体文件，位于 <code>Assets/ArtRaw/Fonts</code>：</p>
+<div class="table"><table><thead><tr><th>字体文件</th><th>使用位置</th><th>安装包中的内容</th></tr></thead><tbody><tr><td><code>NotoSansSC.ttf</code></td><td>启动界面</td><td>整个文件，包含 GB2312 的全部常用字</td></tr><tr><td><code>ResourceHanRounded.ttf</code></td><td>其他界面</td><td>只有 <code>Hex/Update Fonts</code> 从中取出的字符</td></tr></tbody></table></div>
+<p>更换字体：</p>
+<ol><li>把字体文件放进 <code>Assets/ArtRaw/Fonts</code>。</li><li>选中它，执行菜单 <code>Assets/Create/TextMeshPro/Font Asset/SDF</code>，把生成的字体资源移到 <code>Assets/ArtRes/Fonts</code>。</li><li>在文本表的 <code>font</code> 一行填写它的地址，导表后执行 <code>Hex/Update Fonts</code>。</li></ol>
+<h2 id="切换语言">切换语言</h2>
+<pre><button class="copy">复制</button><code>localization.SetLanguage(<span class="string">"en"</span>); <span class="comment">// 界面立即更新，下次启动继续使用</span></code></pre>
+<ul><li><strong>初始语言</strong>：玩家没有选择过语言时跟随系统。系统语言不受支持时使用默认语言。</li><li><strong>代码中保存的文本</strong>：<code>GetText</code> 的结果不会自动更新，用 <code>SubscribeLanguage</code> 在切换后重新读取。</li></ul>
+<h2 id="增加语言">增加语言</h2>
+<p>以增加日语为例，登记代码改为：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> LocalizationInstaller(<span class="string">"zh"</span>, <span class="string">"en"</span>, <span class="string">"ja"</span>))</code></pre>
-<p><code>Hex/Update Fonts</code> 从 <code>Assets/ArtRaw/Fonts</code> 里的字体文件取出文本表用到的字，忘记执行时 <code>FontTests</code> 会失败并列出缺少的字。自带的 <code>NotoSansSC.ttf</code> 有 GB2312 的全部常用字，它跟随安装包，给启动界面使用；其他界面用的是取出来的部分。换字体或增加语言时：</p>
-<ol><li>把字体文件放进 <code>Assets/ArtRaw/Fonts</code>，在它上面选择菜单 <code>Assets/Create/TextMeshPro/Font Asset/SDF</code>，移到 <code>Assets/ArtRes/Fonts</code>。</li><li>在文本表的 <code>font</code> 一行填上它的地址，执行 <code>Hex/Update Fonts</code>。</li></ol>
-<p>字体在用到时加载，之后一直保留到切换语言。<code>PreloadProcedure</code> 用 <code>LoadFontAsync("font")</code> 提前加载，第一个界面打开时就有文字。</p>
-<p>文本不放在配表里时，自己实现 <code>ITextSource</code>，启动时交给 <code>ILocalizationService.SetTextSource</code>，写法见<a href="#完整示例">完整示例</a>。</p>
+<ol><li>在文本表中增加 <code>ja</code> 一列，填写各个键的内容，包括 <code>font</code> 一行。</li><li>在 <code>AppComposition</code> 中按上面的写法加入语言代码。</li><li>导表，再执行 <code>Hex/Update Fonts</code>。提示字体的源文件中没有某些字符时，按<a href="#字体">字体</a>中的步骤更换字体。</li></ol>
 <h2 id="完整示例">完整示例</h2>
-<p>设置界面里切换语言的按钮，以及切换后重新显示自己拼的文字：</p>
+<p>设置界面中切换语言的按钮，以及切换后重新显示由代码拼接的文字：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 <span class="keyword">using</span> System.Linq;
 <span class="keyword">using</span> Hex.Modules.Localization;
@@ -184,7 +217,7 @@ localization.SetLanguage(<span class="string">"en"</span>); <span class="comment
         }
     }
 }</code></pre>
-<p>文本不放在配表里，例如放在代码里时，自己实现 <code>ITextSource</code>。没有内容时返回 <code>null</code>，会改用默认语言的：</p>
+<p>文本写在代码中的来源。没有内容时返回 <code>null</code>，会改用默认语言的内容：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System.Collections.Generic;
 <span class="keyword">using</span> Hex.Modules.Localization;
 
@@ -212,9 +245,9 @@ localization.SetLanguage(<span class="string">"en"</span>); <span class="comment
     }
 }</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td>界面上显示的是键名，例如 <code>shop.title</code></td><td>文本表里没有这个键，或者改完没有导表。菜单 <code>Hex/Missing Texts</code> 列出全部缺少的键</td></tr><tr><td>文字显示成方块</td><td>执行 <code>Hex/Update Fonts</code>。提示源文件里没有这个字时，换一个包含它的字体文件</td></tr><tr><td><code>No texts are available. Call SetTextSource during startup.</code></td><td>在 <code>PreloadProcedure</code> 完成之前取了文本</td></tr><tr><td><code>Language 'ja' is not supported.</code></td><td>没有加到 <code>LocalizationInstaller</code> 里</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>界面上显示键名，例如 <code>shop.title</code></td><td>文本表中没有这个键，或修改后没有导表</td><td>补充内容并导表，用 <code>Hex/Missing Texts</code> 查看全部缺少的键</td></tr><tr><td>文字显示为方块</td><td>字体中没有这些字符</td><td>执行 <code>Hex/Update Fonts</code>。提示源文件中没有这个字时，换用包含它的字体文件</td></tr><tr><td><code>No texts are available. Call SetTextSource during startup.</code></td><td>在 <code>PreloadProcedure</code> 完成之前读取了文本</td><td>等文本来源设置完成后再读取</td></tr><tr><td><code>Language 'ja' is not supported.</code></td><td>语言没有加到 <code>LocalizationInstaller</code> 中</td><td>按<a href="#增加语言">增加语言</a>的步骤加入</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#文本和图片">文本和图片</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#编辑文本表">编辑文本表</a><a class="level2" href="#文本">文本</a><a class="level3" href="#滚动的数字">滚动的数字</a><a class="level2" href="#图片">图片</a><a class="level2" href="#字体">字体</a><a class="level2" href="#切换语言">切换语言</a><a class="level2" href="#增加语言">增加语言</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

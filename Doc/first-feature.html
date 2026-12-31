@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>加一个带界面的功能 - HexEngine</title>
+<title>制作完整功能 - HexEngine</title>
 <style>
 :root {
     color-scheme: light dark;
@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.html">运行环境</a>
 <a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
-<a href="../Doc/first-feature.html" class="active">加一个带界面的功能</a>
+<a href="../Doc/first-feature.html" class="active">制作完整功能</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
+<a href="../Doc/server.html">游戏服务器协议</a>
 <a href="../Doc/release.html">构建与发布</a>
 <a href="../Doc/store-checklist.html">上架检查清单</a>
 <a href="../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/events.html">事件与定时器</a>
 <a href="../Doc/modules/hotfix.html">热更代码</a>
 <a href="../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../Doc/modules/assets.html">资源</a>
 <a href="../Doc/modules/update.html">更新</a>
 <a href="../Doc/modules/scene.html">场景切换</a>
-<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../Doc/modules/ui.html">界面</a>
 <a href="../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.html">HTTP</a>
 <a href="../Doc/modules/network.html">长连接</a>
 <a href="../Doc/modules/clock.html">服务器时间</a>
-<a href="../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../Doc/modules/audio.html">音频</a>
 <a href="../Doc/modules/input.html">输入</a>
 <a href="../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../Doc/modules/platform.html">平台能力</a>
 <a href="../Doc/modules/logging.html">日志</a>
 <a href="../Doc/modules/debugger.html">调试面板</a>
@@ -117,14 +131,19 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 </div>
 </nav>
 <main><article>
-<h1 id="加一个带界面的功能">加一个带界面的功能</h1>
+<h1 id="制作完整功能">制作完整功能</h1>
 <p>中文 | <a href="../Doc/first-feature.en.html">English</a></p>
-<p>这一页是<a href="../Doc/getting-started.html">快速开始</a>的进阶，给游戏加一个“公告”：内容由策划填表，主界面有入口和红点，打开后全部标记为已读。做完就用过了配表、玩家数据、界面、红点和测试，其他功能都是同样的步骤。第一次做大约需要两三个小时。</p>
-<p>开始前先做完<a href="../Doc/getting-started.html">快速开始</a>，知道怎么新建界面、摆控件和写服务。改表需要安装 <a href="../Doc/environment.html#按需安装">.NET 10 运行时</a>。</p>
-<p>业务代码都在 <code>Assets/HexApp/Hotfix</code>。每个功能由三部分组成，依赖只朝一个方向：</p>
+<p>本教程为游戏增加一个“公告”功能，完整使用配表、玩家数据、界面、红点和测试。其他功能都可以按同样的步骤制作。第一次完成大约需要两到三小时。</p>
+<p>完成后的效果：</p>
+<ul><li>公告内容由策划在表格中填写。</li><li>主界面有公告入口，存在未读公告时显示红点。</li><li>打开公告后全部标记为已读，状态跟随账号保存。</li></ul>
+<figure><a href="../Doc/images/notice.webp"><img src="../Doc/images/notice.webp" alt="主界面的公告入口和公告列表" loading="lazy"></a><figcaption>主界面的公告入口和公告列表</figcaption></figure>
+<p>开始前先完成<a href="../Doc/getting-started.html">快速开始</a>，了解如何新建界面、添加控件和编写服务。修改表格需要安装 <a href="../Doc/environment.html#可选工具">.NET 10 运行时</a>。</p>
+<h2 id="功能结构">功能结构</h2>
+<p>业务代码都在 <code>Assets/HexApp/Hotfix</code>。每个功能由三部分组成，依赖是单向的：</p>
 <pre><button class="copy">复制</button><code>页面 NoticePage  -&gt;  服务 NoticeService  -&gt;  配表、玩家数据
 显示和点击           规则和计算               数据</code></pre>
-<h2 id="1-填表">1. 填表</h2>
+<p>规则写在服务中，不写在页面中，这样可以单独测试，也可以在其他位置复用。</p>
+<h2 id="1-配置表格">1. 配置表格</h2>
 <p>新建表结构 <code>Config/Schema/Notice.xml</code>：</p>
 <pre><button class="copy">复制</button><code>&lt;module name=""&gt;
     &lt;bean name="NoticeRow" comment="公告"&gt;
@@ -136,11 +155,13 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 &lt;/module&gt;</code></pre>
 <p>新建表格 <code>Config/Data/Notice.xlsx</code>：</p>
 <div class="table"><table><thead><tr><th><code>##var</code></th><th>id</th><th>text</th></tr></thead><tbody><tr><td><code>##</code></td><td>编号</td><td>内容的键</td></tr><tr><td></td><td>1</td><td>notice.welcome</td></tr><tr><td></td><td>2</td><td>notice.update</td></tr></tbody></table></div>
-<p>在 <code>Config/Data/Text/Common.xlsx</code> 里加上用到的文字：</p>
+<p>在 <code>Config/Data/Text/Common.xlsx</code> 中加上用到的文字：</p>
 <div class="table"><table><thead><tr><th>key</th><th>zh</th><th>en</th></tr></thead><tbody><tr><td>notice.title</td><td>公告</td><td>News</td></tr><tr><td>notice.welcome</td><td>欢迎来到游戏</td><td>Welcome to the game</td></tr><tr><td>notice.update</td><td>这里会显示最新的消息</td><td>The latest news appears here</td></tr></tbody></table></div>
-<p>在菜单 <code>Hex/Config Tables</code> 打开的窗口里点“导表”。填错时会指出是哪一格，成功后生成 <code>NoticeTable</code> 和 <code>NoticeRow</code>。再执行菜单 <code>Hex/Update Fonts</code>，把新用到的字加进字体，否则会显示成方块。</p>
-<h2 id="2-写规则">2. 写规则</h2>
-<p>玩家看到了第几条，要跟着账号保存。新建 <code>Notice/NoticeProgress.cs</code>：</p>
+<p>然后导出：</p>
+<ol><li>打开菜单 <code>Hex/Config Tables</code>，点击「导表」。填写有误时会指出单元格。</li><li>执行菜单 <code>Hex/Update Fonts</code>，把新用到的字加进字体，否则新字会显示成方块。</li></ol>
+<p><strong>预期结果</strong>：生成 <code>NoticeTable</code> 和 <code>NoticeRow</code> 两个类。</p>
+<h2 id="2-编写规则">2. 编写规则</h2>
+<p>已读状态需要跟随账号保存。新建 <code>Notice/NoticeProgress.cs</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
@@ -155,7 +176,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         <span class="keyword">public</span> <span class="keyword">int</span> LastReadId;
     }
 }</code></pre>
-<p>规则写在服务里，不要写在页面里，这样能单独测试，别的地方也能用。新建 <code>Notice/NoticeService.cs</code>：</p>
+<p>新建 <code>Notice/NoticeService.cs</code>，提供公告列表、未读数量和标记已读：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System.Collections.Generic;
 <span class="keyword">using</span> System.Linq;
 <span class="keyword">using</span> Hex.Core;
@@ -188,11 +209,19 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         }
     }
 }</code></pre>
-<p>修改玩家数据一定要用 <code>Change</code>，它负责保存，并通知正在显示这份数据的界面。</p>
-<h2 id="3-做界面">3. 做界面</h2>
-<ol><li>执行菜单 <code>Hex/New Page</code>，名字填 <code>Notice</code>，模板选 <code>Popup</code>。</li><li>做列表里的一项。打开 <code>NoticeUI</code>，在 <code>Panel</code> 下新建空节点 <code>NoticeItemUI</code>，大小设成 840 × 72。把 <code>Title</code> 复制到它下面，改名为 <code>@ContentText</code>，铺满父节点，字号改成 40，把 <code>Localized Text</code> 的 <code>Key</code> 清空。再把 <code>NoticeItemUI</code> 拖到 Project 窗口的 <code>ArtRes/Prefabs/Modules/NoticeUI</code> 目录里做成预制体，然后从界面里删掉。</li><li>做列表。右键 <code>Panel</code>，选 <code>UI (Canvas)/Scroll View</code>，改名为 <code>@NoticeList</code>，放在标题和按钮之间。删掉里面的两个 <code>Scrollbar</code>，去掉 <code>Scroll Rect</code> 上 <code>Horizontal</code> 的勾。加上 <code>Virtual List</code> 组件，<code>Item Template</code> 填刚才的 <code>NoticeItemUI</code>，<code>Spacing</code> 填 12。</li><li>做入口。打开 <code>HomeUI</code>，复制 <code>@SettingsButton</code>，改名为 <code>@NoticeButton</code>，放到空的地方。把 <code>@PlayButton</code> 里的 <code>Dot</code> 复制到它下面，给按钮加上 <code>Red Dot</code> 组件，<code>Path</code> 填 <code>home/notice</code>，<code>Dot</code> 填刚复制的节点。</li><li>保存并退出预制体，控件的代码会自动生成。</li></ol>
-<p>名字以 <code>@</code> 开头的节点会生成为属性，例如 <code>@NoticeList</code> 对应 <code>UI.NoticeList</code>。</p>
-<h2 id="4-写页面">4. 写页面</h2>
+<div class="alert important"><p class="label">重要</p><p>修改玩家数据必须使用 <code>Change</code>。它负责保存数据，并通知正在显示这份数据的界面。</p></div>
+<h2 id="3-制作界面">3. 制作界面</h2>
+<p>名字以 <code>@</code> 开头的节点会自动生成为属性，例如 <code>@NoticeList</code> 对应 <code>UI.NoticeList</code>。</p>
+<h3 id="新建页面">新建页面</h3>
+<p>执行菜单 <code>Hex/New Page</code>，名字填写 <code>Notice</code>，模板选择 <code>Popup</code>。</p>
+<h3 id="制作列表项">制作列表项</h3>
+<ol><li>打开 <code>NoticeUI</code>，在 <code>Panel</code> 下新建空节点 <code>NoticeItemUI</code>，大小设为 840 × 72。</li><li>把 <code>Title</code> 复制到它下面，改名为 <code>@ContentText</code>，铺满父节点，字号改为 40，清空 <code>Localized Text</code> 的 <code>Key</code>。</li><li>把 <code>NoticeItemUI</code> 拖到 Project 窗口的 <code>ArtRes/Prefabs/Modules/NoticeUI</code> 目录中做成预制体，然后从界面中删除。</li></ol>
+<h3 id="制作列表">制作列表</h3>
+<ol><li>右键点击 <code>Panel</code>，选择 <code>UI (Canvas)/Scroll View</code>，改名为 <code>@NoticeList</code>，放在标题和按钮之间。</li><li>删除其中的两个 <code>Scrollbar</code>，取消勾选 <code>Scroll Rect</code> 的 <code>Horizontal</code>。</li><li>添加 <code>Virtual List</code> 组件，<code>Item Template</code> 设为 <code>NoticeItemUI</code> 预制体，<code>Spacing</code> 设为 12。</li></ol>
+<h3 id="制作入口">制作入口</h3>
+<ol><li>打开 <code>HomeUI</code>，复制 <code>@SettingsButton</code>，改名为 <code>@NoticeButton</code>，移到空白位置，把 <code>Icon</code> 的图片换成 <code>IconMail</code>。</li><li>把 <code>@PlayButton</code> 中的 <code>Dot</code> 复制到它下面。</li><li>给按钮添加 <code>Red Dot</code> 组件，<code>Path</code> 填写 <code>home/notice</code>，<code>Dot</code> 设为刚复制的节点。</li></ol>
+<p>保存并退出预制体后，控件代码会自动生成。</p>
+<h2 id="4-编写页面">4. 编写页面</h2>
 <p>把 <code>Pages/NoticePage.cs</code> 改成：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Modules.UI;
@@ -223,24 +252,22 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         }
     }
 }</code></pre>
-<h2 id="5-接起来">5. 接起来</h2>
-<p>服务和页面都会<a href="../Doc/modules/host.html#自动登记">自动登记</a>，只要在主界面打开它。</p>
-<p><code>HomePage</code> 的构造函数加两个参数：<code>NoticeService</code> 存到 <code>_notices</code>，<code>IRedDotService</code> 存到 <code>_redDots</code>，已经有的不用再加。然后在 <code>OnOpenAsync</code> 里加：</p>
+<h2 id="5-接入主界面">5. 接入主界面</h2>
+<p>服务和页面会<a href="../Doc/modules/host.html#自动登记">自动登记</a>，只需要在主界面打开页面并更新红点。以下修改都在 <code>HomePage</code> 中。</p>
+<ol><li>给构造函数增加两个参数：<code>NoticeService</code> 保存到 <code>_notices</code>，<code>IRedDotService</code> 保存到 <code>_redDots</code>。已经存在的不用重复添加。</li><li><p>在 <code>OnOpenAsync</code> 中监听按钮和数据变化：</p>
 <pre><button class="copy">复制</button><code>UI.NoticeButton.onClick.AddListener(() =&gt; OpenPage(<span class="string">"notice"</span>));
 ShowNotices(_players.Get&lt;NoticeProgress&gt;());
-DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></pre>
-<p>再加一个方法，数据变化时更新红点：</p>
+DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></pre></li><li><p>增加一个方法，在数据变化时更新红点：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">private</span> <span class="keyword">void</span> ShowNotices(NoticeProgress progress)
 {
     _redDots.SetCount(<span class="string">"home/notice"</span>, _notices.UnreadCount);
-}</code></pre>
-<p>最后在 <code>OpenPage</code> 里加一个分支。推送和网址也通过它打开页面，以后在推送里写 <code>notice</code> 就能直接打开公告：</p>
+}</code></pre></li><li><p>在 <code>OpenPage</code> 中增加一个分支。推送和网址也通过它打开页面，因此推送中写 <code>notice</code> 就能直接打开公告：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">case</span> <span class="string">"notice"</span>:
     _ui.OpenAsync&lt;NoticePage&gt;().Forget();
-    <span class="keyword">break</span>;</code></pre>
-<p>运行游戏：主界面的公告按钮上有红点，打开再关闭以后红点消失，重新启动也不再出现。</p>
-<h2 id="6-写测试">6. 写测试</h2>
-<p>新建 <code>Assets/HexApp/Tests/PlayMode/NoticePageTests.cs</code>，从登录开始走一遍：</p>
+    <span class="keyword">break</span>;</code></pre></li></ol>
+<p><strong>预期结果</strong>：运行游戏后，公告按钮上显示红点；打开再关闭公告后红点消失，重新启动也不再出现。</p>
+<h2 id="6-编写测试">6. 编写测试</h2>
+<p>新建 <code>Assets/HexApp/Tests/PlayMode/NoticePageTests.cs</code>，从登录开始验证整个过程：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System.Collections;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Modules.RedDot;
@@ -272,13 +299,13 @@ DisposeOnClose(_players.Subscribe&lt;NoticeProgress&gt;(ShowNotices));</code></p
         }
     }
 }</code></pre>
-<p>在 <code>Window/General/Test Runner</code> 里运行它，再运行全部 EditMode 测试。命令行的写法见<a href="../CI/README.html">测试</a>。</p>
+<p>在 <code>Window/General/Test Runner</code> 中运行这个测试，再运行全部 EditMode 测试。命令行的用法见<a href="../CI/README.html">测试与构建命令</a>。</p>
 <h2 id="7-发布">7. 发布</h2>
-<p>改动都在热更层，不用重新安装应用：用新的版本号构建资源包并发布，步骤见<a href="../Doc/release.html">构建与发布</a>。</p>
-<h2 id="接下来">接下来</h2>
-<ul><li>要从服务器取公告时，只改 <code>NoticeService</code>，用 <a href="../Doc/modules/http.html">HTTP</a> 请求，页面不用动。</li><li>要到时间提醒玩家时，用<a href="../Doc/modules/platform.html#本地通知">本地通知</a>。</li><li>其他能力在<a href="../Doc/README.html">文档首页</a>里按用途查。</li></ul>
+<p>以上改动都在热更层，玩家不需要重新安装应用。使用新的版本号构建资源包并发布，步骤见<a href="../Doc/release.html">构建与发布</a>。</p>
+<h2 id="后续扩展">后续扩展</h2>
+<div class="table"><table><thead><tr><th>需求</th><th>做法</th></tr></thead><tbody><tr><td>从服务器获取公告</td><td>只修改 <code>NoticeService</code>，用 <a href="../Doc/modules/http.html">HTTP</a> 请求，页面不变</td></tr><tr><td>到时间提醒玩家</td><td>使用<a href="../Doc/modules/platform.html#本地通知">本地通知</a></td></tr><tr><td>其他能力</td><td>在<a href="../Doc/README.html">文档首页</a>按用途查找</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#1-填表">1. 填表</a><a class="level2" href="#2-写规则">2. 写规则</a><a class="level2" href="#3-做界面">3. 做界面</a><a class="level2" href="#4-写页面">4. 写页面</a><a class="level2" href="#5-接起来">5. 接起来</a><a class="level2" href="#6-写测试">6. 写测试</a><a class="level2" href="#7-发布">7. 发布</a><a class="level2" href="#接下来">接下来</a></aside>
+<aside><a class="level2" href="#功能结构">功能结构</a><a class="level2" href="#1-配置表格">1. 配置表格</a><a class="level2" href="#2-编写规则">2. 编写规则</a><a class="level2" href="#3-制作界面">3. 制作界面</a><a class="level3" href="#新建页面">新建页面</a><a class="level3" href="#制作列表项">制作列表项</a><a class="level3" href="#制作列表">制作列表</a><a class="level3" href="#制作入口">制作入口</a><a class="level2" href="#4-编写页面">4. 编写页面</a><a class="level2" href="#5-接入主界面">5. 接入主界面</a><a class="level2" href="#6-编写测试">6. 编写测试</a><a class="level2" href="#7-发布">7. 发布</a><a class="level2" href="#后续扩展">后续扩展</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

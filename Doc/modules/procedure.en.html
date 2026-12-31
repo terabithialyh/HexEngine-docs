@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.en.html">Environment</a>
 <a href="../../Doc/new-project.en.html">Create a new project</a>
 <a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../../Doc/reference-game.en.html">Reference game</a>
 <a href="../../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../../Doc/server.en.html">Game server protocol</a>
 <a href="../../Doc/release.en.html">Build and release</a>
 <a href="../../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/assets.en.html">Assets</a>
 <a href="../../Doc/modules/update.en.html">Updates</a>
 <a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../../Doc/modules/ui.en.html">UI</a>
 <a href="../../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.en.html">HTTP</a>
 <a href="../../Doc/modules/network.en.html">Network connection</a>
 <a href="../../Doc/modules/clock.en.html">Server time</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../../Doc/modules/audio.en.html">Audio</a>
 <a href="../../Doc/modules/input.en.html">Input</a>
@@ -119,20 +133,17 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="procedures-and-state-machines">Procedures and state machines</h1>
 <p><a href="../../Doc/modules/procedure.html">中文</a> | English</p>
-<p>Procedures are for asynchronous work in a fixed order, such as launch, login and entering the battle. State machines are for synchronous logic that updates every frame, such as characters and AI.</p>
+<p>Procedures arrange asynchronous work in a fixed order. State machines run the synchronous logic of one object that updates every frame. The procedure machine is a state machine with asynchronous entering and cancellation added, and both switch in the same way.</p>
+<div class="table"><table><thead><tr><th>Aspect</th><th>Procedure <code>Procedure</code></th><th>State machine <code>Fsm&lt;TOwner&gt;</code></th></tr></thead><tbody><tr><td>Use it for</td><td>Stages such as initializing assets, updating, login and entering the battle</td><td>The behavior of objects such as characters and AI</td></tr><tr><td>Entering</td><td>Asynchronous, can wait for loading and the network</td><td>Synchronous</td></tr><tr><td>Cancelling asynchronous work</td><td>Automatic when leaving</td><td>Not supported</td></tr><tr><td>How many</td><td>One <code>ProcedureMachine</code> for the whole app</td><td>One state machine per object</td></tr><tr><td>Frame updates</td><td>Called by the host</td><td>The owner calls <code>Update</code></td></tr></tbody></table></div>
+<p>For the full API see <code>Hex.Core</code>.</p>
 <h2 id="enable">Enable</h2>
-<p>The procedure machine is created by <code>AppInstaller</code> of the app and is already registered. Classes derived from <code>Procedure</code> in the hot-update layer are <a href="../../Doc/modules/host.en.html#automatic-registration">added automatically</a>. List the services they need in the constructor:</p>
+<p><code>LaunchInstaller</code> creates the procedure machine and is already registered in the starter project. Classes derived from <code>Procedure</code> in the hot-update layer are <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a>. List the services they need in the constructor:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> LoadLevelProcedure : Procedure
 {
     <span class="keyword">public</span> LoadLevelProcedure(IAssetService assets)</code></pre>
-<p>A state machine needs no registration. Write <code>new Fsm&lt;TOwner&gt;(...)</code>.</p>
+<p>A state machine needs no registration. Its owner creates it with <code>new Fsm&lt;TOwner&gt;(...)</code>.</p>
 <h2 id="procedures">Procedures</h2>
-<p>Write ordered or asynchronous work as a <code>Procedure</code>, for example initializing assets, updating or logging in.</p>
-<ul><li><code>OnUpdate</code> is only called after <code>OnEnterAsync</code> has finished.</li><li>Switch with <code>ChangeTo&lt;T&gt;()</code>. When you call it inside <code>OnEnterAsync</code>, the switch happens after that method has finished.</li><li>When a procedure is left or the machine is closed, the cancellation token passed to <code>OnEnterAsync</code> is cancelled, and then <code>OnExit</code> runs.
-Use the same token for asynchronous work that continues after entering. For example, check it after an ad and before opening a page.</li><li>When a procedure throws while entering or leaving, the machine logs the error, stops and raises <code>Failed</code>. <code>OnExit</code> also runs when entering fails,
-so it has to handle a procedure that is only partly prepared. An exception in <code>OnUpdate</code> is logged by the host and the procedure continues.</li><li>In <code>Failed</code>, switch to a procedure that lets the player try again, or the game stops there. The starter project switches to <code>RecoverProcedure</code>,
-which tells the player and starts again from <code>PreloadProcedure</code> after a tap on Retry.</li></ul>
-<p>You can pass arguments to the target procedure. They are set before it is entered:</p>
+<p>Write each stage as a class derived from <code>Procedure</code> and switch with <code>ChangeTo</code>. To pass arguments, make them properties of the target procedure:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">internal</span> <span class="keyword">sealed</span> <span class="keyword">class</span> BattleProcedure : Procedure
 {
     <span class="keyword">public</span> <span class="keyword">int</span> LevelId { <span class="keyword">get</span>; <span class="keyword">set</span>; }
@@ -140,9 +151,12 @@ which tells the player and starts again from <code>PreloadProcedure</code> after
 
 <span class="comment">// In another procedure</span>
 ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3);</code></pre>
-<p>Switching from outside looks the same: <code>machine.ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3)</code>.</p>
+<p>Pages and services ask for <code>ProcedureMachine</code> in the constructor and switch in the same way: <code>machine.ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3)</code>.</p>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>OnEnterAsync(cancellationToken)</code></td><td>Runs when entering. <code>OnUpdate</code> is only called after it has finished</td></tr><tr><td><code>OnUpdate(deltaTime, unscaledDeltaTime)</code></td><td>Runs every frame</td></tr><tr><td><code>OnExit()</code></td><td>Runs when the procedure is left or the machine is closed. Clean up here</td></tr><tr><td><code>ChangeTo&lt;T&gt;(setup = null)</code></td><td>Switches to another procedure</td></tr></tbody></table></div>
+<h3 id="cancelling-asynchronous-work">Cancelling asynchronous work</h3>
+<p>When a procedure is left or the machine is closed, the token passed to <code>OnEnterAsync</code> is cancelled first, and then <code>OnExit</code> runs. Use the same token for asynchronous work that continues after entering. For example, when you open a page after an ad has finished, check the token before opening it.</p>
 <h2 id="state-machine">State machine</h2>
-<p>Use <code>Fsm&lt;TOwner&gt;</code> for synchronous logic such as characters and AI. A state derives from <code>FsmState&lt;TOwner&gt;</code>, overrides only the methods it needs, and reaches its owner through <code>Owner</code>:</p>
+<p>A state derives from <code>FsmState&lt;TOwner&gt;</code>, overrides only the methods it needs, and reaches its owner through <code>Owner</code>:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> Enemy : MonoBehaviour
 {
     <span class="keyword">private</span> Fsm&lt;Enemy&gt; _fsm;
@@ -179,11 +193,17 @@ ChangeTo&lt;BattleProcedure&gt;(battle =&gt; battle.LevelId = 3);</code></pre>
         }
     }
 }</code></pre>
-<ul><li>The first call to <code>ChangeTo</code> starts the machine. <code>Stop</code> leaves the current state, and you can call <code>ChangeTo</code> again later.</li><li>A switch happens at once. A request during a switch runs after the current one is done, and of several requests the last one wins.</li><li>When a state throws while entering or leaving, the machine logs the error and stops. <code>OnExit</code> also runs when entering fails.
-An exception in <code>OnUpdate</code> goes straight to the code that called <code>Update</code>.</li><li>Arguments only set the values for this switch. Without arguments a state keeps its previous values.</li></ul>
-<p><code>ProcedureMachine</code> is the same thing with asynchronous entering and cancellation added.</p>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>Fsm.ChangeTo&lt;TState&gt;(setup = null)</code></td><td>Switches to another state. The first call starts the machine</td></tr><tr><td><code>Fsm.Update(deltaTime, unscaledDeltaTime)</code></td><td>Updates the current state. The owner calls it every frame</td></tr><tr><td><code>Fsm.Stop()</code></td><td>Leaves the current state and stops. You can call <code>ChangeTo</code> again later</td></tr><tr><td><code>Fsm.Current</code></td><td>The current state, or null when the machine is not running</td></tr><tr><td><code>FsmState.OnEnter()</code>, <code>OnUpdate(...)</code>, <code>OnExit()</code></td><td>Run when entering, every frame and when leaving</td></tr></tbody></table></div>
+<h2 id="switching-rules">Switching rules</h2>
+<p>These rules apply to procedures and to state machines:</p>
+<ul><li><strong>Timing</strong>: <code>ChangeTo</code> switches at once. While <code>OnEnterAsync</code> of a procedure is still running, the switch waits until it has finished.</li><li><strong>Repeated requests</strong>: a request during a switch runs after the current switch is done. Of several requests the last one wins.</li><li><strong>Arguments</strong>: they are set before the target is entered and only apply to this switch. Without arguments the target keeps its previous values.</li></ul>
+<h2 id="handling-exceptions">Handling exceptions</h2>
+<div class="table"><table><thead><tr><th>Where it is thrown</th><th>Procedure</th><th>State machine</th></tr></thead><tbody><tr><td>Entering or leaving</td><td>Logged, the machine stops and raises <code>ProcedureMachine.Failed</code></td><td>Logged, the machine stops</td></tr><tr><td><code>OnUpdate</code></td><td>Logged by the host, the procedure continues</td><td>Goes straight to the code that called <code>Update</code></td></tr></tbody></table></div>
+<p><code>OnExit</code> also runs when entering fails, so it has to handle a stage that is only partly prepared.</p>
+<div class="alert important"><p class="label">Important</p><p>In <code>Failed</code> you must switch to a procedure that lets the player try again. Otherwise the game stays on the current screen after an error and the player cannot continue.</p></div>
+<p>The starter project switches to <code>RecoverProcedure</code>, which tells the player and starts again from <code>PreloadProcedure</code> after a tap on Retry.</p>
 <h2 id="complete-example">Complete example</h2>
-<p>Load a level and start after a three second countdown. An error that is not handled sends the player back to the start of the game, so handle the errors you can handle inside the procedure:</p>
+<p>This example loads a level and starts it after a three second countdown. An error that is not handled sends the player back to the start of the game, so handle the errors you can inside the procedure:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Core;
@@ -239,12 +259,12 @@ An exception in <code>OnUpdate</code> goes straight to the code that called <cod
         }
     }
 }</code></pre>
-<p>Switching from a page or a service:</p>
+<p>Switch from a page or a service:</p>
 <pre><button class="copy">Copy</button><code>procedures.ChangeTo&lt;LoadLevelProcedure&gt;(procedure =&gt; procedure.LevelId = 3);</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><code>State 'RankProcedure' is not added.</code></td><td>Its assembly is not <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a> and it was not added to the machine with <code>procedures.Add</code>, or not passed to the constructor of the <code>Fsm</code></td></tr><tr><td><code>State 'X' already belongs to another state machine.</code></td><td>The same instance was added to two machines. Create one instance per machine</td></tr><tr><td><code>OnUpdate</code> does not run</td><td><code>OnEnterAsync</code> has not finished yet. Updates start after it</td></tr><tr><td>A procedure stops and nothing happens</td><td>It threw an exception while entering or leaving and the machine stopped. See the error in the log, and switch to a procedure that can retry in <code>Failed</code></td></tr><tr><td>"Something went wrong. Please try again." appears</td><td>A procedure threw an exception while entering or leaving. See the error after <code>State '…' failed.</code> in the log</td></tr><tr><td>Asynchronous work continues after its procedure was left</td><td>Pass the token of <code>OnEnterAsync</code> to it, or check the token after waiting</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>State 'RankProcedure' is not added.</code></td><td>The procedure was not added to the machine, or the state was not passed to the constructor of <code>Fsm</code></td><td>Make sure its assembly is <a href="../../Doc/modules/host.en.html#automatic-registration">registered automatically</a>, or add it with <code>procedures.Add</code>. Pass a state when you create the <code>Fsm</code></td></tr><tr><td><code>State 'X' already belongs to another state machine.</code></td><td>The same instance was added to two machines</td><td>Create one instance per machine</td></tr><tr><td><code>OnUpdate</code> does not run</td><td><code>OnEnterAsync</code> has not finished yet</td><td>Check what it is waiting for</td></tr><tr><td>The game stays in a procedure and nothing happens</td><td>It threw an exception while entering or leaving, and the machine stopped</td><td>Fix the error in the log, and switch to a procedure that can retry in <code>Failed</code></td></tr><tr><td>"Something went wrong. Please try again." appears</td><td>A procedure threw an exception while entering or leaving</td><td>See the error after <code>State '…' failed.</code> in the log</td></tr><tr><td>Asynchronous work continues after its procedure was left</td><td>The work does not use the cancellation token</td><td>Pass the token of <code>OnEnterAsync</code> to it, or check the token after waiting</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#procedures">Procedures</a><a class="level2" href="#state-machine">State machine</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#procedures">Procedures</a><a class="level3" href="#cancelling-asynchronous-work">Cancelling asynchronous work</a><a class="level2" href="#state-machine">State machine</a><a class="level2" href="#switching-rules">Switching rules</a><a class="level2" href="#handling-exceptions">Handling exceptions</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

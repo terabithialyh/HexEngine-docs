@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.html">运行环境</a>
 <a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
-<a href="../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../Doc/first-feature.html">制作完整功能</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
+<a href="../Doc/server.html">游戏服务器协议</a>
 <a href="../Doc/release.html">构建与发布</a>
 <a href="../Doc/store-checklist.html">上架检查清单</a>
 <a href="../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/events.html">事件与定时器</a>
 <a href="../Doc/modules/hotfix.html">热更代码</a>
 <a href="../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../Doc/modules/assets.html">资源</a>
 <a href="../Doc/modules/update.html">更新</a>
 <a href="../Doc/modules/scene.html">场景切换</a>
-<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../Doc/modules/ui.html">界面</a>
 <a href="../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.html">HTTP</a>
 <a href="../Doc/modules/network.html">长连接</a>
 <a href="../Doc/modules/clock.html">服务器时间</a>
-<a href="../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../Doc/modules/audio.html">音频</a>
 <a href="../Doc/modules/input.html">输入</a>
 <a href="../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../Doc/modules/platform.html">平台能力</a>
 <a href="../Doc/modules/logging.html">日志</a>
 <a href="../Doc/modules/debugger.html">调试面板</a>
@@ -119,51 +133,65 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="工具">工具</h1>
 <p>中文 | <a href="../Tools/README.en.html">English</a></p>
+<p><code>Tools</code> 目录包含导表、协议生成、框架发布和文档生成等命令行工具。除特别说明外，命令都在仓库根目录执行。</p>
+<div class="table"><table><thead><tr><th>任务</th><th>命令</th><th>需要的环境</th></tr></thead><tbody><tr><td><a href="#导表">导表</a></td><td><code>Tools/Luban/export.sh</code></td><td>.NET 10 运行时</td></tr><tr><td><a href="#生成协议代码">生成协议代码</a></td><td><code>Tools/Protobuf/generate.sh</code></td><td>官方 <code>protoc</code>，不高于 31.1</td></tr><tr><td><a href="#编译登记生成器">编译登记生成器</a></td><td><code>Tools/Generators/build.sh</code></td><td>.NET SDK 8 以上</td></tr><tr><td><a href="#发布框架">发布框架</a></td><td><code>python3 Tools/Release/packages.py</code></td><td>Python 3.9 以上</td></tr><tr><td><a href="#文档网页">生成文档网页</a></td><td><code>python3 Tools/Docs/build.py</code></td><td>Python 3.9 以上</td></tr></tbody></table></div>
+<p>热更内容的上传和发布脚本 <code>Tools/Release/release.sh</code> 见<a href="../Doc/release.html">构建与发布</a>，开发服务器 <code>Tools/Server/server.py</code> 见<a href="../Doc/server.html">游戏服务器协议</a>。</p>
 <h2 id="导表">导表</h2>
-<p>把 <code>Config/</code> 里的策划表导出成 C# 代码和二进制数据。改完表后在仓库根目录执行：</p>
+<p>把 <code>Config/</code> 中的策划表导出为 C# 代码和二进制数据。修改表格后执行。</p>
 <p>macOS：</p>
 <pre><button class="copy">复制</button><code>Tools/Luban/export.sh</code></pre>
 <p>Windows：</p>
 <pre><button class="copy">复制</button><code>powershell -ExecutionPolicy Bypass -File Tools/Luban/export.ps1</code></pre>
-<p>只校验、不导出时加上 <code>--check</code>，两个平台写法相同。有错误时返回值不是 0，可以用在 CI 里：</p>
+<p>加上 <code>--check</code> 时只校验、不导出，两个平台写法相同。有错误时返回值不是 0，可以用于 CI：</p>
 <pre><button class="copy">复制</button><code>Tools/Luban/export.sh --check</code></pre>
-<p>需要先安装 <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 运行时</a>。脚本依次在 <code>DOTNET_ROOT</code>、用户目录、<code>PATH</code> 和默认安装位置里查找，不受其他版本影响。第一次运行会自动下载 Luban。</p>
+<p>表格有误时会列出文件和位置，工程中的文件不会改动。校验规则的写法见<a href="../Doc/modules/config.html#校验">配表</a>。</p>
+<h3 id="输入和输出">输入和输出</h3>
 <div class="table"><table><thead><tr><th>位置</th><th>内容</th></tr></thead><tbody><tr><td><code>Config/Schema</code></td><td>表结构，XML</td></tr><tr><td><code>Config/Data</code></td><td>表格，Excel</td></tr><tr><td><code>Config/luban.conf</code></td><td>导表配置，包括输出目录</td></tr><tr><td><code>HexClient/Assets/HexApp/Hotfix/Config</code></td><td>导出的代码</td></tr><tr><td><code>HexClient/Assets/ArtRes/Config</code></td><td>导出的数据</td></tr></tbody></table></div>
-<ul><li>导出的文件要入库，和策划表一起提交。没有改动时重复导出，文件内容不变。</li><li>两个输出目录由 Luban 管理，多余的文件会被删除，不要在里面手写代码。</li><li>表格有误时会列出文件和出错的位置，工程里的文件不会改动。校验规则的写法见<a href="../Doc/modules/config.html#校验">配表</a>。</li></ul>
+<div class="alert warning"><p class="label">警告</p><p>两个输出目录由 Luban 管理，多余的文件会被删除，不要在其中手写代码。</p></div>
+<p>导出的文件需要入库，与策划表一起提交。没有改动时重复导出，文件内容不变。</p>
+<h3 id="运行环境和脚本位置">运行环境和脚本位置</h3>
+<ul><li><strong>.NET</strong>：需要 <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 运行时</a>。脚本依次在 <code>DOTNET_ROOT</code>、用户目录、<code>PATH</code> 和默认安装位置中查找，不受其他版本影响。</li><li><strong>Luban</strong>：第一次运行时自动下载到本机的缓存目录，各个工程共用。</li><li><strong>导表脚本</strong>：实际的脚本在 <code>com.hex.provider.luban</code> 包的 <code>Tools~</code> 中，随框架升级。<code>Tools/Luban</code> 中的脚本负责查找它，并导出 <code>Config</code> 和 <code>Assets/*/Config~</code> 中的全部策划表。</li><li><strong>编辑器导表</strong>：目录在 <code>Assets/Settings/Hex/ConfigExportSettings.asset</code> 中设置。</li></ul>
 <h3 id="升级-luban">升级 Luban</h3>
-<p>只使用<a href="https://github.com/focus-creative-games/luban/releases">官方 Release</a>。把 <code>Tools/Luban/version.txt</code> 里的版本号和
-<code>Luban.7z</code> 的 SHA-256 一起改掉，下次导表时自动下载。下载的文件与哈希不一致时会报错并删除。</p>
+<p>只使用<a href="https://github.com/focus-creative-games/luban/releases">官方 Release</a>。同时修改 <code>com.hex.provider.luban/Tools~/version.txt</code> 中的版本号和 <code>Luban.7z</code> 的 SHA-256，下次导表时自动下载。下载的文件与哈希不一致时会报错并删除。</p>
 <h2 id="生成协议代码">生成协议代码</h2>
-<p>把 <code>Config/Proto</code> 里的协议生成 C# 代码。改完协议后在仓库根目录执行：</p>
+<p>把 <code>Config/Proto</code> 中的协议生成为 C# 代码。修改协议后执行。</p>
+<p>macOS：</p>
 <pre><button class="copy">复制</button><code>Tools/Protobuf/generate.sh</code></pre>
 <p>Windows：</p>
 <pre><button class="copy">复制</button><code>powershell -ExecutionPolicy Bypass -File Tools/Protobuf/generate.ps1</code></pre>
-<p>需要先安装官方的 <code>protoc</code>。macOS 执行 <code>brew install protobuf</code>，Windows 从
-<a href="https://github.com/protocolbuffers/protobuf/releases">官方 Release</a> 下载。装在别的位置时，把环境变量 <code>PROTOC</code> 设置成它的路径。工程使用的 <code>Google.Protobuf.dll</code> 是 3.31.1，<code>protoc</code> 不要比 31.1 新，否则生成的代码可能不能编译。</p>
-<div class="table"><table><thead><tr><th>位置</th><th>内容</th></tr></thead><tbody><tr><td><code>Config/Proto/options.proto</code></td><td>消息编号的选项，不用改</td></tr><tr><td><code>Config/Proto/*.proto</code></td><td>游戏的协议</td></tr><tr><td><code>HexClient/Assets/HexApp/Hotfix/Proto</code></td><td>生成的代码，要入库，不要在里面手写代码</td></tr></tbody></table></div>
-<h2 id="自动登记的生成器">自动登记的生成器</h2>
-<p><code>Generators</code> 是编译时登记服务、页面和流程的源生成器，编译好的 DLL 在 <code>com.hex.core/Runtime/Analyzers</code> 里，平时不用管它。改了它的代码以后，在仓库根目录重新编译，需要 .NET SDK 8 或更新的版本：</p>
+<p>需要官方的 <code>protoc</code>：macOS 执行 <code>brew install protobuf</code>，Windows 从<a href="https://github.com/protocolbuffers/protobuf/releases">官方 Release</a> 下载。安装在其他位置时，用环境变量 <code>PROTOC</code> 指定路径。</p>
+<div class="alert important"><p class="label">重要</p><p>工程使用的 <code>Google.Protobuf.dll</code> 是 3.31.1。<code>protoc</code> 不能高于 31.1，否则生成的代码可能无法编译。</p></div>
+<div class="table"><table><thead><tr><th>位置</th><th>内容</th></tr></thead><tbody><tr><td><code>Config/Proto/options.proto</code></td><td>消息编号的选项，不需要修改</td></tr><tr><td><code>Config/Proto/*.proto</code></td><td>游戏的协议</td></tr><tr><td><code>HexClient/Assets/HexApp/Hotfix/Proto</code></td><td>生成的代码，需要入库，不要在其中手写代码</td></tr></tbody></table></div>
+<h2 id="编译登记生成器">编译登记生成器</h2>
+<p><code>Generators</code> 是在编译时登记服务、页面和流程的源生成器，编译好的 DLL 在 <code>com.hex.core/Runtime/Analyzers</code>。只有修改了生成器的代码时才需要重新编译：</p>
 <pre><button class="copy">复制</button><code>Tools/Generators/build.sh</code></pre>
-<p>加上 <code>--check</code> 只检查 DLL 是不是用现在的代码编译的。用法见<a href="../Doc/modules/host.html#自动登记">自动登记</a>。</p>
-<h2 id="创建新项目">创建新项目</h2>
-<p><code>Tools/Template/create.py</code> 从框架创建一个新项目，用法见<a href="../Doc/new-project.html">创建新项目</a>。</p>
-<p>默认得到起步项目：去掉各处名叫 <code>Sample</code> 的参考游戏，再用 <code>Tools/Template/Starter</code> 里的文件覆盖同名文件，见<a href="../Doc/new-project.html">创建新项目</a>。主界面、玩法入口或公用的配表改了以后，这里对应的文件也要改，然后检查创建出来的工程，配表数据用 <code>--update</code> 更新：</p>
-<pre><button class="copy">复制</button><code>python3 Tools/Template/check.py</code></pre>
-<p>加上 <code>--unity</code> 再跑新项目自己的 EditMode 和 PlayMode 测试。</p>
+<p>加上 <code>--check</code> 时只检查 DLL 是否由当前的代码编译得到。使用方法见<a href="../Doc/modules/host.html#自动登记">自动登记</a>。</p>
+<h2 id="发布框架">发布框架</h2>
+<p><code>Tools/Release/packages.py</code> 把框架包、新项目的模板和示例放进供游戏项目安装的分支，完整步骤见<a href="../Doc/versioning.html#发布框架的新版本">发布框架的新版本</a>。</p>
+<p>只查看将要发布的内容时，输出到一个目录：</p>
+<pre><button class="copy">复制</button><code>python3 Tools/Release/packages.py --output /tmp/hex --working-tree</code></pre>
+<p>新项目的模板不需要单独维护：</p>
+<div class="table"><table><thead><tr><th>模板</th><th>来源</th></tr></thead><tbody><tr><td>起步项目</td><td>主工程中的 <code>HexApp</code></td></tr><tr><td>空场景</td><td><code>Tools/Release/Minimal</code>。文件中用独占一行的 <code>//#if YooAsset</code>、<code>//#else</code>、<code>//#endif</code> 按安装的内容取舍，名称是 <code>com.hex.setup/packages.json</code> 中的 <code>id</code></td></tr></tbody></table></div>
+<p>修改 <code>HexApp</code>、<code>com.hex.setup</code> 或公用的配表后，需要检查<a href="../CI/README.html#检查新建项目">新建项目的完整过程</a>。</p>
 <h2 id="文档网页">文档网页</h2>
-<p>把 <code>Doc</code> 和各个说明文件生成可以搜索的网页，不需要安装别的工具：</p>
+<p>把 <code>Doc</code> 和各个说明文件生成为可以搜索的网页，不需要安装其他工具：</p>
 <pre><button class="copy">复制</button><code>python3 Tools/Docs/build.py</code></pre>
-<p>网页在 <code>Site/</code>，不入库，用浏览器打开 <code>Site/index.html</code>，也可以整个目录上传到任何静态网站。</p>
-<p>加上 <code>--check</code> 只检查，不生成网页：链接和锚点是否有效、表格是否完整、<code>Doc/modules</code> 里的每一页是否都列在首页上、中英文是否一致。新增模块时在 <code>Doc/modules</code> 加一页，再加到<a href="../Doc/README.html">文档首页</a>的表里。</p>
-<h3 id="中文和英文">中文和英文</h3>
-<p>每一页有两份：<code>ui.md</code> 是中文，<code>ui.en.md</code> 是英文，开头的链接可以互相切换。改了一份，另一份也要一起改。检查时比较两份的标题级别、表格行数和代码。C# 代码除了注释和文字以外要完全一样，漏改一边会报错并指出从哪里开始不同。</p>
-<p><code>Doc/roadmap</code> 和 <code>Doc/architecture</code> 是内部的开发计划，只有中文。</p>
+<p>网页输出到 <code>Site/</code>，不入库。用浏览器打开 <code>Site/index.html</code> 查看，也可以把整个目录上传到任意静态网站。</p>
+<div class="table"><table><thead><tr><th>参数</th><th>作用</th></tr></thead><tbody><tr><td>无</td><td>生成包含内部文档的完整网页</td></tr><tr><td><code>--check</code></td><td>只检查，不生成</td></tr><tr><td><code>--public</code></td><td>生成可以公开的版本，不含内部文档</td></tr></tbody></table></div>
+<p><code>--check</code> 检查以下内容：链接和锚点是否有效，表格是否完整，<code>Doc/modules</code> 中的每一页是否列在首页，中英文是否一致，图片是否存在、是否太大、是否还有页面使用。</p>
+<h3 id="新增和修改文档">新增和修改文档</h3>
+<ul><li><strong>写作规则</strong>：页面结构、提示块和用词见<a href="../AGENTS.html#文档规范">文档规范</a>。</li><li><strong>新增页面</strong>：在 <code>Doc</code> 或 <code>Doc/modules</code> 中新建文件，并加到<a href="../Doc/README.html">文档首页</a>的表格中。</li><li><strong>中英文</strong>：每一页有两份，<code>ui.md</code> 是中文，<code>ui.en.md</code> 是英文，需要同时修改。检查时比较两份的标题级别、表格行数、提示块和代码。C# 代码除注释和字符串外必须完全相同，不一致时会指出位置。</li><li><strong>内部规划</strong>：<code>Doc/roadmap</code> 和 <code>Doc/architecture</code> 只有中文。</li></ul>
+<h3 id="图片">图片</h3>
+<p>图片放在 <code>Doc/images</code>，在文档中单独写成一行，方括号里的说明会显示在图片下方：</p>
+<pre><button class="copy">复制</button><code>![Hex Hub 的概览页](images/hub-overview.webp)</code></pre>
+<ul><li><strong>格式</strong>：截图和动图使用 <code>.webp</code>，流程图使用 <code>.svg</code>。超过大小上限时检查会报错。</li><li><strong>英文版</strong>：图片中有需要翻译的文字时，另外提供 <code>hub.en.webp</code>，由英文页使用；没有时两种语言共用一张。</li><li><p><strong>流程图</strong>：由 <code>Tools/Docs/diagrams.py</code> 生成，不要直接修改 <code>.svg</code>。修改脚本后重新运行，中文和英文各生成一份：</p>
+<pre><button class="copy">复制</button><code>python3 Tools/Docs/diagrams.py</code></pre></li></ul>
 <h3 id="公开发布">公开发布</h3>
-<p>把网页发布到 GitHub Pages，任何人都能打开。源码仓库不用公开，网页放在单独的公开仓库里：</p>
+<p>把网页发布到 GitHub Pages，任何人都可以访问。网页保存在单独的公开仓库，源码仓库不需要公开：</p>
 <pre><button class="copy">复制</button><code>Tools/Docs/publish.sh</code></pre>
-<ul><li>默认推送到源码仓库同名加 <code>-docs</code> 的仓库，换别的仓库用环境变量 <code>HEX_DOCS_REPOSITORY</code>。第一次使用前先建好这个仓库，在它的 Settings → Pages 里选择从 <code>main</code> 分支发布。</li><li>公开版不含内部文档：开发计划、架构规划、安全检查和真机验收清单。名单是 <code>Tools/Docs/build.py</code> 里的 <code>INTERNAL</code>，指向它们的链接会自动去掉。</li><li>需要登录 GitHub CLI（<code>gh auth login</code>）。文档改完不会自动发布，要更新网站时运行一次。</li></ul>
+<ul><li><strong>目标仓库</strong>：默认是源码仓库同名加 <code>-docs</code> 的仓库，可以用环境变量 <code>HEX_DOCS_REPOSITORY</code> 更换。第一次使用前先创建这个仓库，并在它的 <code>Settings / Pages</code> 中选择从 <code>main</code> 分支发布。</li><li><strong>登录</strong>：需要先登录 GitHub CLI（<code>gh auth login</code>）。</li><li><strong>更新时机</strong>：修改文档后不会自动发布，需要更新网站时手动执行。</li><li><strong>内部文档</strong>：开发计划、架构规划、安全检查和真机验收清单不会公开，指向它们的链接会自动去掉。名单是 <code>Tools/Docs/build.py</code> 中的 <code>INTERNAL</code>。</li></ul>
 </article></main>
-<aside><a class="level2" href="#导表">导表</a><a class="level3" href="#升级-luban">升级 Luban</a><a class="level2" href="#生成协议代码">生成协议代码</a><a class="level2" href="#自动登记的生成器">自动登记的生成器</a><a class="level2" href="#创建新项目">创建新项目</a><a class="level2" href="#文档网页">文档网页</a><a class="level3" href="#中文和英文">中文和英文</a><a class="level3" href="#公开发布">公开发布</a></aside>
+<aside><a class="level2" href="#导表">导表</a><a class="level3" href="#输入和输出">输入和输出</a><a class="level3" href="#运行环境和脚本位置">运行环境和脚本位置</a><a class="level3" href="#升级-luban">升级 Luban</a><a class="level2" href="#生成协议代码">生成协议代码</a><a class="level2" href="#编译登记生成器">编译登记生成器</a><a class="level2" href="#发布框架">发布框架</a><a class="level2" href="#文档网页">文档网页</a><a class="level3" href="#新增和修改文档">新增和修改文档</a><a class="level3" href="#图片">图片</a><a class="level3" href="#公开发布">公开发布</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

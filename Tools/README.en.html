@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.en.html">Environment</a>
 <a href="../Doc/new-project.en.html">Create a new project</a>
 <a href="../Doc/getting-started.en.html">Getting started</a>
-<a href="../Doc/first-feature.en.html">Add a feature with UI</a>
+<a href="../Doc/first-feature.en.html">Build a complete feature</a>
 <a href="../Doc/reference-game.en.html">Reference game</a>
 <a href="../Doc/sdk.en.html">SDKs and channels</a>
+<a href="../Doc/server.en.html">Game server protocol</a>
 <a href="../Doc/release.en.html">Build and release</a>
 <a href="../Doc/store-checklist.en.html">Store checklist</a>
 <a href="../Doc/versioning.en.html">Versions and upgrades</a>
@@ -88,7 +103,7 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/assets.en.html">Assets</a>
 <a href="../Doc/modules/update.en.html">Updates</a>
 <a href="../Doc/modules/scene.en.html">Scenes</a>
-<a href="../Doc/modules/entity.en.html">Spawned objects</a>
+<a href="../Doc/modules/entity.en.html">Entities</a>
 <h2>UI</h2>
 <a href="../Doc/modules/ui.en.html">UI</a>
 <a href="../Doc/modules/reddot.en.html">Red dots</a>
@@ -102,7 +117,6 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.en.html">HTTP</a>
 <a href="../Doc/modules/network.en.html">Network connection</a>
 <a href="../Doc/modules/clock.en.html">Server time</a>
-<a href="../Doc/server.en.html">Game server protocol</a>
 <h2>Presentation</h2>
 <a href="../Doc/modules/audio.en.html">Audio</a>
 <a href="../Doc/modules/input.en.html">Input</a>
@@ -119,57 +133,65 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="tools">Tools</h1>
 <p><a href="../Tools/README.html">中文</a> | English</p>
+<p>The <code>Tools</code> folder contains command line tools for exporting tables, generating the protocol, releasing the framework and building the documentation. Unless noted otherwise, commands run in the repository root.</p>
+<div class="table"><table><thead><tr><th>Task</th><th>Command</th><th>Requirements</th></tr></thead><tbody><tr><td><a href="#exporting-config-tables">Exporting config tables</a></td><td><code>Tools/Luban/export.sh</code></td><td>.NET 10 runtime</td></tr><tr><td><a href="#generating-protocol-code">Generating protocol code</a></td><td><code>Tools/Protobuf/generate.sh</code></td><td>Official <code>protoc</code>, no newer than 31.1</td></tr><tr><td><a href="#building-the-registration-generator">Building the registration generator</a></td><td><code>Tools/Generators/build.sh</code></td><td>.NET SDK 8 or later</td></tr><tr><td><a href="#releasing-the-framework">Releasing the framework</a></td><td><code>python3 Tools/Release/packages.py</code></td><td>Python 3.9 or later</td></tr><tr><td><a href="#documentation-website">Building the documentation website</a></td><td><code>python3 Tools/Docs/build.py</code></td><td>Python 3.9 or later</td></tr></tbody></table></div>
+<p>For the script <code>Tools/Release/release.sh</code>, which uploads and publishes hot updates, see <a href="../Doc/release.en.html">Build and release</a>. For the development server <code>Tools/Server/server.py</code> see <a href="../Doc/server.en.html">Game server protocol</a>.</p>
 <h2 id="exporting-config-tables">Exporting config tables</h2>
-<p>Exports the tables in <code>Config/</code> to C# code and binary data. Run it in the repository root after changing a table.</p>
+<p>Exports the tables in <code>Config/</code> to C# code and binary data. Run it after changing a table.</p>
 <p>macOS:</p>
 <pre><button class="copy">Copy</button><code>Tools/Luban/export.sh</code></pre>
 <p>Windows:</p>
 <pre><button class="copy">Copy</button><code>powershell -ExecutionPolicy Bypass -File Tools/Luban/export.ps1</code></pre>
-<p>Add <code>--check</code> to validate without exporting; it is the same on both platforms. When there are errors the exit code is not 0, so it can be used in CI:</p>
+<p>With <code>--check</code> it validates without exporting, the same on both platforms. When there are errors the exit code is not 0, so it can be used in CI:</p>
 <pre><button class="copy">Copy</button><code>Tools/Luban/export.sh --check</code></pre>
-<p>It needs the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 runtime</a>. The script looks in <code>DOTNET_ROOT</code>,
-the home folder, <code>PATH</code> and the default location, and is not affected by other versions. The first run downloads Luban automatically.</p>
+<p>When a table has errors, the file and the position are listed and the project files stay unchanged. For the validation rules see <a href="../Doc/modules/config.en.html#validation">Config tables</a>.</p>
+<h3 id="input-and-output">Input and output</h3>
 <div class="table"><table><thead><tr><th>Location</th><th>Contents</th></tr></thead><tbody><tr><td><code>Config/Schema</code></td><td>Table structures, XML</td></tr><tr><td><code>Config/Data</code></td><td>Tables, Excel</td></tr><tr><td><code>Config/luban.conf</code></td><td>Export settings, including the output folders</td></tr><tr><td><code>HexClient/Assets/HexApp/Hotfix/Config</code></td><td>Exported code</td></tr><tr><td><code>HexClient/Assets/ArtRes/Config</code></td><td>Exported data</td></tr></tbody></table></div>
-<ul><li>Commit the exported files together with the tables. Exporting again without changes leaves the files the same.</li><li>Luban manages both output folders and deletes other files in them. Do not write code there by hand.</li><li>When a table has errors, the file and the position are listed and the project files stay unchanged. For the validation rules see <a href="../Doc/modules/config.en.html#validation">Config tables</a>.</li></ul>
+<div class="alert warning"><p class="label">Warning</p><p>Luban manages both output folders and deletes other files in them. Do not write code there by hand.</p></div>
+<p>Commit the exported files together with the tables. Exporting again without changes leaves the files the same.</p>
+<h3 id="runtime-and-script-locations">Runtime and script locations</h3>
+<ul><li><strong>.NET</strong>: the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 runtime</a> is required. The script looks in <code>DOTNET_ROOT</code>, the home folder, <code>PATH</code> and the default location, and is not affected by other versions.</li><li><strong>Luban</strong>: the first run downloads it to a cache folder on this computer, shared by all projects.</li><li><strong>Export script</strong>: the actual script is in <code>Tools~</code> of the package <code>com.hex.provider.luban</code> and is upgraded with the framework. The scripts in <code>Tools/Luban</code> find it and export all tables in <code>Config</code> and <code>Assets/*/Config~</code>.</li><li><strong>Export in the Editor</strong>: the folders are set in <code>Assets/Settings/Hex/ConfigExportSettings.asset</code>.</li></ul>
 <h3 id="upgrading-luban">Upgrading Luban</h3>
-<p>Only use the <a href="https://github.com/focus-creative-games/luban/releases">official releases</a>. Change the version in <code>Tools/Luban/version.txt</code> together with the
-SHA-256 of <code>Luban.7z</code>, and the next export downloads it. A download with a different hash is an error and is deleted.</p>
+<p>Only use the <a href="https://github.com/focus-creative-games/luban/releases">official releases</a>. Change the version in <code>com.hex.provider.luban/Tools~/version.txt</code> together with the SHA-256 of <code>Luban.7z</code>, and the next export downloads it. A download with a different hash is an error and is deleted.</p>
 <h2 id="generating-protocol-code">Generating protocol code</h2>
-<p>Generates C# code from the protocol in <code>Config/Proto</code>. Run it in the repository root after changing the protocol:</p>
+<p>Generates C# code from the protocol in <code>Config/Proto</code>. Run it after changing the protocol.</p>
+<p>macOS:</p>
 <pre><button class="copy">Copy</button><code>Tools/Protobuf/generate.sh</code></pre>
 <p>Windows:</p>
 <pre><button class="copy">Copy</button><code>powershell -ExecutionPolicy Bypass -File Tools/Protobuf/generate.ps1</code></pre>
-<p>It needs the official <code>protoc</code>. On macOS run <code>brew install protobuf</code>, on Windows download it from the
-<a href="https://github.com/protocolbuffers/protobuf/releases">official releases</a>. If it is in another location, set the environment variable <code>PROTOC</code> to its path.
-The project uses <code>Google.Protobuf.dll</code> 3.31.1. <code>protoc</code> must not be newer than 31.1, or the generated code may not compile.</p>
+<p>The official <code>protoc</code> is required. On macOS run <code>brew install protobuf</code>, on Windows download it from the <a href="https://github.com/protocolbuffers/protobuf/releases">official releases</a>. If it is in another location, set the environment variable <code>PROTOC</code> to its path.</p>
+<div class="alert important"><p class="label">Important</p><p>The project uses <code>Google.Protobuf.dll</code> 3.31.1. <code>protoc</code> must not be newer than 31.1, or the generated code may not compile.</p></div>
 <div class="table"><table><thead><tr><th>Location</th><th>Contents</th></tr></thead><tbody><tr><td><code>Config/Proto/options.proto</code></td><td>The option for message ids. No need to change it</td></tr><tr><td><code>Config/Proto/*.proto</code></td><td>The protocol of the game</td></tr><tr><td><code>HexClient/Assets/HexApp/Hotfix/Proto</code></td><td>The generated code. Commit it, and do not write code there by hand</td></tr></tbody></table></div>
-<h2 id="the-generator-for-automatic-registration">The generator for automatic registration</h2>
-<p><code>Generators</code> is the source generator that registers services, pages and procedures at compile time. The compiled DLL is in <code>com.hex.core/Runtime/Analyzers</code>,
-and normally you do not touch it. After changing its code, build it again in the repository root. This needs .NET SDK 8 or newer:</p>
+<h2 id="building-the-registration-generator">Building the registration generator</h2>
+<p><code>Generators</code> is the source generator that registers services, pages and procedures at compile time. The compiled DLL is in <code>com.hex.core/Runtime/Analyzers</code>. Build it again only after changing the code of the generator:</p>
 <pre><button class="copy">Copy</button><code>Tools/Generators/build.sh</code></pre>
 <p>With <code>--check</code> it only checks whether the DLL was built from the current code. For how to use it see <a href="../Doc/modules/host.en.html#automatic-registration">Automatic registration</a>.</p>
-<h2 id="creating-a-new-project">Creating a new project</h2>
-<p><code>Tools/Template/create.py</code> creates a new project from the framework, see <a href="../Doc/new-project.en.html">Create a new project</a>.</p>
-<p>By default you get the starter project: everything of the reference game named <code>Sample</code> is removed, then the files in <code>Tools/Template/Starter</code> replace the files with the same names, see <a href="../Doc/new-project.en.html">Create a new project</a>.
-When the home page, the entry to the gameplay or a shared table changes, change the matching files there too, then check the created project. <code>--update</code> updates the table data:</p>
-<pre><button class="copy">Copy</button><code>python3 Tools/Template/check.py</code></pre>
-<p>Add <code>--unity</code> to run the EditMode and PlayMode tests of the new project as well.</p>
+<h2 id="releasing-the-framework">Releasing the framework</h2>
+<p><code>Tools/Release/packages.py</code> puts the packages, the templates for new projects and the sample on the branches that games install from. For the complete steps see <a href="../Doc/versioning.en.html#releasing-a-new-version-of-the-framework">Releasing a new version of the framework</a>.</p>
+<p>To see what would be released, write it to a folder:</p>
+<pre><button class="copy">Copy</button><code>python3 Tools/Release/packages.py --output /tmp/hex --working-tree</code></pre>
+<p>The templates for new projects are not maintained separately:</p>
+<div class="table"><table><thead><tr><th>Template</th><th>Source</th></tr></thead><tbody><tr><td>Starter project</td><td><code>HexApp</code> in the main project</td></tr><tr><td>Empty scene</td><td><code>Tools/Release/Minimal</code>. Its files use <code>//#if YooAsset</code>, <code>//#else</code> and <code>//#endif</code> on their own lines to include code by what is installed. The names are the <code>id</code> values in <code>com.hex.setup/packages.json</code></td></tr></tbody></table></div>
+<p>After changing <code>HexApp</code>, <code>com.hex.setup</code> or shared config tables, check <a href="../CI/README.en.html#checking-new-projects">the whole process of creating a project</a>.</p>
 <h2 id="documentation-website">Documentation website</h2>
 <p>Turns <code>Doc</code> and the other documents into a searchable website, without installing anything else:</p>
 <pre><button class="copy">Copy</button><code>python3 Tools/Docs/build.py</code></pre>
-<p>The site is in <code>Site/</code>, which is not in the repository. Open <code>Site/index.html</code> in a browser, or upload the folder to any static host.</p>
-<p>With <code>--check</code> it only checks and generates nothing: whether links and anchors work, tables are complete, every page in <code>Doc/modules</code> is listed on the home page, and Chinese and English match.
-When you add a module, add a page in <code>Doc/modules</code> and list it in the table on the <a href="../Doc/README.en.html">documentation home</a>.</p>
-<h3 id="chinese-and-english">Chinese and English</h3>
-<p>Every page has two versions: <code>ui.md</code> is Chinese and <code>ui.en.md</code> is English, with a link at the top to switch. When you change one, change the other as well.
-The check compares heading levels, table rows and code. C# code has to be identical except for comments and texts, and a missed change is reported with the line where the two start to differ.</p>
-<p><code>Doc/roadmap</code> and <code>Doc/architecture</code> are internal development plans and only exist in Chinese.</p>
+<p>The site is written to <code>Site/</code>, which is not in the repository. Open <code>Site/index.html</code> in a browser, or upload the folder to any static host.</p>
+<div class="table"><table><thead><tr><th>Argument</th><th>Effect</th></tr></thead><tbody><tr><td>None</td><td>Builds the complete website with the internal documents</td></tr><tr><td><code>--check</code></td><td>Only checks and generates nothing</td></tr><tr><td><code>--public</code></td><td>Builds the version that can be published, without the internal documents</td></tr></tbody></table></div>
+<p><code>--check</code> verifies that links and anchors work, tables are complete, every page in <code>Doc/modules</code> is listed on the home page, Chinese and English match, and images exist, are not too large and are still used by a page.</p>
+<h3 id="adding-and-changing-pages">Adding and changing pages</h3>
+<ul><li><strong>Writing rules</strong>: for the page structure, alerts and wording see <a href="../AGENTS.en.html#documentation-rules">Documentation rules</a>.</li><li><strong>New pages</strong>: create the file in <code>Doc</code> or <code>Doc/modules</code> and add it to the tables on the <a href="../Doc/README.en.html">documentation home</a>.</li><li><strong>Chinese and English</strong>: every page has two versions, <code>ui.md</code> in Chinese and <code>ui.en.md</code> in English, and both have to be changed together. The check compares heading levels, table rows, alerts and code. C# code has to be identical except for comments and strings, and a difference is reported with its position.</li><li><strong>Internal plans</strong>: <code>Doc/roadmap</code> and <code>Doc/architecture</code> only exist in Chinese.</li></ul>
+<h3 id="images">Images</h3>
+<p>Images are in <code>Doc/images</code>. In a document, an image is a line of its own, and the text in the brackets is shown below it:</p>
+<pre><button class="copy">Copy</button><code>![The overview page of the Hex Hub](images/hub-overview.webp)</code></pre>
+<ul><li><strong>Formats</strong>: <code>.webp</code> for screenshots and animations, <code>.svg</code> for diagrams. The check reports files above the size limit.</li><li><strong>English version</strong>: when an image contains text that needs a translation, add <code>hub.en.webp</code> for the English page. Otherwise both languages share one image.</li><li><p><strong>Diagrams</strong>: generated by <code>Tools/Docs/diagrams.py</code>, so do not edit the <code>.svg</code> files. Change the script and run it again. It creates a Chinese and an English file:</p>
+<pre><button class="copy">Copy</button><code>python3 Tools/Docs/diagrams.py</code></pre></li></ul>
 <h3 id="publishing">Publishing</h3>
-<p>Publishes the website to GitHub Pages, where anyone can open it. The source repository stays private, and the website goes into a public repository of its own:</p>
+<p>Publishes the website to GitHub Pages, where anyone can open it. The website is in a public repository of its own, and the source repository stays private:</p>
 <pre><button class="copy">Copy</button><code>Tools/Docs/publish.sh</code></pre>
-<ul><li>By default it pushes to the repository named like the source repository plus <code>-docs</code>. Set the environment variable <code>HEX_DOCS_REPOSITORY</code> to use another one. Before the first use, create that repository and choose the <code>main</code> branch in its Settings → Pages.</li><li>The public version leaves out internal documents: the development plans, the architecture, the security check and the device checklist. The list is <code>INTERNAL</code> in <code>Tools/Docs/build.py</code>, and links to them are removed automatically.</li><li>You have to be signed in to the GitHub CLI (<code>gh auth login</code>). Changing a document does not publish it, so run this when the website should be updated.</li></ul>
+<ul><li><strong>Target repository</strong>: by default the one named like the source repository plus <code>-docs</code>. Set the environment variable <code>HEX_DOCS_REPOSITORY</code> to use another one. Before the first use, create that repository and choose the <code>main</code> branch in its <code>Settings / Pages</code>.</li><li><strong>Sign-in</strong>: sign in to the GitHub CLI first (<code>gh auth login</code>).</li><li><strong>When it updates</strong>: changing a document does not publish it. Run this when the website should be updated.</li><li><strong>Internal documents</strong>: the development plans, the architecture, the security check and the device checklist are not published, and links to them are removed automatically. The list is <code>INTERNAL</code> in <code>Tools/Docs/build.py</code>.</li></ul>
 </article></main>
-<aside><a class="level2" href="#exporting-config-tables">Exporting config tables</a><a class="level3" href="#upgrading-luban">Upgrading Luban</a><a class="level2" href="#generating-protocol-code">Generating protocol code</a><a class="level2" href="#the-generator-for-automatic-registration">The generator for automatic registration</a><a class="level2" href="#creating-a-new-project">Creating a new project</a><a class="level2" href="#documentation-website">Documentation website</a><a class="level3" href="#chinese-and-english">Chinese and English</a><a class="level3" href="#publishing">Publishing</a></aside>
+<aside><a class="level2" href="#exporting-config-tables">Exporting config tables</a><a class="level3" href="#input-and-output">Input and output</a><a class="level3" href="#runtime-and-script-locations">Runtime and script locations</a><a class="level3" href="#upgrading-luban">Upgrading Luban</a><a class="level2" href="#generating-protocol-code">Generating protocol code</a><a class="level2" href="#building-the-registration-generator">Building the registration generator</a><a class="level2" href="#releasing-the-framework">Releasing the framework</a><a class="level2" href="#documentation-website">Documentation website</a><a class="level3" href="#adding-and-changing-pages">Adding and changing pages</a><a class="level3" href="#images">Images</a><a class="level3" href="#publishing">Publishing</a></aside>
 <script src="../search.en.js"></script>
 <script>
 const root = "../";

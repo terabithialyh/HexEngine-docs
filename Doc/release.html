@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/environment.html">运行环境</a>
 <a href="../Doc/new-project.html">创建新项目</a>
 <a href="../Doc/getting-started.html">快速开始</a>
-<a href="../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../Doc/first-feature.html">制作完整功能</a>
 <a href="../Doc/reference-game.html">参考游戏</a>
 <a href="../Doc/sdk.html">SDK 与渠道</a>
+<a href="../Doc/server.html">游戏服务器协议</a>
 <a href="../Doc/release.html" class="active">构建与发布</a>
 <a href="../Doc/store-checklist.html">上架检查清单</a>
 <a href="../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/events.html">事件与定时器</a>
 <a href="../Doc/modules/hotfix.html">热更代码</a>
 <a href="../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../Doc/modules/assets.html">资源</a>
 <a href="../Doc/modules/update.html">更新</a>
 <a href="../Doc/modules/scene.html">场景切换</a>
-<a href="../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../Doc/modules/ui.html">界面</a>
 <a href="../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../Doc/modules/http.html">HTTP</a>
 <a href="../Doc/modules/network.html">长连接</a>
 <a href="../Doc/modules/clock.html">服务器时间</a>
-<a href="../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../Doc/modules/audio.html">音频</a>
 <a href="../Doc/modules/input.html">输入</a>
 <a href="../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../Doc/modules/platform.html">平台能力</a>
 <a href="../Doc/modules/logging.html">日志</a>
 <a href="../Doc/modules/debugger.html">调试面板</a>
@@ -119,69 +133,92 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="构建与发布">构建与发布</h1>
 <p>中文 | <a href="../Doc/release.en.html">English</a></p>
-<p>安装包和资源分开发布：安装包上传到商店，资源和热更代码上传到自己的 CDN。换电脑或换人操作时，照本文一步步做就行。</p>
+<p>HexEngine 的应用有两条发布线：安装包上传到应用商店，资源、配表和热更代码作为热更内容上传到自己的 CDN。本页先说明一次改动应该走哪一条，再给出两条线从构建、发布到退回的完整步骤。</p>
+<p>本页的命令按游戏项目编写，工程就在仓库根目录。在框架仓库中工程位于 <code>HexClient</code>，把 <code>-projectPath .</code> 换成 <code>-projectPath ./HexClient</code>，并在 <code>Builds</code>、<code>Bundles</code> 前加上 <code>HexClient/</code>。</p>
+<h2 id="选择发布方式">选择发布方式</h2>
+<div class="table"><table><thead><tr><th>对比项</th><th>安装包</th><th>热更内容</th></tr></thead><tbody><tr><td>包含</td><td>引擎、插件、框架、<code>HexApp.Runtime</code>，以及随包的一份资源和热更代码</td><td>资源、配表和 <code>HexApp.Hotfix</code> 的代码</td></tr><tr><td>发布到</td><td>应用商店；macOS 和 Windows 也可以自行分发</td><td>自己的 CDN</td></tr><tr><td>玩家何时更新</td><td>在商店更新或重新安装后</td><td>下次启动时自动下载</td></tr><tr><td>什么时候用</td><td>首次发布；修改了引擎版本、插件、SDK、权限、Player 设置、框架或 <code>HexApp.Runtime</code></td><td>只修改了界面、资源、配表或 <code>HexApp.Hotfix</code> 的代码</td></tr><tr><td>出现问题时</td><td>用更大的构建号提交新的安装包</td><td>退回以前的任意一次发布</td></tr><tr><td>支持平台</td><td>全部</td><td>Android、iOS、macOS、Windows</td></tr><tr><td>步骤</td><td><a href="#构建安装包">构建安装包</a>、<a href="#各平台发布">各平台发布</a></td><td><a href="#发布热更内容">发布热更内容</a></td></tr></tbody></table></div>
+<p>Web 没有单独的热更内容，热更代码直接编译进网页，重新部署就是更新，见 <a href="#web">Web</a>。</p>
+<p>热更内容不能改变应用的主要用途，商店的限制见<a href="../Doc/store-checklist.html#热更合规">热更合规</a>。</p>
 <h2 id="构建安装包">构建安装包</h2>
-<p>每种安装包有一份构建配置，在 <code>Assets/Settings/Hex/Profiles</code>，决定平台、环境、渠道、是否保留调试功能和大小上限。新增一种时用 <code>Assets/Create/Hex/Build Profile</code> 创建，文件名就是配置名称。</p>
-<p>在编辑器里打开菜单 <code>Hex/Player Builder</code>，选择配置，填写版本号和构建号，点「构建」。命令行和构建机用同一套流程：</p>
+<h3 id="构建配置">构建配置</h3>
+<p>每种安装包对应一份构建配置，保存在 <code>Assets/Settings/Hex/Profiles</code>，决定平台、环境、渠道、是否保留调试功能和大小上限。起步项目提供以下配置：</p>
+<div class="table"><table><thead><tr><th>配置</th><th>环境</th><th>结果</th><th>用途</th></tr></thead><tbody><tr><td><code>Android</code></td><td>正式</td><td>AAB，超过 150 MB 时构建失败</td><td>上传 Google Play</td></tr><tr><td><code>AndroidTest</code></td><td>测试</td><td>APK，带有调试功能</td><td>直接安装到测试设备</td></tr><tr><td><code>iOS</code></td><td>正式</td><td>Xcode 工程</td><td>上传 App Store</td></tr><tr><td><code>iOSTest</code></td><td>测试</td><td>Xcode 工程，带有调试功能</td><td>测试</td></tr><tr><td><code>macOS</code></td><td>正式</td><td>同时支持 Apple 芯片和 Intel</td><td>正式发布</td></tr><tr><td><code>macOSTest</code></td><td>测试</td><td>只支持 Apple 芯片，带有调试功能</td><td>测试</td></tr><tr><td><code>Windows</code></td><td>正式</td><td>64 位程序</td><td>正式发布</td></tr><tr><td><code>Web</code></td><td>正式</td><td>网站目录，超过 40 MB 时构建失败</td><td>正式发布</td></tr></tbody></table></div>
+<p>新增配置时用菜单 <code>Assets/Create/Hex/Build Profile</code> 创建，文件名就是配置名称。正式发布的配置要确认两项：</p>
+<ul><li><strong>Is Debug Enabled</strong>：不勾选。这样构建的安装包只保留错误日志，没有调试面板。</li><li><strong>Is Remote Content Enabled</strong>：需要热更时勾选，默认没有勾选。</li></ul>
+<div class="alert important"><p class="label">重要</p><p>没有勾选 <code>Is Remote Content Enabled</code> 的安装包从不检查更新，玩家只能更换安装包。准备使用热更时，在构建第一个商店包之前完成<a href="../Doc/modules/update.html#首次发布前的准备">密钥和 CDN 地址的准备</a>。</p></div>
+<h3 id="签名信息">签名信息</h3>
+<p>签名信息只从环境变量读取，不写进工程。没有设置时仍然可以构建，但结果不能上传商店：</p>
+<div class="table"><table><thead><tr><th>环境变量</th><th>内容</th></tr></thead><tbody><tr><td><code>HEX_ANDROID_KEYSTORE</code>、<code>HEX_ANDROID_KEYSTORE_PASSWORD</code></td><td>Android 签名文件的路径和密码</td></tr><tr><td><code>HEX_ANDROID_KEY_ALIAS</code>、<code>HEX_ANDROID_KEY_PASSWORD</code></td><td>签名文件中的密钥名称和密码</td></tr><tr><td><code>HEX_APPLE_TEAM_ID</code></td><td>Apple 开发团队编号</td></tr><tr><td><code>HEX_APPLE_API_KEY</code>、<code>HEX_APPLE_API_KEY_ID</code>、<code>HEX_APPLE_API_ISSUER</code></td><td>App Store Connect 的密钥文件、密钥编号和签发者编号</td></tr><tr><td><code>HEX_APPLE_DEVELOPER_ID</code></td><td>在商店以外发布 macOS 版时使用的证书名称</td></tr></tbody></table></div>
+<ul><li><strong>Android</strong>：四个变量要一起设置。全部没有设置时使用调试签名，只设置了一部分时构建失败。</li><li><strong>iOS</strong>：没有设置 <code>HEX_APPLE_TEAM_ID</code> 时，需要在 Xcode 中手动选择开发团队。</li><li><strong>构建机</strong>：把这些值保存在流水线的密钥库中。</li><li><strong>误提交检查</strong>：<code>CI/check-secrets.sh</code> 检查仓库中有没有误提交的密钥。</li></ul>
+<h3 id="构建步骤">构建步骤</h3>
+<ol><li>本机第一次构建前，执行菜单 <code>HybridCLR/Installer...</code> 并完成安装。</li><li>打开菜单 <code>Hex/Player Builder</code>，选择构建配置，填写版本号和构建号。版本号显示给玩家，构建号每次上传商店都要比上次大。</li><li>点击「构建」。当前平台与配置不同时，按钮显示为「切换到 {平台}」，先点击它切换平台。</li><li>构建完成后，在 <code>Builds/{配置名称}/{版本号}.{构建号}</code> 中查看结果。</li></ol>
+<p>命令行和构建机使用相同的流程，执行前关闭编辑器：</p>
 <pre><button class="copy">复制</button><code>UNITY=/Applications/Unity/Hub/Editor/6000.3.31f1/Unity.app/Contents/MacOS/Unity
-"$UNITY" -batchmode -nographics -projectPath ./HexClient -buildTarget Android \
+"$UNITY" -batchmode -nographics -projectPath . -buildTarget Android \
   -executeMethod Hex.Build.Editor.PlayerBuildCommand.Run \
   -profile Android -appVersion 1.2.0 -buildNumber 12 -logFile -</code></pre>
-<p>它依次准备热更代码、构建资源包、构建安装包、检查大小，最后把改动过的设置还原。结果在
-<code>HexClient/Builds/{配置名称}/{版本号}.{构建号}</code>：</p>
-<div class="table"><table><thead><tr><th>文件</th><th>用途</th></tr></thead><tbody><tr><td>安装包</td><td>上传商店，或者自己测试</td></tr><tr><td><code>build.json</code></td><td>版本、资源版本、提交编号、大小，用来查这个包是怎么来的</td></tr><tr><td><code>AotAssemblies</code></td><td>这个安装包里有哪些接口。以后给它发布热更时要用，请和安装包一起保存</td></tr></tbody></table></div>
-<ul><li>本机第一次构建时，先执行菜单 <code>HybridCLR/Installer...</code> 安装。</li><li>版本号给玩家看，构建号每次上传商店都要比上次大。</li><li>没有勾选「Is Debug Enabled」的安装包里只有错误日志，没有调试面板，商店包都要这样构建。</li><li>需要在构建前后多做一步时，实现 <code>IPlayerBuildStep</code>，构建时会自动找到它。</li></ul>
-<p>签名信息只从环境变量读取，不写进工程。没有设置时仍然可以构建，只是不能上传商店：</p>
-<div class="table"><table><thead><tr><th>环境变量</th><th>内容</th></tr></thead><tbody><tr><td><code>HEX_ANDROID_KEYSTORE</code>、<code>HEX_ANDROID_KEYSTORE_PASSWORD</code></td><td>Android 签名文件的路径和密码</td></tr><tr><td><code>HEX_ANDROID_KEY_ALIAS</code>、<code>HEX_ANDROID_KEY_PASSWORD</code></td><td>签名文件里的密钥名称和密码</td></tr><tr><td><code>HEX_APPLE_TEAM_ID</code></td><td>Apple 开发团队编号</td></tr><tr><td><code>HEX_APPLE_API_KEY</code>、<code>HEX_APPLE_API_KEY_ID</code>、<code>HEX_APPLE_API_ISSUER</code></td><td>App Store Connect 的密钥文件、密钥编号和签发者编号</td></tr><tr><td><code>HEX_APPLE_DEVELOPER_ID</code></td><td>在商店以外发布 macOS 版时使用的证书名称</td></tr></tbody></table></div>
-<p>在构建机上，这些值放在流水线的密钥库里。<code>CI/check-secrets.sh</code> 检查仓库里有没有误提交的密钥。</p>
+<p>构建依次准备热更代码、构建资源包、构建安装包、检查大小，最后还原改动过的设置。输出目录中有：</p>
+<div class="table"><table><thead><tr><th>文件</th><th>用途</th></tr></thead><tbody><tr><td>安装包</td><td>上传商店，或用于测试</td></tr><tr><td><code>build.json</code></td><td>版本、资源版本、提交编号和大小，用来查询这个安装包的来源</td></tr><tr><td><code>AotAssemblies</code></td><td>这个安装包包含的接口，以后为它发布热更内容时使用。Web 没有这一项</td></tr><tr><td>符号表</td><td>还原崩溃堆栈时使用，各平台的位置见<a href="#还原崩溃堆栈">还原崩溃堆栈</a></td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">警告</p><p>每个发布出去的版本都要保存完整的构建目录。重新构建得到的 <code>AotAssemblies</code> 和符号表不保证与已经发布的安装包一致，丢失后无法检查热更代码是否匹配，也无法还原原生崩溃。</p></div>
+<p>需要在构建前后增加步骤时，实现 <code>IPlayerBuildStep</code>，构建时自动执行，见<a href="../Doc/modules/build.html">构建工具</a>。</p>
+<h2 id="各平台发布">各平台发布</h2>
 <h3 id="android">Android</h3>
-<ul><li><code>Android</code> 生成上传 Google Play 的 AAB，<code>AndroidTest</code> 生成可以直接安装的 APK，带有调试功能。</li><li>安装包旁边的 <code>symbols.zip</code> 是符号表，和 AAB 一起上传，商店用它还原崩溃堆栈。</li><li>资源多、基础包超过商店限制时，勾选「Is Asset Pack Enabled」，包内资源会放进单独的资源包一起下载。</li><li>安装包只申请用到的权限。加入新的 SDK 后，看一下合并后的清单里有没有多出来的权限。</li></ul>
+<ol><li>设置四个 <code>HEX_ANDROID_</code> 开头的环境变量，用 <code>Android</code> 配置构建，得到 AAB。</li><li>检查合并后的清单。安装包只申请用到的权限，加入新的 SDK 后要确认没有多余的权限。</li><li>把 AAB 和旁边名称以 <code>symbols.zip</code> 结尾的符号表一起上传到 Google Play，后台用它还原崩溃堆栈。</li></ol>
+<p>资源较多、基础包超过商店限制时，在构建配置中勾选 <code>Is Asset Pack Enabled</code>。包内资源会放进单独的资源包，安装时一起下载。</p>
 <h3 id="ios">iOS</h3>
-<p>构建得到 Xcode 工程。设置好上面的环境变量后，打包并上传到 TestFlight：</p>
-<pre><button class="copy">复制</button><code>CI/upload-ios.sh HexClient/Builds/iOS/1.2.0.12/Xcode</code></pre>
-<ul><li><code>iOS</code> 是上传商店用的，<code>iOSTest</code> 带有调试功能。</li><li>没有真机时可以先在模拟器里运行：把 <code>Player Settings/iOS</code> 的 <code>Target SDK</code> 改成 <code>Simulator SDK</code>，
-<code>Simulator Architecture</code> 改成 <code>ARM64</code>，构建后在 Xcode 里选择模拟器运行。上传商店前改回来。模拟器不支持 2 倍抗锯齿，画质是「高」时启动后会有一帧 <code>RenderPass</code> 报错，可以忽略。</li><li>隐私清单已经包含框架用到的接口。应用自己收集的数据写在 <code>Assets/Plugins/iOS/PrivacyInfo.xcprivacy</code>，构建时会合并。</li><li>确认应用只使用 HTTPS 等不需要出口申报的加密后，勾选「Is Encryption Exempt」，上传后就不用每次回答。</li></ul>
+<ol><li>设置 <code>HEX_APPLE_TEAM_ID</code> 和三个 <code>HEX_APPLE_API_</code> 开头的环境变量。</li><li>应用自己收集的数据写在 <code>Assets/Plugins/iOS/PrivacyInfo.xcprivacy</code>，构建时合并到隐私清单。框架用到的接口已经包含在内。</li><li>确认应用只使用 HTTPS 等不需要出口申报的加密后，在构建配置中勾选 <code>Is Encryption Exempt</code>，以后上传时不再询问。</li><li>用 <code>iOS</code> 配置构建，得到 Xcode 工程。</li><li><p>打包并上传到 TestFlight：</p>
+<pre><button class="copy">复制</button><code>CI/upload-ios.sh Builds/iOS/1.2.0.12/Xcode</code></pre></li></ol>
+<p>没有真机时可以在模拟器中运行：把 <code>Player Settings/iOS</code> 的 <code>Target SDK</code> 改为 <code>Simulator SDK</code>，<code>Simulator Architecture</code> 改为 <code>ARM64</code>，构建后在 Xcode 中选择模拟器运行，上传商店前改回。模拟器不支持 2 倍抗锯齿，画质为「高」时启动后会有一帧 <code>RenderPass</code> 报错，可以忽略。</p>
 <h3 id="macos">macOS</h3>
-<p>安装包同时支持 Apple 芯片和 Intel。在商店以外发布时要签名和公证，否则其他电脑打不开：</p>
-<pre><button class="copy">复制</button><code>CI/sign-macos.sh HexClient/Builds/macOS/1.2.0.12/HexEngine.app</code></pre>
+<p><code>macOSTest</code> 勾选了 <code>Is Apple Silicon Only</code>，代码少编译一遍，构建明显更快。测试人员使用 Intel 的 Mac 时要取消勾选。</p>
+<p>在商店以外发布时必须签名和公证，否则其他电脑无法打开。设置 <code>HEX_APPLE_DEVELOPER_ID</code> 和三个 <code>HEX_APPLE_API_</code> 开头的环境变量后执行，结果是应用旁边的 zip 文件：</p>
+<pre><button class="copy">复制</button><code>CI/sign-macos.sh Builds/macOS/1.2.0.12/HexEngine.app</code></pre>
 <h3 id="windows">Windows</h3>
-<p>安装包使用 IL2CPP，只能在 Windows 上构建。需要安装 Unity 的 Windows Build Support (IL2CPP)，以及 Visual Studio 的「使用 C++ 的桌面开发」。构建命令相同，<code>-buildTarget</code> 写 <code>StandaloneWindows64</code>，配置用 <code>Windows</code>。用自己的证书签名：</p>
-<pre><button class="copy">复制</button><code>signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /a HexEngine.exe</code></pre>
-<p>IL2CPP 程序依赖 Visual C++ 运行库，安装程序里要带上 <code>vc_redist.x64.exe</code>。</p>
+<ol><li>准备一台 Windows 电脑，安装 Unity 的 Windows Build Support (IL2CPP) 和 Visual Studio 的「使用 C++ 的桌面开发」。安装包使用 IL2CPP，只能在 Windows 上构建。</li><li>使用相同的构建命令，<code>-buildTarget</code> 写 <code>StandaloneWindows64</code>，配置用 <code>Windows</code>。</li><li><p>用自己的证书签名：</p>
+<pre><button class="copy">复制</button><code>signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /a HexEngine.exe</code></pre></li><li>制作安装程序时带上 <code>vc_redist.x64.exe</code>，IL2CPP 程序依赖 Visual C++ 运行库。</li></ol>
 <h3 id="web">Web</h3>
-<p>热更代码直接编译进去，重新部署就能更新。把 <code>HexEngine</code> 目录整个上传到网站，旧文件保留，<code>index.html</code> 最后上传。只更新资源和表时，重新构建资源包，把 <code>Assets/StreamingAssets/yoo</code> 上传到网站的 <code>StreamingAssets/yoo</code>，
-<code>Main.version</code> 最后上传。</p>
-<p>网站要满足以下几点，nginx 的写法见 <code>Tools/Web/nginx.conf</code>：</p>
-<ul><li>使用 HTTPS，浏览器只在 HTTPS 和本机地址上支持 Brotli 压缩。</li><li><code>.br</code> 文件返回 <code>Content-Encoding: br</code>，<code>.wasm.br</code> 的 <code>Content-Type</code> 是 <code>application/wasm</code>。</li><li><code>Build</code> 目录里的文件名带有哈希，可以一直缓存。<code>index.html</code> 和 <code>Main.version</code> 不能缓存，否则玩家看不到更新。</li><li>上线后不要改变域名和目录。存档按网址保存在浏览器里，网址变了就读不到以前的存档。</li></ul>
-<p>其他说明：</p>
-<ul><li>加载页在 <code>Assets/WebGLTemplates/Hex/index.html</code>，可以换成自己的画面。</li><li>支持 WebGL 2 的浏览器都能运行：Chrome 和 Edge 80、Firefox 79、Safari 15.2 以上。太旧时加载页会提示更新。</li><li>大小上限只计算 <code>Build</code> 目录，也就是进入游戏之前必须下载的部分。</li></ul>
-<h2 id="还原崩溃的堆栈">还原崩溃的堆栈</h2>
-<p>C# 和热更代码的报告里直接有方法名。原生代码只有地址，要用同一次构建的符号表还原，所以每个发布出去的版本都要保留构建目录：</p>
-<div class="table"><table><thead><tr><th>平台</th><th>符号表</th><th>还原方法</th></tr></thead><tbody><tr><td>Android</td><td><code>symbols.zip</code></td><td>解压后执行 <code>$NDK/ndk-stack -sym &lt;目录&gt;/arm64-v8a -dump crash.txt</code>。上传到 Google Play 后，后台会自动还原</td></tr><tr><td>iOS、macOS</td><td>Xcode 归档里的 <code>dSYMs</code></td><td><code>atos -arch arm64 -o &lt;dSYM 里的文件&gt; -l &lt;加载地址&gt; &lt;地址&gt;</code>。上传到 App Store Connect 后，Xcode 的 Organizer 会自动还原</td></tr></tbody></table></div>
-<p>报告里的 <code>appVersion</code> 说明是哪个安装包，<code>contentVersion</code> 说明当时用的是哪个热更版本。</p>
-<h2 id="发布资源和代码">发布资源和代码</h2>
-<p>发布目录是 <code>{CDN 根目录}/{平台}/{应用版本}</code>，可以是本机目录，也可以是 <a href="https://rclone.org">rclone</a> 的远程目录，后者支持常见的对象存储。第一次发布前先准备<a href="../Doc/modules/update.html#准备">密钥和地址</a>。</p>
-<ol><li>用新的版本号<a href="../CI/README.html#构建资源包">构建资源包</a>。同一个版本号不能发布两次不同的内容。</li><li><p>上传，这时玩家还看不到。同一个目录里可以放多个版本，没有变化的文件不会重复上传：</p>
-<pre><button class="copy">复制</button><code>Tools/Release/release.sh upload HexClient/Bundles/Android/Main/1.2.1 cdn:game/Android/1.2.0</code></pre></li></ol>
-<ol><li>在菜单 <code>Hex/Release</code> 里选择输出目录，点「生成发布文件」。</li><li><p>发布，玩家下次启动时更新：</p>
-<pre><button class="copy">复制</button><code>Tools/Release/release.sh publish HexClient/Bundles/Android/Main/1.2.1/release.txt cdn:game/Android/1.2.0</code></pre></li></ol>
-<p><code>release.txt</code> 决定玩家使用哪个版本，它带有签名，任何改动都会被拒绝。CDN 不要长时间缓存它。热更代码默认按正式包编译。更新带有调试功能的测试包时，加上 <code>-profile AndroidTest</code>，或者在 <code>Hex/Bundle Builder</code> 里选择它的构建配置。发布热更代码之前，把安装包旁边保存的 <code>AotAssemblies</code> 复制到
-<code>HexClient/Library/HybridCLR/AssembliesPostIl2CppStrip/{平台}</code>，构建资源包时会检查热更代码用到的接口在安装包里是否存在。</p>
-<h3 id="灰度">灰度</h3>
-<p>先让一部分玩家使用新版本，没有问题再发布给所有人：</p>
-<ol><li>上传新版本。</li><li>在 <code>Hex/Release</code> 里，「资源包输出目录」选择现在的版本，展开「灰度」，选择新版本的目录，填写比例。生成并发布。</li><li>逐步调高比例，每次重新生成并发布。已经在用新版本的玩家不会换回去。</li><li>没有问题后，「资源包输出目录」选择新版本，不填灰度，生成并发布。</li></ol>
-<p>「灰度设备编号」里的设备一定会使用新版本，用来给测试人员验证正式环境。编号显示在登录界面的版本号后面。</p>
+<p>第一次上线前，按下表配置网站，nginx 的写法见 <code>Tools/Web/nginx.conf</code>：</p>
+<div class="table"><table><thead><tr><th>配置项</th><th>要求</th></tr></thead><tbody><tr><td>协议</td><td>使用 HTTPS。浏览器只在 HTTPS 和本机地址上支持 Brotli 压缩</td></tr><tr><td>响应头</td><td><code>.br</code> 文件返回 <code>Content-Encoding: br</code>，<code>.wasm.br</code> 的 <code>Content-Type</code> 是 <code>application/wasm</code></td></tr><tr><td>长期缓存</td><td><code>Build</code> 目录中的文件名带有哈希，可以一直缓存</td></tr><tr><td>不缓存</td><td><code>index.html</code> 和 <code>Main.version</code>，否则玩家看不到更新</td></tr></tbody></table></div>
+<div class="alert warning"><p class="label">警告</p><p>上线后不要改变域名和目录。存档按网址保存在浏览器中，网址改变后玩家无法读取以前的存档。</p></div>
+<p>部署和更新都要保留网站上的旧文件，并最后上传入口文件：</p>
+<div class="table"><table><thead><tr><th>更新内容</th><th>上传</th><th>最后上传</th></tr></thead><tbody><tr><td>代码，或代码和资源</td><td>用 <code>Web</code> 配置构建，上传整个网站目录，目录名是产品名，例如 <code>HexEngine</code></td><td><code>index.html</code></td></tr><tr><td>只有资源和配表</td><td>重新构建资源包，把 <code>Assets/StreamingAssets/yoo</code> 上传到网站的 <code>StreamingAssets/yoo</code></td><td><code>Main.version</code></td></tr></tbody></table></div>
+<ul><li><strong>加载页</strong>：位于 <code>Assets/WebGLTemplates/Hex/index.html</code>，可以换成自己的画面。</li><li><strong>浏览器</strong>：需要支持 WebGL 2，即 Chrome 和 Edge 80、Firefox 79、Safari 15.2 以上。版本过旧时加载页提示更新。</li><li><strong>大小上限</strong>：只计算 <code>Build</code> 目录，即进入游戏之前必须下载的部分。</li></ul>
+<h2 id="发布热更内容">发布热更内容</h2>
+<p>热更内容发布到 <code>{CDN 根目录}/{平台}/{应用版本}</code>，每个应用版本有自己的发布目录，互不影响。发布目录可以是本机目录，也可以是 <a href="https://rclone.org">rclone</a> 的远程目录，后者支持常见的对象存储。</p>
+<p>发布目录中的 <code>release.txt</code> 决定玩家使用哪个版本。它带有签名，任何改动都会被客户端拒绝。</p>
+<p>发布目录中的平台名称是 <code>Android</code>、<code>iOS</code>、<code>macOS</code>、<code>Windows</code>。<code>Bundles</code> 和 <code>AssembliesPostIl2CppStrip</code> 目录使用构建平台的名称，macOS 是 <code>StandaloneOSX</code>，Windows 是 <code>StandaloneWindows64</code>，其余相同。</p>
+<p>第一次发布前，先完成<a href="../Doc/modules/update.html#首次发布前的准备">密钥和 CDN 地址的准备</a>，并确认 CDN 不会长时间缓存 <code>release.txt</code>。</p>
+<h3 id="发布新版本">发布新版本</h3>
+<p>以下以应用版本 1.2.0、新的资源版本 1.2.1 为例：</p>
+<ol><li>把 1.2.0 安装包构建目录中 <code>AotAssemblies</code> 的内容复制到 <code>Library/HybridCLR/AssembliesPostIl2CppStrip/{构建平台}</code>。构建资源包时据此检查热更代码用到的接口在安装包中是否存在。</li><li>用新的版本号<a href="../CI/README.html#构建资源包">构建资源包</a>。热更代码默认按正式包编译，更新带有调试功能的测试包时加上 <code>-profile AndroidTest</code>，或者在菜单 <code>Hex/Bundle Builder</code> 中选择它的构建配置。</li><li><p>上传资源包。此时玩家还看不到新版本，没有变化的文件不会重复上传：</p>
+<pre><button class="copy">复制</button><code>Tools/Release/release.sh upload Bundles/Android/Main/1.2.1 cdn:game/Android/1.2.0</code></pre></li><li>打开菜单 <code>Hex/Release</code>，在「资源包输出目录」中选择刚才的构建结果，「应用版本」填写 <code>1.2.0</code>，点击「生成发布文件」。<code>release.txt</code> 生成在所选目录中。</li><li><p>发布：</p>
+<pre><button class="copy">复制</button><code>Tools/Release/release.sh publish Bundles/Android/Main/1.2.1/release.txt cdn:game/Android/1.2.0</code></pre></li></ol>
+<div class="alert warning"><p class="label">警告</p><p><code>publish</code> 立即对线上玩家生效，这个应用版本的玩家下次启动时更新。影响较大的改动先<a href="#灰度发布">灰度发布</a>，出现问题时<a href="#退回旧版本">退回旧版本</a>。</p></div>
+<ul><li><strong>版本号</strong>：同一个资源版本号不能发布两次不同的内容，内容有变化时换一个版本号重新构建。</li><li><strong>保留旧文件</strong>：同一个发布目录可以存放多个资源版本。不要删除旧资源和 <code>releases</code> 目录中的记录，退回旧版本时需要它们。</li></ul>
+<h3 id="灰度发布">灰度发布</h3>
+<p>先让一部分玩家使用新版本，确认没有问题后再发布给所有人：</p>
+<ol><li>按<a href="#发布新版本">发布新版本</a>的第 1～3 步构建并上传新版本。</li><li>在 <code>Hex/Release</code> 的「资源包输出目录」中选择现在的版本，展开「灰度」，在「灰度资源包目录」中选择新版本，填写「灰度比例 %」。</li><li>点击「生成发布文件」，再用 <code>publish</code> 发布现在的版本目录中的 <code>release.txt</code>。</li><li>逐步调高比例，每次重新生成并发布。已经在使用新版本的玩家不会换回旧版本。</li><li>确认没有问题后，在「资源包输出目录」中选择新版本，清空灰度设置，生成并发布。</li></ol>
+<p>填写在「灰度设备编号」中的设备始终使用新版本，测试人员可以用它验证正式环境。多个编号用逗号分隔，编号显示在登录界面的版本号后面。</p>
 <h3 id="退回旧版本">退回旧版本</h3>
-<p>每次发布都有记录。列出以前的发布，再退回其中一个：</p>
+<p>每次发布都有记录。先列出最近的发布，再退回其中一个：</p>
 <pre><button class="copy">复制</button><code>Tools/Release/release.sh list cdn:game/Android/1.2.0
 Tools/Release/release.sh rollback 20270101120000 cdn:game/Android/1.2.0</code></pre>
-<p><code>rollback</code> 会用新的编号重新签名，所以要在存有私钥的电脑上执行，并且先关闭编辑器。编辑器开着时，用 <code>Hex/Release</code> 里的「退回以前的发布」重新签名，再执行 <code>publish</code>。</p>
+<p><code>rollback</code> 用新的编号重新签名并发布，玩家下次启动时换回那个版本。它需要启动 Unity 和读取私钥，因此要在存有私钥的电脑上执行，并且先关闭编辑器。私钥不在默认位置 <code>ReleaseKey/private-key.xml</code> 时，用环境变量 <code>HEX_RELEASE_KEY</code> 指定。</p>
+<p>编辑器打开时改用以下步骤：</p>
+<ol><li>把发布目录中的 <code>releases/{发布编号}.txt</code> 下载到本机。</li><li>在 <code>Hex/Release</code> 中点击「退回以前的发布…」，选择这个文件重新签名。</li><li>用 <code>publish</code> 发布这个文件。</li></ol>
 <h3 id="维护和停用旧应用">维护和停用旧应用</h3>
-<p>在 <code>Hex/Release</code> 里勾选「正在维护」或「需要到商店更新」，填写公告，生成并发布。每个应用版本有自己的发布目录，要停用旧版本，就在旧版本的目录里发布。</p>
+<p>在 <code>Hex/Release</code> 中勾选以下选项，填写「公告」，再生成并发布。玩家在启动时看到公告，不能进入游戏：</p>
+<div class="table"><table><thead><tr><th>选项</th><th>适用情况</th><th>玩家可以做什么</th></tr></thead><tbody><tr><td>「正在维护」</td><td>服务器停机等临时情况</td><td>重试</td></tr><tr><td>「需要到商店更新」</td><td>停用旧的应用版本</td><td>前往商店更新</td></tr></tbody></table></div>
+<ul><li><strong>发布位置</strong>：每个应用版本有自己的发布目录。停用旧版本时，在旧版本的发布目录中发布。</li><li><strong>恢复</strong>：取消勾选，重新生成并发布。</li></ul>
+<h2 id="还原崩溃堆栈">还原崩溃堆栈</h2>
+<p>C# 和热更代码的崩溃报告直接包含方法名。原生代码只有地址，需要用同一次构建的符号表还原：</p>
+<div class="table"><table><thead><tr><th>平台</th><th>符号表</th><th>还原方法</th></tr></thead><tbody><tr><td>Android</td><td>安装包旁边名称以 <code>symbols.zip</code> 结尾的文件</td><td>解压后执行 <code>$NDK/ndk-stack -sym &lt;目录&gt;/arm64-v8a -dump crash.txt</code>。上传到 Google Play 后，后台会自动还原</td></tr><tr><td>iOS、macOS</td><td>Xcode 归档中的 <code>dSYMs</code></td><td><code>atos -arch arm64 -o &lt;dSYM 里的文件&gt; -l &lt;加载地址&gt; &lt;地址&gt;</code>。上传到 App Store Connect 后，Xcode 的 Organizer 会自动还原</td></tr></tbody></table></div>
+<p>报告中的 <code>appVersion</code> 表示安装包版本，<code>contentVersion</code> 表示当时使用的热更版本。</p>
 <h2 id="命令行参数">命令行参数</h2>
-<div class="table"><table><thead><tr><th>入口</th><th>参数</th></tr></thead><tbody><tr><td><code>Hex.Build.Editor.PlayerBuildCommand.Run</code></td><td><code>-profile</code>、<code>-appVersion</code>、<code>-buildNumber</code></td></tr><tr><td><code>Hex.Build.Editor.BundleBuildCommand.Run</code></td><td><code>-builder</code>、<code>-packageName</code>、<code>-buildVersion</code>、<code>-outputRoot</code>、<code>-profile</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Run</code></td><td><code>-contentDirectory</code>、<code>-appVersion</code>、<code>-notice</code>、<code>-maintenance</code>、<code>-appOutdated</code>、<code>-trialDirectory</code>、<code>-trialPercent</code>、<code>-trialDevices</code>、<code>-privateKey</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Renew</code></td><td><code>-release</code>、<code>-privateKey</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>入口</th><th>用途</th><th>参数</th></tr></thead><tbody><tr><td><code>Hex.Build.Editor.PlayerBuildCommand.Run</code></td><td>构建安装包</td><td><code>-profile</code>、<code>-appVersion</code>、<code>-buildNumber</code></td></tr><tr><td><code>Hex.Build.Editor.BundleBuildCommand.Run</code></td><td>构建资源包</td><td><code>-builder</code>、<code>-packageName</code>、<code>-buildVersion</code>、<code>-outputRoot</code>、<code>-profile</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Run</code></td><td>生成发布文件</td><td><code>-contentDirectory</code>、<code>-appVersion</code>、<code>-notice</code>、<code>-maintenance</code>、<code>-appOutdated</code>、<code>-trialDirectory</code>、<code>-trialPercent</code>、<code>-trialDevices</code>、<code>-privateKey</code></td></tr><tr><td><code>Hex.Modules.Update.Editor.ReleaseCommand.Renew</code></td><td>重新签名以前的发布文件</td><td><code>-release</code>、<code>-privateKey</code></td></tr></tbody></table></div>
+<p>构建安装包时省略版本号或构建号，使用 <code>Player Settings</code> 中的值。</p>
 </article></main>
-<aside><a class="level2" href="#构建安装包">构建安装包</a><a class="level3" href="#android">Android</a><a class="level3" href="#ios">iOS</a><a class="level3" href="#macos">macOS</a><a class="level3" href="#windows">Windows</a><a class="level3" href="#web">Web</a><a class="level2" href="#还原崩溃的堆栈">还原崩溃的堆栈</a><a class="level2" href="#发布资源和代码">发布资源和代码</a><a class="level3" href="#灰度">灰度</a><a class="level3" href="#退回旧版本">退回旧版本</a><a class="level3" href="#维护和停用旧应用">维护和停用旧应用</a><a class="level2" href="#命令行参数">命令行参数</a></aside>
+<aside><a class="level2" href="#选择发布方式">选择发布方式</a><a class="level2" href="#构建安装包">构建安装包</a><a class="level3" href="#构建配置">构建配置</a><a class="level3" href="#签名信息">签名信息</a><a class="level3" href="#构建步骤">构建步骤</a><a class="level2" href="#各平台发布">各平台发布</a><a class="level3" href="#android">Android</a><a class="level3" href="#ios">iOS</a><a class="level3" href="#macos">macOS</a><a class="level3" href="#windows">Windows</a><a class="level3" href="#web">Web</a><a class="level2" href="#发布热更内容">发布热更内容</a><a class="level3" href="#发布新版本">发布新版本</a><a class="level3" href="#灰度发布">灰度发布</a><a class="level3" href="#退回旧版本">退回旧版本</a><a class="level3" href="#维护和停用旧应用">维护和停用旧应用</a><a class="level2" href="#还原崩溃堆栈">还原崩溃堆栈</a><a class="level2" href="#命令行参数">命令行参数</a></aside>
 <script src="../search.js"></script>
 <script>
 const root = "../";

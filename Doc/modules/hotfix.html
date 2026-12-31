@@ -21,7 +21,7 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; font-size: 13px; color: var(--muted); }
+nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -32,6 +32,7 @@ aside a { display: block; padding: 3px 0; color: var(--muted); }
 aside a.level3 { padding-left: 14px; }
 h1 { font-size: 30px; line-height: 1.3; }
 h2, h3 { margin-top: 36px; line-height: 1.4; }
+h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 code { padding: 2px 5px; font: 0.88em/1.6 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 4px; overflow-wrap: anywhere; }
 pre { position: relative; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; overflow-wrap: normal; }
@@ -44,7 +45,20 @@ pre:hover .copy, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; font-size: 15px; }
 th, td { min-width: 90px; padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
 th { background: var(--side); }
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left: 3px solid var(--line); }
+.alert { --mark: var(--accent); margin: 18px 0; padding: 10px 16px; background: var(--side); border-left: 4px solid var(--mark); border-radius: 0 6px 6px 0; }
+.alert > * { margin: 6px 0; }
+.alert .label { margin: 0; font-size: 14px; font-weight: 700; color: var(--mark); }
+.alert.tip { --mark: light-dark(#1a7f45, #5cc98a); }
+.alert.important { --mark: light-dark(#7a43c9, #b794f6); }
+.alert.warning { --mark: light-dark(#96600a, #e3b04b); }
+.alert.caution { --mark: light-dark(#c4302b, #ff8a80); }
+li.check { list-style: none; }
+li.check input { margin: 0 8px 0 -22px; }
 #menu { display: none; }
 @media (max-width: 1200px) { aside { display: none; } main { margin-right: 0; } }
 @media (max-width: 800px) {
@@ -67,9 +81,10 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/environment.html">运行环境</a>
 <a href="../../Doc/new-project.html">创建新项目</a>
 <a href="../../Doc/getting-started.html">快速开始</a>
-<a href="../../Doc/first-feature.html">加一个带界面的功能</a>
+<a href="../../Doc/first-feature.html">制作完整功能</a>
 <a href="../../Doc/reference-game.html">参考游戏</a>
 <a href="../../Doc/sdk.html">SDK 与渠道</a>
+<a href="../../Doc/server.html">游戏服务器协议</a>
 <a href="../../Doc/release.html">构建与发布</a>
 <a href="../../Doc/store-checklist.html">上架检查清单</a>
 <a href="../../Doc/versioning.html">版本与升级</a>
@@ -84,11 +99,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/events.html">事件与定时器</a>
 <a href="../../Doc/modules/hotfix.html" class="active">热更代码</a>
 <a href="../../Doc/modules/settings.html">应用配置</a>
-<h2>资源和更新</h2>
+<h2>资源与更新</h2>
 <a href="../../Doc/modules/assets.html">资源</a>
 <a href="../../Doc/modules/update.html">更新</a>
 <a href="../../Doc/modules/scene.html">场景切换</a>
-<a href="../../Doc/modules/entity.html">反复出现的物体</a>
+<a href="../../Doc/modules/entity.html">实体</a>
 <h2>界面</h2>
 <a href="../../Doc/modules/ui.html">界面</a>
 <a href="../../Doc/modules/reddot.html">红点</a>
@@ -102,12 +117,11 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <a href="../../Doc/modules/http.html">HTTP</a>
 <a href="../../Doc/modules/network.html">长连接</a>
 <a href="../../Doc/modules/clock.html">服务器时间</a>
-<a href="../../Doc/server.html">游戏服务器协议</a>
 <h2>表现</h2>
 <a href="../../Doc/modules/audio.html">音频</a>
 <a href="../../Doc/modules/input.html">输入</a>
 <a href="../../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台和排查</h2>
+<h2>平台与诊断</h2>
 <a href="../../Doc/modules/platform.html">平台能力</a>
 <a href="../../Doc/modules/logging.html">日志</a>
 <a href="../../Doc/modules/debugger.html">调试面板</a>
@@ -119,13 +133,15 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
 <main><article>
 <h1 id="热更代码">热更代码</h1>
 <p>中文 | <a href="../../Doc/modules/hotfix.en.html">English</a></p>
-<p>用 HybridCLR 更新 C# 代码，玩家不用重新安装应用。业务代码都写在这一层。</p>
+<p>热更模块用 HybridCLR 加载随资源包发布的 C# 代码，玩家不需要重新安装应用就能使用新的业务代码。业务代码都写在热更层 <code>Assets/HexApp/Hotfix</code>，框架和 <code>HexApp.Runtime</code> 跟随安装包。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>IHotfixEntry</code>，热更层的入口，由业务实现。<code>IHotfixService</code> 由 <code>HotfixProcedure</code> 调用，业务不需要使用</td></tr><tr><td>登记</td><td><code>HybridClrInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>资源（<code>IAssetService</code>）</td></tr><tr><td>接口清单</td><td><code>Hex.Core</code>、<code>Hex.Provider.HybridCLR</code></td></tr></tbody></table></div>
+<div class="alert important"><p class="label">重要</p><p>应用商店限制下载代码，热更只用来修复问题和调整已有内容。上架前先阅读<a href="../../Doc/store-checklist.html#热更合规">热更合规</a>。</p></div>
 <h2 id="启用">启用</h2>
-<p>在 <code>AppComposition</code> 里登记，起步项目已经登记。参数是入口所在的程序集：</p>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> HybridClrInstaller(<span class="string">"HexApp.Hotfix"</span>))</code></pre>
-<p>由 <code>HotfixProcedure</code> 加载，业务不用调用。编辑器里直接运行，不经过 HybridCLR。</p>
-<h2 id="写热更代码">写热更代码</h2>
-<p>业务代码写在 <code>Assets/HexApp/Hotfix</code>，服务加上 <code>[Service]</code>，流程继承 <code>Procedure</code>，会<a href="../../Doc/modules/host.html#自动登记">自动登记</a>。<code>HotfixEntry</code> 是入口，决定从哪个流程开始。</p>
+<p>参数是入口所在的程序集。热更代码的加载方式由运行位置决定：</p>
+<div class="table"><table><thead><tr><th>运行位置</th><th>加载方式</th></tr></thead><tbody><tr><td>编辑器</td><td>直接运行，不经过 HybridCLR，不需要额外步骤</td></tr><tr><td>安装包</td><td>构建资源包时自动编译热更 DLL 并放进 <code>Main</code> 包，启动时从资源包加载</td></tr><tr><td>Web</td><td>直接编译进安装包，重新部署即可更新，见 <a href="../../Doc/release.html#web">Web</a></td></tr></tbody></table></div>
+<h2 id="编写热更入口">编写热更入口</h2>
+<p><code>HotfixEntry</code> 是热更层的入口，登记业务内容，并决定从哪个流程开始：</p>
 <pre><button class="copy">复制</button><code>[assembly: AutoRegister]
 
 <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> HotfixEntry : IHotfixEntry
@@ -142,12 +158,21 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
         procedures.ChangeTo&lt;RankProcedure&gt;();
     }
 }</code></pre>
-<ul><li>编辑器里直接运行，不需要额外步骤。构建资源包时会自动编译热更 DLL 并放进 <code>Main</code> 包。</li><li>要增加热更程序集，在 <code>Project Settings/HybridCLR Settings</code> 的 <code>Hot Update Assembly Definitions</code> 里添加，加载顺序由依赖推导。</li><li><code>AppComposition</code> 里的 <code>.Use(new HybridClrInstaller("HexApp.Hotfix"))</code> 指定入口所在的程序集。</li><li>热更代码能使用它的 asmdef 引用的全部程序集和系统库，即使安装包里还没有用过。引擎模块里没用过的接口会被裁剪，用到时构建资源包会失败，并列出缺少的接口。</li><li>构建安装包时会保留资源目录里用到的引擎组件。以后热更的资源如果用了新的引擎组件，例如第一次使用 <code>VideoPlayer</code>，旧安装包里没有它，加载后组件会丢失，要发布新的安装包。</li><li>安装包的构建步骤见<a href="../../Doc/release.html#构建安装包">构建安装包</a>。</li></ul>
+<div class="table"><table><thead><tr><th>方法</th><th>执行时机</th><th>用途</th></tr></thead><tbody><tr><td><code>Install</code></td><td>创建热更层的服务之前</td><td>登记服务，此时还不能使用它们</td></tr><tr><td><code>Start</code></td><td>热更层的服务全部创建之后</td><td>登记页面和流程，切换到第一个流程</td></tr></tbody></table></div>
+<p>业务服务加上 <code>[Service]</code>，流程继承 <code>Procedure</code>，由 <code>Registrations</code> 登记，见<a href="../../Doc/modules/host.html#自动登记">自动登记</a>。</p>
+<h2 id="配置热更程序集">配置热更程序集</h2>
+<ul><li><strong>入口程序集</strong>：填写在 <code>AssetGroupRules</code> 的「Hotfix Assembly」中，会自动加入 HybridCLR 的热更列表，目录删除后自动移除。有多套入口时分别填写，见<a href="../../Doc/modules/build.html#多个资源目录">多个资源目录</a>。</li><li><strong>其他程序集</strong>：在 <code>Project Settings/HybridCLR Settings</code> 的「Hot Update Assembly Definitions」中添加，加载顺序由依赖推导。</li></ul>
+<h2 id="可热更的范围">可热更的范围</h2>
+<div class="table"><table><thead><tr><th>改动</th><th>能否热更</th><th>说明</th></tr></thead><tbody><tr><td>热更程序集的代码</td><td>能</td><td>可以使用 asmdef 引用的全部程序集和系统库，包括安装包中还没有用过的接口</td></tr><tr><td>使用引擎模块中没有用过的接口</td><td>不能</td><td>这些接口已被裁剪，构建资源包时会失败，并列出缺少的接口</td></tr><tr><td>资源中使用新的引擎组件，例如第一次使用 <code>VideoPlayer</code></td><td>不能</td><td>构建安装包时只保留资源目录中用到的引擎组件</td></tr><tr><td><code>HexApp.Runtime</code> 和框架的代码</td><td>不能</td><td>跟随安装包</td></tr></tbody></table></div>
+<p>不能热更的改动需要发布新的安装包，步骤见<a href="../../Doc/release.html#构建安装包">构建安装包</a>。</p>
+<div class="alert important"><p class="label">重要</p><p>资源使用新的引擎组件时，构建资源包不会报错，但旧安装包加载后组件会丢失。</p></div>
+<p>接口检查依据 AOT 元数据，它在构建安装包时生成，记录安装包中有哪些接口。本机没有目标平台的元数据时只输出警告，不做检查，准备方法见<a href="../../Doc/release.html">构建与发布</a>。</p>
 <h2 id="完整示例">完整示例</h2>
-<p>一个最小的热更层：登记一个服务，启动后切换到自己的流程。</p>
+<p>最小的热更层，启动后切换到自己的流程：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System.Threading;
 <span class="keyword">using</span> Cysharp.Threading.Tasks;
 <span class="keyword">using</span> Hex.Core;
+<span class="keyword">using</span> Hex.Launch;
 
 <span class="keyword">namespace</span> HexApp.Hotfix
 {
@@ -200,9 +225,9 @@ blockquote { margin: 16px 0; padding: 2px 16px; color: var(--muted); border-left
     }
 }</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因和处理</th></tr></thead><tbody><tr><td><code>Hotfix assembly 'X' is not in the package.</code></td><td>程序集没有加到 HybridCLR 设置里，或者资源包是在加进去之前构建的，重新构建</td></tr><tr><td><code>Assembly 'X' must contain exactly one IHotfixEntry</code></td><td>没有实现 <code>IHotfixEntry</code> 的类，或者有两个</td></tr><tr><td>构建资源包时提示“用到了安装包里没有的接口”</td><td>引擎里没用过的接口已经裁剪掉。换一种写法，或者执行 <code>HybridCLR/Generate/All</code> 后发布新的安装包</td></tr><tr><td>改了 <code>HexApp.Runtime</code> 的代码，更新后没有变化</td><td>这一层跟随安装包，不能热更，要发布新的安装包</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>Hotfix assembly 'X' is not in the package.</code></td><td>程序集没有加到 HybridCLR 设置中，或资源包在加入之前构建</td><td>检查<a href="#配置热更程序集">程序集配置</a>，重新构建资源包</td></tr><tr><td><code>Assembly 'X' must contain exactly one IHotfixEntry</code></td><td>没有实现 <code>IHotfixEntry</code> 的类，或有多个</td><td>只保留一个入口</td></tr><tr><td>构建资源包时提示“用到了安装包里没有的接口”</td><td>引擎中没有用过的接口已被裁剪</td><td>换一种写法，或执行 <code>HybridCLR/Generate/All</code> 后发布新的安装包</td></tr><tr><td>修改 <code>HexApp.Runtime</code> 的代码，更新后没有变化</td><td>这一层跟随安装包，不能热更</td><td>发布新的安装包</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#写热更代码">写热更代码</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#编写热更入口">编写热更入口</a><a class="level2" href="#配置热更程序集">配置热更程序集</a><a class="level2" href="#可热更的范围">可热更的范围</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";
