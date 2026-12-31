@@ -21,7 +21,14 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
+nav h2 { margin: 14px 0 6px; padding: 14px 12px 0; font-size: 15px; border: 0; border-top: 1px solid var(--line); }
+nav summary { display: flex; align-items: center; padding: 6px 12px; border-radius: 6px; font-weight: 600; list-style: none; cursor: pointer; }
+nav summary::-webkit-details-marker { display: none; }
+nav summary::before { content: ""; width: 6px; height: 6px; margin: 0 11px 0 1px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .15s; }
+nav details[open] > summary::before { transform: rotate(45deg); }
+nav summary:hover { background: var(--line); }
+nav details > div { margin: 2px 0 8px 15px; padding-left: 8px; border-left: 1px solid var(--line); }
+nav .single a { padding: 6px 12px 6px 30px; font-weight: 600; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -78,56 +85,20 @@ li.check input { margin: 0 8px 0 -22px; }
 <div id="pages">
 <a class="home" href="../../Doc/README.en.html">HexEngine Docs</a>
 <h2>Guides</h2>
-<a href="../../Doc/environment.en.html">Environment</a>
-<a href="../../Doc/new-project.en.html">Create a new project</a>
-<a href="../../Doc/getting-started.en.html">Getting started</a>
-<a href="../../Doc/first-feature.en.html">Build a complete feature</a>
-<a href="../../Doc/reference-game.en.html">Reference game</a>
-<a href="../../Doc/sdk.en.html">SDKs and channels</a>
-<a href="../../Doc/server.en.html">Game server protocol</a>
-<a href="../../Doc/release.en.html">Build and release</a>
-<a href="../../Doc/store-checklist.en.html">Store checklist</a>
-<a href="../../Doc/versioning.en.html">Versions and upgrades</a>
-<a href="../../CI/README.en.html">Test and build commands</a>
-<a href="../../Tools/README.en.html">Tools</a>
-<a href="../../AGENTS.en.html">Repository guidelines</a>
-<h2>Overview</h2>
-<a href="../../Doc/modules/overview.en.html">All modules</a>
-<h2>Program structure</h2>
-<a href="../../Doc/modules/host.en.html">Host and services</a>
-<a href="../../Doc/modules/procedure.en.html">Procedures and state machines</a>
-<a href="../../Doc/modules/events.en.html" class="active">Events and timers</a>
-<a href="../../Doc/modules/hotfix.en.html">Hot-update code</a>
-<a href="../../Doc/modules/settings.en.html">App settings</a>
-<h2>Assets and updates</h2>
-<a href="../../Doc/modules/assets.en.html">Assets</a>
-<a href="../../Doc/modules/update.en.html">Updates</a>
-<a href="../../Doc/modules/scene.en.html">Scenes</a>
-<a href="../../Doc/modules/entity.en.html">Entities</a>
-<h2>UI</h2>
-<a href="../../Doc/modules/ui.en.html">UI</a>
-<a href="../../Doc/modules/reddot.en.html">Red dots</a>
-<a href="../../Doc/modules/guide.en.html">Tutorial</a>
-<a href="../../Doc/modules/localization.en.html">Localization</a>
-<h2>Data</h2>
-<a href="../../Doc/modules/config.en.html">Config tables</a>
-<a href="../../Doc/modules/save.en.html">Saves and player data</a>
-<a href="../../Doc/modules/storage.en.html">Files and settings</a>
-<h2>Network</h2>
-<a href="../../Doc/modules/http.en.html">HTTP</a>
-<a href="../../Doc/modules/network.en.html">Network connection</a>
-<a href="../../Doc/modules/clock.en.html">Server time</a>
-<h2>Presentation</h2>
-<a href="../../Doc/modules/audio.en.html">Audio</a>
-<a href="../../Doc/modules/input.en.html">Input</a>
-<a href="../../Doc/modules/rendering.en.html">Graphics quality and camera</a>
-<h2>Platform and diagnostics</h2>
-<a href="../../Doc/modules/platform.en.html">Platform features</a>
-<a href="../../Doc/modules/logging.en.html">Logging</a>
-<a href="../../Doc/modules/debugger.en.html">Debug panel</a>
-<a href="../../Doc/modules/performance.en.html">Performance</a>
-<h2>Editor</h2>
-<a href="../../Doc/modules/build.en.html">Build tools</a>
+<details><summary>Start</summary><div><a href="../../Doc/environment.en.html">Environment</a><a href="../../Doc/new-project.en.html">Create a new project</a><a href="../../Doc/getting-started.en.html">Getting started</a><a href="../../Doc/first-feature.en.html">Build a complete feature</a></div></details>
+<details><summary>Development</summary><div><a href="../../Doc/reference-game.en.html">Reference game</a><a href="../../Doc/sdk.en.html">SDKs and channels</a><a href="../../Doc/server.en.html">Game server protocol</a></div></details>
+<details><summary>Release</summary><div><a href="../../Doc/release.en.html">Build and release</a><a href="../../Doc/store-checklist.en.html">Store checklist</a></div></details>
+<details><summary>Maintenance</summary><div><a href="../../Doc/versioning.en.html">Versions and upgrades</a><a href="../../CI/README.en.html">Test and build commands</a><a href="../../Tools/README.en.html">Tools</a><a href="../../AGENTS.en.html">Repository guidelines</a></div></details>
+<h2>Modules</h2>
+<div class="single"><a href="../../Doc/modules/overview.en.html">All modules</a></div>
+<details open><summary>Program structure</summary><div><a href="../../Doc/modules/host.en.html">Host and services</a><a href="../../Doc/modules/procedure.en.html">Procedures and state machines</a><a href="../../Doc/modules/events.en.html" class=active>Events and timers</a><a href="../../Doc/modules/hotfix.en.html">Hot-update code</a><a href="../../Doc/modules/settings.en.html">App settings</a></div></details>
+<details><summary>Assets and updates</summary><div><a href="../../Doc/modules/assets.en.html">Assets</a><a href="../../Doc/modules/update.en.html">Updates</a><a href="../../Doc/modules/scene.en.html">Scenes</a><a href="../../Doc/modules/entity.en.html">Entities</a></div></details>
+<details><summary>UI</summary><div><a href="../../Doc/modules/ui.en.html">UI</a><a href="../../Doc/modules/reddot.en.html">Red dots</a><a href="../../Doc/modules/guide.en.html">Tutorial</a><a href="../../Doc/modules/localization.en.html">Localization</a></div></details>
+<details><summary>Data</summary><div><a href="../../Doc/modules/config.en.html">Config tables</a><a href="../../Doc/modules/save.en.html">Saves and player data</a><a href="../../Doc/modules/storage.en.html">Files and settings</a></div></details>
+<details><summary>Network</summary><div><a href="../../Doc/modules/http.en.html">HTTP</a><a href="../../Doc/modules/network.en.html">Network connection</a><a href="../../Doc/modules/clock.en.html">Server time</a></div></details>
+<details><summary>Presentation</summary><div><a href="../../Doc/modules/audio.en.html">Audio</a><a href="../../Doc/modules/input.en.html">Input</a><a href="../../Doc/modules/rendering.en.html">Graphics quality and camera</a></div></details>
+<details><summary>Platform and diagnostics</summary><div><a href="../../Doc/modules/platform.en.html">Platform features</a><a href="../../Doc/modules/logging.en.html">Logging</a><a href="../../Doc/modules/debugger.en.html">Debug panel</a><a href="../../Doc/modules/performance.en.html">Performance</a></div></details>
+<div class="single"><a href="../../Doc/modules/build.en.html">Build tools</a></div>
 </div>
 </nav>
 <main><article>
@@ -305,6 +276,19 @@ search.oninput = () => {
     if (found.length === 0)
         results.textContent = "Nothing found";
 };
+
+// 记住手动展开和收起的分组，换一页或者换一种语言时不变。当前文档所在的分组总是展开。
+// 放在最后，浏览器禁止保存数据时不影响上面的搜索和复制。
+const groups = JSON.parse(localStorage.getItem("hex-docs-groups") || "{}");
+document.querySelectorAll("nav details").forEach((group, index) => {
+    if (!group.querySelector(".active"))
+        group.open = groups[index] ?? group.open;
+    group.firstElementChild.onclick = () => {
+        groups[index] = !group.open;
+        localStorage.setItem("hex-docs-groups", JSON.stringify(groups));
+    };
+});
+document.querySelector("nav .active")?.scrollIntoView({ block: "nearest" });
 </script>
 </body>
 </html>

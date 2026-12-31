@@ -21,7 +21,14 @@ nav a { display: block; padding: 5px 12px; border-radius: 6px; color: var(--text
 nav a:hover { background: var(--line); text-decoration: none; }
 nav a.active { color: var(--accent); font-weight: 600; background: var(--line); }
 nav a.home { font-size: 17px; font-weight: 700; }
-nav h2 { margin: 18px 12px 4px; padding: 0; font-size: 13px; color: var(--muted); border: 0; }
+nav h2 { margin: 14px 0 6px; padding: 14px 12px 0; font-size: 15px; border: 0; border-top: 1px solid var(--line); }
+nav summary { display: flex; align-items: center; padding: 6px 12px; border-radius: 6px; font-weight: 600; list-style: none; cursor: pointer; }
+nav summary::-webkit-details-marker { display: none; }
+nav summary::before { content: ""; width: 6px; height: 6px; margin: 0 11px 0 1px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .15s; }
+nav details[open] > summary::before { transform: rotate(45deg); }
+nav summary:hover { background: var(--line); }
+nav details > div { margin: 2px 0 8px 15px; padding-left: 8px; border-left: 1px solid var(--line); }
+nav .single a { padding: 6px 12px 6px 30px; font-weight: 600; }
 #search { width: calc(100% - 16px); margin: 10px 8px 0; padding: 8px 10px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 6px; }
 #results a { padding: 7px 12px; }
 #results small { display: block; color: var(--muted); }
@@ -78,56 +85,20 @@ li.check input { margin: 0 8px 0 -22px; }
 <div id="pages">
 <a class="home" href="../Doc/README.html">HexEngine 文档</a>
 <h2>指南</h2>
-<a href="../Doc/environment.html">运行环境</a>
-<a href="../Doc/new-project.html">创建新项目</a>
-<a href="../Doc/getting-started.html">快速开始</a>
-<a href="../Doc/first-feature.html">制作完整功能</a>
-<a href="../Doc/reference-game.html">参考游戏</a>
-<a href="../Doc/sdk.html">SDK 与渠道</a>
-<a href="../Doc/server.html">游戏服务器协议</a>
-<a href="../Doc/release.html">构建与发布</a>
-<a href="../Doc/store-checklist.html">上架检查清单</a>
-<a href="../Doc/versioning.html">版本与升级</a>
-<a href="../CI/README.html">测试与构建命令</a>
-<a href="../Tools/README.html">工具</a>
-<a href="../AGENTS.html">协作规范</a>
-<h2>总览</h2>
-<a href="../Doc/modules/overview.html">模块一览</a>
-<h2>程序结构</h2>
-<a href="../Doc/modules/host.html">宿主与服务</a>
-<a href="../Doc/modules/procedure.html">流程与状态机</a>
-<a href="../Doc/modules/events.html">事件与定时器</a>
-<a href="../Doc/modules/hotfix.html">热更代码</a>
-<a href="../Doc/modules/settings.html">应用配置</a>
-<h2>资源与更新</h2>
-<a href="../Doc/modules/assets.html">资源</a>
-<a href="../Doc/modules/update.html">更新</a>
-<a href="../Doc/modules/scene.html">场景切换</a>
-<a href="../Doc/modules/entity.html">实体</a>
-<h2>界面</h2>
-<a href="../Doc/modules/ui.html">界面</a>
-<a href="../Doc/modules/reddot.html">红点</a>
-<a href="../Doc/modules/guide.html">新手引导</a>
-<a href="../Doc/modules/localization.html">多语言</a>
-<h2>数据</h2>
-<a href="../Doc/modules/config.html">配表</a>
-<a href="../Doc/modules/save.html">存档与玩家数据</a>
-<a href="../Doc/modules/storage.html">文件与设置</a>
-<h2>网络</h2>
-<a href="../Doc/modules/http.html">HTTP</a>
-<a href="../Doc/modules/network.html">长连接</a>
-<a href="../Doc/modules/clock.html">服务器时间</a>
-<h2>表现</h2>
-<a href="../Doc/modules/audio.html">音频</a>
-<a href="../Doc/modules/input.html">输入</a>
-<a href="../Doc/modules/rendering.html">画质与相机</a>
-<h2>平台与诊断</h2>
-<a href="../Doc/modules/platform.html">平台能力</a>
-<a href="../Doc/modules/logging.html">日志</a>
-<a href="../Doc/modules/debugger.html">调试面板</a>
-<a href="../Doc/modules/performance.html">性能统计</a>
-<h2>编辑器</h2>
-<a href="../Doc/modules/build.html">构建工具</a>
+<details open><summary>入门</summary><div><a href="../Doc/environment.html">运行环境</a><a href="../Doc/new-project.html">创建新项目</a><a href="../Doc/getting-started.html">快速开始</a><a href="../Doc/first-feature.html">制作完整功能</a></div></details>
+<details><summary>开发</summary><div><a href="../Doc/reference-game.html">参考游戏</a><a href="../Doc/sdk.html">SDK 与渠道</a><a href="../Doc/server.html">游戏服务器协议</a></div></details>
+<details><summary>发布</summary><div><a href="../Doc/release.html">构建与发布</a><a href="../Doc/store-checklist.html">上架检查清单</a></div></details>
+<details><summary>维护</summary><div><a href="../Doc/versioning.html">版本与升级</a><a href="../CI/README.html">测试与构建命令</a><a href="../Tools/README.html">工具</a><a href="../AGENTS.html">协作规范</a></div></details>
+<h2>模块</h2>
+<div class="single"><a href="../Doc/modules/overview.html">模块一览</a></div>
+<details><summary>程序结构</summary><div><a href="../Doc/modules/host.html">宿主与服务</a><a href="../Doc/modules/procedure.html">流程与状态机</a><a href="../Doc/modules/events.html">事件与定时器</a><a href="../Doc/modules/hotfix.html">热更代码</a><a href="../Doc/modules/settings.html">应用配置</a></div></details>
+<details><summary>资源与更新</summary><div><a href="../Doc/modules/assets.html">资源</a><a href="../Doc/modules/update.html">更新</a><a href="../Doc/modules/scene.html">场景切换</a><a href="../Doc/modules/entity.html">实体</a></div></details>
+<details><summary>界面</summary><div><a href="../Doc/modules/ui.html">界面</a><a href="../Doc/modules/reddot.html">红点</a><a href="../Doc/modules/guide.html">新手引导</a><a href="../Doc/modules/localization.html">多语言</a></div></details>
+<details><summary>数据</summary><div><a href="../Doc/modules/config.html">配表</a><a href="../Doc/modules/save.html">存档与玩家数据</a><a href="../Doc/modules/storage.html">文件与设置</a></div></details>
+<details><summary>网络</summary><div><a href="../Doc/modules/http.html">HTTP</a><a href="../Doc/modules/network.html">长连接</a><a href="../Doc/modules/clock.html">服务器时间</a></div></details>
+<details><summary>表现</summary><div><a href="../Doc/modules/audio.html">音频</a><a href="../Doc/modules/input.html">输入</a><a href="../Doc/modules/rendering.html">画质与相机</a></div></details>
+<details><summary>平台与诊断</summary><div><a href="../Doc/modules/platform.html">平台能力</a><a href="../Doc/modules/logging.html">日志</a><a href="../Doc/modules/debugger.html">调试面板</a><a href="../Doc/modules/performance.html">性能统计</a></div></details>
+<div class="single"><a href="../Doc/modules/build.html">构建工具</a></div>
 </div>
 </nav>
 <main><article>
@@ -153,7 +124,7 @@ li.check input { margin: 0 8px 0 -22px; }
 <p><a href="../Doc/new-project.html">创建新项目</a>得到的起步项目已经包含更新、登录、主界面、进入玩法和返回的完整循环。新游戏在这套流程上修改，业务代码都在 <code>Assets/HexApp/Hotfix</code>：</p>
 <div class="table"><table><thead><tr><th>要做的事</th><th>修改位置</th><th>说明</th></tr></thead><tbody><tr><td>玩法</td><td><code>BattleProcedure</code></td><td>负责进入、每帧更新和离开。场景是 <code>ArtRes/Scenes/Battle.unity</code>，界面是 <code>BattlePage</code></td></tr><tr><td>界面</td><td><code>Pages</code>、<code>ArtRes/Prefabs/Modules</code></td><td>用菜单 <code>Hex/New Page</code> 新建，见<a href="../Doc/modules/ui.html">界面</a></td></tr><tr><td>玩家数据</td><td><code>PlayerProfile</code></td><td>修改后自动保存，见<a href="../Doc/modules/save.html#玩家数据">玩家数据</a></td></tr><tr><td>数值</td><td><code>Config/Data</code></td><td>例如新账号的初始金币在 <code>Global.xlsx</code> 中，见<a href="../Doc/modules/config.html">配表</a></td></tr><tr><td>文字</td><td><code>Config/Data/Text</code></td><td>见<a href="../Doc/modules/localization.html">多语言</a></td></tr><tr><td>账号和付款</td><td><code>AppSettings</code> 的 Server Url</td><td>按<a href="../Doc/server.html">游戏服务器协议</a>实现服务器。没有填写时账号只保存在本机</td></tr><tr><td>商店</td><td>自己的商店服务</td><td>按<a href="../Doc/sdk.html#支付">支付</a>中的示例实现，发货只写在一处</td></tr><tr><td>登录、支付、广告等 SDK</td><td>渠道配置</td><td>见 <a href="../Doc/sdk.html">SDK 与渠道</a></td></tr><tr><td>启动界面</td><td><code>AppEntry.prefab</code> 中的 <code>LaunchView</code></td><td>文字在 <code>LaunchTexts</code>。启动界面在热更之前显示，不能热更。第一个界面打开后调用 <code>ILaunchView.Hide</code> 收起</td></tr></tbody></table></div>
 <h2 id="当前限制">当前限制</h2>
-<div class="table"><table><thead><tr><th>范围</th><th>现状</th></tr></thead><tbody><tr><td>资源更新和代码热更</td><td>已在编辑器和 macOS 安装包中验证。iOS 模拟器可以运行包内的热更代码，尚未测试更新。Android 尚未在真机上运行</td></tr><tr><td>下载速度</td><td>更新时不能限速，YooAsset 没有提供这项能力</td></tr><tr><td>Web</td><td>只在桌面 Chrome 内核中验证，尚未测试 Safari 和手机浏览器。首次下载约 17 MB</td></tr><tr><td>登录、支付和推送</td><td>只在编辑器中用模拟 SDK 和开发服务器验证，尚未使用真实的商店账号</td></tr><tr><td>第三方服务</td><td>统计和归因的供应商尚未选定。没有接入 Firebase、UMP 和国内渠道，Android 不能接收服务器推送</td></tr><tr><td>长连接</td><td>用本机服务器测试过，尚未接入真实的游戏服务器</td></tr><tr><td>界面和输入</td><td>界面、触摸和安全区已在 iOS 模拟器中检查横屏和竖屏，返回键和真机尚未检查</td></tr><tr><td>画质</td><td>自动选择的分界线需要用真机帧率校准。自动降低画质只依据帧率，不读取温度</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>范围</th><th>现状</th></tr></thead><tbody><tr><td>创建新项目</td><td>框架的 1.0.0 尚未发布，用 git 地址安装要等发布以后。仓库是私有的，需要访问权限</td></tr><tr><td>资源更新和代码热更</td><td>已在编辑器、macOS 安装包和 iOS 模拟器中验证。Android 尚未在真机上运行</td></tr><tr><td>下载速度</td><td>更新时不能限速，YooAsset 没有提供这项能力</td></tr><tr><td>Web</td><td>只在桌面 Chrome 内核中验证，尚未测试 Safari 和手机浏览器。首次下载约 17 MB</td></tr><tr><td>登录、支付和推送</td><td>只在编辑器中用模拟 SDK 和开发服务器验证，尚未使用真实的商店账号</td></tr><tr><td>第三方服务</td><td>统计和归因的供应商尚未选定。没有接入 Firebase、UMP 和国内渠道，Android 不能接收服务器推送</td></tr><tr><td>长连接</td><td>用本机服务器测试过，尚未接入真实的游戏服务器</td></tr><tr><td>界面和输入</td><td>界面、触摸和安全区已在 iOS 模拟器中检查横屏和竖屏，返回键和真机尚未检查</td></tr><tr><td>画质</td><td>自动选择的分界线需要用真机帧率校准。自动降低画质只依据帧率，不读取温度</td></tr></tbody></table></div>
 </article></main>
 <aside><a class="level2" href="#指南">指南</a><a class="level2" href="#模块">模块</a><a class="level2" href="#启动过程">启动过程</a><a class="level2" href="#基于起步项目开发">基于起步项目开发</a><a class="level2" href="#当前限制">当前限制</a></aside>
 <script src="../search.js"></script>
@@ -202,6 +173,19 @@ search.oninput = () => {
     if (found.length === 0)
         results.textContent = "没有找到";
 };
+
+// 记住手动展开和收起的分组，换一页或者换一种语言时不变。当前文档所在的分组总是展开。
+// 放在最后，浏览器禁止保存数据时不影响上面的搜索和复制。
+const groups = JSON.parse(localStorage.getItem("hex-docs-groups") || "{}");
+document.querySelectorAll("nav details").forEach((group, index) => {
+    if (!group.querySelector(".active"))
+        group.open = groups[index] ?? group.open;
+    group.firstElementChild.onclick = () => {
+        groups[index] = !group.open;
+        localStorage.setItem("hex-docs-groups", JSON.stringify(groups));
+    };
+});
+document.querySelector("nav .active")?.scrollIntoView({ block: "nearest" });
 </script>
 </body>
 </html>
