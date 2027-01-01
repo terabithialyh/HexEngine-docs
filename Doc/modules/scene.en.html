@@ -104,17 +104,25 @@ li.check input { margin: 0 8px 0 -22px; }
 <main><article>
 <h1 id="scenes">Scenes</h1>
 <p><a href="../../Doc/modules/scene.html">中文</a> | English</p>
-<p>The scene module switches game scenes and shows a transition while they are unloaded and loaded. The entry scene always stays, and game scenes are loaded on top of it.</p>
+<p>The scene module switches game scenes and shows a transition while they are unloaded and loaded. By default a new scene replaces the previous one, including the entry scene, and every object of the previous scene is destroyed. When needed, you can <a href="#adding-scenes">add scenes</a> on top of the current one, and they are destroyed together with it.</p>
 <div class="table"><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Interface</td><td><code>ISceneService</code></td></tr><tr><td>Registration</td><td><code>SceneInstaller</code> in <code>AppComposition</code>. Already registered in the starter project</td></tr><tr><td>Depends on</td><td>Assets (<code>IAssetService</code>)</td></tr><tr><td>API list</td><td><code>Hex.Modules.Scene</code></td></tr></tbody></table></div>
 <h2 id="enable">Enable</h2>
 <pre><button class="copy">Copy</button><code>.Use(<span class="keyword">new</span> SceneInstaller())</code></pre>
 <p>Put scene files in <code>Assets/ArtRes/Scenes</code>. The constants in <code>AssetKeys.Scenes</code> are generated automatically, and you do not add scenes to the Build Profiles.</p>
-<div class="alert important"><p class="label">Important</p><p>Do not put an <code>EventSystem</code> or an <code>AppEntry</code> into game scenes. The entry scene already contains them.</p></div>
+<div class="alert important"><p class="label">Important</p><p>Do not put an <code>EventSystem</code> or an <code>AppEntry</code> into game scenes. The framework has already created them, and they stay when the scene changes. For objects that have to stay see <a href="../../Doc/modules/host.en.html#the-persistent-root">The persistent root</a>.</p></div>
 <h2 id="switching-scenes">Switching scenes</h2>
 <pre><button class="copy">Copy</button><code><span class="keyword">await</span> scenes.SwitchAsync(AssetKeys.Scenes.Battle, PrepareAsync);</code></pre>
 <p><code>SwitchAsync</code> runs these steps in order:</p>
-<ol><li>Show the transition.</li><li>Unload the previous scene.</li><li>Load the new scene.</li><li>Run <code>PrepareAsync</code>. Create everything here that has to be ready before the player sees the scene, such as enemies and pages.</li><li>Hide the transition.</li></ol>
-<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>SwitchAsync(key, prepare, cancellationToken)</code></td><td>Switches to another scene. The last two parameters are optional</td></tr><tr><td><code>AddAsync(key)</code></td><td>Adds a scene, such as a part of a large map. It is unloaded when the scene is switched</td></tr><tr><td><code>UnloadAsync()</code></td><td>Unloads all game scenes, for example when returning from a battle to a lobby that only has UI</td></tr><tr><td><code>Transition</code></td><td>The transition. It fades to black by default</td></tr></tbody></table></div>
+<ol><li>Show the transition.</li><li>Unload the previous scene and the scenes added to it, and release the assets that are no longer used.</li><li>Load the new scene, which becomes the only one.</li><li>Run <code>PrepareAsync</code>. Create everything here that has to be ready before the player sees the scene, such as enemies and pages.</li><li>Hide the transition.</li></ol>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>SwitchAsync(key, prepare, cancellationToken)</code></td><td>Switches to another scene. The last two parameters are optional</td></tr><tr><td><code>AddAsync(key)</code></td><td><a href="#adding-scenes">Adds a scene</a> on top of the current one</td></tr><tr><td><code>UnloadAsync()</code></td><td>Unloads the current game scene and the scenes added to it, for example when returning from a battle to a lobby that only has UI. Call it after the full-screen page has opened, so that no black screen shows in between</td></tr><tr><td><code>Transition</code></td><td>The transition. It fades to black by default</td></tr></tbody></table></div>
+<h2 id="adding-scenes">Adding scenes</h2>
+<p>Add scenes on top of the current one when a large map loads in parts, or when the terrain and the props of a level are made in separate scenes:</p>
+<pre><button class="copy">Copy</button><code><span class="keyword">var</span> block = <span class="keyword">await</span> scenes.AddAsync(AssetKeys.Scenes.Forest);
+
+<span class="comment">// Unload it early when the player has moved away. Otherwise it is destroyed when the scene changes.</span>
+<span class="keyword">await</span> block.UnloadAsync();</code></pre>
+<ul><li>An added scene belongs to the current scene. Without a current scene the call throws an <code>InvalidOperationException</code>, so call <code>SwitchAsync</code> first.</li><li>No transition is shown. Call it in <code>PrepareAsync</code> when the scene has to be ready before the player sees it.</li><li>The lighting settings and new objects still follow the current scene.</li><li>Do not put a camera in an added scene. If its camera should take over, add a <a href="../../Doc/modules/rendering.en.html"><code>WorldCamera</code></a> to it. The previous camera comes back after the scene is unloaded.</li></ul>
+<p>For a group of objects that appears again and again, a prefab with <a href="../../Doc/modules/entity.en.html"><code>EntityScope</code></a> is a better fit, because it is reused instead of loaded every time.</p>
 <h2 id="custom-transition">Custom transition</h2>
 <p>Implement <code>ISceneTransition</code> and assign it to <code>scenes.Transition</code>. For a transition with a progress bar, first make a prefab with a <code>Canvas</code> and this component on its root:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
@@ -150,14 +158,14 @@ li.check input { margin: 0 8px 0 -22px; }
         }
     }
 }</code></pre>
-<p>Then create it once in <code>PreloadProcedure</code>, and every scene switch uses it from then on. The transition has to stay, so its asset is never released:</p>
+<p>Then create it once in <code>PreloadProcedure</code>, and every scene switch uses it from then on. Place it on the transition layer, so that it is not destroyed with the scene. It has to stay, so its asset is never released. <code>_layers</code> is the <code>UILayers</code> from the constructor:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">var</span> handle = <span class="keyword">await</span> assets.LoadAsync&lt;GameObject&gt;(<span class="string">"Prefabs/Loading/LoadingView"</span>);
 <span class="keyword">var</span> view = Object.Instantiate(handle.Asset);
-Object.DontDestroyOnLoad(view); <span class="comment">// It must not be destroyed with the scene</span>
+_layers.Place(view, UILayer.Transition); <span class="comment">// Covers the other UI and stays when the scene changes</span>
 view.SetActive(<span class="keyword">false</span>);
 scenes.Transition = view.GetComponent&lt;LoadingView&gt;();</code></pre>
 <h2 id="rules-and-limits">Rules and limits</h2>
-<ul><li><strong>Switching again</strong>: switching to another scene during a switch cancels the first one.</li><li><strong>Failure and cancellation</strong>: after a failed or cancelled switch there is no game scene, and an exception is thrown.</li></ul>
+<ul><li><strong>Scenes do not pile up</strong>: every added scene is destroyed when the scene changes. One that is still loading is cancelled, and <code>AddAsync</code> throws an <code>OperationCanceledException</code>.</li><li><strong>Switching again</strong>: switching to another scene during a switch cancels the first one.</li><li><strong>Failure and cancellation</strong>: after a failed or cancelled switch there is no game scene, and an exception is thrown.</li></ul>
 <h2 id="complete-example">Complete example</h2>
 <p>A procedure that enters a level. Objects and pages are prepared while the transition covers the screen and are released when leaving:</p>
 <pre><button class="copy">Copy</button><code><span class="keyword">using</span> System.Threading;
@@ -207,9 +215,9 @@ scenes.Transition = view.GetComponent&lt;LoadingView&gt;();</code></pre>
     }
 }</code></pre>
 <h2 id="common-errors">Common errors</h2>
-<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>OperationCanceledException</code> is thrown</td><td>Another switch started during this one</td><td>This is expected, see <a href="#rules-and-limits">Rules and limits</a></td></tr><tr><td>Unity reports two <code>EventSystem</code> or <code>AudioListener</code> objects</td><td>A game scene has its own, and the entry scene already has one</td><td>Delete it from the game scene</td></tr><tr><td>The player first sees an empty scene and then the objects</td><td>The preparation runs after <code>SwitchAsync</code></td><td>Move it into <code>PrepareAsync</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>OperationCanceledException</code> is thrown</td><td>Another switch started while a scene was being switched or added</td><td>This is expected, see <a href="#rules-and-limits">Rules and limits</a></td></tr><tr><td>Unity reports two <code>EventSystem</code> objects</td><td>A game scene has its own, and the framework has already created one</td><td>Delete it from the game scene</td></tr><tr><td>Objects you created are gone after a switch</td><td>They belonged to the previous scene and were destroyed with it</td><td>Create them in <code>PrepareAsync</code>. If they have to stay, put them under <a href="../../Doc/modules/host.en.html#the-persistent-root">the persistent root</a></td></tr><tr><td>The player first sees an empty scene and then the objects</td><td>The preparation runs after <code>SwitchAsync</code></td><td>Move it into <code>PrepareAsync</code></td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#switching-scenes">Switching scenes</a><a class="level2" href="#custom-transition">Custom transition</a><a class="level2" href="#rules-and-limits">Rules and limits</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#switching-scenes">Switching scenes</a><a class="level2" href="#adding-scenes">Adding scenes</a><a class="level2" href="#custom-transition">Custom transition</a><a class="level2" href="#rules-and-limits">Rules and limits</a><a class="level2" href="#complete-example">Complete example</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

@@ -125,12 +125,16 @@ graphics.IsAutomatic = <span class="keyword">true</span>;                     <s
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> ray = cameras.World.ScreenPointToRay(point);
 cameras.Shake(0.2f);                             <span class="comment">// 震屏，不影响跟随相机的代码</span></code></pre>
 <p><code>Shake</code> 的第一个参数是晃动的最大距离，单位是米。第二个参数 <code>duration</code> 是持续秒数，默认是 0.3。</p>
-<div class="alert important"><p class="label">重要</p><p>每次使用时重新读取 <code>World</code>，不要保存下来。游戏场景有自己的相机时，入口场景的相机自动关闭，场景卸载后再恢复。</p></div>
+<div class="alert important"><p class="label">重要</p><p>每次使用时重新读取 <code>World</code>，不要保存下来。切换场景后，原来的相机已经销毁。只有界面、没有游戏场景时，<code>World</code> 是 <code>null</code>。</p></div>
 <h3 id="看不见时停止绘制">看不见时停止绘制</h3>
 <p>主界面、设置等<a href="../../Doc/modules/ui.html#页面选项">全屏界面</a>完全挡住游戏世界时，<code>WorldCamera</code> 所在的相机自动停止绘制，界面关闭后恢复。省下的时间在手机上可以减少耗电和发热。停止期间：</p>
-<ul><li><code>cameras.World</code> 仍然可以取得，用来换算坐标，声音照常播放。</li><li>其他相机不受影响，例如把角色画到贴图上的相机。</li><li>编辑器的 Game 视图不显示“No cameras rendering”，停止运行后恢复原来的设置。</li></ul>
+<ul><li><code>cameras.World</code> 仍然可以取得，用来换算坐标，声音照常播放。</li><li>其他相机不受影响，例如把角色画到贴图上的相机。</li><li>界面相机自己绘制整个屏幕。</li></ul>
 <p>其他只影响画面的内容，例如场景里的特效，可以订阅 <code>WorldVisibilityChanged</code> 一起停下：</p>
 <pre><button class="copy">复制</button><code>_subscription = events.Subscribe&lt;WorldVisibilityChanged&gt;(message =&gt; _effects.SetActive(message.IsVisible));</code></pre>
+<h3 id="界面相机">界面相机</h3>
+<p>模块启动时创建一个界面相机，全部界面都由它绘制，切换场景时保留：</p>
+<ul><li><strong>有游戏世界的相机时</strong>：界面相机设为 <code>Overlay</code>，自动加入它的 Camera Stack，叠加在画面上。</li><li><strong>没有时</strong>：例如登录界面，或者全屏界面挡住了游戏世界，界面相机设为 <code>Base</code>，自己绘制整个屏幕，背景是黑色。</li></ul>
+<p>场景的相机上没有 <code>WorldCamera</code> 时，模块给标签是 <code>MainCamera</code> 的相机自动加上。游戏世界的相机不需要拍摄 <code>UI</code> 层。</p>
 <h2 id="模糊背景">模糊背景</h2>
 <p>在弹窗最底层的 <code>RawImage</code> 上添加 <code>BlurredBackground</code> 组件，打开页面时截取一次当前画面并模糊：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">protected</span> <span class="keyword">override</span> <span class="keyword">async</span> UniTask OnOpenAsync()
@@ -139,7 +143,7 @@ cameras.Shake(0.2f);                             <span class="comment">// 震屏
     <span class="keyword">await</span> UI.Background.CaptureAsync();
 }</code></pre>
 <h2 id="规则与限制">规则与限制</h2>
-<ul><li><strong>档位名称</strong>：<code>Project Settings/Quality</code> 中的档位名称必须是 <code>Low</code>、<code>Medium</code>、<code>High</code>、<code>Ultra</code>，使用其他名称的档位会被忽略。</li><li><strong>界面</strong>：界面直接绘制在屏幕上，不需要相机，也不会因为画质降低而变模糊。</li></ul>
+<ul><li><strong>档位名称</strong>：<code>Project Settings/Quality</code> 中的档位名称必须是 <code>Low</code>、<code>Medium</code>、<code>High</code>、<code>Ultra</code>，使用其他名称的档位会被忽略。</li><li><strong>界面的清晰度</strong>：界面叠加在游戏画面上时，与它使用相同的渲染分辨率，<code>Low</code> 是屏幕的 0.7 倍，<code>Medium</code> 是 0.85 倍，文字会稍微变模糊。没有游戏画面时按屏幕分辨率绘制。需要界面始终清晰时，把 <code>Assets/Settings/Urp</code> 中这两档的 <code>Render Scale</code> 改为 1。</li></ul>
 <h2 id="完整示例">完整示例</h2>
 <p>设置界面中的画质按钮，按“自动、低、中、高、极高”的顺序切换：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System.Linq;
@@ -179,9 +183,9 @@ cameras.Shake(0.2f);                             <span class="comment">// 震屏
 Object.Instantiate(prefab, position, Quaternion.identity);
 cameras.Shake(0.3f, duration: 0.2f);</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>Project Settings/Quality has no level named Low, Medium, High or Ultra for this platform.</code></td><td>画质档位被改名</td><td>恢复为这四个名称</td></tr><tr><td><code>cameras.World</code> 是 <code>null</code></td><td>当前场景的相机上没有 <code>WorldCamera</code> 组件</td><td>添加组件</td></tr><tr><td>玩法界面打开后，游戏画面停住不动</td><td>页面设置了 <code>IsFullScreen</code>，相机停止了绘制</td><td>透出游戏画面的页面去掉 <code>IsFullScreen</code></td></tr><tr><td>打开弹窗时背景是黑的</td><td>没有显示画面时无法截取，例如用命令行运行</td><td>在有画面的环境中检查</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>Project Settings/Quality has no level named Low, Medium, High or Ultra for this platform.</code></td><td>画质档位被改名</td><td>恢复为这四个名称</td></tr><tr><td><code>cameras.World</code> 是 <code>null</code></td><td>当前没有游戏场景，或者场景的相机上没有 <code>WorldCamera</code> 组件，标签也不是 <code>MainCamera</code></td><td>添加组件</td></tr><tr><td>玩法界面打开后，游戏画面停住不动</td><td>页面设置了 <code>IsFullScreen</code>，相机停止了绘制</td><td>透出游戏画面的页面去掉 <code>IsFullScreen</code></td></tr><tr><td>打开弹窗时背景是黑的</td><td>没有显示画面时无法截取，例如用命令行运行</td><td>在有画面的环境中检查</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#画质">画质</a><a class="level2" href="#着色器预热">着色器预热</a><a class="level2" href="#相机">相机</a><a class="level3" href="#看不见时停止绘制">看不见时停止绘制</a><a class="level2" href="#模糊背景">模糊背景</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#画质">画质</a><a class="level2" href="#着色器预热">着色器预热</a><a class="level2" href="#相机">相机</a><a class="level3" href="#看不见时停止绘制">看不见时停止绘制</a><a class="level3" href="#界面相机">界面相机</a><a class="level2" href="#模糊背景">模糊背景</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

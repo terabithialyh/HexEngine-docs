@@ -104,17 +104,25 @@ li.check input { margin: 0 8px 0 -22px; }
 <main><article>
 <h1 id="场景切换">场景切换</h1>
 <p>中文 | <a href="../../Doc/modules/scene.en.html">English</a></p>
-<p>场景模块切换游戏场景，并在卸载和加载期间显示转场界面。入口场景始终保留，游戏场景叠加在它之上。</p>
+<p>场景模块切换游戏场景，并在卸载和加载期间显示转场界面。默认是替换：新场景代替原来的，包括入口场景，原来场景里的物体全部销毁。需要时可以在当前场景上<a href="#叠加场景">叠加场景</a>，切换时它们一起销毁。</p>
 <div class="table"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>接口</td><td><code>ISceneService</code></td></tr><tr><td>登记</td><td><code>SceneInstaller</code>，在 <code>AppComposition</code> 中。起步项目已登记</td></tr><tr><td>依赖</td><td>资源（<code>IAssetService</code>）</td></tr><tr><td>接口清单</td><td><code>Hex.Modules.Scene</code></td></tr></tbody></table></div>
 <h2 id="启用">启用</h2>
 <pre><button class="copy">复制</button><code>.Use(<span class="keyword">new</span> SceneInstaller())</code></pre>
 <p>场景文件放在 <code>Assets/ArtRes/Scenes</code>，<code>AssetKeys.Scenes</code> 中的常量会自动生成，不需要加到 Build Profiles。</p>
-<div class="alert important"><p class="label">重要</p><p>不要在游戏场景中放置 <code>EventSystem</code> 和 <code>AppEntry</code>，入口场景中已经包含它们。</p></div>
+<div class="alert important"><p class="label">重要</p><p>不要在游戏场景中放置 <code>EventSystem</code> 和 <code>AppEntry</code>，框架已经创建了它们，切换场景时保留。需要一直保留的物体见<a href="../../Doc/modules/host.html#常驻节点">常驻节点</a>。</p></div>
 <h2 id="切换场景">切换场景</h2>
 <pre><button class="copy">复制</button><code><span class="keyword">await</span> scenes.SwitchAsync(AssetKeys.Scenes.Battle, PrepareAsync);</code></pre>
 <p><code>SwitchAsync</code> 按以下顺序执行：</p>
-<ol><li>显示转场界面。</li><li>卸载原来的场景。</li><li>加载新的场景。</li><li>执行 <code>PrepareAsync</code>。敌人、界面等必须在玩家看到场景之前准备好的内容，都在这里创建。</li><li>隐藏转场界面。</li></ol>
-<div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>SwitchAsync(key, prepare, cancellationToken)</code></td><td>切换到另一个场景。后两个参数可以省略</td></tr><tr><td><code>AddAsync(key)</code></td><td>叠加一个场景，例如大地图中的一块。切换场景时自动卸载</td></tr><tr><td><code>UnloadAsync()</code></td><td>卸载全部游戏场景，例如从战斗返回只有界面的大厅</td></tr><tr><td><code>Transition</code></td><td>转场界面，默认是黑屏淡入淡出</td></tr></tbody></table></div>
+<ol><li>显示转场界面。</li><li>卸载原来的场景和叠加在上面的场景，释放不再使用的资源。</li><li>加载新的场景，它成为唯一的场景。</li><li>执行 <code>PrepareAsync</code>。敌人、界面等必须在玩家看到场景之前准备好的内容，都在这里创建。</li><li>隐藏转场界面。</li></ol>
+<div class="table"><table><thead><tr><th>成员</th><th>说明</th></tr></thead><tbody><tr><td><code>SwitchAsync(key, prepare, cancellationToken)</code></td><td>切换到另一个场景。后两个参数可以省略</td></tr><tr><td><code>AddAsync(key)</code></td><td>在当前场景上<a href="#叠加场景">叠加一个场景</a></td></tr><tr><td><code>UnloadAsync()</code></td><td>卸载当前的游戏场景和叠加在上面的场景，例如从战斗返回只有界面的大厅。全屏界面打开后再调用，中间不会露出黑屏</td></tr><tr><td><code>Transition</code></td><td>转场界面，默认是黑屏淡入淡出</td></tr></tbody></table></div>
+<h2 id="叠加场景">叠加场景</h2>
+<p>大地图按块加载，或者把关卡的地形和布置分成几个场景制作时，在当前场景上叠加：</p>
+<pre><button class="copy">复制</button><code><span class="keyword">var</span> block = <span class="keyword">await</span> scenes.AddAsync(AssetKeys.Scenes.Forest);
+
+<span class="comment">// 玩家走远以后提前卸载。不卸载也可以，切换场景时会自动销毁。</span>
+<span class="keyword">await</span> block.UnloadAsync();</code></pre>
+<ul><li>叠加的场景属于当前场景。没有当前场景时调用会抛出 <code>InvalidOperationException</code>，先用 <code>SwitchAsync</code> 切换。</li><li>叠加时不显示转场界面。要在玩家看到之前准备好时，在 <code>PrepareAsync</code> 中调用。</li><li>光照设置和新建的物体仍然跟随当前场景。</li><li>叠加的场景里不放相机。需要换成它的相机时，在相机上添加 <a href="../../Doc/modules/rendering.html"><code>WorldCamera</code></a>，卸载后自动换回原来的。</li></ul>
+<p>只是反复出现的一组物体，用预制体和 <a href="../../Doc/modules/entity.html"><code>EntityScope</code></a> 更合适，可以重复使用，不用每次重新加载。</p>
 <h2 id="自定义转场界面">自定义转场界面</h2>
 <p>实现 <code>ISceneTransition</code>，再赋值给 <code>scenes.Transition</code>。以带进度条的界面为例，先制作一个预制体，在根节点上添加 <code>Canvas</code> 和以下组件：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> Cysharp.Threading.Tasks;
@@ -150,14 +158,14 @@ li.check input { margin: 0 8px 0 -22px; }
         }
     }
 }</code></pre>
-<p>然后在 <code>PreloadProcedure</code> 中创建一次，之后每次切换场景都使用它。转场界面需要一直保留，因此不释放资源：</p>
+<p>然后在 <code>PreloadProcedure</code> 中创建一次，之后每次切换场景都使用它。把它放到转场这一层，切换场景时就不会跟着销毁。它需要一直保留，因此不释放资源。其中 <code>_layers</code> 是从构造函数取得的 <code>UILayers</code>：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">var</span> handle = <span class="keyword">await</span> assets.LoadAsync&lt;GameObject&gt;(<span class="string">"Prefabs/Loading/LoadingView"</span>);
 <span class="keyword">var</span> view = Object.Instantiate(handle.Asset);
-Object.DontDestroyOnLoad(view); <span class="comment">// 切换场景时不能跟着销毁</span>
+_layers.Place(view, UILayer.Transition); <span class="comment">// 盖住其他界面，切换场景时保留</span>
 view.SetActive(<span class="keyword">false</span>);
 scenes.Transition = view.GetComponent&lt;LoadingView&gt;();</code></pre>
 <h2 id="规则与限制">规则与限制</h2>
-<ul><li><strong>连续切换</strong>：切换过程中再次切换时，前一次切换会取消。</li><li><strong>失败与取消</strong>：切换失败或取消后，回到没有游戏场景的状态，并抛出异常。</li></ul>
+<ul><li><strong>不会越叠越多</strong>：切换场景时，叠加的场景全部销毁。还在加载的也会取消，<code>AddAsync</code> 抛出 <code>OperationCanceledException</code>。</li><li><strong>连续切换</strong>：切换过程中再次切换时，前一次切换会取消。</li><li><strong>失败与取消</strong>：切换失败或取消后，回到没有游戏场景的状态，并抛出异常。</li></ul>
 <h2 id="完整示例">完整示例</h2>
 <p>进入关卡的流程。物体和界面在转场界面盖住画面时准备好，离开时回收：</p>
 <pre><button class="copy">复制</button><code><span class="keyword">using</span> System.Threading;
@@ -207,9 +215,9 @@ scenes.Transition = view.GetComponent&lt;LoadingView&gt;();</code></pre>
     }
 }</code></pre>
 <h2 id="常见错误">常见错误</h2>
-<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>抛出 <code>OperationCanceledException</code></td><td>切换过程中又切换到了其他场景</td><td>属于正常行为，见<a href="#规则与限制">规则与限制</a></td></tr><tr><td>提示有两个 <code>EventSystem</code> 或 <code>AudioListener</code></td><td>游戏场景中重复放置，入口场景中已经有了</td><td>从游戏场景中删除</td></tr><tr><td>进入场景后先看到空场景，再出现物体</td><td>准备工作写在 <code>SwitchAsync</code> 之后</td><td>移到 <code>PrepareAsync</code> 中</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>抛出 <code>OperationCanceledException</code></td><td>切换或叠加的过程中又切换到了其他场景</td><td>属于正常行为，见<a href="#规则与限制">规则与限制</a></td></tr><tr><td>提示有两个 <code>EventSystem</code></td><td>游戏场景中重复放置，框架已经创建了一个</td><td>从游戏场景中删除</td></tr><tr><td>切换场景后，自己创建的物体不见了</td><td>物体属于原来的场景，已经一起销毁</td><td>在 <code>PrepareAsync</code> 中创建。需要一直保留时放到<a href="../../Doc/modules/host.html#常驻节点">常驻节点</a>下面</td></tr><tr><td>进入场景后先看到空场景，再出现物体</td><td>准备工作写在 <code>SwitchAsync</code> 之后</td><td>移到 <code>PrepareAsync</code> 中</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#切换场景">切换场景</a><a class="level2" href="#自定义转场界面">自定义转场界面</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#切换场景">切换场景</a><a class="level2" href="#叠加场景">叠加场景</a><a class="level2" href="#自定义转场界面">自定义转场界面</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#完整示例">完整示例</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

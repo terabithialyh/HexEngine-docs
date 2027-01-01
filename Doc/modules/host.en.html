@@ -177,6 +177,20 @@ registry.Add(services =&gt; <span class="keyword">new</span> ShopTimer(services.
         AudioListener.pause = isPaused;
     }
 }</code></pre>
+<h2 id="the-persistent-root">The persistent root</h2>
+<p>When the scene changes, every object of the previous scene is destroyed. All objects that have to stay are under one root, <code>Hex</code>. The host creates it, and destroys it with everything below when the host is closed:</p>
+<pre><button class="copy">Copy</button><code>Hex
+├── AppEntry        The entry point
+├── Audio           Music and sounds
+└── UI              All of the UI
+    ├── UI Camera   Draws the UI
+    ├── EventSystem Clicks and keys
+    └── Normal, Popup, Top, Guide, Blocker, Transition, Tip, Launch, Debug</code></pre>
+<p>A service that needs an object of its own takes <code>AppRoot</code> in its constructor:</p>
+<pre><button class="copy">Copy</button><code>_node = root.Add(<span class="string">"Weather"</span>); <span class="comment">// Stays when the scene changes, without DontDestroyOnLoad</span></code></pre>
+<p>UI that is not opened as a page is put on its layer with <code>UILayers</code>, which sets the camera and the order:</p>
+<pre><button class="copy">Copy</button><code>layers.Place(view, UILayer.Transition);</code></pre>
+<p>The layers are listed from the bottom to the top, and a later one always covers an earlier one. Within a layer, the third argument <code>order</code> decides, from 0 to 999. Normal UI is written as <a href="../../Doc/modules/ui.en.html">pages</a> and does not need <code>UILayers</code>.</p>
 <h2 id="rules-and-limits">Rules and limits</h2>
 <ul><li><strong>Start order</strong>: all registered services are created at launch. The order follows from the dependencies, and a service is initialized before the services that use it.</li><li><strong>Failed launch</strong>: when the launch fails halfway, the services that already started are cleaned up in reverse order, and then the original exception is thrown.</li><li><strong>Delivery order</strong>: updates and app events are delivered in start order.</li><li><strong>Exceptions</strong>: an exception in one service during delivery or cleanup is logged and does not affect the others.</li><li><strong>Closing the host</strong>: the host can be closed during delivery. Services that have not been reached no longer get that call.</li><li><strong>Static state</strong>: entering Play mode repeatedly also works with domain reload turned off. When you add static state, reset it at <code>SubsystemRegistration</code>. See <code>Log</code> for an example.</li></ul>
 <h2 id="adding-a-module">Adding a module</h2>
@@ -216,7 +230,7 @@ registry.Add(services =&gt; <span class="keyword">new</span> ShopTimer(services.
 <h2 id="common-errors">Common errors</h2>
 <div class="table"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>Service 'IRankService' is not registered.</code></td><td>The class has no <code>[Service]</code> and is not registered in <code>AppComposition</code> or <code>HotfixEntry</code>, or its contract is not the type you ask for</td><td>Register it and compare the types</td></tr><tr><td><code>Service 'IRankService' is already registered.</code></td><td>The same contract is registered twice</td><td>Keep one registration</td></tr><tr><td>Compile error <code>HEX001</code></td><td>A class that is registered automatically has no public constructor, or several</td><td>Keep exactly one public constructor</td></tr><tr><td>Compile error <code>HEX002</code></td><td>A constructor parameter is not a service</td><td>Follow the message, see <a href="#automatic-registration">Automatic registration</a></td></tr><tr><td><code>Circular service dependency: A -&gt; B -&gt; A.</code></td><td>Services depend on each other. The message lists the whole chain</td><td>Move the shared part into a third service, or notify with an <a href="../../Doc/modules/events.en.html">event</a></td></tr><tr><td>Logs such as <code>'RankService' pause failed.</code></td><td>The service threw an exception during delivery. The others keep running</td><td>See the call stack in the log</td></tr><tr><td><code>OnPause</code> or a similar method is not called</td><td>The method is not <code>public</code>, or its parameters differ from the interface</td><td>Declare it as in the interface</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#automatic-registration">Automatic registration</a><a class="level2" href="#manual-registration">Manual registration</a><a class="level2" href="#life-cycle-interfaces">Life cycle interfaces</a><a class="level2" href="#rules-and-limits">Rules and limits</a><a class="level2" href="#adding-a-module">Adding a module</a><a class="level2" href="#common-errors">Common errors</a></aside>
+<aside><a class="level2" href="#enable">Enable</a><a class="level2" href="#automatic-registration">Automatic registration</a><a class="level2" href="#manual-registration">Manual registration</a><a class="level2" href="#life-cycle-interfaces">Life cycle interfaces</a><a class="level2" href="#the-persistent-root">The persistent root</a><a class="level2" href="#rules-and-limits">Rules and limits</a><a class="level2" href="#adding-a-module">Adding a module</a><a class="level2" href="#common-errors">Common errors</a></aside>
 <script src="../../search.en.js"></script>
 <script>
 const root = "../../";

@@ -177,6 +177,20 @@ registry.Add(services =&gt; <span class="keyword">new</span> ShopTimer(services.
         AudioListener.pause = isPaused;
     }
 }</code></pre>
+<h2 id="常驻节点">常驻节点</h2>
+<p>场景切换时，原来场景里的物体全部销毁。需要一直保留的物体都放在同一个根节点 <code>Hex</code> 下面，由宿主创建，宿主关闭时一起销毁：</p>
+<pre><button class="copy">复制</button><code>Hex
+├── AppEntry        入口
+├── Audio           音乐和音效
+└── UI              界面
+    ├── UI Camera   界面相机
+    ├── EventSystem 点击和按键
+    └── Normal、Popup、Top、Guide、Blocker、Transition、Tip、Launch、Debug</code></pre>
+<p>服务需要自己的常驻物体时，从构造函数取得 <code>AppRoot</code>：</p>
+<pre><button class="copy">复制</button><code>_node = root.Add(<span class="string">"Weather"</span>); <span class="comment">// 切换场景时保留，不需要自己调用 DontDestroyOnLoad</span></code></pre>
+<p>不通过页面打开的界面，用 <code>UILayers</code> 放到对应的层，它会设置相机和前后顺序：</p>
+<pre><button class="copy">复制</button><code>layers.Place(view, UILayer.Transition);</code></pre>
+<p>层按上面的顺序从下往上排列，后面的始终盖住前面的。同一层里用第三个参数 <code>order</code> 区分，范围是 0 到 999。普通的界面写成<a href="../../Doc/modules/ui.html">页面</a>，不需要使用 <code>UILayers</code>。</p>
 <h2 id="规则与限制">规则与限制</h2>
 <ul><li><strong>启动顺序</strong>：登记的服务在启动时全部创建，顺序由依赖推导，被依赖的服务先完成初始化。</li><li><strong>启动失败</strong>：启动中途失败时，已启动的服务按相反顺序清理，然后抛出原来的异常。</li><li><strong>分发顺序</strong>：更新和应用事件按启动顺序分发。</li><li><strong>异常隔离</strong>：单个服务在分发或清理时抛出异常，只记录日志，不影响其他服务。</li><li><strong>关闭宿主</strong>：可以在分发途中关闭宿主，尚未轮到的服务不再收到这次调用。</li><li><strong>静态状态</strong>：编辑器关闭域重载后也能反复进入 Play。新增静态状态时，在 <code>SubsystemRegistration</code> 阶段重置，写法参考 <code>Log</code>。</li></ul>
 <h2 id="新增模块">新增模块</h2>
@@ -216,7 +230,7 @@ registry.Add(services =&gt; <span class="keyword">new</span> ShopTimer(services.
 <h2 id="常见错误">常见错误</h2>
 <div class="table"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td><code>Service 'IRankService' is not registered.</code></td><td>没有加 <code>[Service]</code>，也没有在 <code>AppComposition</code> 或 <code>HotfixEntry</code> 中登记；或者登记的契约与取得时的类型不同</td><td>补上登记，并核对类型</td></tr><tr><td><code>Service 'IRankService' is already registered.</code></td><td>同一个契约登记了两次</td><td>只保留一处</td></tr><tr><td>编译错误 <code>HEX001</code></td><td>自动登记的类没有公开的构造函数，或有多个</td><td>只保留一个公开的构造函数</td></tr><tr><td>编译错误 <code>HEX002</code></td><td>构造函数的参数不是服务</td><td>按错误信息修改，见<a href="#自动登记">自动登记</a></td></tr><tr><td><code>Circular service dependency: A -&gt; B -&gt; A.</code></td><td>服务互相依赖，错误信息列出完整链路</td><td>把共用的部分拆成第三个服务，或改用<a href="../../Doc/modules/events.html">事件</a>通知</td></tr><tr><td><code>'RankService' pause failed.</code> 等日志</td><td>服务在分发时抛出了异常，其他服务照常运行</td><td>查看日志中的调用栈</td></tr><tr><td><code>OnPause</code> 等方法没有被调用</td><td>方法不是 <code>public</code>，或参数与接口不一致</td><td>按接口修改声明</td></tr></tbody></table></div>
 </article></main>
-<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#自动登记">自动登记</a><a class="level2" href="#手动登记">手动登记</a><a class="level2" href="#生命周期接口">生命周期接口</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#新增模块">新增模块</a><a class="level2" href="#常见错误">常见错误</a></aside>
+<aside><a class="level2" href="#启用">启用</a><a class="level2" href="#自动登记">自动登记</a><a class="level2" href="#手动登记">手动登记</a><a class="level2" href="#生命周期接口">生命周期接口</a><a class="level2" href="#常驻节点">常驻节点</a><a class="level2" href="#规则与限制">规则与限制</a><a class="level2" href="#新增模块">新增模块</a><a class="level2" href="#常见错误">常见错误</a></aside>
 <script src="../../search.js"></script>
 <script>
 const root = "../../";

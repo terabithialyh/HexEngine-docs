@@ -138,6 +138,7 @@ _versionText.SetText(<span class="string">"login.version"</span>, Application.ve
 <p>在 <code>Image</code> 上添加 <code>Localized Image</code> 组件，<code>Key</code> 填写图片的键，例如 <code>login.language_icon</code>，不需要写代码。</p>
 <h2 id="字体">字体</h2>
 <p>各语言使用不同的字体时，在 <code>Localized Text</code> 的 <code>Font Key</code> 中填写字体的键，例如 <code>font</code>。使用同一个字体时留空。</p>
+<p>文字要用字体自带材质以外的样子时（例如不带描边），在 <code>Material Preset</code> 中填写预设的名字。材质放在字体旁边，地址是“字体地址 + 预设名”：字体是 <code>Fonts/Rounded</code>、预设是 <code>Plain</code> 时加载 <code>Fonts/RoundedPlain</code>。每个字体各准备一个，切换语言时跟着字体一起更换。</p>
 <p>字体在第一次使用时加载，保留在内存中，切换语言后释放。起步项目在 <code>PreloadProcedure</code> 中用 <code>LoadFontAsync("font")</code> 提前加载，第一个界面打开时文字会同时显示。</p>
 <p>起步项目自带两个字体文件，位于 <code>Assets/ArtRaw/Fonts</code>：</p>
 <div class="table"><table><thead><tr><th>字体文件</th><th>使用位置</th><th>安装包中的内容</th></tr></thead><tbody><tr><td><code>NotoSansSC.ttf</code></td><td>启动界面</td><td>整个文件，包含 GB2312 的全部常用字</td></tr><tr><td><code>ResourceHanRounded.ttf</code></td><td>其他界面</td><td>只有 <code>Hex/Update Fonts</code> 从中取出的字符</td></tr></tbody></table></div>
